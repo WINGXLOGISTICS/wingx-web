@@ -42,20 +42,20 @@ Bảng đầy đủ nằm trong `hosting/redirects.htaccess` (R7).
 - Form có ô đồng ý xử lý dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP), lưu thời điểm đồng ý.
 - Staging có mật khẩu và `noindex`. Web thật chỉ mở index sau khi ra mắt.
 
-## R1: nền móng (đang làm)
+## R1: nền móng (xong 17/12/2026, trừ 1 mục)
 
 Không có giao diện thật. Mục tiêu là đường ống: sửa code, kiểm tra, tải lên staging chạy tự động.
 
 Xong khi:
 
-- [ ] `npm run check` chạy lint, typecheck, test cho mọi workspace và đều xanh.
-- [ ] `web/` build ra thư mục tĩnh, có 1 trang tạm dùng đúng font và màu từ tokens.
-- [ ] `studio/` build ra `/studio`, đăng nhập được, có schema `siteSettings` và `warehouse` (rỗng).
-- [ ] `packages/pricing` có hàm tính giá kho theo bậc m² và số tháng, test bao phủ các mốc bậc.
-- [ ] GitHub Actions: PR chạy `check`; gộp vào `main` thì build và tải lên staging.
-- [ ] Tải lên theo kiểu thư mục phiên bản + symlink `current`; quay về bản trước bằng 1 lệnh (ghi trong RUNBOOK).
-- [ ] Staging có Basic Auth, header `X-Robots-Tag: noindex`.
-- [ ] Ruleset `main` bắt buộc CI xanh.
-- [ ] README, RUNBOOK, CHANGELOG đủ để người mới chạy được dự án trong 30 phút.
+- [x] `npm run check` chạy lint, typecheck, test cho mọi workspace và đều xanh.
+- [x] `web/` build ra thư mục tĩnh, có 1 trang tạm dùng đúng font và màu từ tokens.
+- [ ] `studio/` build ra `/studio` (xong), đăng nhập được (chờ Nhi thử), có schema `siteSettings` và `warehouse` (rỗng).
+- [x] `packages/pricing` có hàm tính giá kho theo bậc m² và số tháng, test bao phủ các mốc bậc.
+- [x] GitHub Actions: PR chạy `check`; gộp vào `main` thì build và tải lên staging.
+- [x] Tải lên theo kiểu thư mục phiên bản + symlink `current`; quay về bản trước bằng 1 lệnh (ghi trong RUNBOOK).
+- [x] Staging có Basic Auth, header `X-Robots-Tag: noindex`.
+- [x] Ruleset `main` bắt buộc CI xanh.
+- [x] README, RUNBOOK, CHANGELOG đủ để người mới chạy được dự án trong 30 phút.
 
 Chưa làm trong R1: trang thật, form, PHP, Apps Script, chuyển hướng.
