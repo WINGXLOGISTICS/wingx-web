@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
-import { getHomeData } from '@/lib/sanity';
+import { getSiteData } from '@/lib/sanity';
 import { site } from '@/lib/site';
 import './globals.css';
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const { settings } = await getHomeData();
+  const { settings } = await getSiteData();
   return (
     <html lang="en">
       <body>
