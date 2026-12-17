@@ -33,6 +33,7 @@ npm ci
 | `npm run studio` | Chạy Sanity Studio ở http://localhost:3333 |
 | `npm run check` | Lint, kiểm tra kiểu, test. Phải xanh trước khi mở PR |
 | `npm run build` | Build web và Studio ra thư mục tĩnh |
+| `npm run build:fixture` rồi `npm run e2e` | Build web bằng dữ liệu mẫu và chạy test Playwright (cần Google Chrome) |
 
 ## Quy trình sửa
 

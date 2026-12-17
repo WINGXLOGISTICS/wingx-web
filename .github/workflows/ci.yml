@@ -24,6 +24,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: E2E (Home, dữ liệu mẫu)
+        run: npm run build:fixture && npm run e2e
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
       - name: Build
         run: npm run build
         env:
