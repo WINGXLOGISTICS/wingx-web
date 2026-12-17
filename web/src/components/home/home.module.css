@@ -354,6 +354,19 @@
   }
 }
 
+/* Warehouse network */
+.networkGrid {
+  align-items: center;
+}
+
+.lead18 {
+  font-size: 18px;
+}
+
+.alignStart {
+  align-self: start;
+}
+
 .ebGap {
   margin-bottom: var(--wx-space-12);
 }
