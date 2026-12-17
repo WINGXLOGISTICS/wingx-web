@@ -1,0 +1,6 @@
+{"_id":"warehouse-as","_type":"warehouse","code":"AS","name":"An Suong","slug":{"_type":"slug","current":"an-suong"},"region":"Ho Chi Minh City","short":"Fulfillment and distribution","dangerousGoods":false,"order":1}
+{"_id":"warehouse-dg","_type":"warehouse","code":"DG","name":"Dangerous goods","slug":{"_type":"slug","current":"dangerous-goods"},"region":"Ho Chi Minh City","short":"Licensed chemical storage","dangerousGoods":true,"order":2}
+{"_id":"warehouse-hp","_type":"warehouse","code":"HP","name":"Hiep Phuoc","slug":{"_type":"slug","current":"hiep-phuoc"},"region":"Ho Chi Minh City","short":"Near Hiep Phuoc port","dangerousGoods":false,"order":3}
+{"_id":"warehouse-st1","_type":"warehouse","code":"ST1","name":"Song Than 1","slug":{"_type":"slug","current":"song-than-1"},"region":"Ho Chi Minh City (former Binh Duong)","short":"Several linked halls","dangerousGoods":false,"order":4}
+{"_id":"warehouse-st3","_type":"warehouse","code":"ST3","name":"Song Than 3","slug":{"_type":"slug","current":"song-than-3"},"region":"Ho Chi Minh City (former Binh Duong)","short":"Fulfillment and distribution","dangerousGoods":false,"order":5}
+{"_id":"warehouse-ld","_type":"warehouse","code":"LD","name":"Long Duc","slug":{"_type":"slug","current":"long-duc"},"region":"Dong Nai","short":"Bonded and cross-border","dangerousGoods":false,"order":6}
