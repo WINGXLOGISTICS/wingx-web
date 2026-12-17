@@ -7,6 +7,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Trang Home theo mockup Main.dc.html: hero, Why one partner, Services, ước tính giá kho, bản đồ kho có zoom, How it works, 4 thẻ Values, menu và chân trang dùng chung.
 - Hiệu ứng theo motion.css, tắt khi người dùng chọn giảm chuyển động.
 - Test Playwright + axe cho Home, chạy trong CI.
+- Studio: kho có thêm ảnh (kèm alt), khu vực, PCCC, an ninh, bốc xếp, loại hàng, hệ thống, dịch vụ, ghi chú, diện tích trống kèm ngày.
 
 ### Added
 
