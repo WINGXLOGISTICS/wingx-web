@@ -9,7 +9,7 @@ Việc cần làm khi có sự cố hoặc khi đổi cấu hình. Ghi thêm m�
 | Tên miền | Mắt Bão, wingx-logistics.vn | NS ns1/ns2.matbao.vn, hết hạn 17/12/2027 |
 | DNS | Mắt Bão → Bản ghi DNS | A `@`, `www`, `staging`, `mail` → 103.221.221.94; MX 10 mail.wingx-logistics.vn; SPF, DKIM `default._domainkey`, DMARC `p=none` |
 | Hosting | AZDIGI, cPanel user `khvobsfh` | SSH cổng 2210, chỉ đăng nhập bằng khóa |
-| Thư mục web thật | `/home/khvobsfh/wingx-logistics.vn/current` | `current` là symlink tới `releases/<thời điểm>` |
+| Thư mục web thật | `/home/khvobsfh/wingx-logistics.vn/current` | `current` là symlink tới `releases/<thời điểm>`. Đã thử 17/12: Apache theo symlink được |
 | Thư mục staging | `/home/khvobsfh/staging.wingx-logistics.vn/current` | Như trên |
 | SSL | cPanel AutoSSL / Let's Encrypt | Tự gia hạn, hết hạn đầu tiên 17/03/2027 |
 | Email | Hộp thư info@ trên hosting | Gửi qua mailgateway.azdigihost.com |
@@ -18,6 +18,18 @@ Việc cần làm khi có sự cố hoặc khi đổi cấu hình. Ghi thêm m�
 | Nội dung | Sanity, project `zr3zhc01`, dataset `production` | |
 
 Mật khẩu và khóa: Bitwarden. Không ghi vào file này.
+
+## Khóa và biến cho GitHub Actions
+
+| Tên | Loại | Ở đâu | Ghi chú |
+| --- | --- | --- | --- |
+| `SSH_HOST`, `SSH_PORT`, `SSH_USER` | Variable (repo) | 103.221.221.94, 2210, khvobsfh | Không bí mật |
+| `SITE_URL` | Variable (environment) | staging / production | `https://staging.wingx-logistics.vn`, `https://wingx-logistics.vn` |
+| `SSH_KNOWN_HOSTS` | Secret (repo) | `ssh-keyscan -p 2210 103.221.221.94` | Đổi khi AZDIGI đổi server |
+| `SSH_PRIVATE_KEY` | Secret (repo) | Khóa `github_actions_deploy` (ed25519), tạo 17/12/2026 | Khóa công khai đã authorize trong cPanel → SSH Access |
+| `BASIC_AUTH` | Secret (environment staging) | `user:mật khẩu` của staging | Dùng cho bước kiểm tra sau khi tải lên |
+
+Đổi khóa deploy: tạo khóa mới, import và authorize trong cPanel, thay `SSH_PRIVATE_KEY`, rồi deauthorize và xóa khóa cũ.
 
 ## Tải lên (deploy)
 

@@ -26,8 +26,8 @@ rsync -a --delete -e "${ssh_cmd[*]}" release/ "$SSH_USER@$SSH_HOST:$base/release
 set -euo pipefail
 base="$1"; release="$2"; keep="$3"
 cd "$base"
-# Lần đầu: cPanel tạo current là thư mục rỗng. Chỉ xóa nếu rỗng, không thì dừng.
-if [ -d current ] && [ ! -L current ]; then rmdir current; fi
+# Lần đầu: current là thư mục thật do cPanel tạo. Đổi tên để giữ lại, không xóa.
+if [ -d current ] && [ ! -L current ]; then mv current "cpanel-original-$(date +%s)"; fi
 ln -sfn "releases/$release" current.new && mv -Tf current.new current
 ls -1dt releases/*/ | tail -n +$((keep + 1)) | xargs -r rm -rf
 echo "current -> $(readlink current)"
