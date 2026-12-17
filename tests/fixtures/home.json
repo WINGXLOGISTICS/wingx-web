@@ -1,0 +1,84 @@
+{
+  "warehouses": [
+    {
+      "code": "AS",
+      "name": "An Suong",
+      "slug": "an-suong",
+      "region": "Ho Chi Minh City",
+      "short": "Fulfillment and distribution",
+      "dangerousGoods": false
+    },
+    {
+      "code": "DG",
+      "name": "Dangerous goods",
+      "slug": "dangerous-goods",
+      "region": "Ho Chi Minh City",
+      "short": "Licensed chemical storage",
+      "dangerousGoods": true
+    },
+    {
+      "code": "HP",
+      "name": "Hiep Phuoc",
+      "slug": "hiep-phuoc",
+      "region": "Ho Chi Minh City",
+      "short": "Near Hiep Phuoc port",
+      "dangerousGoods": false
+    },
+    {
+      "code": "ST1",
+      "name": "Song Than 1",
+      "slug": "song-than-1",
+      "region": "Ho Chi Minh City (former Binh Duong)",
+      "short": "Several linked halls",
+      "dangerousGoods": false
+    },
+    {
+      "code": "ST3",
+      "name": "Song Than 3",
+      "slug": "song-than-3",
+      "region": "Ho Chi Minh City (former Binh Duong)",
+      "short": "Fulfillment and distribution",
+      "dangerousGoods": false
+    },
+    {
+      "code": "LD",
+      "name": "Long Duc",
+      "slug": "long-duc",
+      "region": "Dong Nai",
+      "short": "Bonded and cross-border",
+      "dangerousGoods": false
+    }
+  ],
+  "priceTable": {
+    "durationBands": [1, 3, 6, 12],
+    "tiers": [
+      {
+        "minArea": 50,
+        "rates": [191000, 186000, 180000, 175000]
+      },
+      {
+        "minArea": 100,
+        "rates": [184000, 178000, 173000, 168000]
+      },
+      {
+        "minArea": 250,
+        "rates": [177000, 172000, 167000, 162000]
+      },
+      {
+        "minArea": 550,
+        "rates": [170000, 165000, 160000, 156000]
+      },
+      {
+        "minArea": 1050,
+        "rates": [163000, 159000, 154000, 150000]
+      }
+    ]
+  },
+  "settings": {
+    "email": "info@wingx-logistics.vn",
+    "hotline": null,
+    "legalName": null,
+    "taxCode": null,
+    "address": null
+  }
+}

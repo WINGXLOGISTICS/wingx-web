@@ -4,6 +4,10 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang Home theo mockup Main.dc.html: hero, Why one partner, Services, ước tính giá kho, bản đồ kho có zoom, How it works, 4 thẻ Values, menu và chân trang dùng chung.
+- Hiệu ứng theo motion.css, tắt khi người dùng chọn giảm chuyển động.
+- Test Playwright + axe cho Home, chạy trong CI.
+
 ### Added
 
 - R1: khung dự án, tài liệu, kiểm tra tự động, tải lên staging.

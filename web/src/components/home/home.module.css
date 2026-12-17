@@ -1,0 +1,372 @@
+/* Các khối trên trang Home, theo mockup Main.dc.html. Chỉ dùng token. */
+.white {
+  background: var(--wx-surface-raised);
+}
+
+.stack24 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-24);
+}
+
+.stack16 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-16);
+}
+
+.titleGap {
+  margin-bottom: var(--wx-space-48);
+}
+
+.tight {
+  gap: var(--wx-space-12);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* Kéo hero lên sau thanh menu dính: cao bằng thanh menu + 2 lần padding của header */
+  margin-top: calc(-1 * (var(--wx-nav-height) + 2 * var(--wx-space-12)));
+  padding: 180px 0 var(--wx-space-96);
+  background: var(--wx-surface);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(
+    circle at 80% 20%,
+    var(--wx-orange-100) 0%,
+    var(--wx-orange-70) 10%,
+    var(--wx-peach-100) 24%,
+    var(--wx-periwinkle-100) 48%,
+    var(--wx-surface) 76%
+  );
+  transform-origin: 80% 20%;
+  pointer-events: none;
+}
+
+.ghost {
+  position: absolute;
+  right: -80px;
+  bottom: -120px;
+  width: 520px;
+  opacity: var(--wx-ghost-x-opacity);
+}
+
+@keyframes heroShift {
+  to {
+    transform: translate3d(-18%, 14%, 0) scale(1.3) rotate(-10deg);
+    opacity: 0.55;
+  }
+}
+
+@keyframes ghostDrift {
+  to {
+    transform: translate3d(-60px, -140px, 0) rotate(-14deg) scale(1.15);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .hero::before {
+    animation: heroShift linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: 0 110vh;
+  }
+
+  .ghost {
+    animation: ghostDrift linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: 0 110vh;
+  }
+}
+
+.heroText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-24);
+  max-width: 760px;
+}
+
+.heroText :global(.lead) {
+  max-width: 520px;
+}
+
+.h1 {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Why one partner */
+.whyGrid {
+  gap: var(--wx-space-64);
+  align-items: center;
+}
+
+.points {
+  margin: var(--wx-space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: var(--wx-space-16);
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--wx-midnight-20);
+}
+
+.points li:last-child {
+  border-bottom: 1px solid var(--wx-midnight-20);
+}
+
+.points b {
+  font-weight: 600;
+}
+
+.num {
+  font: 500 13px var(--font-mono);
+  color: var(--wx-cta);
+}
+
+.invStage {
+  position: relative;
+  height: 560px;
+}
+
+.paper {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-12);
+  width: 300px;
+  height: 360px;
+  padding: var(--wx-space-24);
+  border: 1px dashed var(--wx-midnight-40);
+  border-radius: var(--wx-radius-block);
+  background: var(--wx-alabaster-40);
+  color: var(--wx-midnight-70);
+}
+
+.paper0 {
+  left: 20px;
+  top: 40px;
+  transform: rotate(-9deg);
+}
+
+.paper1 {
+  left: 70px;
+  top: 20px;
+  transform: rotate(-4deg);
+}
+
+.paper2 {
+  left: 120px;
+  top: 10px;
+  transform: rotate(1deg);
+}
+
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--wx-line);
+}
+
+.invCard {
+  position: absolute;
+  right: 0;
+  top: 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 380px;
+  padding: var(--wx-space-32);
+  border-radius: var(--wx-radius-card);
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e3);
+}
+
+.invLogo {
+  height: 30px;
+  align-self: flex-start;
+}
+
+.invLines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.invLines li {
+  padding: var(--wx-space-12) 0;
+  border-top: 1px solid var(--wx-line);
+}
+
+.coord {
+  display: flex;
+  gap: var(--wx-space-12);
+  align-items: center;
+  padding: var(--wx-space-12);
+  border-radius: var(--wx-radius-button);
+  background: var(--wx-surface);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Services */
+.services {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 88% 10%,
+    var(--wx-orange-100) 0%,
+    var(--wx-orange-70) 9%,
+    var(--wx-peach-100) 22%,
+    var(--wx-periwinkle-100) 46%,
+    var(--wx-surface) 74%
+  );
+}
+
+.card {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--wx-radius-card);
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e1);
+  color: var(--wx-text);
+  text-decoration: none;
+}
+
+.card:hover {
+  color: var(--wx-text);
+}
+
+.cardIcons {
+  display: flex;
+  align-items: center;
+  gap: var(--wx-space-8);
+  padding: 28px var(--wx-space-24) 0;
+}
+
+.cardIcons .cardIcons {
+  padding: 0;
+}
+
+.plus {
+  font: 500 16px var(--font-mono);
+  color: var(--wx-cta);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-8);
+  padding: var(--wx-space-24) var(--wx-space-24) 28px;
+}
+
+.cardBody p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.note {
+  margin-top: var(--wx-space-8) !important;
+  font-size: 13px;
+}
+
+/* How it works */
+.steps {
+  padding: 0 0 var(--wx-space-96);
+}
+
+.stepList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepList li {
+  padding-top: 20px;
+  border-top: 2px solid var(--wx-accent);
+}
+
+.stepList p {
+  margin: 6px 0 0;
+  line-height: 1.55;
+}
+
+.stepNum {
+  font: 500 28px var(--font-mono);
+  color: var(--wx-cta);
+}
+
+.stepTitle {
+  margin: var(--wx-space-12) 0 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .h1 {
+    font-size: 31px;
+  }
+
+  .hero {
+    padding: 148px 0 var(--wx-space-64);
+  }
+
+  .invStage {
+    height: auto;
+  }
+
+  .paper {
+    display: none;
+  }
+
+  .invCard {
+    position: static;
+    width: 100%;
+  }
+
+  .steps {
+    padding-bottom: var(--wx-space-64);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .ghost {
+    animation: none;
+  }
+}
+
+/* Warehouse network */
+.networkGrid {
+  align-items: center;
+}
+
+.lead18 {
+  font-size: 18px;
+}
+
+.alignStart {
+  align-self: start;
+}
+
+.ebGap {
+  margin-bottom: var(--wx-space-12);
+}

@@ -1,0 +1,87 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+// SPEC R2: trang Home. Dữ liệu từ tests/fixtures/home.json (WINGX_FIXTURE=home).
+
+// Trang tĩnh: đợi JavaScript nạp xong rồi mới thao tác (React gắn sự kiện sau khi tải).
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+});
+
+test('không có chữ giữ chỗ và đủ các khối', async ({ page }) => {
+  const text = await page.locator('body').innerText();
+  expect(text).not.toMatch(/\[[A-Z ]+\]|\{\{/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Your goods arrive. We handle the rest.',
+  );
+  for (const h of [
+    'Store it, move it, with one team.',
+    'What would your space cost?',
+    'Warehouses close to your customers.',
+    'How it works.',
+    'Every promise has proof on the back.',
+  ]) {
+    await expect(page.getByRole('heading', { name: h })).toBeVisible();
+  }
+  await expect(page.getByRole('link', { name: 'info@wingx-logistics.vn' })).toBeVisible();
+});
+
+test('ước tính giá theo bảng giá và báo giá qua email khi cần', async ({ page }) => {
+  const result = page.locator('output');
+  const select = page.getByLabel('Warehouse', { exact: true });
+  // Mặc định ST3, 200 m², 6 tháng: bậc 100 m², cột 6 tháng = 173,000.
+  await expect(result).toContainText('Song Than 3: 173,000 VND/m²/month × 200 m²');
+  await expect(result).toContainText('34,600,000 VND');
+
+  await select.selectOption('DG');
+  await expect(result).toContainText('quoted by email after we review your MSDS');
+
+  await select.selectOption('AS');
+  await page.getByLabel('Area (m²)').fill('20');
+  await expect(result).toContainText('Under 50 m²? We quote by email.');
+});
+
+test('bản đồ: bấm ghim thì hiện kho, nút toàn bản đồ thì quay lại', async ({ page }) => {
+  const pin = page.getByRole('button', { name: /Zoom to Long Duc/ });
+  await pin.click();
+  await expect(pin).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Dong Nai', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(page.getByRole('link', { name: 'View warehouse', exact: true })).toHaveAttribute(
+    'href',
+    '/warehouse/long-duc/',
+  );
+
+  await page.getByRole('button', { name: 'Show the whole map' }).click();
+  await expect(page.getByText('Tap a pin or a region to zoom in')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'All', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+});
+
+test('thẻ giá trị lật được bằng bàn phím', async ({ page }) => {
+  const card = page.getByRole('button', { name: /^Fair:/ });
+  await card.focus();
+  await page.keyboard.press('Enter');
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('menu trên mobile mở được', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'chỉ mobile');
+  await page.getByText('Menu', { exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Tracking' })).toBeVisible();
+});
+
+test('a11y: axe không có lỗi serious hoặc critical', async ({ page }) => {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+    .analyze();
+  const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual(
+    [],
+  );
+});

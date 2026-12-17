@@ -59,3 +59,43 @@ Xong khi:
 - [x] README, RUNBOOK, CHANGELOG đủ để người mới chạy được dự án trong 30 phút.
 
 Chưa làm trong R1: trang thật, form, PHP, Apps Script, chuyển hướng.
+
+## R2: trang Home (đang làm)
+
+Mockup: `Main.dc.html` (desktop 1440px, mobile 390px). Hiệu ứng: `motion.css`.
+
+### Khối trên trang
+
+| # | Khối | Nội dung lấy từ |
+| --- | --- | --- |
+| 1 | Thanh menu (dính trên cùng, kính mờ) | Code. Menu "Our services" mở được bằng bàn phím |
+| 2 | Hero: eyebrow, H1, đoạn dẫn, nút Get a quote, Ghost X | Code |
+| 3 | Why one partner: 3 ý + hóa đơn minh họa | Code. Cột số tiền ẩn cho tới khi có giá xác nhận |
+| 4 | Services: 3 thẻ Warehouse, Transport & Express, All in one | Code. Dòng "From … VND/m²/month" lấy giá thấp nhất trong Sanity, ẩn nếu chưa có |
+| 5 | Instant estimate: chọn kho, m², số tháng | Sanity (kho, bảng giá) + `packages/pricing`. Ẩn cả khối nếu chưa có bảng giá xác nhận |
+| 6 | Warehouse network: bản đồ minh họa, ghim kho, zoom, chip lọc vùng, tuyến từ cảng Cát Lái | Hình `home-warehouse-map.svg` (hand-off) + toạ độ ghim trong `home.ts` cạnh hình. Sanity: mã, tên, slug, vùng, mô tả ngắn. Ẩn cả khối nếu Sanity chưa có kho |
+| 7 | How it works: 3 bước | Code |
+| 8 | Values: 4 thẻ lật Fair, Accountable, Caring, Transparent | Code |
+| 9 | Footer: logo, pháp nhân, MST, địa chỉ, email, hotline | Sanity (Thông tin chung). Phần nào trống thì không hiện |
+
+Quyết định cho R2 (Nhi có thể đổi):
+
+- Chữ quảng cáo của Home để trong code (`web/src/content/home.ts`), một chỗ duy nhất. Dữ liệu hay đổi (kho, giá, liên hệ, pháp nhân) để trong Sanity.
+- Nút EN | VI ẩn cho tới khi chốt ngôn ngữ.
+- Toạ độ ghim đi cùng hình bản đồ (hình đã vẽ sẵn tuyến tới đúng các điểm đó), nên để trong code, không để ở Sanity.
+- Màn hình dưới 900px có nút "Menu" thu gọn (mockup ẩn hẳn menu; Website-guidelines yêu cầu menu thu gọn).
+- Chữ trên mặt trước thẻ Values giảm từ 39px xuống 31px vì "Accountable" tràn thẻ.
+- Mockup có "[PRICE]", "[NAME]" trong hóa đơn minh họa: bỏ số tiền và tên, chỉ giữ tên dòng.
+- Test e2e chạy trên dữ liệu mẫu `tests/fixtures/home.json` (`WINGX_FIXTURE=home`). Giá trong file mẫu lấy từ mockup, không phải giá đã duyệt. Bản build deploy từ chối chạy khi biến này bật.
+- Link tới trang chưa làm (Warehouse, Transport, All in one, Tracking, About, Quote) vẫn để; trên staging sẽ ra 404 cho tới R3, R4, R5.
+- Bản đồ là hình minh họa, không đúng tỷ lệ địa lý (theo gói hand-off).
+
+### Xong khi
+
+- [ ] Giống mockup ở 1440px và 390px (so ảnh chụp, ghi trong PR).
+- [ ] Không có chữ giữ chỗ dạng `[...]` hay `{{...}}` trên trang.
+- [ ] Màu chỉ dùng token `--wx-*` (lint kiểm tra không có mã hex trong CSS của `web/src`).
+- [ ] Bản đồ: bấm ghim thì zoom và hiện thẻ kho; chip vùng; nút +, −, xem toàn bộ; dùng được bằng bàn phím.
+- [ ] Hiệu ứng theo `motion.css`; tắt hết khi người dùng chọn giảm chuyển động.
+- [ ] Test unit cho logic bản đồ và ước tính giá; Playwright + axe cho Home (không có lỗi serious, critical), chạy trong CI.
+- [ ] Lighthouse Accessibility từ 95 trên staging.

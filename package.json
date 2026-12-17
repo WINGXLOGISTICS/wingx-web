@@ -19,15 +19,20 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck --workspaces --if-present",
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "sync:design": "node scripts/sync-design.mjs"
+    "sync:design": "node scripts/sync-design.mjs",
+    "e2e": "playwright test",
+    "build:fixture": "WINGX_FIXTURE=home npm run build -w web"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@next/eslint-plugin-next": "^16.5.3",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "prettier": "^3.10.3",
+    "serve": "^14.2.8",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"

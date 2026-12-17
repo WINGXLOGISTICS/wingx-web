@@ -23,6 +23,13 @@ export const warehouse = defineType({
     defineField({ name: 'region', title: 'Vùng', type: 'string' }),
     defineField({ name: 'mapUrl', title: 'Link Google Maps', type: 'url' }),
     defineField({
+      name: 'short',
+      title: 'Mô tả ngắn',
+      description: 'Một dòng, ví dụ "Fulfillment and distribution". Hiện trên bản đồ Home.',
+      type: 'string',
+      validation: (r) => r.max(60),
+    }),
+    defineField({
       name: 'dangerousGoods',
       title: 'Kho hàng nguy hiểm (báo giá qua email)',
       type: 'boolean',
