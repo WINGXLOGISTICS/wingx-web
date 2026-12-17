@@ -1,10 +1,18 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { hero, routes, services, steps, whyOne } from '@/content/home';
 import styles from './home.module.css';
 
-export function Hero() {
+export async function Hero() {
+  // Ghost X nhúng thẳng lúc build: hiện cùng HTML, không phải tải thêm, không thành LCP.
+  const ghost = await readFile(path.join(process.cwd(), 'public/ghost-x.svg'), 'utf8');
   return (
     <section className={styles.hero}>
-      <img src="/ghost-x.svg" alt="" aria-hidden="true" className={styles.ghost} />
+      <div
+        aria-hidden="true"
+        className={styles.ghost}
+        dangerouslySetInnerHTML={{ __html: ghost }}
+      />
       <div className="wrap">
         <div className={styles.heroText}>
           <p className="eb eb-live">{hero.eyebrow}</p>

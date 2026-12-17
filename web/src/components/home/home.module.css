@@ -49,12 +49,19 @@
   pointer-events: none;
 }
 
+/* Ghost X trang trí, SVG nhúng thẳng (xem Hero) */
 .ghost {
   position: absolute;
   right: -80px;
   bottom: -120px;
   width: 520px;
   opacity: var(--wx-ghost-x-opacity);
+}
+
+.ghost > svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @keyframes heroShift {
