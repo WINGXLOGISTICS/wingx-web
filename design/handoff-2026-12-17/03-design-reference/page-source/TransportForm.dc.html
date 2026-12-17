@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Transport quote form</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.tf h2{margin:0;font-size:20px;font-weight:600}
+.tf .lead{margin:4px 0 16px;font-size:14px;color:#4A5170}
+.tf .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.tf .fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;min-width:0}
+.tf .fld input,.tf .fld select,.tf .fld textarea{height:48px;border:1px solid #818490;border-radius:8px;padding:0 14px;font:400 16px 'Be Vietnam Pro',sans-serif;color:#0E1430;background:#fff;box-sizing:border-box;width:100%}
+.tf .fld textarea{height:110px;padding:12px 14px;resize:vertical}
+.tf .opt{font-weight:400;color:#4A5170}
+.tf .req{color:#B42318}
+.tf .fld>input,.tf .fld>select{margin-top:auto}
+.tf .err{font-weight:500;font-size:13px;color:#B42318}
+.tf .acc{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:16px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.tf .sec{display:flex;flex-direction:column;gap:4px;padding-bottom:28px;border-bottom:1px solid #CFD0D6}
+@media (max-width:700px){.tf .g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="tf" style="font-family:'Be Vietnam Pro',sans-serif;color:#0E1430;display:flex;flex-direction:column;gap:28px">
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+
+<div class="sec">
+<h2><button type="button" class="acc" onClick="{{tg.svc}}" aria-expanded="{{op.svc}}"><span>{{nSvc}}. Transport service</span><span aria-hidden="true" style="{{chev.svc}}">⌄</span></button></h2>
+<p class="lead">Pick one or more. Our transport team prices each route by hand and emails you as soon as possible.</p>
+<sc-if value="{{op.svc}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="5">
+<button type="button" onClick="{{s.pick}}" disabled="{{s.off}}" aria-pressed="{{s.on}}" style="{{s.box}}">
+<img src="{{s.icon}}" alt="" width="48" height="48" style="display:block;width:48px;height:48px;margin-bottom:12px">
+<span style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-weight:600;font-size:16px">{{s.name}}</span><span style="{{s.badge}}">{{s.mark}}</span></span>
+<span style="display:block;font-size:13px;color:#4A5170;margin-top:6px;line-height:1.45">{{s.desc}}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{e.svc}}" hint-placeholder-val="{{ false }}"><span class="err">Pick at least one service.</span></sc-if>
+</sc-if>
+</div>
+
+<sc-if value="{{any}}" hint-placeholder-val="{{ false }}">
+<div class="sec">
+<h2><button type="button" class="acc" onClick="{{tg.route}}" aria-expanded="{{op.route}}"><span>{{nRoute}}. Route and load</span><span aria-hidden="true" style="{{chev.route}}">⌄</span></button></h2>
+<p class="lead">Fill what you know. Rough numbers are fine.</p>
+<sc-if value="{{op.route}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+<sc-if value="{{hasFcl}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font:500 12px 'JetBrains Mono',monospace;color:#C43A0E;letter-spacing:0.06em">FULL CONTAINER (FCL)</div>
+<div class="g2">
+<label class="fld"><span>From <span class="req">*</span></span><select value="{{v.cFrom}}" onChange="{{on.cFrom}}"><option>Ho Chi Minh City</option><option>Hanoi</option><option>Hai Phong</option></select></label>
+<label class="fld"><span>To <span class="req">*</span></span><select value="{{v.cTo}}" onChange="{{on.cTo}}"><option>Hai Phong</option><option>Hanoi</option><option>Ho Chi Minh City</option></select><sc-if value="{{e.cRoute}}" hint-placeholder-val="{{ false }}"><span class="err">From and To must be different cities.</span></sc-if>
+<sc-if value="{{hasLcl}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font:500 12px 'JetBrains Mono',monospace;color:#C43A0E;letter-spacing:0.06em">LESS THAN CONTAINER (LCL)</div>
+<div class="g2">
+<label class="fld"><span>From <span class="req">*</span></span><select value="{{v.lcFrom}}" onChange="{{on.lcFrom}}"><option>Ho Chi Minh City</option><option>Hanoi</option><option>Hai Phong</option></select></label>
+<label class="fld"><span>To <span class="req">*</span></span><select value="{{v.lcTo}}" onChange="{{on.lcTo}}"><option>Hanoi</option><option>Hai Phong</option><option>Ho Chi Minh City</option></select><sc-if value="{{e.lcRoute}}" hint-placeholder-val="{{ false }}"><span class="err">From and To must be different cities.</span></sc-if></label>
+<label class="fld"><span>Volume per shipment (m³) <span class="req">*</span></span><input type="text" value="{{v.lcVol}}" onChange="{{on.lcVol}}" placeholder="e.g. 6 m³"><sc-if value="{{e.lcVol}}" hint-placeholder-val="{{ false }}"><span class="err">Give a volume in m³.</span></sc-if></label>
+<label class="fld"><span>Shipments per month <span class="opt">(optional)</span></span><input type="number" min="1" value="{{v.lcQty}}" onChange="{{on.lcQty}}" placeholder="e.g. 2"></label>
+</div></div>
+</sc-if></label>
+<label class="fld"><span>Container size <span class="req">*</span></span><select value="{{v.cSize}}" onChange="{{on.cSize}}"><option>20ft</option><option>40ft</option><option>Both</option></select></label>
+<label class="fld"><span>Containers per month <span class="opt">(optional)</span></span><input type="number" min="1" value="{{v.cQty}}" onChange="{{on.cQty}}" placeholder="e.g. 4"></label>
+</div></div>
+</sc-if>
+<sc-if value="{{hasFtl}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font:500 12px 'JetBrains Mono',monospace;color:#C43A0E;letter-spacing:0.06em">FULL TRUCKLOAD, FROM HO CHI MINH CITY</div>
+<div class="g2">
+<label class="fld"><span>Destination <span class="req">*</span></span><select value="{{v.fTo}}" onChange="{{on.fTo}}"><option>Binh Duong</option><option>Dong Nai</option><option>Vung Tau</option><option>Other, within 200 km</option></select></label>
+<label class="fld"><span>Truck size <span class="opt">(optional)</span></span><select value="{{v.fTruck}}" onChange="{{on.fTruck}}"><option>Advise me</option><option>2 tonnes</option><option>5 tonnes</option><option>8 tonnes</option><option>15 tonnes</option></select></label>
+<label class="fld"><span>Trips per month <span class="opt">(optional)</span></span><input type="number" min="1" value="{{v.fTrips}}" onChange="{{on.fTrips}}" placeholder="e.g. 10"></label>
+</div></div>
+</sc-if>
+<sc-if value="{{hasLtl}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font:500 12px 'JetBrains Mono',monospace;color:#C43A0E;letter-spacing:0.06em">SHARED TRUCKLOAD</div>
+<div class="g2">
+<label class="fld"><span>Route <span class="req">*</span></span><select value="{{v.lRoute}}" onChange="{{on.lRoute}}"><option>Ho Chi Minh City to Can Tho</option><option>Can Tho to Ho Chi Minh City</option><option>Other, tell us below</option></select></label>
+<label class="fld"><span>Weight (kg) or volume (m³) per shipment <span class="req">*</span></span><input type="text" value="{{v.lLoad}}" onChange="{{on.lLoad}}" placeholder="e.g. 800 kg or 3 m³"><sc-if value="{{e.lLoad}}" hint-placeholder-val="{{ false }}"><span class="err">Give a weight or a volume.</span></sc-if></label>
+</div></div>
+</sc-if>
+<div class="g2">
+<label class="fld"><span>First pickup date <span class="opt">(optional)</span></span><input type="date" value="{{v.date}}" onChange="{{on.date}}"></label>
+<label class="fld"><span>When do you need to start? <span class="opt">(optional)</span></span><select value="{{v.start}}" onChange="{{on.start}}"><option>This week</option><option>This month</option><option>In 1 to 3 months</option><option>Just comparing prices</option></select></label>
+<label class="fld"><span>Total volume per month <span class="opt">(optional)</span></span><select value="{{v.vol}}" onChange="{{on.vol}}"><option>Not sure yet</option><option>Under 10 tonnes</option><option>10 to 50 tonnes</option><option>50 to 200 tonnes</option><option>Over 200 tonnes</option></select></label>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<div class="sec">
+<h2><button type="button" class="acc" onClick="{{tg.cargo}}" aria-expanded="{{op.cargo}}"><span>{{nCargo}}. {{cargoTitle}}</span><span aria-hidden="true" style="{{chev.cargo}}">⌄</span></button></h2>
+<p class="lead">{{cargoLead}}</p>
+<sc-if value="{{op.cargo}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<sc-if value="{{ownCargo}}" hint-placeholder-val="{{ true }}">
+<div class="fld"><span>Cargo type <span class="req">*</span></span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{cargos}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.box}}">{{c.name}}</button></sc-for>
+</div>
+<sc-if value="{{otherOn}}" hint-placeholder-val="{{ false }}"><input type="text" value="{{v.other}}" onChange="{{on.other}}" placeholder="Describe the cargo"></sc-if>
+<sc-if value="{{e.cargo}}" hint-placeholder-val="{{ false }}"><span class="err">Pick a cargo type. If you pick Other, describe it.</span></sc-if>
+</div>
+<div class="fld"><span>Anything special? <span class="opt">(optional)</span></span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{attrs}}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="{{a.box}}">{{a.name}}</button></sc-for>
+</div>
+<sc-if value="{{attrOn}}" hint-placeholder-val="{{ false }}"><div style="font-weight:400;font-size:14px;background:#FFF4EE;border:1px solid #FAB49B;border-radius:8px;padding:10px 12px">Special cargo: our team may check the goods before quoting, so your quote can take longer than usual.</div></sc-if>
+</div>
+</sc-if>
+<label class="fld"><span>Describe your shipment <span class="req">*</span></span><textarea maxlength="1500" value="{{v.need}}" onChange="{{on.need}}" placeholder="e.g. Electronics, about 20 tonnes a week from Ho Chi Minh City to Hanoi, starting in January"></textarea><sc-if value="{{e.need}}" hint-placeholder-val="{{ false }}"><span class="err">Write at least 10 characters.</span></sc-if></label>
+</div>
+</sc-if>
+</div>
+
+<div class="sec" style="border-bottom:0;padding-bottom:0">
+<h2><button type="button" class="acc" onClick="{{tg.me}}" aria-expanded="{{op.me}}"><span>{{nDetails}}. Contact</span><span aria-hidden="true" style="{{chev.me}}">⌄</span></button></h2>
+<p class="lead">Used only to send your quote and follow up.</p>
+<sc-if value="{{op.me}}" hint-placeholder-val="{{ false }}">
+<div class="g2">
+<label class="fld"><span>Full name <span class="req">*</span></span><input type="text" autocomplete="name" value="{{v.name}}" onChange="{{on.name}}" placeholder="Nguyen Van A"><sc-if value="{{e.name}}" hint-placeholder-val="{{ false }}"><span class="err">Enter your name.</span></sc-if></label>
+<label class="fld"><span>Department <span class="opt">(optional)</span></span><select value="{{v.title}}" onChange="{{on.title}}"><option>Choose</option><option>Logistics</option><option>Purchasing</option><option>Accounting</option><option>Other</option></select></label>
+<label class="fld"><span>Company <span class="req">*</span></span><input type="text" autocomplete="organization" value="{{v.company}}" onChange="{{on.company}}" placeholder="Company name"><sc-if value="{{e.company}}" hint-placeholder-val="{{ false }}"><span class="err">Enter your company name.</span></sc-if></label>
+<label class="fld"><span>Phone <span class="req">*</span></span><input type="tel" autocomplete="tel" value="{{v.phone}}" onChange="{{on.phone}}" placeholder="0901 234 567"><sc-if value="{{e.phone}}" hint-placeholder-val="{{ false }}"><span class="err">Use a Vietnamese mobile number, e.g. 0901 234 567.</span></sc-if></label>
+<label class="fld"><span>Work email <span class="req">*</span></span><input type="email" autocomplete="email" value="{{v.email}}" onChange="{{on.email}}" placeholder="name@company.com"><sc-if value="{{e.email}}" hint-placeholder-val="{{ false }}"><span class="err">Check the email address. Your quote is sent here.</span></sc-if></label>
+<label class="fld"><span>Best way to reach you <span class="opt">(optional)</span></span><select value="{{v.channel}}" onChange="{{on.channel}}"><option>Email</option><option>Phone call</option><option>Zalo</option></select></label>
+</div>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:14px;cursor:pointer"><input type="checkbox" checked="{{v.consent}}" onChange="{{on.consent}}" style="width:20px;height:20px;margin:1px 0 0;accent-color:#C43A0E;flex:none"><span>I agree that WingX Logistics stores this information to send me a quote and contact me about it. <span class="req">*</span></span></label>
+<sc-if value="{{e.consent}}" hint-placeholder-val="{{ false }}"><span class="err" style="margin-top:6px">Tick this box to send your request.</span></sc-if>
+</sc-if>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
+<button type="button" onClick="{{submit}}" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border:0;border-radius:8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 9px) 100%,0 100%);background:#C43A0E;color:#fff;font:600 15px 'Be Vietnam Pro',sans-serif;cursor:pointer">{{submitLabel}}</button>
+</div>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><div class="err" style="font-size:14px">Some answers need a fix. They are marked in red above.</div></sc-if>
+<div style="font-size:13px;color:#565B6E">Try it: press Send with an empty form to see the checks, or press <button type="button" onClick="{{fill}}" style="border:0;background:none;padding:0;color:#C43A0E;font:600 13px 'Be Vietnam Pro',sans-serif;cursor:pointer;text-decoration:underline">fill sample answers</button>.</div>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font:500 13px 'JetBrains Mono',monospace;color:#C43A0E;letter-spacing:0.06em">REFERENCE {{ref}}</div>
+<h2 style="margin:0;font-size:31px;font-weight:600;letter-spacing:-0.02em">Thanks, {{v.name}}. We have your request.</h2>
+<p style="margin:0;font-size:17px;line-height:1.55;color:#4A5170">Our transport team will email a quote to {{v.email}} as soon as possible. Prefer {{chanLow}}? We will use it for follow-up.</p>
+<details style="background:#F4F3EF;border-radius:12px;padding:14px 16px;font-size:14px">
+<summary style="cursor:pointer;font-weight:600">For the developer: the row saved to the Leads sheet</summary>
+<pre style="margin:12px 0 0;font:500 12px/1.6 'JetBrains Mono',monospace;white-space:pre-wrap;word-break:break-word">{{payload}}</pre>
+</details>
+<button type="button" onClick="{{again}}" style="align-self:start;height:48px;padding:0 22px;border:1px solid #0E1430;border-radius:8px;background:#fff;color:#0E1430;font:600 15px 'Be Vietnam Pro',sans-serif;cursor:pointer">Send another request</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { v: this.blank(), svc: [], cargo: [], attr: [], tried: false, done: false, ref: '', op: {} }; }
+  blank(){ return { cFrom:'Ho Chi Minh City', cTo:'Hai Phong', cSize:'20ft', cQty:'', lcFrom:'Ho Chi Minh City', lcTo:'Hanoi', lcVol:'', lcQty:'', fTo:'Binh Duong', fTruck:'Advise me', fTrips:'', lRoute:'Ho Chi Minh City to Can Tho', lLoad:'', date:'', start:'This month', vol:'Not sure yet', other:'', need:'', name:'', title:'Choose', company:'', industry:'Choose', phone:'', email:'', city:'Choose', channel:'Email', time:'Any time in office hours', consent:false }; }
+  renderVals() {
+    const off0 = Number(this.props.offset) || 0, ext = !!this.props.both;
+    const st = this.state, v = st.v, set = (k, x) => this.setState({ v: { ...this.state.v, [k]: x } });
+    const on = {}; Object.keys(v).forEach(k => { on[k] = e => set(k, e.target.type === 'checkbox' ? e.target.checked : e.target.value); });
+    const tog = (key, x) => { const a = this.state[key]; this.setState({ [key]: a.includes(x) ? a.filter(y => y !== x) : a.concat(x) }); };
+    const has = x => st.svc.includes(x);
+    const op = {}, tg = {}, chev = {}, allOpen = { svc: true, route: true, cargo: true, me: true };
+    Object.keys(allOpen).forEach(k => { op[k] = !!(st.op || {})[k]; tg[k] = () => this.setState({ op: { ...(this.state.op || {}), [k]: !(this.state.op || {})[k] } }); chev[k] = { fontSize:'22px', lineHeight:1, transform: op[k] ? 'rotate(180deg)' : 'none', transition:'transform .2s' }; });
+    const svcDefs = [['FCL','Full container. A whole 20ft or 40ft container between Ho Chi Minh City, Hanoi and Hai Phong.',false],['LCL','Less than container. Share a container and pay by m³.',false],['FTL','A whole truck from Ho Chi Minh City, up to 200 km.',false],['LTL','Shared truck by kg or m³. Ho Chi Minh City and Can Tho.',false],['Last mile','Door delivery to your customers.',true],['Express','Fast parcel delivery nationwide.',true]];
+    const icons = { 'FCL':'/_blob/9a74e280df8bbe6d9593839658449080', 'LCL':'/_blob/9a74e280df8bbe6d9593839658449080', 'FTL':'/_blob/76968bdfbbd528980ecc2775da278cc2', 'LTL':'/_blob/b65b5afb4ce96ec42300d3319e2163e0', 'Last mile':'/_blob/8a250a63b1680e0538952d2226ab1533', 'Express':'/_blob/d88ad45404874ea1a7ade739e73053b7' };
+    const services = svcDefs.map(([n, d, off]) => { const sel = has(n); return { name: n, desc: d, off, on: sel, icon: icons[n], isCont: n === 'FCL' || n === 'LCL', isFtl: n === 'FTL', isLtl: n === 'LTL', isLast: n === 'Last mile', isExp: n === 'Express', accent: off ? '#9FA1AC' : '#F24405', mark: off ? 'COMING SOON' : (sel ? 'SELECTED' : ''), pick: () => tog('svc', n),
+      box: { textAlign:'left', padding:'16px', borderRadius:'12px', background: off ? '#F3F3F5' : (sel ? '#FEF6F2' : '#fff'), border: off ? '1px dashed #9FA1AC' : (sel ? '2px solid #C43A0E' : '1px solid #818490'), margin: sel ? '0' : '0', cursor: off ? 'not-allowed' : 'pointer', font:'inherit', color: off ? '#565B6E' : '#0E1430' },
+      badge: { font:"500 11px 'JetBrains Mono',monospace", color: off ? '#565B6E' : '#C43A0E' } }; });
+    const chip = sel => ({ minHeight:'44px', padding:'0 14px', borderRadius:'8px', border: sel ? '2px solid #C43A0E' : '1px solid #818490', background: sel ? '#FEF6F2' : '#fff', font:"500 14px 'Be Vietnam Pro',sans-serif", color:'#0E1430', cursor:'pointer' });
+    const cargos = ['Consumer goods (FMCG)','Electronics or parts','Documents or e-commerce parcels','Dry food or F&B','Other'].map(n => ({ name: n, on: st.cargo.includes(n), box: chip(st.cargo.includes(n)), pick: () => tog('cargo', n) }));
+    const attrs = ['Fragile','High value, over 100 million VND per load','Oversized','Chemicals or dangerous goods (MSDS needed)'].map(n => ({ name: n, on: st.attr.includes(n), box: chip(st.attr.includes(n)), pick: () => tog('attr', n) }));
+    const t = s => String(s || '').trim();
+    const chk = {
+      svc: st.svc.length > 0,
+      cRoute: !has('FCL') || v.cFrom !== v.cTo,
+      lcRoute: !has('LCL') || v.lcFrom !== v.lcTo,
+      lcVol: !has('LCL') || t(v.lcVol).length >= 1,
+      lLoad: !has('LTL') || t(v.lLoad).length >= 2,
+      cargo: ext || (st.cargo.length > 0 && (!st.cargo.includes('Other') || t(v.other).length >= 2)),
+      need: t(v.need).length >= 10,
+      name: t(v.name).length >= 2,
+      company: t(v.company).length >= 2,
+      phone: /^(0|\+84)(3|5|7|8|9)\d{8}$/.test(t(v.phone).replace(/[\s.]/g, '')),
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t(v.email)),
+      consent: !!v.consent
+    };
+    const e = {}; Object.keys(chk).forEach(k => { e[k] = st.tried && !chk[k]; });
+    const ok = Object.keys(chk).every(k => chk[k]);
+    const routes = [];
+    if (has('LCL')) routes.push('LCL ' + v.lcFrom + ' to ' + v.lcTo + ', ' + t(v.lcVol) + (v.lcQty ? ', ' + v.lcQty + '/month' : ''));
+    if (has('FCL')) routes.push('FCL ' + v.cSize + ', ' + v.cFrom + ' to ' + v.cTo + (v.cQty ? ', ' + v.cQty + '/month' : ''));
+    if (has('FTL')) routes.push('FTL Ho Chi Minh City to ' + v.fTo + ', truck: ' + v.fTruck + (v.fTrips ? ', ' + v.fTrips + ' trips/month' : ''));
+    if (has('LTL')) routes.push('LTL ' + v.lRoute + ', ' + v.lLoad);
+    const row = { ref: st.ref, created_at: '2026-12-16T10:15:00+07:00', type: 'Transport', status: 'Chờ báo giá', services: st.svc.join(', '), routes: routes.join(' | '), first_pickup: v.date, start: v.start, monthly_volume: v.vol,
+      cargo: ext ? String(this.props.cargo || '') : st.cargo.map(c => c === 'Other' ? 'Other: ' + t(v.other) : c).join(', '), special: ext ? String(this.props.special || '') : st.attr.join(', '), description: t(v.need),
+      name: t(v.name), department: v.title === 'Choose' ? '' : v.title, company: t(v.company),
+      phone: t(v.phone), email: t(v.email), channel: v.channel, consent_at: '2026-12-16T10:15:00+07:00', language: 'en', source: 'website /quote/transport' };
+    return {
+      v, on, e, services, cargos, attrs, op, tg, chev,
+      any: st.svc.length > 0, nSvc: 1 + off0, nRoute: 2 + off0, nCargo: (st.svc.length > 0 ? 3 : 2) + off0, nDetails: (st.svc.length > 0 ? 4 : 3) + off0,
+      submitLabel: this.props.both ? 'Send warehouse and transport request' : 'Send transport request', hasCont: has('FCL') || has('LCL'), hasFcl: has('FCL'), hasLcl: has('LCL'), hasFtl: has('FTL'), hasLtl: has('LTL'),
+      otherOn: st.cargo.includes('Other'), attrOn: st.attr.length > 0,
+      ownCargo: !ext, cargoTitle: ext ? 'Shipment details' : 'Cargo',
+      cargoLead: ext ? 'Cargo type is set in step 1. Tell us what to move and how often.' : 'Pick the type that makes up most of your load. Mixed load? Pick more than one. Then tick anything that needs extra care. We carry dry cargo at normal temperature only.',
+      open: !st.done, done: st.done, hasErr: st.tried && !ok, ref: st.ref, chanLow: v.channel.toLowerCase(),
+      payload: JSON.stringify(row, null, 2),
+      submit: () => { if (ok) this.setState({ done: true, ref: 'WX-2026-' + String(Date.now() % 10000).padStart(4, '0') }); else this.setState({ tried: true, op: allOpen }); },
+      again: () => this.setState({ v: this.blank(), svc: [], cargo: [], attr: [], tried: false, done: false, op: {} }),
+      fill: () => this.setState({ op: allOpen, svc: ['FCL','FTL'], cargo: ['Electronics or parts'], attr: ['Fragile'], v: { ...this.blank(), cSize:'40ft', cQty:'4', fTo:'Dong Nai', fTruck:'8 tonnes', fTrips:'10', date:'2026-12-22', vol:'50 to 200 tonnes', need:'Electronics parts, about 4 containers a month to Hai Phong plus weekly trucks to our Dong Nai plant.', name:'Lan', title:'Logistics', company:'Lan Anh Trading', industry:'Electronics', phone:'0903 456 218', email:'lan@lananh.vn', city:'Ho Chi Minh City', channel:'Zalo', consent:true } })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WingX Logistics, warehouse detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#C43A0E}a:hover{color:#802C1A}
+.wrap{max-width:1280px;margin:0 auto;padding:0 80px;box-sizing:border-box}
+.main{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.col{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:48px}
+.side{flex:1 1 360px;position:sticky;top:24px}
+.gal{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stage{position:relative;height:480px;border-radius:16px;overflow:hidden;background:#E7E7EA}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:8px;background:rgba(244,243,239,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(14,20,48,.08);color:#0E1430;cursor:pointer}
+.gnav:hover{background:rgba(244,243,239,.88)}
+.gnav:focus-visible,.th:focus-visible{outline:2px solid #0E1430;outline-offset:3px}
+.gcnt{position:absolute;right:16px;top:16px;font:500 12px 'JetBrains Mono',monospace;background:rgba(14,20,48,.72);color:#F4F3EF;padding:4px 8px;border-radius:6px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.th{flex:none;width:112px;height:76px;padding:0;border-radius:8px;overflow:hidden;cursor:pointer;background:none;box-sizing:border-box}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 9px) 100%,0 100%);font:600 15px/1 'Be Vietnam Pro',sans-serif;text-decoration:none;box-sizing:border-box}
+td,th{padding:10px 8px;text-align:right;border-bottom:1px solid #CFD0D6}th:first-child,td:first-child{text-align:left}
+@media (max-width:900px){.wrap{padding:0 20px}.side{position:static}.stage{height:260px}.th{width:88px;height:60px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.h1{font-size:31px !important}}
+.lk{position:relative;display:inline-block;padding-bottom:8px;color:#0E1430;font-weight:600;text-decoration:none}
+.lk::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:28px;background:#F24405;clip-path:polygon(0 0,100% 0,calc(100% - 3px) 100%,0 100%);transition:width .3s ease}
+button:hover .lk::after,.lk:hover::after{width:100%}
+.gbtn{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:8px;background:rgba(244,243,239,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(14,20,48,.08);color:#0E1430;font:600 15px/1 'Be Vietnam Pro',sans-serif;text-decoration:none;transition:background .2s}
+.gbtn:hover{background:rgba(244,243,239,.88);color:#0E1430}
+.gbtn:focus-visible{outline:2px solid #0E1430;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.lk::after,.gbtn{transition:none}}
+.top{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px;align-items:stretch}
+.top .side{position:static}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:48px;align-items:start}
+.below .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stage{height:520px !important}
+@media (max-width:900px){.top,.below{grid-template-columns:minmax(0,1fr)}.stage{height:280px !important}}
+.wxn-links{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+.wxn-links>a{color:#0E1430;text-decoration:none}
+.wxn-dd{position:relative}
+.wxn-ddb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font:500 15px 'Be Vietnam Pro',sans-serif;color:#0E1430;cursor:pointer}
+.wxn-ddm{display:none;position:absolute;left:-12px;top:100%;padding-top:8px;z-index:6}
+.wxn-ddm>div{display:flex;flex-direction:column;min-width:220px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(14,20,48,.12)}
+.wxn-ddm a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#0E1430;text-decoration:none}
+.wxn-ddm a:hover,.wxn-ddm a:focus-visible{background:#F4F3EF}
+.wxn-dd:hover .wxn-ddm,.wxn-dd:focus-within .wxn-ddm{display:block}
+.wxn-cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 9px) 100%,0 100%);background:#C43A0E;color:#fff;font:600 15px/1 'Be Vietnam Pro',sans-serif;text-decoration:none}
+.wxn-cta:hover{background:#802C1A;color:#fff}
+.wxn-on{box-shadow:inset 0 -3px 0 #F24405}
+@media (max-width:900px){.wxn-links,.wxn-lang{display:none !important}}
+/* WingX motion system v2 */
+@property --wxn{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes wxIn{from{opacity:0;translate:0 72px;rotate:x 22deg;scale:.94;filter:blur(12px)}to{opacity:1;translate:0 0;rotate:x 0deg;scale:1;filter:none}}
+@keyframes wxWipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:none;opacity:1}}
+@keyframes wxBar{0%{left:0;opacity:1}85%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+@keyframes wxImg{from{clip-path:inset(18% 18% 18% 18% round 16px);scale:1.15;filter:saturate(0) brightness(1.15)}to{clip-path:none;scale:1;filter:none}}
+@keyframes wxLines{from{opacity:.9;background-position:0 0}to{opacity:0;background-position:0 -120px}}
+@keyframes wxBlink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes wxScan{from{background-position:120% 0}to{background-position:-20% 0}}
+@keyframes wxCount{from{--wxn:0}to{--wxn:var(--to)}}
+/* 1. Load: eyebrow cursor, headline wipe with a light bar, lead and buttons rise */
+.eb::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;vertical-align:1px;background:#F24405;box-shadow:0 0 8px #F24405;animation:wxBlink 1s steps(1) 4}
+h1{animation:wxWipe 1s cubic-bezier(.2,.7,.2,1) both}
+h1 ~ p,h1 + p{animation:wxIn .9s .3s cubic-bezier(.2,.7,.2,1) both}
+section:first-of-type .btn,section:first-of-type .lk{animation:wxIn .8s .45s cubic-bezier(.2,.7,.2,1) both}
+/* 2. Scroll: headings scanned by an orange light bar; blocks tilt up out of depth and sharpen; grid items cascade */
+:is(.g2,.g3,.g4,.top,.below){perspective:1200px}
+@supports (animation-timeline: view()){
+section:not(:first-of-type) :is(h2,.h2){position:relative;animation:wxWipe linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+section:not(:first-of-type) :is(h2,.h2)::after{content:"";position:absolute;top:-4px;bottom:-4px;width:2px;background:#F24405;box-shadow:0 0 14px 2px rgba(242,68,5,.7);animation:wxBar linear both;animation-timeline:view();animation-range:entry 0% cover 30%;pointer-events:none}
+:is(.g2,.g3,.g4,.top,.below) > *,section:not(:first-of-type) .wrap > :is(p,ul,table,form){transform-origin:50% 100%;animation:wxIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+:is(.g2,.g3,.g4) > :nth-child(2){animation-range:entry 8% cover 36%}
+:is(.g2,.g3,.g4) > :nth-child(3){animation-range:entry 16% cover 42%}
+:is(.g2,.g3,.g4) > :nth-child(4){animation-range:entry 24% cover 48%}
+/* 3. Photos: open from the centre, colour on, scan lines roll off */
+:is(.zoom,.stage,.car) img,img.ph{animation:wxImg linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+:is(.zoom,.stage){position:relative}
+:is(.zoom,.stage)::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(14,20,48,.16) 0 1px,transparent 1px 4px);animation:wxLines linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+/* 4. Numbers count up when they come into view */
+.cnt{--wxn:var(--to);counter-reset:wxc var(--wxn);animation:wxCount linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+.cnt::after{content:counter(wxc)}
+.cnt .cnt-t{display:none}
+/* 5. Mono figures: a thin orange scan line passes once */
+.mono{background:linear-gradient(90deg,transparent,rgba(242,68,5,.45),transparent) no-repeat;background-size:30% 2px;background-position:-30% 100%;animation:wxScan linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+}
+/* 6. Hover: cards lift with depth, buttons get a light sweep */
+:is(.g2,.g3,.g4) > :is(a,article,.card,.pk){transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+:is(.g2,.g3,.g4) > :is(a,article,.card,.pk):hover{transform:translateY(-6px) rotateX(4deg);box-shadow:0 28px 56px rgba(14,20,48,.16)}
+:is(.btn,.wxn-cta):not(.btn-o):not(.btn-w){background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%) !important;background-size:250% 100% !important;background-repeat:no-repeat !important;background-position:120% 0 !important}
+:is(.btn,.wxn-cta):not(.btn-o):not(.btn-w):hover{animation:wxScan .7s ease-out 1}
+@media (prefers-reduced-motion:reduce){.eb::before,h1,h1~p,h1+p,section .btn,section .lk,.mono,.cnt,:is(.g2,.g3,.g4,.top,.below)>*,section :is(h2,.h2),section :is(h2,.h2)::after,section .wrap>*,:is(.zoom,.stage,.car) img,img.ph,:is(.zoom,.stage)::after,:is(.btn,.wxn-cta):hover{animation:none !important}:is(.zoom,.stage)::after,section :is(h2,.h2)::after{display:none}:is(.g2,.g3,.g4)>*{transition:none !important}}
+</style>
+</helmet>
+<div style="font-family:'Be Vietnam Pro',sans-serif;color:#0E1430;background:#F4F3EF;min-height:100vh;padding-bottom:96px">
+<header style="position:sticky;top:0;z-index:5;padding:12px 0">
+<div class="wrap">
+<nav aria-label="Main" style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,0.72);border:1px solid rgba(255,255,255,0.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-radius:12px;padding:10px 12px 10px 20px;box-shadow:0 8px 24px rgba(14,20,48,0.08)">
+<a href="Main.dc.html" aria-label="WingX Logistics home"><img src="/_blob/27cc742c1a4e0bed59c31eaf537f386f" alt="WingX Logistics" style="height:30px;display:block"></a>
+<div class="wxn-links">
+<div class="wxn-dd"><button type="button" class="wxn-ddb wxn-on" aria-haspopup="true">Our services<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="wxn-ddm"><div>
+<a href="WhLanding5.dc.html">Warehouse</a>
+<a href="TrLanding1.dc.html">Transport &amp; Express</a>
+<a href="AioLanding5.dc.html">All in one</a>
+</div></div></div>
+<a href="Tracking.dc.html">Tracking</a>
+<a href="AboutUs2.dc.html">About us</a>
+</div>
+<div style="display:flex;align-items:center;gap:12px"><button type="button" class="wxn-lang" aria-label="Switch language" style="height:36px;padding:0 10px;border:1px solid #9FA1AC;border-radius:8px;background:transparent;font:500 13px 'JetBrains Mono',monospace;color:#0E1430;cursor:pointer">EN | VI</button><a class="wxn-cta" href="Quote.dc.html">Get a quote</a></div>
+</nav>
+</div>
+</header>
+
+<div class="wrap" style="display:flex;flex-direction:column;gap:24px;padding-top:24px">
+<div style="font-size:13px;color:#4A5170"><a href="WhLanding5.dc.html" style="color:#4A5170">Warehouse</a> / {{w.region}} / {{w.name}}</div>
+<div class="pick" role="tablist" aria-label="Choose a warehouse">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.box}}">{{t.code}} {{t.name}}</button></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font:500 13px 'JetBrains Mono',monospace;color:#C43A0E;letter-spacing:0.06em">{{w.eyebrow}}</div>
+<h1 class="h1" style="margin:0;font-size:49px;line-height:1.12;font-weight:600;letter-spacing:-0.02em">{{w.name}} warehouse</h1>
+<div style="color:#4A5170">{{w.area}}</div>
+</div>
+</div>
+</div>
+
+<div class="wrap" style="margin-top:32px">
+<div class="top">
+<div class="gal" aria-roledescription="carousel" aria-label="Photos of {{w.name}}">
+<div class="stage">
+<img src="{{photo.src}}" alt="{{photo.alt}}" style="width:100%;height:100%;object-fit:cover;display:block">
+<span class="gcnt">{{photoNo}}</span>
+<button type="button" class="gnav" onClick="{{prev}}" aria-label="Previous photo" style="left:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="gnav" onClick="{{next}}" aria-label="Next photo" style="right:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<a class="gbtn" href="{{w.map}}" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a>
+</div>
+<div class="thumbs">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="4"><button type="button" class="th" onClick="{{t.pick}}" aria-label="{{t.label}}" aria-current="{{t.on}}" style="{{t.box}}"><img src="{{t.src}}" alt=""></button></sc-for>
+</div>
+</div>
+<aside class="side">
+<div style="align-self:start;box-sizing:border-box;background:#fff;border-radius:16px;padding:28px;box-shadow:0 24px 48px rgba(14,20,48,0.12);display:flex;flex-direction:column;gap:18px">
+<div style="font-size:20px;font-weight:600">Estimate for {{w.name}}</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Area (m²)<input type="number" value="{{area}}" onChange="{{setArea}}" style="height:48px;border:1px solid #818490;border-radius:8px;padding:0 14px;font:500 17px 'JetBrains Mono',monospace"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Duration (months)<input type="number" value="{{months}}" onChange="{{setMonths}}" style="height:48px;border:1px solid #818490;border-radius:8px;padding:0 14px;font:500 17px 'JetBrains Mono',monospace"></label>
+<div style="border-top:1px solid #CFD0D6;padding-top:16px">
+<div style="font-size:13px;color:#4A5170">{{rateLine}}</div>
+<div style="font:500 28px 'JetBrains Mono',monospace;margin-top:4px">{{total}}</div>
+<div style="font-size:13px;color:#4A5170">per month, excl. VAT</div>
+</div>
+<a class="btn" href="Quote.dc.html" style="background:#C43A0E;color:#fff">Get a quote for this warehouse</a>
+<div style="font-size:13px;color:#4A5170;text-align:center">We reply as soon as possible.</div>
+</div>
+</aside>
+</div>
+<div class="below">
+<section>
+<h2 style="margin:0 0 20px;font-size:25px;font-weight:600">Key facts</h2>
+<div class="specs">
+<div style="background:#fff;border-radius:12px;padding:16px"><div style="font-size:13px;color:#4A5170">Space available</div><div style="font:500 22px 'JetBrains Mono',monospace;margin-top:6px">1,000 m²</div><div style="font-size:12px;color:#4A5170;margin-top:4px">or sized to your needs</div></div>
+<div style="background:#fff;border-radius:12px;padding:16px"><div style="font-size:13px;color:#4A5170">Fire protection</div><div style="font-weight:600;margin-top:6px;line-height:1.4">{{w.fire}}</div></div>
+<div style="background:#fff;border-radius:12px;padding:16px"><div style="font-size:13px;color:#4A5170">Security</div><div style="font-weight:600;margin-top:6px;line-height:1.4">CCTV and guards 24/7</div></div>
+<div style="background:#fff;border-radius:12px;padding:16px"><div style="font-size:13px;color:#4A5170">Loading</div><div style="font-weight:600;margin-top:6px;line-height:1.4">{{w.dock}}</div></div>
+<div style="background:#fff;border-radius:12px;padding:16px"><div style="font-size:13px;color:#4A5170">Cargo</div><div style="font-weight:600;margin-top:6px;line-height:1.4">{{w.cargo}}</div></div>
+<div style="background:#fff;border-radius:12px;padding:16px"><div style="font-size:13px;color:#4A5170">Rent from</div><div style="font:500 22px 'JetBrains Mono',monospace;margin-top:6px">1 month</div></div>
+<div style="background:#fff;border-radius:12px;padding:16px;grid-column:1/-1"><div style="font-size:13px;color:#4A5170">Systems</div><div style="font-weight:600;margin-top:6px;line-height:1.4">Order, warehouse and transport management (OMS, WMS, TMS)</div></div>
+</div>
+</section>
+
+<section>
+<h2 style="margin:0 0 20px;font-size:25px;font-weight:600">What this warehouse does</h2>
+<div style="display:flex;flex-direction:column;background:#fff;border-radius:12px;padding:8px 24px">
+<sc-for list="{{w.services}}" as="s" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #F3F3F5"><span style="font-weight:500">{{s.name}}</span><span style="font:500 12px 'JetBrains Mono',monospace;color:#4A5170;white-space:nowrap">{{s.code}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{w.hasNote}}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;background:#FFF4EE;border:1px solid #FAB49B;border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.5">{{w.note}}</div></sc-if>
+</section>
+</div>
+</div>
+
+<div class="wrap" style="margin-top:96px">
+<h2 style="margin:0 0 24px;font-size:31px;font-weight:600;letter-spacing:-0.02em">Other warehouses in our network</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<sc-for list="{{others}}" as="o" hint-placeholder-count="5">
+<button type="button" onClick="{{o.pick}}" style="text-align:left;border:0;padding:0;cursor:pointer;color:#0E1430;background:#fff;border-radius:12px;overflow:hidden;font:inherit"><img src="{{o.img1}}" alt="" style="width:100%;height:150px;object-fit:cover;display:block"><span style="display:block;padding:16px"><span style="display:block;font:500 12px 'JetBrains Mono',monospace;color:#C43A0E">{{o.eyebrow}}</span><span style="display:block;font-weight:600;margin-top:6px">{{o.name}}</span><span style="display:block;font-size:13px;color:#4A5170;margin-top:4px">{{o.short}}</span><span class="lk" style="margin-top:16px">View warehouse</span></span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2800}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { area: 200, months: 6, sel: 4, ph: 0 }; }
+  renderVals() {
+    const B = '/_blob/';
+    const FFM = [{ name: 'E-commerce fulfillment', code: 'eCom FFM' }, { name: 'Retail fulfillment', code: 'Retail FFM' }, { name: 'Distribution center', code: 'DC' }];
+    const W = [
+      { code: 'AS', name: 'An Suong', region: 'Ho Chi Minh City', area: 'An Suong area, northwest Ho Chi Minh City', map: 'https://maps.app.goo.gl/ni8EL4K4sD2Z4bFQ8', img1: B + '325659e01fba50e93d1185d3a993cded', img2: B + '636f412d3cb8320a0fc5e9b06ea19f15', photos: [{ src: B + '325659e01fba50e93d1185d3a993cded', alt: 'Staff picking orders between shelving' }, { src: B + '0e5ce604948de0ad828963eb8148e2c1', alt: 'Tall pallet racking along a long aisle' }, { src: B + '636f412d3cb8320a0fc5e9b06ea19f15', alt: 'High pallet racking aisle' }, { src: B + '682ace55a629384aab03c2f701208d9a', alt: 'Row of reefer containers inside the hall' }, { src: B + 'bf2c36e8fe25d5134f2947729b24c69c', alt: 'High roof with sprinkler lines over racking' }], alt1: 'Staff picking orders between shelving', alt2: 'High pallet racking aisle', fire: 'Automatic fire protection', dock: 'Forklifts, load-tested racking', cargo: 'General cargo', services: FFM, short: 'Fulfillment and distribution' },
+      { code: 'DG', name: 'Dangerous goods', region: 'Ho Chi Minh City', area: 'Licensed dangerous-goods warehouse, Ho Chi Minh City', map: 'https://maps.app.goo.gl/uaLy5hfwn4FELbGE6', img1: B + '355d8139b230edaad936b5aacb9d8f28', img2: B + '3a5fb840531e58b7d90aa0dba4fb0a3f', photos: [{ src: B + '355d8139b230edaad936b5aacb9d8f28', alt: 'Loading door and fire exits' }, { src: B + 'af2f49927128d29329b8ed5e71ba85d0', alt: 'Chemical drums on racking in a long aisle' }, { src: B + '6ba19b03ece29b4431f4b32696194d35', alt: 'Bagged chemicals on pallet racking' }, { src: B + '3a5fb840531e58b7d90aa0dba4fb0a3f', alt: 'Hazard class chart on the wall' }, { src: B + '7134908eb1b3f98f9cc68bc1393c2659', alt: 'Racks marked with hazard labels' }, { src: B + '12f0df96e8272f6eee843a5cb543af1f', alt: 'Drums and IBCs behind rack guards' }], alt1: 'Loading door and fire exits', alt2: 'Hazard class chart on the wall', fire: 'Water and foam, 2 layers, electric pumps with diesel backup', dock: 'Roller doors at ground level', cargo: 'Dangerous and specially controlled chemicals', services: [{ name: 'Dangerous and controlled chemicals storage', code: 'DG' }, { name: 'Licensed for dangerous chemicals in Ho Chi Minh City', code: 'LICENCE' }, { name: 'Help with conditional business licences for chemicals', code: 'PERMIT' }], hasNote: true, note: 'Chemical storage needs the MSDS of each product before we can quote. Our team checks it with you first.', short: 'Licensed chemical storage', priceNote: 'Dangerous goods are quoted by email after we review your MSDS.' },
+      { code: 'HP', name: 'Hiep Phuoc', region: 'Ho Chi Minh City', area: 'Hiep Phuoc, Nha Be, south Ho Chi Minh City', map: 'https://www.google.com/maps/search/Hiep+Phuoc+Nha+Be', img1: B + 'fa3a9f66cc63aa1979708c02472671c2', img2: B + 'd2a6106b958bcf7b9fbcef09a34ff4d7', photos: [{ src: B + 'fa3a9f66cc63aa1979708c02472671c2', alt: 'Empty main hall with high roof' }, { src: B + 'd2a6106b958bcf7b9fbcef09a34ff4d7', alt: 'Open hall next to the loading bays' }, { src: B + '3691bda27dfb48871726c3b012718c4d', alt: 'Roof trusses with skylights and sprinklers' }, { src: B + '88ebfa2575cba6e0bbe241ac375e98a1', alt: 'Open floor near the loading side' }, { src: B + '9726cf8d4bc65b1b66806bd27923bf60', alt: 'Hall with goods staged by the doors' }], alt1: 'Empty main hall with high roof', alt2: 'Open hall next to the loading bays', fire: 'Automatic fire protection', dock: 'Loading docks with dock levelers', cargo: 'General cargo', services: FFM, short: 'Near Hiep Phuoc port' },
+      { code: 'ST1', name: 'Song Than 1', region: 'Ho Chi Minh City (former Binh Duong)', area: 'Song Than 1 Industrial Park, Di An', map: 'https://www.google.com/maps/search/Song+Than+1+Industrial+Park', img1: B + 'd3ad9ecd913f621946d29e2c255ab170', img2: B + '9bcca884a264a2d5f492fd264a030da0', photos: [{ src: B + 'd3ad9ecd913f621946d29e2c255ab170', alt: 'Wide steel-frame hall' }, { src: B + 'cbe9e3ba387188795076e759ce84dd6d', alt: 'Container trailers parked in the yard' }, { src: B + '26918b477bd372b714b19c0023c37d91', alt: 'Wide open hall with marked columns' }, { src: B + '9bcca884a264a2d5f492fd264a030da0', alt: 'Open floor with bagged cargo' }, { src: B + '3470e86b5724c44941e7a2404fe52525', alt: 'Hall with sprinkler lines and stacked pallets' }, { src: B + 'df747df37694b93498aae4f4124bf229', alt: 'Internal road between the linked halls' }, { src: B + '2279400c482d16cb6903f88757565d1f', alt: 'Warehouse block from the yard' }], alt1: 'Wide steel-frame hall', alt2: 'Open floor with bagged cargo', fire: 'Automatic fire protection', dock: 'Loading docks with dock levelers', cargo: 'General cargo', services: [FFM[0], FFM[2]], short: 'Several linked halls' },
+      { code: 'ST3', name: 'Song Than 3', region: 'Ho Chi Minh City (former Binh Duong)', area: 'Song Than 3 Industrial Park, Di An', map: 'https://maps.app.goo.gl/CPbgSXYwhwsZuf9R6', img1: B + '0cea8aee795df4ffc439b112dc88cf1f', img2: B + '7379d7d10083a66dd97e6570cadb8c56', photos: [{ src: B + '0cea8aee795df4ffc439b112dc88cf1f', alt: 'Numbered pallets on the floor' }, { src: B + '7379d7d10083a66dd97e6570cadb8c56', alt: 'Rows of pallets ready for dispatch' }], alt1: 'Numbered pallets on the floor', alt2: 'Rows of pallets ready for dispatch', fire: 'Automatic fire protection', dock: 'Loading docks with dock levelers', cargo: 'General cargo', services: FFM, short: 'Fulfillment and distribution' },
+      { code: 'LD', name: 'Long Duc', region: 'Dong Nai', area: 'Long Duc Industrial Park, Dong Nai', map: 'https://maps.app.goo.gl/zEGbCfddwFgsn2cC9', img1: B + '8aa9a784925fe8cbfaf5795251fcc018', img2: B + '4685b6ad3737a8f1e306c4e9b49eab22', photos: [{ src: B + '8aa9a784925fe8cbfaf5795251fcc018', alt: 'Aerial view of the warehouse' }, { src: B + 'db26dcce29b466f84295124c8cf85c66', alt: 'Aerial view of the warehouse' }, { src: B + 'fd270bb3f97902278a0ffabd0f04bb16', alt: 'Building and site from above' }, { src: B + 'caa8a579e7e2837bc0ffcc78150f9263', alt: 'Hall interior and loading doors' }, { src: B + '22e0eda0e9e1f40ed32bd8daa17f2058', alt: 'Fire pump room and electrical room' }, { src: B + '4685b6ad3737a8f1e306c4e9b49eab22', alt: 'Loading yard along the building' }], alt1: 'Aerial view of the warehouse', alt2: 'Loading yard along the building', fire: 'Automatic fire protection', dock: 'Loading docks with dock levelers', cargo: 'General cargo', services: FFM.concat([{ name: 'Bonded warehouse and CFS', code: 'BONDED' }, { name: 'Cross-border e-commerce', code: 'CBEC' }]), short: 'Bonded and cross-border' }
+    ];
+    W.forEach(w => { w.eyebrow = w.code + ' · ' + w.region.toUpperCase(); if (!w.priceNote) w.priceNote = 'VND, excl. VAT. Same rate at every general-cargo warehouse. Pallets and handling are quoted by email.'; if (!w.hasNote) { w.hasNote = false; w.note = ''; } });
+    const sel = this.state.sel, w = W[sel];
+    const tabs = W.map((x, i) => ({ code: x.code, name: x.name, on: i === sel, pick: () => this.setState({ sel: i, ph: 0 }),
+      box: { minHeight: '44px', padding: '0 14px', borderRadius: '8px', border: i === sel ? '2px solid #0E1430' : '1px solid #818490', background: i === sel ? '#0E1430' : '#fff', color: i === sel ? '#F4F3EF' : '#0E1430', font: "500 14px 'Be Vietnam Pro',sans-serif", cursor: 'pointer' } }));
+    const others = W.map((x, i) => ({ ...x, pick: () => this.setState({ sel: i, ph: 0 }) })).filter((x, i) => i !== sel);
+    const P = w.photos || [{ src: w.img1, alt: w.alt1 }, { src: w.img2, alt: w.alt2 }];
+    const pn = P.length, pi = (this.state.ph || 0) % pn;
+    const thumbs = P.map((p, k) => ({ src: p.src, label: 'Photo ' + (k + 1) + ' of ' + pn, on: k === pi, pick: () => this.setState({ ph: k }),
+      box: { border: k === pi ? '2px solid #0E1430' : '2px solid transparent', opacity: k === pi ? 1 : 0.7 } }));
+    const a = Number(this.state.area) || 0, m = Number(this.state.months) || 0;
+    const tiers = [[50,[191000,186000,180000,175000]],[100,[184000,178000,173000,168000]],[250,[177000,172000,167000,162000]],[550,[170000,165000,160000,156000]],[1050,[163000,159000,154000,150000]]];
+    const col = m >= 12 ? 3 : m >= 6 ? 2 : m >= 3 ? 1 : 0;
+    let rate = 0; tiers.forEach(t => { if (a >= t[0]) rate = t[1][col]; });
+    const fmt = n => n.toLocaleString('en-US');
+    const ok = rate > 0 && m >= 1 && w.code !== 'DG';
+    return {
+      photo: P[pi], photoNo: (pi + 1) + ' / ' + pn, thumbs,
+      prev: () => this.setState({ ph: (pi - 1 + pn) % pn }), next: () => this.setState({ ph: (pi + 1) % pn }),
+      w, tabs, others, area: this.state.area, months: this.state.months,
+      setArea: e => this.setState({ area: e.target.value }),
+      setMonths: e => this.setState({ months: e.target.value }),
+      rateLine: w.code === 'DG' ? 'Dangerous goods are quoted by email.' : (ok ? fmt(rate) + ' VND/m²/month × ' + fmt(a) + ' m²' : 'Under 50 m²? We quote by email.'),
+      total: ok ? fmt(rate * a) + ' VND' : 'Ask us'
+    };
+  }
+}
+</script>
+</body>
+</html>

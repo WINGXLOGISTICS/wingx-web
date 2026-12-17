@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WingX Logistics, get a quote</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#C43A0E}a:hover{color:#802C1A}
+.wrap{max-width:1280px;margin:0 auto;padding:0 80px;box-sizing:border-box}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.fld input,.fld select,.fld textarea{height:48px;border:1px solid #818490;border-radius:8px;padding:0 14px;font:400 16px 'Be Vietnam Pro',sans-serif;color:#0E1430;background:#fff;box-sizing:border-box}
+.fld textarea{height:96px;padding:12px 14px;resize:vertical}
+.acc{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:16px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.opt{font-weight:400;color:#4A5170}
+.req{color:#B42318}
+.svc-r:focus-visible+.svc-t{outline:2px solid #0E1430;outline-offset:3px}
+.fld>input,.fld>select{margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border:0;border-radius:8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 9px) 100%,0 100%);font:600 15px/1 'Be Vietnam Pro',sans-serif;cursor:pointer;text-decoration:none}
+@media (max-width:900px){.wrap{padding:0 20px}.f2{grid-template-columns:minmax(0,1fr)}.h1{font-size:31px !important}.formbox{padding:24px !important}}
+.wxn-links{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+.wxn-links>a{color:#0E1430;text-decoration:none}
+.wxn-dd{position:relative}
+.wxn-ddb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font:500 15px 'Be Vietnam Pro',sans-serif;color:#0E1430;cursor:pointer}
+.wxn-ddm{display:none;position:absolute;left:-12px;top:100%;padding-top:8px;z-index:6}
+.wxn-ddm>div{display:flex;flex-direction:column;min-width:220px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(14,20,48,.12)}
+.wxn-ddm a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#0E1430;text-decoration:none}
+.wxn-ddm a:hover,.wxn-ddm a:focus-visible{background:#F4F3EF}
+.wxn-dd:hover .wxn-ddm,.wxn-dd:focus-within .wxn-ddm{display:block}
+.wxn-cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 9px) 100%,0 100%);background:#C43A0E;color:#fff;font:600 15px/1 'Be Vietnam Pro',sans-serif;text-decoration:none}
+.wxn-cta:hover{background:#802C1A;color:#fff}
+.wxn-on{box-shadow:inset 0 -3px 0 #F24405}
+@media (max-width:900px){.wxn-links,.wxn-lang{display:none !important}}
+/* WingX motion system v2 */
+@property --wxn{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes wxIn{from{opacity:0;translate:0 72px;rotate:x 22deg;scale:.94;filter:blur(12px)}to{opacity:1;translate:0 0;rotate:x 0deg;scale:1;filter:none}}
+@keyframes wxWipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:none;opacity:1}}
+@keyframes wxBar{0%{left:0;opacity:1}85%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+@keyframes wxImg{from{clip-path:inset(18% 18% 18% 18% round 16px);scale:1.15;filter:saturate(0) brightness(1.15)}to{clip-path:none;scale:1;filter:none}}
+@keyframes wxLines{from{opacity:.9;background-position:0 0}to{opacity:0;background-position:0 -120px}}
+@keyframes wxBlink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes wxScan{from{background-position:120% 0}to{background-position:-20% 0}}
+@keyframes wxCount{from{--wxn:0}to{--wxn:var(--to)}}
+/* 1. Load: eyebrow cursor, headline wipe with a light bar, lead and buttons rise */
+.eb::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;vertical-align:1px;background:#F24405;box-shadow:0 0 8px #F24405;animation:wxBlink 1s steps(1) 4}
+h1{animation:wxWipe 1s cubic-bezier(.2,.7,.2,1) both}
+h1 ~ p,h1 + p{animation:wxIn .9s .3s cubic-bezier(.2,.7,.2,1) both}
+section:first-of-type .btn,section:first-of-type .lk{animation:wxIn .8s .45s cubic-bezier(.2,.7,.2,1) both}
+/* 2. Scroll: headings scanned by an orange light bar; blocks tilt up out of depth and sharpen; grid items cascade */
+:is(.g2,.g3,.g4,.top,.below){perspective:1200px}
+@supports (animation-timeline: view()){
+section:not(:first-of-type) :is(h2,.h2){position:relative;animation:wxWipe linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+section:not(:first-of-type) :is(h2,.h2)::after{content:"";position:absolute;top:-4px;bottom:-4px;width:2px;background:#F24405;box-shadow:0 0 14px 2px rgba(242,68,5,.7);animation:wxBar linear both;animation-timeline:view();animation-range:entry 0% cover 30%;pointer-events:none}
+:is(.g2,.g3,.g4,.top,.below) > *,section:not(:first-of-type) .wrap > :is(p,ul,table,form){transform-origin:50% 100%;animation:wxIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+:is(.g2,.g3,.g4) > :nth-child(2){animation-range:entry 8% cover 36%}
+:is(.g2,.g3,.g4) > :nth-child(3){animation-range:entry 16% cover 42%}
+:is(.g2,.g3,.g4) > :nth-child(4){animation-range:entry 24% cover 48%}
+/* 3. Photos: open from the centre, colour on, scan lines roll off */
+:is(.zoom,.stage,.car) img,img.ph{animation:wxImg linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+:is(.zoom,.stage){position:relative}
+:is(.zoom,.stage)::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(14,20,48,.16) 0 1px,transparent 1px 4px);animation:wxLines linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+/* 4. Numbers count up when they come into view */
+.cnt{--wxn:var(--to);counter-reset:wxc var(--wxn);animation:wxCount linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+.cnt::after{content:counter(wxc)}
+.cnt .cnt-t{display:none}
+/* 5. Mono figures: a thin orange scan line passes once */
+.mono{background:linear-gradient(90deg,transparent,rgba(242,68,5,.45),transparent) no-repeat;background-size:30% 2px;background-position:-30% 100%;animation:wxScan linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+}
+/* 6. Hover: cards lift with depth, buttons get a light sweep */
+:is(.g2,.g3,.g4) > :is(a,article,.card,.pk){transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+:is(.g2,.g3,.g4) > :is(a,article,.card,.pk):hover{transform:translateY(-6px) rotateX(4deg);box-shadow:0 28px 56px rgba(14,20,48,.16)}
+:is(.btn,.wxn-cta):not(.btn-o):not(.btn-w){background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%) !important;background-size:250% 100% !important;background-repeat:no-repeat !important;background-position:120% 0 !important}
+:is(.btn,.wxn-cta):not(.btn-o):not(.btn-w):hover{animation:wxScan .7s ease-out 1}
+@media (prefers-reduced-motion:reduce){.eb::before,h1,h1~p,h1+p,section .btn,section .lk,.mono,.cnt,:is(.g2,.g3,.g4,.top,.below)>*,section :is(h2,.h2),section :is(h2,.h2)::after,section .wrap>*,:is(.zoom,.stage,.car) img,img.ph,:is(.zoom,.stage)::after,:is(.btn,.wxn-cta):hover{animation:none !important}:is(.zoom,.stage)::after,section :is(h2,.h2)::after{display:none}:is(.g2,.g3,.g4)>*{transition:none !important}}
+</style>
+</helmet>
+<div style="font-family:'Be Vietnam Pro',sans-serif;color:#0E1430;min-height:100vh;position:relative;background:radial-gradient(circle at 96% 0%,#F24405 0%,#FF8A5C 8%,#FFC9A8 20%,#AAB8F0 42%,#F4F3EF 70%);padding-bottom:96px">
+<header style="position:sticky;top:0;z-index:5;padding:12px 0">
+<div class="wrap">
+<nav aria-label="Main" style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,0.72);border:1px solid rgba(255,255,255,0.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-radius:12px;padding:10px 12px 10px 20px;box-shadow:0 8px 24px rgba(14,20,48,0.08)">
+<a href="Main.dc.html" aria-label="WingX Logistics home"><img src="/_blob/27cc742c1a4e0bed59c31eaf537f386f" alt="WingX Logistics" style="height:30px;display:block"></a>
+<div class="wxn-links">
+<div class="wxn-dd"><button type="button" class="wxn-ddb" aria-haspopup="true">Our services<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="wxn-ddm"><div>
+<a href="WhLanding5.dc.html">Warehouse</a>
+<a href="TrLanding1.dc.html">Transport &amp; Express</a>
+<a href="AioLanding5.dc.html">All in one</a>
+</div></div></div>
+<a href="Tracking.dc.html">Tracking</a>
+<a href="AboutUs2.dc.html">About us</a>
+</div>
+<div style="display:flex;align-items:center;gap:12px"><button type="button" class="wxn-lang" aria-label="Switch language" style="height:36px;padding:0 10px;border:1px solid #9FA1AC;border-radius:8px;background:transparent;font:500 13px 'JetBrains Mono',monospace;color:#0E1430;cursor:pointer">EN | VI</button><a class="wxn-cta" href="Quote.dc.html">Get a quote</a></div>
+</nav>
+</div>
+</header>
+
+<div class="wrap" style="max-width:920px">
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:12px;padding:32px 0 32px">
+<div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#4A5170">Get a quote</div>
+<h1 class="h1" style="margin:0;font-size:49px;line-height:1.12;font-weight:600;letter-spacing:-0.02em">Tell us what you need. We reply by email.</h1>
+</div>
+
+<sc-if value="{{showPick}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;z-index:10;background:rgba(14,20,48,0.45);padding:120px 20px 40px;box-sizing:border-box">
+<div class="formbox" role="dialog" aria-modal="true" aria-labelledby="pickTitle" style="max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:32px;box-shadow:0 24px 48px rgba(14,20,48,0.2);display:flex;flex-direction:column;gap:20px">
+<div><h2 id="pickTitle" style="margin:0;font-size:20px;font-weight:600">What do you need?</h2><p style="margin:4px 0 0;font-size:14px;color:#4A5170">Need space, transport, or both? We take care of it all, with one team, one contact and one invoice. Just pick what fits and we'll handle the rest.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="2"><label style="{{o.box}}"><input type="radio" name="svc" class="svc-r" checked="{{o.on}}" onChange="{{o.pick}}" style="position:absolute;opacity:0;width:1px;height:1px;margin:0"><span class="svc-t" aria-hidden="true" style="{{o.tick}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{o.mark}}"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><img src="{{o.icon}}" alt="" width="88" height="88" style="display:block;width:88px;height:88px;margin-bottom:16px"><span style="display:block;font-weight:600;font-size:16px">{{o.name}}</span><span style="display:block;font-size:13px;color:#4A5170;margin-top:6px;line-height:1.45">{{o.desc}}</span></span></label></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px"><button type="button" class="btn" disabled="{{noPick}}" onClick="{{openForm}}" style="{{goStyle}}">Fill in your request</button><span style="font-size:14px;color:#4A5170">{{pickNote}}</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasPick}}" hint-placeholder-val="{{ true }}">
+
+<div class="formbox" style="background:#fff;border-radius:16px;padding:40px;box-shadow:0 24px 48px rgba(14,20,48,0.12);display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid #CFD0D6;font-size:14px"><span style="color:#4A5170">Service: <b style="font-weight:600;color:#0E1430">{{svcName}}</b></span><button type="button" onClick="{{change}}" style="min-height:44px;border:0;background:none;padding:0;color:#C43A0E;font:600 14px 'Be Vietnam Pro',sans-serif;cursor:pointer">Change service</button></div>
+<sc-if value="{{isBoth}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px;padding-bottom:28px;border-bottom:1px solid #CFD0D6">
+<div><h2 style="margin:0;font-size:20px;font-weight:600"><button type="button" class="acc" onClick="{{tgCg}}" aria-expanded="{{opCg}}"><span>1. Cargo</span><span aria-hidden="true" style="{{chevCg}}">⌄</span></button></h2><p style="margin:4px 0 0;font-size:14px;color:#4A5170">One answer for both warehouse and transport. Pick the type that makes up most of your goods. Mixed goods? Pick more than one. We handle dry cargo at normal temperature only.</p></div>
+<sc-if value="{{opCg}}" hint-placeholder-val="{{ false }}">
+<div class="fld"><span>Cargo type <span class="req">*</span></span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{cargos}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.box}}">{{c.name}}</button></sc-for></div>
+<sc-if value="{{otherOn}}" hint-placeholder-val="{{ false }}"><input type="text" value="{{other}}" onChange="{{setOther}}" placeholder="Describe the cargo"></sc-if>
+</div>
+<div class="fld"><span>Anything special? <span class="opt">(optional)</span></span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{attrs}}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="{{a.box}}">{{a.name}}</button></sc-for></div>
+<sc-if value="{{attrOn}}" hint-placeholder-val="{{ false }}"><div style="font-weight:400;font-size:14px;background:#FFF4EE;border:1px solid #FAB49B;border-radius:8px;padding:10px 12px">Special cargo: our team may check the goods before quoting, so your quote can take longer.</div></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{showWh}}" hint-placeholder-val="{{ true }}">
+
+<div style="display:flex;flex-direction:column;gap:20px;padding-bottom:28px;border-bottom:1px solid #CFD0D6">
+<div><h2 style="margin:0;font-size:20px;font-weight:600"><button type="button" class="acc" onClick="{{tgWh}}" aria-expanded="{{opWh}}"><span>{{whNum}}. {{whTitle}}</span><span aria-hidden="true" style="{{chevWh}}">⌄</span></button></h2><p style="margin:4px 0 0;font-size:14px;color:#4A5170">Fill what you know. Rough numbers are fine.</p></div>
+<sc-if value="{{opWh}}" hint-placeholder-val="{{ false }}">
+<div class="f2">
+<label class="fld"><span>Rent by <span class="req">*</span></span><select><option>m²</option><option>Pallet</option></select></label>
+<label class="fld"><span>Area (m²) <span class="req">*</span></span><input type="number" min="1" placeholder="e.g. 200"></label>
+<label class="fld"><span>Duration (months) <span class="req">*</span></span><input type="number" min="1" placeholder="e.g. 6"></label>
+<sc-if value="{{whCargo}}" hint-placeholder-val="{{ true }}"><label class="fld"><span>Cargo type <span class="req">*</span></span><select><option>General cargo</option><option>Dry food</option><option>Chemicals or dangerous goods (MSDS needed)</option><option>Other, describe below</option></select></label></sc-if>
+<label class="fld"><span>Services needed <span class="req">*</span></span><select><option>Storage only</option><option>Storage + handling</option><option>Fulfillment</option></select></label>
+<label class="fld"><span>Expected move-in date <span class="opt">(optional)</span></span><input type="date"></label>
+<label class="fld"><span>Preferred warehouse <span class="opt">(optional)</span></span><select><option>Not sure yet, advise me</option><option>AS An Suong, Ho Chi Minh City</option><option>DG Dangerous goods</option><option>HP Hiep Phuoc, Ho Chi Minh City</option><option>ST1 Song Than 1, Ho Chi Minh City (former Binh Duong)</option><option>ST3 Song Than 3, Ho Chi Minh City (former Binh Duong)</option><option>LD Long Duc, Dong Nai</option></select></label>
+</div>
+
+
+<label class="fld"><span>Special requirements <span class="opt">(optional)</span></span><textarea placeholder="Racking, labelling, packing, delivery window"></textarea></label>
+</sc-if>
+</div>
+
+</sc-if>
+<sc-if value="{{isWh}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div><h2 style="margin:0;font-size:20px;font-weight:600"><button type="button" class="acc" onClick="{{tgMe}}" aria-expanded="{{opMe}}"><span>2. Contact</span><span aria-hidden="true" style="{{chevMe}}">⌄</span></button></h2><p style="margin:4px 0 0;font-size:14px;color:#4A5170">Used only to send your quote and follow up.</p></div>
+<sc-if value="{{opMe}}" hint-placeholder-val="{{ false }}">
+<div class="f2">
+<label class="fld"><span>Full name <span class="req">*</span></span><input type="text" autocomplete="name" placeholder="Nguyen Van A"></label>
+<label class="fld"><span>Department <span class="opt">(optional)</span></span><select><option>Choose</option><option>Logistics</option><option>Purchasing</option><option>Accounting</option><option>Other</option></select></label>
+<label class="fld"><span>Company <span class="req">*</span></span><input type="text" autocomplete="organization" placeholder="Company name"></label>
+<label class="fld"><span>Phone <span class="req">*</span></span><input type="tel" autocomplete="tel" placeholder="0901 234 567"></label>
+<label class="fld"><span>Work email <span class="req">*</span></span><input type="email" autocomplete="email" placeholder="name@company.com"></label>
+<label class="fld"><span>Best way to reach you <span class="opt">(optional)</span></span><select><option>Email</option><option>Phone call</option><option>Zalo</option></select></label>
+</div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer"><input type="checkbox" style="width:20px;height:20px;margin:1px 0 0;accent-color:#C43A0E;flex:none"><span>I agree that WingX Logistics stores this information to send me a quote and contact me about it. <span class="req">*</span></span></label>
+</sc-if>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
+<button type="button" class="btn" onClick="{{send}}" style="background:#C43A0E;color:#fff">Send request</button>
+</div>
+</sc-if>
+<sc-if value="{{showTr}}" hint-placeholder-val="{{ false }}">
+<dc-import name="TransportForm" offset="{{trOffset}}" both="{{isBoth}}" cargo="{{cargoText}}" special="{{specialText}}" hint-size="100%,2300px"></dc-import>
+</sc-if>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:48px;background:#fff;border-radius:16px;padding:48px;box-shadow:0 24px 48px rgba(14,20,48,0.12);display:flex;flex-direction:column;gap:20px">
+<div style="font:500 13px 'JetBrains Mono',monospace;color:#C43A0E;letter-spacing:0.06em">REFERENCE WX-2026-0142</div>
+<h1 class="h1" style="margin:0;font-size:39px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">Thanks, Lan. We have your request.</h1>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#4A5170">A quote will reach lan@company.com as soon as possible. Need it sooner? Call [hotline].</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
+<div style="border-top:2px solid #F24405;padding-top:14px"><div style="font:500 13px 'JetBrains Mono',monospace;color:#C43A0E">01</div><div style="font-weight:600;margin-top:6px">We check your details</div></div>
+<div style="border-top:2px solid #F24405;padding-top:14px"><div style="font:500 13px 'JetBrains Mono',monospace;color:#C43A0E">02</div><div style="font-weight:600;margin-top:6px">You get the quote by email</div></div>
+<div style="border-top:2px solid #F24405;padding-top:14px"><div style="font:500 13px 'JetBrains Mono',monospace;color:#C43A0E">03</div><div style="font-weight:600;margin-top:6px">Visit the warehouse or book</div></div>
+</div>
+<div style="display:flex;gap:20px;margin-top:8px"><a href="WarehouseDetail.dc.html" style="font-weight:600">Browse warehouses</a><button type="button" onClick="{{reset}}" style="border:0;background:none;color:#C43A0E;font:600 15px 'Be Vietnam Pro',sans-serif;cursor:pointer;padding:0">Send another request</button></div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { wh: false, tr: false, open: false, sent: false, op: {}, cargo: [], attr: [], other: '' }; }
+  renderVals() {
+    const s = this.state, any = s.wh || s.tr;
+    const t = s.open && any ? (s.wh && s.tr ? 'both' : s.wh ? 'wh' : 'tr') : null;
+    const O = [['wh','Warehouse only','Store by m² or by pallet at one of our 6 warehouses.','/_blob/9b88277a560f6a629d84db96cfea3420'],['tr','Transport only','Full container (FCL), less than container (LCL), full truckload or shared truckload.','/_blob/477dedb51c64d4b71c312130fdb71edf'],['both','All in one','Storage and transport on one contract and one invoice.','/_blob/8445ed50d53f326cb50a98862b968cad']];
+    const opts = O.map(([id, name, desc, icon]) => { const sel = id === 'both' ? !!(s.wh && s.tr) : !!(s[id] && !(s.wh && s.tr)); return { name, desc, icon, on: sel, pick: () => this.setState({ wh: id !== 'tr', tr: id !== 'wh' }),
+      tick: { position:'absolute', top: sel ? '15px' : '16px', right: sel ? '15px' : '16px', width:'24px', height:'24px', boxSizing:'border-box', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', background: sel ? '#C43A0E' : '#fff', border: sel ? '0' : '1.5px solid #818490' },
+      mark: { display:'block', stroke: sel ? '#fff' : 'transparent' },
+      box: { position:'relative', display:'flex', gap:'12px', alignItems:'flex-start', padding: sel ? '15px' : '16px', borderRadius:'12px', background: sel ? '#FEF6F2' : '#fff', border: sel ? '2px solid #C43A0E' : '1px solid #818490', cursor:'pointer', color:'#0E1430' } }; });
+    const tog = (key, x) => { const a = this.state[key]; this.setState({ [key]: a.includes(x) ? a.filter(y => y !== x) : a.concat(x) }); };
+    const chip = on => ({ minHeight:'44px', padding:'0 14px', borderRadius:'8px', border: on ? '2px solid #C43A0E' : '1px solid #818490', background: on ? '#FEF6F2' : '#fff', font:"500 14px 'Be Vietnam Pro',sans-serif", color:'#0E1430', cursor:'pointer' });
+    const cargos = ['Consumer goods (FMCG)','Electronics or parts','Documents or e-commerce parcels','Dry food or F&B','Other'].map(n => ({ name: n, on: s.cargo.includes(n), box: chip(s.cargo.includes(n)), pick: () => tog('cargo', n) }));
+    const attrs = ['Fragile','High value, over 100 million VND per load','Oversized','Chemicals or dangerous goods (MSDS needed)'].map(n => ({ name: n, on: s.attr.includes(n), box: chip(s.attr.includes(n)), pick: () => tog('attr', n) }));
+    return {
+      cargos, attrs, otherOn: s.cargo.includes('Other'), attrOn: s.attr.length > 0, other: s.other,
+      setOther: e => this.setState({ other: e.target.value }),
+      opCg: !!s.op.cg, tgCg: () => this.setState({ op: { ...this.state.op, cg: !this.state.op.cg } }),
+      chevCg: { fontSize:'22px', lineHeight:1, transform: s.op.cg ? 'rotate(180deg)' : 'none', transition:'transform .2s' },
+      whNum: t === 'both' ? 2 : 1, whCargo: t !== 'both',
+      cargoText: s.cargo.map(c => c === 'Other' ? 'Other: ' + String(s.other || '').trim() : c).join(', '), specialText: s.attr.join(', '),
+      opts, hasPick: !!t, noPick: !any,
+      opWh: !!s.op.wh, opMe: !!s.op.me,
+      tgWh: () => this.setState({ op: { ...this.state.op, wh: !this.state.op.wh } }),
+      tgMe: () => this.setState({ op: { ...this.state.op, me: !this.state.op.me } }),
+      chevWh: { fontSize:'22px', lineHeight:1, transform: s.op.wh ? 'rotate(180deg)' : 'none', transition:'transform .2s' },
+      chevMe: { fontSize:'22px', lineHeight:1, transform: s.op.me ? 'rotate(180deg)' : 'none', transition:'transform .2s' },
+      openForm: () => this.setState({ open: true }),
+      showPick: !t, svcName: t === 'both' ? 'All in one' : t === 'wh' ? 'Warehouse only' : 'Transport only', change: () => this.setState({ open: false }),
+      goStyle: { background:'#C43A0E', color:'#fff', alignSelf:'start' },
+      pickNote: !any ? 'Pick one service.' : (s.wh && s.tr ? 'All in one selected: one form, one quote, one invoice.' : (s.wh ? 'Warehouse only selected.' : 'Transport only selected.')), showWh: t === 'wh' || t === 'both', isWh: t === 'wh', showTr: t === 'tr' || t === 'both', isBoth: t === 'both', trOffset: t === 'both' ? 2 : 0,
+      whTitle: t === 'both' ? 'Warehouse space' : 'Space and cargo',
+      sent: this.state.sent, notSent: !this.state.sent,
+      send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
