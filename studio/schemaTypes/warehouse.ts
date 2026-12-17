@@ -1,6 +1,7 @@
 import { defineField, defineType } from 'sanity';
 
-// Trường bám theo design/handoff-2026-12-17/04-content/warehouses.json. Nhập dữ liệu ở R3.
+// Trường bám theo design/handoff-2026-12-17/04-content/warehouses.json.
+// Dữ liệu ban đầu: studio/seed/warehouses.ndjson (npm run seed:warehouses), cách nhập trong docs/RUNBOOK.md.
 export const warehouse = defineType({
   name: 'warehouse',
   title: 'Kho',

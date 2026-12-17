@@ -21,7 +21,8 @@
     "check": "npm run lint && npm run typecheck && npm run test",
     "sync:design": "node scripts/sync-design.mjs",
     "e2e": "playwright test",
-    "build:fixture": "WINGX_FIXTURE=home npm run build -w web"
+    "build:fixture": "WINGX_FIXTURE=home npm run build -w web",
+    "seed:warehouses": "node scripts/seed-warehouses.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -64,3 +64,21 @@ Cách 2, không cần SSH: GitHub → Actions → workflow `deploy` → Run work
 
 - Hosting: hỗ trợ AZDIGI (ticket trong trang khách hàng AZDIGI).
 - Tên miền, DNS: Mắt Bão.
+
+## Nhập dữ liệu kho vào Sanity
+
+File `studio/seed/warehouses.ndjson` sinh từ gói hand-off bằng `npm run seed:warehouses`. Test trong CI báo lỗi nếu file lệch với hand-off.
+
+File chỉ có tên, mã, slug, vùng, mô tả ngắn, cờ hàng nguy hiểm, thứ tự. Không có giá. Bảng giá chỉ nhập tay trong Studio sau khi sales duyệt, kèm người xác nhận và ngày.
+
+Nhập (người có quyền Editor trên project `zr3zhc01`):
+
+```bash
+cd studio
+npx sanity login
+npx sanity dataset import seed/warehouses.ndjson production --replace
+```
+
+- `sanity login` mở trình duyệt để đăng nhập tài khoản Sanity của chính người chạy lệnh. Không cần tạo token.
+- `--replace`: `_id` cố định theo mã kho (`warehouse-as`…), nên nhập lại sẽ ghi đè 6 kho này, không tạo bản trùng. Sửa trong Studio sau khi nhập sẽ bị ghi đè nếu nhập lại.
+- Sau khi nhập, chạy lại workflow `deploy` (staging) để trang dựng lại với dữ liệu mới, vì web là trang tĩnh, đọc Sanity lúc build.
