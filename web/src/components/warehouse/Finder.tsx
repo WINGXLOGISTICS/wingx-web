@@ -1,0 +1,61 @@
+'use client';
+
+import { useState } from 'react';
+import { routes } from '@/content/home';
+import { landing } from '@/content/warehouse';
+import type { Warehouse } from '@/lib/sanity';
+import { matchLine, matchWarehouses, photoSrc } from '@/lib/warehouse-view';
+import styles from './landing.module.css';
+
+/** "What do you store?": chọn loại hàng, hiện kho nhận được. Không có JavaScript thì hiện kho hàng thường. */
+export function Finder({ warehouses }: { warehouses: Warehouse[] }) {
+  const [type, setType] = useState<string>(landing.finder.kinds[0].type);
+  const matches = matchWarehouses(warehouses, type);
+
+  return (
+    <div className={styles.finder}>
+      <h2 className={styles.h3}>{landing.finder.title}</h2>
+      <div className={styles.chips}>
+        {landing.finder.kinds.map((k) => (
+          <button
+            key={k.type}
+            type="button"
+            className={styles.chip}
+            aria-pressed={k.type === type}
+            onClick={() => setType(k.type)}
+          >
+            {k.label}
+          </button>
+        ))}
+      </div>
+      <p className={`tag muted ${styles.count}`} aria-live="polite">
+        {matchLine(matches.length)}
+      </p>
+      <ul className={styles.matches}>
+        {matches.map((w) => {
+          const photo = w.photos[1] ?? w.photos[0];
+          return (
+            <li key={w.slug}>
+              <a href={`${routes.warehouse}${w.slug}/`}>
+                {photo && (
+                  <img
+                    src={photoSrc(photo.url, 120)}
+                    alt=""
+                    width={56}
+                    height={44}
+                    loading="lazy"
+                  />
+                )}
+                <span className={styles.matchName}>
+                  <b>{w.name}</b>
+                  <span className="muted">{w.region}</span>
+                </span>
+                <span className={`tag ${styles.code}`}>{w.code}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
