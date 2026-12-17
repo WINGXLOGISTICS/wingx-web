@@ -53,3 +53,21 @@ describe('estimateLines', () => {
     }
   });
 });
+
+describe('estimateLines trên trang Chi tiết kho', () => {
+  it('không lặp tên kho, chữ theo mockup WarehouseDetail', () => {
+    expect(
+      estimateLines(
+        table,
+        { name: 'Song Than 3', dangerousGoods: false },
+        { area: 200, months: 6 },
+        'detail',
+      ),
+    ).toEqual({
+      rateLine: '18,000 VND/m²/month × 200 m²',
+      total: '3,600,000 VND',
+      perLine: 'per month, excl. VAT',
+      hasPrice: true,
+    });
+  });
+});

@@ -6,7 +6,51 @@
       "slug": "an-suong",
       "region": "Ho Chi Minh City",
       "short": "Fulfillment and distribution",
-      "dangerousGoods": false
+      "dangerousGoods": false,
+      "area": "An Suong area, northwest Ho Chi Minh City",
+      "mapUrl": "https://maps.app.goo.gl/ni8EL4K4sD2Z4bFQ8",
+      "fire": "Automatic fire protection",
+      "security": "CCTV and guards 24/7",
+      "loading": "Forklifts, load-tested racking",
+      "cargo": "General cargo",
+      "systems": "OMS, WMS, TMS",
+      "note": null,
+      "cargoTypes": ["general"],
+      "availableArea": 1000,
+      "services": [
+        {
+          "name": "E-commerce fulfillment",
+          "code": "eCom FFM"
+        },
+        {
+          "name": "Retail fulfillment",
+          "code": "Retail FFM"
+        },
+        {
+          "name": "Distribution center",
+          "code": "DC"
+        }
+      ],
+      "photos": [
+        {
+          "url": "/home-map.svg",
+          "alt": "Staff picking orders between shelving",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "Tall pallet racking along a long aisle",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "High pallet racking aisle",
+          "width": 500,
+          "height": 400
+        }
+      ]
     },
     {
       "code": "DG",
@@ -14,7 +58,51 @@
       "slug": "dangerous-goods",
       "region": "Ho Chi Minh City",
       "short": "Licensed chemical storage",
-      "dangerousGoods": true
+      "dangerousGoods": true,
+      "area": "Licensed dangerous-goods warehouse, Ho Chi Minh City",
+      "mapUrl": "https://maps.app.goo.gl/uaLy5hfwn4FELbGE6",
+      "fire": "Water and foam, 2 layers, electric pumps with diesel backup",
+      "security": "CCTV and guards 24/7",
+      "loading": "Roller doors at ground level",
+      "cargo": "Dangerous and specially controlled chemicals",
+      "systems": "OMS, WMS, TMS",
+      "note": "Chemical storage needs the MSDS of each product before we can quote. Our team checks it with you first.",
+      "cargoTypes": ["chemicals"],
+      "availableArea": 1000,
+      "services": [
+        {
+          "name": "Dangerous and controlled chemicals storage",
+          "code": "DG"
+        },
+        {
+          "name": "Licensed for dangerous chemicals in Ho Chi Minh City",
+          "code": "LICENCE"
+        },
+        {
+          "name": "Help with conditional business licences for chemicals",
+          "code": "PERMIT"
+        }
+      ],
+      "photos": [
+        {
+          "url": "/home-map.svg",
+          "alt": "Loading door and fire exits",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "Chemical drums on racking in a long aisle",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "Bagged chemicals on pallet racking",
+          "width": 500,
+          "height": 400
+        }
+      ]
     },
     {
       "code": "HP",
@@ -22,7 +110,51 @@
       "slug": "hiep-phuoc",
       "region": "Ho Chi Minh City",
       "short": "Near Hiep Phuoc port",
-      "dangerousGoods": false
+      "dangerousGoods": false,
+      "area": "Hiep Phuoc, Nha Be, south Ho Chi Minh City",
+      "mapUrl": "https://www.google.com/maps/search/Hiep+Phuoc+Nha+Be",
+      "fire": "Automatic fire protection",
+      "security": "CCTV and guards 24/7",
+      "loading": "Loading docks with dock levelers",
+      "cargo": "General cargo",
+      "systems": "OMS, WMS, TMS",
+      "note": null,
+      "cargoTypes": ["general"],
+      "availableArea": 1000,
+      "services": [
+        {
+          "name": "E-commerce fulfillment",
+          "code": "eCom FFM"
+        },
+        {
+          "name": "Retail fulfillment",
+          "code": "Retail FFM"
+        },
+        {
+          "name": "Distribution center",
+          "code": "DC"
+        }
+      ],
+      "photos": [
+        {
+          "url": "/home-map.svg",
+          "alt": "Empty main hall with high roof",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "Open hall next to the loading bays",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "Roof trusses with skylights and sprinklers",
+          "width": 500,
+          "height": 400
+        }
+      ]
     },
     {
       "code": "ST1",
@@ -30,7 +162,47 @@
       "slug": "song-than-1",
       "region": "Ho Chi Minh City (former Binh Duong)",
       "short": "Several linked halls",
-      "dangerousGoods": false
+      "dangerousGoods": false,
+      "area": "Song Than 1 Industrial Park, Di An",
+      "mapUrl": "https://www.google.com/maps/search/Song+Than+1+Industrial+Park",
+      "fire": "Automatic fire protection",
+      "security": "CCTV and guards 24/7",
+      "loading": "Loading docks with dock levelers",
+      "cargo": "General cargo",
+      "systems": "OMS, WMS, TMS",
+      "note": null,
+      "cargoTypes": ["general"],
+      "availableArea": 1000,
+      "services": [
+        {
+          "name": "E-commerce fulfillment",
+          "code": "eCom FFM"
+        },
+        {
+          "name": "Distribution center",
+          "code": "DC"
+        }
+      ],
+      "photos": [
+        {
+          "url": "/home-map.svg",
+          "alt": "Wide steel-frame hall",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "Container trailers parked in the yard",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "Wide open hall with marked columns",
+          "width": 500,
+          "height": 400
+        }
+      ]
     },
     {
       "code": "ST3",
@@ -38,7 +210,45 @@
       "slug": "song-than-3",
       "region": "Ho Chi Minh City (former Binh Duong)",
       "short": "Fulfillment and distribution",
-      "dangerousGoods": false
+      "dangerousGoods": false,
+      "area": "Song Than 3 Industrial Park, Di An",
+      "mapUrl": "https://maps.app.goo.gl/CPbgSXYwhwsZuf9R6",
+      "fire": "Automatic fire protection",
+      "security": "CCTV and guards 24/7",
+      "loading": "Loading docks with dock levelers",
+      "cargo": "General cargo",
+      "systems": "OMS, WMS, TMS",
+      "note": null,
+      "cargoTypes": ["general"],
+      "availableArea": 1000,
+      "services": [
+        {
+          "name": "E-commerce fulfillment",
+          "code": "eCom FFM"
+        },
+        {
+          "name": "Retail fulfillment",
+          "code": "Retail FFM"
+        },
+        {
+          "name": "Distribution center",
+          "code": "DC"
+        }
+      ],
+      "photos": [
+        {
+          "url": "/home-map.svg",
+          "alt": "Numbered pallets on the floor",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "Rows of pallets ready for dispatch",
+          "width": 500,
+          "height": 400
+        }
+      ]
     },
     {
       "code": "LD",
@@ -46,7 +256,59 @@
       "slug": "long-duc",
       "region": "Dong Nai",
       "short": "Bonded and cross-border",
-      "dangerousGoods": false
+      "dangerousGoods": false,
+      "area": "Long Duc Industrial Park, Dong Nai",
+      "mapUrl": "https://maps.app.goo.gl/zEGbCfddwFgsn2cC9",
+      "fire": "Automatic fire protection",
+      "security": "CCTV and guards 24/7",
+      "loading": "Loading docks with dock levelers",
+      "cargo": "General cargo",
+      "systems": "OMS, WMS, TMS",
+      "note": null,
+      "cargoTypes": ["general", "bonded"],
+      "availableArea": 1000,
+      "services": [
+        {
+          "name": "E-commerce fulfillment",
+          "code": "eCom FFM"
+        },
+        {
+          "name": "Retail fulfillment",
+          "code": "Retail FFM"
+        },
+        {
+          "name": "Distribution center",
+          "code": "DC"
+        },
+        {
+          "name": "Bonded warehouse and CFS",
+          "code": "BONDED"
+        },
+        {
+          "name": "Cross-border e-commerce",
+          "code": "CBEC"
+        }
+      ],
+      "photos": [
+        {
+          "url": "/home-map.svg",
+          "alt": "Aerial view of the warehouse",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "Aerial view of the warehouse",
+          "width": 500,
+          "height": 400
+        },
+        {
+          "url": "/home-map.svg",
+          "alt": "Building and site from above",
+          "width": 500,
+          "height": 400
+        }
+      ]
     }
   ],
   "priceTable": {

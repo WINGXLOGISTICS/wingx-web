@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import { eyebrow, otherWarehouses, photoSrc, photoSrcSet, stepPhoto } from './warehouse-view';
+
+const cdn = 'https://cdn.sanity.io/images/zr3zhc01/production/abc-1200x1600.jpg';
+
+describe('ảnh kho', () => {
+  it('ảnh Sanity lấy đúng bề rộng, định dạng tự chọn', () => {
+    expect(photoSrc(cdn, 640)).toBe(`${cdn}?w=640&fit=max&auto=format&q=75`);
+  });
+
+  it('ảnh không phải của Sanity (dữ liệu mẫu) giữ nguyên', () => {
+    expect(photoSrc('/home-map.svg', 640)).toBe('/home-map.svg');
+    expect(photoSrcSet('/home-map.svg', [320, 640])).toBeUndefined();
+  });
+
+  it('srcset theo danh sách bề rộng', () => {
+    expect(photoSrcSet(cdn, [320, 640])).toBe(
+      `${cdn}?w=320&fit=max&auto=format&q=75 320w, ${cdn}?w=640&fit=max&auto=format&q=75 640w`,
+    );
+  });
+
+  it('nút trước/sau quay vòng', () => {
+    expect(stepPhoto(0, 5, -1)).toBe(4);
+    expect(stepPhoto(4, 5, 1)).toBe(0);
+    expect(stepPhoto(2, 5, 1)).toBe(3);
+  });
+});
+
+describe('kho', () => {
+  const list = ['a', 'b', 'c'].map((slug) => ({ slug }));
+
+  it('kho khác bỏ kho đang xem, giữ thứ tự', () => {
+    expect(otherWarehouses(list, 'b').map((w) => w.slug)).toEqual(['a', 'c']);
+  });
+
+  it('eyebrow ghi mã và vùng viết hoa', () => {
+    expect(eyebrow({ code: 'ST3', region: 'Ho Chi Minh City (former Binh Duong)' })).toBe(
+      'ST3 · HO CHI MINH CITY (FORMER BINH DUONG)',
+    );
+  });
+});

@@ -20,6 +20,35 @@ export interface MapWarehouse {
   dangerousGoods: boolean;
 }
 
+export interface WarehousePhoto {
+  url: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface WarehouseService {
+  name: string;
+  code: string | null;
+}
+
+/** Đủ dữ liệu cho trang Kho và Chi tiết kho. Trường nào trống trong Sanity thì là null. */
+export interface Warehouse extends MapWarehouse {
+  area: string | null;
+  mapUrl: string | null;
+  photos: WarehousePhoto[];
+  fire: string | null;
+  security: string | null;
+  loading: string | null;
+  cargo: string | null;
+  systems: string | null;
+  cargoTypes: string[];
+  /** Chỉ có khi Sanity có cả số và ngày (quy tắc số liệu). */
+  availableArea: number | null;
+  services: WarehouseService[];
+  note: string | null;
+}
+
 export interface SiteSettings {
   email: string;
   hotline: string | null;
@@ -28,8 +57,8 @@ export interface SiteSettings {
   address: string | null;
 }
 
-export interface HomeData {
-  warehouses: MapWarehouse[];
+export interface SiteData {
+  warehouses: Warehouse[];
   priceTable: WarehousePriceTable | null;
   settings: SiteSettings | null;
 }
@@ -37,18 +66,29 @@ export interface HomeData {
 const query = `{
   "warehouses": *[_type == "warehouse" && defined(slug.current)] | order(order asc) {
     code, name, "slug": slug.current, region, short,
-    "dangerousGoods": coalesce(dangerousGoods, false)
+    "dangerousGoods": coalesce(dangerousGoods, false),
+    area, mapUrl, fire, security, loading, cargo, systems, note,
+    "cargoTypes": coalesce(cargoTypes, []),
+    "availableArea": select(defined(availableAreaAsOf) => availableArea, null),
+    "services": coalesce(services[]{ name, code }, []),
+    "photos": coalesce(photos[defined(asset)]{
+      alt,
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    }, [])
   },
   "priceTable": *[_id == "warehousePriceTable" && defined(confirmedAt)][0]{ durationBands, "tiers": tiers[]{ minArea, rates } },
   "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address }
 }`;
 
-export async function getHomeData(): Promise<HomeData> {
+/** Mọi dữ liệu Sanity của web, đọc một lần mỗi trang lúc build. */
+export async function getSiteData(): Promise<SiteData> {
   // Chỉ cho test và xem thử ở máy: dữ liệu mẫu, giá lấy từ mockup, chưa phải giá đã duyệt.
   if (process.env.WINGX_FIXTURE === 'home') {
     if (site.env !== 'local') throw new Error('WINGX_FIXTURE chỉ dùng ở máy (SITE_ENV=local).');
     const fixture = await import('../../../tests/fixtures/home.json');
-    return fixture.default as HomeData;
+    return fixture.default as SiteData;
   }
-  return client.fetch<HomeData>(query);
+  return client.fetch<SiteData>(query);
 }

@@ -9,18 +9,24 @@ export interface EstimateLines {
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 
-/** Chữ hiển thị trong ô ước tính giá. Chữ lấy theo mockup Main.dc.html. */
+/**
+ * Chữ hiển thị trong ô ước tính giá. Chữ lấy theo mockup Main.dc.html ('home')
+ * và WarehouseDetail.dc.html ('detail': trang đã ghi tên kho nên không lặp lại).
+ */
 export function estimateLines(
   table: WarehousePriceTable,
   warehouse: { name: string; dangerousGoods: boolean },
   input: { area: number; months: number },
+  variant: 'home' | 'detail' = 'home',
 ): EstimateLines {
   const result = estimateWarehouse(table, { ...input, dangerousGoods: warehouse.dangerousGoods });
   if (result.kind === 'estimate') {
+    const rate = `${fmt(result.ratePerM2)} VND/m²/month × ${fmt(input.area)} m²`;
     return {
-      rateLine: `${warehouse.name}: ${fmt(result.ratePerM2)} VND/m²/month × ${fmt(input.area)} m²`,
+      rateLine: variant === 'home' ? `${warehouse.name}: ${rate}` : rate,
       total: `${fmt(result.monthlyTotal)} VND`,
-      perLine: 'per month, reference price, excl. VAT',
+      perLine:
+        variant === 'home' ? 'per month, reference price, excl. VAT' : 'per month, excl. VAT',
       hasPrice: true,
     };
   }
