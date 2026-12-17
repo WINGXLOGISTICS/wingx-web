@@ -1,0 +1,44 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: var(--wx-space-64) 0;
+  background: var(--wx-surface);
+  color: var(--wx-text-secondary);
+  font-size: 14px;
+}
+
+.ghost {
+  position: absolute;
+  right: -20px;
+  bottom: -60px;
+  width: 260px;
+  opacity: var(--wx-ghost-x-opacity);
+  filter: invert(1);
+  pointer-events: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--wx-space-24);
+}
+
+.logo {
+  height: 30px;
+}
+
+.contact {
+  display: flex;
+  gap: var(--wx-space-16);
+}
+
+.contact a {
+  color: inherit;
+}
+
+.contact a:hover {
+  color: var(--wx-text);
+}
