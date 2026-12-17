@@ -15,7 +15,15 @@ release="$(date -u +%Y%m%d-%H%M%S)-$(git rev-parse --short HEAD)"
 base="/home/$SSH_USER/$domain"
 
 mkdir -p ~/.ssh && chmod 700 ~/.ssh
-printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+# Bỏ ký tự \r (khi dán trên Windows) và dòng trống thừa, rồi kiểm tra khóa đọc được.
+printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' | sed '/^[[:space:]]*$/d' > ~/.ssh/deploy_key
+chmod 600 ~/.ssh/deploy_key
+if ! ssh-keygen -y -f ~/.ssh/deploy_key > ~/.ssh/deploy_key.pub 2>/dev/null; then
+  echo "SSH_PRIVATE_KEY không đọc được: $(wc -l < ~/.ssh/deploy_key) dòng," \
+    "dòng đầu '$(head -1 ~/.ssh/deploy_key | cut -c1-35)'. Dán lại cả file khóa." >&2
+  exit 1
+fi
+echo "Khóa deploy: $(ssh-keygen -lf ~/.ssh/deploy_key.pub)"
 printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
 ssh_cmd=(ssh -p "$SSH_PORT" -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
 
@@ -32,4 +40,4 @@ ln -sfn "releases/$release" current.new && mv -Tf current.new current
 ls -1dt releases/*/ | tail -n +$((keep + 1)) | xargs -r rm -rf
 echo "current -> $(readlink current)"
 REMOTE
-rm -f ~/.ssh/deploy_key
+rm -f ~/.ssh/deploy_key ~/.ssh/deploy_key.pub
