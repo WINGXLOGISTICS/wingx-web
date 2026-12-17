@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WingX Logistics, shipment tracking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#C43A0E}a:hover{color:#802C1A}
+.wrap{max-width:1280px;margin:0 auto;padding:0 80px;box-sizing:border-box}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;max-width:860px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1040px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border:0;border-radius:8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 9px) 100%,0 100%);font:600 15px/1 'Be Vietnam Pro',sans-serif;cursor:pointer;text-decoration:none}
+@media (max-width:900px){.wrap{padding:0 20px}.cards{grid-template-columns:minmax(0,1fr)}.h1{font-size:31px !important}}
+.wxn-links{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+.wxn-links>a{color:#0E1430;text-decoration:none}
+.wxn-dd{position:relative}
+.wxn-ddb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font:500 15px 'Be Vietnam Pro',sans-serif;color:#0E1430;cursor:pointer}
+.wxn-ddm{display:none;position:absolute;left:-12px;top:100%;padding-top:8px;z-index:6}
+.wxn-ddm>div{display:flex;flex-direction:column;min-width:220px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(14,20,48,.12)}
+.wxn-ddm a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#0E1430;text-decoration:none}
+.wxn-ddm a:hover,.wxn-ddm a:focus-visible{background:#F4F3EF}
+.wxn-dd:hover .wxn-ddm,.wxn-dd:focus-within .wxn-ddm{display:block}
+.wxn-cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 9px) 100%,0 100%);background:#C43A0E;color:#fff;font:600 15px/1 'Be Vietnam Pro',sans-serif;text-decoration:none}
+.wxn-cta:hover{background:#802C1A;color:#fff}
+.wxn-on{box-shadow:inset 0 -3px 0 #F24405}
+@media (max-width:900px){.wxn-links,.wxn-lang{display:none !important}}
+/* WingX motion system v2 */
+@property --wxn{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes wxIn{from{opacity:0;translate:0 72px;rotate:x 22deg;scale:.94;filter:blur(12px)}to{opacity:1;translate:0 0;rotate:x 0deg;scale:1;filter:none}}
+@keyframes wxWipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:none;opacity:1}}
+@keyframes wxBar{0%{left:0;opacity:1}85%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+@keyframes wxImg{from{clip-path:inset(18% 18% 18% 18% round 16px);scale:1.15;filter:saturate(0) brightness(1.15)}to{clip-path:none;scale:1;filter:none}}
+@keyframes wxLines{from{opacity:.9;background-position:0 0}to{opacity:0;background-position:0 -120px}}
+@keyframes wxBlink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes wxScan{from{background-position:120% 0}to{background-position:-20% 0}}
+@keyframes wxCount{from{--wxn:0}to{--wxn:var(--to)}}
+/* 1. Load: eyebrow cursor, headline wipe with a light bar, lead and buttons rise */
+.eb::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;vertical-align:1px;background:#F24405;box-shadow:0 0 8px #F24405;animation:wxBlink 1s steps(1) 4}
+h1{animation:wxWipe 1s cubic-bezier(.2,.7,.2,1) both}
+h1 ~ p,h1 + p{animation:wxIn .9s .3s cubic-bezier(.2,.7,.2,1) both}
+section:first-of-type .btn,section:first-of-type .lk{animation:wxIn .8s .45s cubic-bezier(.2,.7,.2,1) both}
+/* 2. Scroll: headings scanned by an orange light bar; blocks tilt up out of depth and sharpen; grid items cascade */
+:is(.g2,.g3,.g4,.top,.below){perspective:1200px}
+@supports (animation-timeline: view()){
+section:not(:first-of-type) :is(h2,.h2){position:relative;animation:wxWipe linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+section:not(:first-of-type) :is(h2,.h2)::after{content:"";position:absolute;top:-4px;bottom:-4px;width:2px;background:#F24405;box-shadow:0 0 14px 2px rgba(242,68,5,.7);animation:wxBar linear both;animation-timeline:view();animation-range:entry 0% cover 30%;pointer-events:none}
+:is(.g2,.g3,.g4,.top,.below) > *,section:not(:first-of-type) .wrap > :is(p,ul,table,form){transform-origin:50% 100%;animation:wxIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+:is(.g2,.g3,.g4) > :nth-child(2){animation-range:entry 8% cover 36%}
+:is(.g2,.g3,.g4) > :nth-child(3){animation-range:entry 16% cover 42%}
+:is(.g2,.g3,.g4) > :nth-child(4){animation-range:entry 24% cover 48%}
+/* 3. Photos: open from the centre, colour on, scan lines roll off */
+:is(.zoom,.stage,.car) img,img.ph{animation:wxImg linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+:is(.zoom,.stage){position:relative}
+:is(.zoom,.stage)::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(14,20,48,.16) 0 1px,transparent 1px 4px);animation:wxLines linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+/* 4. Numbers count up when they come into view */
+.cnt{--wxn:var(--to);counter-reset:wxc var(--wxn);animation:wxCount linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+.cnt::after{content:counter(wxc)}
+.cnt .cnt-t{display:none}
+/* 5. Mono figures: a thin orange scan line passes once */
+.mono{background:linear-gradient(90deg,transparent,rgba(242,68,5,.45),transparent) no-repeat;background-size:30% 2px;background-position:-30% 100%;animation:wxScan linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+}
+/* 6. Hover: cards lift with depth, buttons get a light sweep */
+:is(.g2,.g3,.g4) > :is(a,article,.card,.pk){transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+:is(.g2,.g3,.g4) > :is(a,article,.card,.pk):hover{transform:translateY(-6px) rotateX(4deg);box-shadow:0 28px 56px rgba(14,20,48,.16)}
+:is(.btn,.wxn-cta):not(.btn-o):not(.btn-w){background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%) !important;background-size:250% 100% !important;background-repeat:no-repeat !important;background-position:120% 0 !important}
+:is(.btn,.wxn-cta):not(.btn-o):not(.btn-w):hover{animation:wxScan .7s ease-out 1}
+@media (prefers-reduced-motion:reduce){.eb::before,h1,h1~p,h1+p,section .btn,section .lk,.mono,.cnt,:is(.g2,.g3,.g4,.top,.below)>*,section :is(h2,.h2),section :is(h2,.h2)::after,section .wrap>*,:is(.zoom,.stage,.car) img,img.ph,:is(.zoom,.stage)::after,:is(.btn,.wxn-cta):hover{animation:none !important}:is(.zoom,.stage)::after,section :is(h2,.h2)::after{display:none}:is(.g2,.g3,.g4)>*{transition:none !important}}
+</style>
+</helmet>
+<div style="font-family:'Be Vietnam Pro',sans-serif;color:#0E1430;min-height:100vh;background:#F4F3EF;padding-bottom:96px">
+<header style="position:sticky;top:0;z-index:5;padding:12px 0">
+<div class="wrap">
+<nav aria-label="Main" style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,0.72);border:1px solid rgba(255,255,255,0.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-radius:12px;padding:10px 12px 10px 20px;box-shadow:0 8px 24px rgba(14,20,48,0.08)">
+<a href="Main.dc.html" aria-label="WingX Logistics home"><img src="/_blob/27cc742c1a4e0bed59c31eaf537f386f" alt="WingX Logistics" style="height:30px;display:block"></a>
+<div class="wxn-links">
+<div class="wxn-dd"><button type="button" class="wxn-ddb" aria-haspopup="true">Our services<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="wxn-ddm"><div>
+<a href="WhLanding5.dc.html">Warehouse</a>
+<a href="TrLanding1.dc.html">Transport &amp; Express</a>
+<a href="AioLanding5.dc.html">All in one</a>
+</div></div></div>
+<a href="Tracking.dc.html" class="wxn-on">Tracking</a>
+<a href="AboutUs2.dc.html">About us</a>
+</div>
+<div style="display:flex;align-items:center;gap:12px"><button type="button" class="wxn-lang" aria-label="Switch language" style="height:36px;padding:0 10px;border:1px solid #9FA1AC;border-radius:8px;background:transparent;font:500 13px 'JetBrains Mono',monospace;color:#0E1430;cursor:pointer">EN | VI</button><a class="wxn-cta" href="Quote.dc.html">Get a quote</a></div>
+</nav>
+</div>
+</header>
+
+<main class="wrap" style="display:flex;flex-direction:column;gap:24px;padding-top:56px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 class="h1" style="margin:0;font-size:49px;line-height:1.12;font-weight:600;letter-spacing:-0.02em">Shipment and warehouse tracking</h1>
+</div>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#4A5170;max-width:760px">Choose <b style="color:#0E1430">Transport</b> or <b style="color:#0E1430">Warehouse</b> and enter your number to see where your goods are.</p>
+
+<div class="bar">
+<label style="flex:0 0 190px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Booking type
+<select value="{{type}}" onChange="{{setType}}" style="height:52px;border:1px solid #818490;border-radius:8px;padding:0 12px;font:500 16px 'Be Vietnam Pro',sans-serif;color:#0E1430;background:#fff"><option>Transport</option><option>Warehouse</option></select></label>
+<label style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">{{label}}
+<input type="text" value="{{code}}" onChange="{{setCode}}" placeholder="{{ph}}" style="height:52px;border:1px solid #818490;border-radius:8px;padding:0 14px;font:500 17px 'JetBrains Mono',monospace;color:#0E1430;background:#fff;box-sizing:border-box;width:100%"></label>
+<button type="button" class="btn" onClick="{{track}}" style="background:#0E1430;color:#F4F3EF;align-self:flex-end">Track</button>
+</div>
+<div style="font-size:14px;line-height:1.6;color:#4A5170;margin-top:-8px;white-space:pre-line">{{help}}</div>
+
+
+<sc-if value="{{notFound}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="max-width:860px;background:#fff;border:1px solid #B42318;border-radius:12px;padding:16px 20px;color:#B42318;font-size:15px">This number is not valid. Check it, or ask your WingX contact.</div>
+</sc-if>
+
+<sc-if value="{{found}}" hint-placeholder-val="{{ false }}">
+<section style="max-width:860px;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(14,20,48,0.08);padding:28px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px">
+<div><div style="font:500 13px 'JetBrains Mono',monospace;color:#C43A0E">{{r.ref}}</div><div style="font-size:22px;font-weight:600;margin-top:6px">{{r.title}}</div><div style="color:#4A5170;margin-top:4px">{{r.sub}}</div></div>
+<div style="text-align:right"><div style="font-size:13px;color:#4A5170">{{r.etaLabel}}</div><div style="font:500 20px 'JetBrains Mono',monospace;margin-top:4px">{{r.eta}}</div></div>
+</div>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+<sc-for list="{{r.steps}}" as="s" hint-placeholder-count="5">
+<li style="display:flex;gap:16px">
+<div style="display:flex;flex-direction:column;align-items:center;width:20px"><span style="{{s.dot}}"></span><span style="{{s.line}}"></span></div>
+<div style="padding-bottom:20px;flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px"><div><div style="{{s.nameStyle}}">{{s.name}}</div><div style="font-size:14px;color:#4A5170;margin-top:2px">{{s.place}}</div></div><div style="font:500 13px 'JetBrains Mono',monospace;color:#4A5170">{{s.time}}</div></div>
+</li>
+</sc-for>
+</ol>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #CFD0D6;padding-top:16px;font-size:15px">
+<span>Your contact: <b>[Name]</b>, <span style="font-family:'JetBrains Mono',monospace">[0389 001 004]</span></span>
+<a href="Quote.dc.html" style="font-weight:600">Ask about this shipment →</a>
+</div>
+</section>
+</sc-if>
+
+<div style="max-width:860px;margin-top:8px">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="2">
+<div style="border-bottom:1px solid #CFD0D6">
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border:0;background:none;font:500 18px 'Be Vietnam Pro',sans-serif;color:#0E1430;cursor:pointer;text-align:left">{{f.q}}<span aria-hidden="true" style="{{f.chev}}">⌄</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 20px;color:#4A5170;line-height:1.6">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+
+<div class="cards" style="margin-top:32px">
+<div style="background:#fff;border:1px solid #CFD0D6;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:12px"><div style="font-size:22px;font-weight:600">Prices and quotes</div><p style="margin:0;color:#4A5170;line-height:1.55;flex:1">Warehouse rates for all 6 warehouses, and how transport is priced, in one place.</p><a class="btn" href="WhLanding5.dc.html" style="align-self:start;height:44px;background:#fff;color:#0E1430;border:1px solid #0E1430">View prices</a></div>
+<div style="background:#fff;border:1px solid #CFD0D6;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:12px"><div style="font-size:22px;font-weight:600">Find a warehouse</div><p style="margin:0;color:#4A5170;line-height:1.55;flex:1">See where your goods can be stored in Ho Chi Minh City (including former Binh Duong) and Dong Nai.</p><a class="btn" href="WarehouseDetail.dc.html" style="align-self:start;height:44px;background:#fff;color:#0E1430;border:1px solid #0E1430">View warehouses</a></div>
+<div style="background:#fff;border:1px solid #CFD0D6;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:12px"><div style="font-size:22px;font-weight:600">No tracking number?</div><p style="margin:0;color:#4A5170;line-height:1.55;flex:1">Your contact can tell you where your goods are. We reply as soon as possible.</p><a class="btn" href="Quote.dc.html" style="align-self:start;height:44px;background:#fff;color:#0E1430;border:1px solid #0E1430">Contact us</a></div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { type: 'Transport', code: '', show: null, faq: -1 }; }
+  renderVals() {
+    const st = this.state, tr = st.type === 'Transport';
+    const D = {
+      'WX-DEMO-001': { type: 'Transport', ref: 'WX-DEMO-001', title: 'FCL 40ft, Ho Chi Minh City to Hai Phong', sub: 'MSKU1234567 · 18,000 kg', etaLabel: 'Estimated delivery', eta: '20/12/2026', now: 2, steps: [['Booked','Ho Chi Minh City','14/12 09:10'],['Picked up','Song Than 3 warehouse','15/12 07:40'],['In transit','Coastal route to Hai Phong','15/12 16:00'],['Arrived','Hai Phong','Expected 19/12'],['Delivered','Customer site, Hai Phong','Expected 20/12']] },
+      'WX-DEMO-002': { type: 'Transport', ref: 'WX-DEMO-002', title: 'Full truckload, 5 tonnes, to Binh Duong', sub: '42 cartons · 3,800 kg', etaLabel: 'Delivered', eta: '15/12/2026', now: 4, steps: [['Booked','Ho Chi Minh City','14/12 10:30'],['Picked up','An Suong warehouse','15/12 06:50'],['In transit','National Highway 13','15/12 07:20'],['Arrived','Thuan An, Binh Duong','15/12 08:45'],['Delivered','Signed by receiver','15/12 09:05']] },
+      'WX-DEMO-003': { type: 'Warehouse', ref: 'WX-DEMO-003', title: 'Inbound receipt, Song Than 3', sub: '12 pallets · general cargo', etaLabel: 'Received', eta: '12 of 12 pallets', now: 2, steps: [['Booked','Inbound slot 16/12, 08:00','14/12 15:00'],['Received','Dock 2, all pallets checked','16/12 08:40'],['Stored','Racks A03 to A05','16/12 10:15'],['Dispatched','Waiting for your order','']] }
+    };
+    const r0 = st.show ? D[st.show] : null;
+    const r = r0 ? { ...r0, steps: r0.steps.map(([n, p, t], i, a) => { const done = i <= r0.now, cur = i === r0.now;
+      return { name: n, place: p, time: t,
+        dot: { width: cur ? '18px' : '14px', height: cur ? '18px' : '14px', borderRadius: '50%', boxSizing: 'border-box', background: cur ? '#F24405' : (done ? '#0E1430' : '#fff'), border: done ? '0' : '2px solid #9FA1AC', marginTop: '3px', boxShadow: cur ? '0 0 0 5px #FCDACD' : 'none' },
+        line: { flex: 1, width: '2px', minHeight: '22px', background: i < r0.now ? '#0E1430' : '#CFD0D6', display: i === a.length - 1 ? 'none' : 'block', marginTop: '4px' },
+        nameStyle: { fontWeight: cur ? 600 : 500, color: done ? '#0E1430' : '#565B6E' } }; }) } : { ref: '', title: '', sub: '', etaLabel: '', eta: '', steps: [] };
+    const Q = [['What is an order or container number?', 'Your order number is on every quote and confirmation email from WingX, for example WX-2026-0142. A container number has 4 letters and 7 digits, for example MSKU1234567, and is printed on the container and the bill of lading.'], ['What will tracking show me?', 'Each step of your shipment or warehouse order with its time and place: booked, picked up, in transit, arrived and delivered, or received, stored and dispatched.']];
+    const faqs = Q.map(([q, a], i) => ({ q, a, open: st.faq === i, toggle: () => this.setState({ faq: st.faq === i ? -1 : i }), chev: { fontSize: '22px', lineHeight: 1, transform: st.faq === i ? 'rotate(180deg)' : 'none', transition: 'transform .2s' } }));
+    const go = c => { const k = String(c || '').trim().toUpperCase(); this.setState({ code: k, show: 'none' }); };
+    return {
+      type: st.type, code: st.code, r, faqs,
+      label: tr ? 'Order or container number' : 'Order or receipt number',
+      ph: tr ? 'e.g. WX-2026-0142 or MSKU1234567' : 'e.g. WX-2026-0142',
+      help: tr ? 'Order numbers start with WX and have 8 digits after it.\nContainer numbers have 4 letters and 7 digits.' : 'Order and receipt numbers start with WX and are on your confirmation email.',
+      setType: e => this.setState({ type: e.target.value, show: null }),
+      setCode: e => this.setState({ code: e.target.value }),
+      track: () => go(st.code), d1: () => go('WX-DEMO-001'), d2: () => go('WX-DEMO-002'), d3: () => go('WX-DEMO-003'),
+      found: !!r0, notFound: st.show === 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

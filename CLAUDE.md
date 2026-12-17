@@ -1,0 +1,60 @@
+# CLAUDE.md: quy tắc làm việc trong repo wingx-web
+
+File này dành cho Claude và mọi người sửa code. Đọc hết trước khi đụng vào repo.
+Kế hoạch tổng: Claude Doc "Kế hoạch xây lại website WingX Logistics". SPEC.md là phạm vi đã chốt.
+
+## Nguyên tắc
+
+1. **Không vibe code.** Mỗi thay đổi bắt đầu từ một mục trong SPEC.md hoặc một issue. Không có mục thì viết mục trước, Nhi duyệt rồi mới code.
+2. **Test viết trước.** Logic (tính giá, kiểm tra form, PHP) có test unit trước khi viết code. Giao diện có test Playwright cho luồng chính.
+3. **Mỗi thứ chỉ một chỗ.**
+   - Giá: chỉ trong Sanity (document `priceTable`).
+   - Cách tính giá: chỉ trong `packages/pricing`.
+   - Màu, font, khoảng cách: chỉ trong `packages/ui/tokens.css` (copy từ design/handoff, không sửa tay giá trị).
+   - Cấu hình theo môi trường: chỉ trong biến môi trường, liệt kê trong `.env.example`.
+   Thấy cùng một dữ liệu ở 2 nơi là lỗi, sửa trước khi gộp.
+4. **Không bí mật trong repo.** Repo công khai. Khóa API, mật khẩu, khóa SSH chỉ nằm trong GitHub Secrets hoặc file cấu hình ngoài `public_html` trên hosting.
+5. **Thay đổi nhỏ.** Một PR làm một việc, dưới khoảng 400 dòng thay đổi (không tính file sinh ra và ảnh).
+6. **Chỉ GitHub Actions ghi lên hosting.** Không ai tải file lên bằng tay qua cPanel hay FTP.
+
+## Quy tắc nội dung (từ brand, bắt buộc)
+
+- Không cam kết thời gian phản hồi. Dùng "as soon as possible".
+- Không nhắc tên chủ kho ở bất kỳ đâu: text, alt ảnh, slug, tên file. Danh sách tên cần tránh nằm trong Bitwarden (mục "wingx-web: tên chủ kho"), không ghi vào repo.
+- Không hứa tracking trực tuyến. Trang Tracking luôn báo mã không hợp lệ và mời liên hệ.
+- Email liên hệ duy nhất: info@wingx-logistics.vn.
+- Màu cam #F24405 chỉ làm điểm nhấn. Nút CTA dùng #C43A0E.
+- Mỗi màn hình tối đa 1 thẻ glass và 1 Ghost X.
+- Icon dùng đúng file trong `design/handoff-2026-12-17/01-brand/icons`, không vẽ lại.
+- Số liệu trên trang phải có nguồn và ngày trong Sanity. Không có thì ẩn khối, không để chữ giữ chỗ.
+
+## Cấu trúc
+
+```text
+web/                Next.js (TypeScript), output: 'export'
+studio/             Sanity Studio, basePath /studio
+packages/pricing/   tính giá, dùng chung web + Apps Script
+packages/ui/        tokens.css, font, component dùng chung
+api/                PHP: lead.php, send-quote.php + PHPUnit
+apps-script/        Apps Script + dashboard, đẩy bằng clasp
+db/migrations/      MySQL, file đánh số 001_, 002_...
+hosting/            .htaccess cho web thật và staging
+design/             gói hand-off, chỉ đọc
+tests/e2e/          Playwright
+docs/               RUNBOOK, quyết định (adr/)
+```
+
+## Lệnh
+
+Xem README.md. Trước khi mở PR, chạy `npm run check` (lint, typecheck, test). CI chạy lại đúng lệnh này.
+
+## Nhánh và PR
+
+- `main` bị khóa: chỉ gộp qua PR, CI phải xanh, lịch sử thẳng (squash merge).
+- Tên nhánh: `r<số round>/<việc>`, ví dụ `r2/home-hero`.
+- Mô tả PR: mục SPEC liên quan, đã test gì, ảnh chụp nếu đổi giao diện.
+- Ghi vào CHANGELOG.md mục `Unreleased` khi thay đổi người dùng nhìn thấy.
+
+## Khi không chắc
+
+Dừng và hỏi Nhi. Không đoán giá, không bịa số liệu, không tự thêm tính năng ngoài SPEC.

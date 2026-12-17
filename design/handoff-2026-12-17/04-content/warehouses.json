@@ -1,0 +1,347 @@
+[
+  {
+    "code": "AS",
+    "name": "An Suong",
+    "region": "Ho Chi Minh City",
+    "area": "An Suong area, northwest Ho Chi Minh City",
+    "map": "https://maps.app.goo.gl/ni8EL4K4sD2Z4bFQ8",
+    "short": "Fulfillment and distribution",
+    "fire": "Automatic fire protection",
+    "loading": "Forklifts, load-tested racking",
+    "cargo": "General cargo",
+    "security": "CCTV and guards 24/7",
+    "space": "1,000 m2, or sized to your needs",
+    "systems": "OMS, WMS, TMS",
+    "services": [
+      {
+        "name": "E-commerce fulfillment",
+        "code": "eCom FFM"
+      },
+      {
+        "name": "Retail fulfillment",
+        "code": "Retail FFM"
+      },
+      {
+        "name": "Distribution center",
+        "code": "DC"
+      }
+    ],
+    "note": "",
+    "photos": [
+      {
+        "file": "02-photos/warehouses/AS/AS-01.jpg",
+        "alt": "Staff picking orders between shelving",
+        "cover": true
+      },
+      {
+        "file": "02-photos/warehouses/AS/AS-02.jpg",
+        "alt": "Tall pallet racking along a long aisle",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/AS/AS-03.jpg",
+        "alt": "High pallet racking aisle",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/AS/AS-04.jpg",
+        "alt": "Row of reefer containers inside the hall",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/AS/AS-05.jpg",
+        "alt": "High roof with sprinkler lines over racking",
+        "cover": false
+      }
+    ]
+  },
+  {
+    "code": "DG",
+    "name": "Dangerous goods",
+    "region": "Ho Chi Minh City",
+    "area": "Licensed dangerous-goods warehouse, Ho Chi Minh City",
+    "map": "https://maps.app.goo.gl/uaLy5hfwn4FELbGE6",
+    "short": "Licensed chemical storage",
+    "fire": "Water and foam, 2 layers, electric pumps with diesel backup",
+    "loading": "Roller doors at ground level",
+    "cargo": "Dangerous and specially controlled chemicals",
+    "security": "CCTV and guards 24/7",
+    "space": "1,000 m2, or sized to your needs",
+    "systems": "OMS, WMS, TMS",
+    "services": [
+      {
+        "name": "Dangerous and controlled chemicals storage",
+        "code": "DG"
+      },
+      {
+        "name": "Licensed for dangerous chemicals in Ho Chi Minh City",
+        "code": "LICENCE"
+      },
+      {
+        "name": "Help with conditional business licences for chemicals",
+        "code": "PERMIT"
+      }
+    ],
+    "note": "Chemical storage needs the MSDS of each product before we can quote. Our team checks it with you first.",
+    "photos": [
+      {
+        "file": "02-photos/warehouses/DG/DG-01.jpg",
+        "alt": "Loading door and fire exits",
+        "cover": true
+      },
+      {
+        "file": "02-photos/warehouses/DG/DG-02.jpg",
+        "alt": "Chemical drums on racking in a long aisle",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/DG/DG-03.jpg",
+        "alt": "Bagged chemicals on pallet racking",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/DG/DG-04.jpg",
+        "alt": "Hazard class chart on the wall",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/DG/DG-05.jpg",
+        "alt": "Racks marked with hazard labels",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/DG/DG-06.jpg",
+        "alt": "Drums and IBCs behind rack guards",
+        "cover": false
+      }
+    ]
+  },
+  {
+    "code": "HP",
+    "name": "Hiep Phuoc",
+    "region": "Ho Chi Minh City",
+    "area": "Hiep Phuoc, Nha Be, south Ho Chi Minh City",
+    "map": "https://www.google.com/maps/search/Hiep+Phuoc+Nha+Be",
+    "short": "Near Hiep Phuoc port",
+    "fire": "Automatic fire protection",
+    "loading": "Loading docks with dock levelers",
+    "cargo": "General cargo",
+    "security": "CCTV and guards 24/7",
+    "space": "1,000 m2, or sized to your needs",
+    "systems": "OMS, WMS, TMS",
+    "services": [
+      {
+        "name": "E-commerce fulfillment",
+        "code": "eCom FFM"
+      },
+      {
+        "name": "Retail fulfillment",
+        "code": "Retail FFM"
+      },
+      {
+        "name": "Distribution center",
+        "code": "DC"
+      }
+    ],
+    "note": "",
+    "photos": [
+      {
+        "file": "02-photos/warehouses/HP/HP-01.jpg",
+        "alt": "Empty main hall with high roof",
+        "cover": true
+      },
+      {
+        "file": "02-photos/warehouses/HP/HP-02.jpg",
+        "alt": "Open hall next to the loading bays",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/HP/HP-03.jpg",
+        "alt": "Roof trusses with skylights and sprinklers",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/HP/HP-04.jpg",
+        "alt": "Open floor near the loading side",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/HP/HP-05.jpg",
+        "alt": "Hall with goods staged by the doors",
+        "cover": false
+      }
+    ]
+  },
+  {
+    "code": "ST1",
+    "name": "Song Than 1",
+    "region": "Ho Chi Minh City (former Binh Duong)",
+    "area": "Song Than 1 Industrial Park, Di An",
+    "map": "https://www.google.com/maps/search/Song+Than+1+Industrial+Park",
+    "short": "Several linked halls",
+    "fire": "Automatic fire protection",
+    "loading": "Loading docks with dock levelers",
+    "cargo": "General cargo",
+    "security": "CCTV and guards 24/7",
+    "space": "1,000 m2, or sized to your needs",
+    "systems": "OMS, WMS, TMS",
+    "services": [
+      {
+        "name": "E-commerce fulfillment",
+        "code": "eCom FFM"
+      },
+      {
+        "name": "Distribution center",
+        "code": "DC"
+      }
+    ],
+    "note": "",
+    "photos": [
+      {
+        "file": "02-photos/warehouses/ST1/ST1-01.jpg",
+        "alt": "Wide steel-frame hall",
+        "cover": true
+      },
+      {
+        "file": "02-photos/warehouses/ST1/ST1-02.jpg",
+        "alt": "Container trailers parked in the yard",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/ST1/ST1-03.jpg",
+        "alt": "Wide open hall with marked columns",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/ST1/ST1-04.jpg",
+        "alt": "Open floor with bagged cargo",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/ST1/ST1-05.jpg",
+        "alt": "Hall with sprinkler lines and stacked pallets",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/ST1/ST1-06.jpg",
+        "alt": "Internal road between the linked halls",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/ST1/ST1-07.jpg",
+        "alt": "Warehouse block from the yard",
+        "cover": false
+      }
+    ]
+  },
+  {
+    "code": "ST3",
+    "name": "Song Than 3",
+    "region": "Ho Chi Minh City (former Binh Duong)",
+    "area": "Song Than 3 Industrial Park, Di An",
+    "map": "https://maps.app.goo.gl/CPbgSXYwhwsZuf9R6",
+    "short": "Fulfillment and distribution",
+    "fire": "Automatic fire protection",
+    "loading": "Loading docks with dock levelers",
+    "cargo": "General cargo",
+    "security": "CCTV and guards 24/7",
+    "space": "1,000 m2, or sized to your needs",
+    "systems": "OMS, WMS, TMS",
+    "services": [
+      {
+        "name": "E-commerce fulfillment",
+        "code": "eCom FFM"
+      },
+      {
+        "name": "Retail fulfillment",
+        "code": "Retail FFM"
+      },
+      {
+        "name": "Distribution center",
+        "code": "DC"
+      }
+    ],
+    "note": "",
+    "photos": [
+      {
+        "file": "02-photos/warehouses/ST3/ST3-01.jpg",
+        "alt": "Numbered pallets on the floor",
+        "cover": true
+      },
+      {
+        "file": "02-photos/warehouses/ST3/ST3-02.jpg",
+        "alt": "Rows of pallets ready for dispatch",
+        "cover": false
+      }
+    ]
+  },
+  {
+    "code": "LD",
+    "name": "Long Duc",
+    "region": "Dong Nai",
+    "area": "Long Duc Industrial Park, Dong Nai",
+    "map": "https://maps.app.goo.gl/zEGbCfddwFgsn2cC9",
+    "short": "Bonded and cross-border",
+    "fire": "Automatic fire protection",
+    "loading": "Loading docks with dock levelers",
+    "cargo": "General cargo",
+    "security": "CCTV and guards 24/7",
+    "space": "1,000 m2, or sized to your needs",
+    "systems": "OMS, WMS, TMS",
+    "services": [
+      {
+        "name": "E-commerce fulfillment",
+        "code": "eCom FFM"
+      },
+      {
+        "name": "Retail fulfillment",
+        "code": "Retail FFM"
+      },
+      {
+        "name": "Distribution center",
+        "code": "DC"
+      },
+      {
+        "name": "Bonded warehouse and CFS",
+        "code": "BONDED"
+      },
+      {
+        "name": "Cross-border e-commerce",
+        "code": "CBEC"
+      }
+    ],
+    "note": "",
+    "photos": [
+      {
+        "file": "02-photos/warehouses/LD/LD-01.jpg",
+        "alt": "Aerial view of the warehouse",
+        "cover": true
+      },
+      {
+        "file": "02-photos/warehouses/LD/LD-02.jpg",
+        "alt": "Aerial view of the warehouse",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/LD/LD-03.jpg",
+        "alt": "Building and site from above",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/LD/LD-04.jpg",
+        "alt": "Hall interior and loading doors",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/LD/LD-05.jpg",
+        "alt": "Fire pump room and electrical room",
+        "cover": false
+      },
+      {
+        "file": "02-photos/warehouses/LD/LD-06.jpg",
+        "alt": "Loading yard along the building",
+        "cover": false
+      }
+    ]
+  }
+]

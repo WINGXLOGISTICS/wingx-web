@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WingX Logistics, Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#C43A0E}a:hover{color:#802C1A}
+.wrap{max-width:1280px;margin:0 auto;padding:0 80px;box-sizing:border-box}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 9px) 100%,0 100%);font:600 15px/1 'Be Vietnam Pro',sans-serif;text-decoration:none;box-sizing:border-box}
+.btn-o{position:relative}
+.btn-o::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:12px;pointer-events:none;background:linear-gradient(to top left,transparent 50%,var(--line,#0E1430) 50%,var(--line,#0E1430) calc(50% + 1.2px),transparent calc(50% + 1.2px))}
+.hero-bg{background:#F4F3EF}
+.hero-bg::before{content:"";position:absolute;inset:-25%;background:radial-gradient(circle at 80% 20%,#F24405 0%,#FF8A5C 10%,#FFC9A8 24%,#AAB8F0 48%,#F4F3EF 76%);transform-origin:80% 20%;pointer-events:none}
+@keyframes heroShift{to{transform:translate3d(-18%,14%,0) scale(1.3) rotate(-10deg);opacity:.55}}
+@keyframes ghostDrift{to{transform:translate3d(-60px,-140px,0) rotate(-14deg) scale(1.15)}}
+@supports (animation-timeline: scroll()){.hero-bg::before{animation:heroShift linear both;animation-timeline:scroll(nearest);animation-range:0 110vh}.ghost{animation:ghostDrift linear both;animation-timeline:scroll(nearest);animation-range:0 110vh}}
+.navlinks{display:flex;gap:28px;align-items:center}
+.dd{position:relative}
+.dd-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font:500 15px 'Be Vietnam Pro',sans-serif;color:#0E1430;cursor:pointer}
+.dd-btn svg{transition:transform .2s}
+.dd-menu{display:none;position:absolute;left:-12px;top:100%;padding-top:8px;z-index:6}
+.dd-menu>div{display:flex;flex-direction:column;min-width:220px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(14,20,48,.12)}
+.dd-menu a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#0E1430;text-decoration:none}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:#F4F3EF;color:#0E1430}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+.dd:hover .dd-btn svg,.dd:focus-within .dd-btn svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.dd-btn svg{transition:none}}
+.vt{font:500 12px 'JetBrains Mono',monospace;padding:3px 8px;border-radius:6px;background:#F3F3F5;color:#4A5170;white-space:nowrap}
+.vt-d{background:rgba(255,255,255,.1);color:#F4F3EF}
+.lk{position:relative;display:inline-block;align-self:flex-start;padding-bottom:8px;color:#0E1430;font-weight:600;text-decoration:none}
+.lk::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:28px;background:#F24405;clip-path:polygon(0 0,100% 0,calc(100% - 3px) 100%,0 100%);transition:width .3s ease}
+a:hover .lk::after,.lk:hover::after,.lk:focus-visible::after{width:100%}
+@media (prefers-reduced-motion:reduce){.lk::after{transition:none}}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(14,20,48,.08)}
+.flow{stroke-dasharray:4 10;animation:flow 1.6s linear infinite}
+.rt{animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rt,.flow,.pulse,.hero-bg::before,.ghost{animation:none !important}.mv,.pinring{display:none}}
+.pinring{position:absolute;left:13px;top:13px;width:18px;height:18px;border-radius:50%;background:#F24405;animation:pulse 2.4s ease-out infinite;pointer-events:none}
+@media (max-width:900px){.invstage{height:auto !important}.invstage>[aria-hidden]{display:none}.invcard{position:static !important;width:100% !important}.wrap{padding:0 20px}.g2,.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{display:none}.hide-m{display:none}.h1{font-size:31px !important}.h2{font-size:28px !important}}
+.eb{font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+.tag{font:500 12px 'JetBrains Mono',monospace;letter-spacing:0.06em}
+.fc{perspective:1400px;height:440px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.fc:focus-visible{outline:2px solid #0147AB;outline-offset:3px;border-radius:16px}
+.in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.fc:hover .in,.fc.on .in{transform:rotateY(180deg)}
+.fa,.bk{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-sizing:border-box;padding:32px;display:flex;flex-direction:column}
+.bk{transform:rotateY(180deg);background:#fff;box-shadow:0 24px 48px rgba(14,20,48,.12);gap:16px}
+.fa{justify-content:space-between;box-shadow:0 1px 2px rgba(14,20,48,.06)}
+.fa .ic{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.in{transition:none}.fa .ic{animation:none}}
+@media (max-width:900px){.invpaper{display:none !important}.invstage{height:auto !important}.invcard{position:static !important;width:100% !important;box-sizing:border-box}.fword{font-size:20px !important;letter-spacing:-0.01em !important}.fa,.bk{padding:20px !important}}
+.wxmap text{paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:3px;stroke-linejoin:round}
+/* WingX motion system v2 */
+@property --wxn{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes wxIn{from{opacity:0;translate:0 72px;rotate:x 22deg;scale:.94;filter:blur(12px)}to{opacity:1;translate:0 0;rotate:x 0deg;scale:1;filter:none}}
+@keyframes wxWipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:none;opacity:1}}
+@keyframes wxBar{0%{left:0;opacity:1}85%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+@keyframes wxImg{from{clip-path:inset(18% 18% 18% 18% round 16px);scale:1.15;filter:saturate(0) brightness(1.15)}to{clip-path:none;scale:1;filter:none}}
+@keyframes wxLines{from{opacity:.9;background-position:0 0}to{opacity:0;background-position:0 -120px}}
+@keyframes wxBlink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes wxScan{from{background-position:120% 0}to{background-position:-20% 0}}
+@keyframes wxCount{from{--wxn:0}to{--wxn:var(--to)}}
+/* 1. Load: eyebrow cursor, headline wipe with a light bar, lead and buttons rise */
+.eb::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;vertical-align:1px;background:#F24405;box-shadow:0 0 8px #F24405;animation:wxBlink 1s steps(1) 4}
+h1{animation:wxWipe 1s cubic-bezier(.2,.7,.2,1) both}
+h1 ~ p,h1 + p{animation:wxIn .9s .3s cubic-bezier(.2,.7,.2,1) both}
+section:first-of-type .btn,section:first-of-type .lk{animation:wxIn .8s .45s cubic-bezier(.2,.7,.2,1) both}
+/* 2. Scroll: headings scanned by an orange light bar; blocks tilt up out of depth and sharpen; grid items cascade */
+:is(.g2,.g3,.g4,.top,.below){perspective:1200px}
+@supports (animation-timeline: view()){
+section:not(:first-of-type) :is(h2,.h2){position:relative;animation:wxWipe linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+section:not(:first-of-type) :is(h2,.h2)::after{content:"";position:absolute;top:-4px;bottom:-4px;width:2px;background:#F24405;box-shadow:0 0 14px 2px rgba(242,68,5,.7);animation:wxBar linear both;animation-timeline:view();animation-range:entry 0% cover 30%;pointer-events:none}
+:is(.g2,.g3,.g4,.top,.below) > *,section:not(:first-of-type) .wrap > :is(p,ul,table,form){transform-origin:50% 100%;animation:wxIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+:is(.g2,.g3,.g4) > :nth-child(2){animation-range:entry 8% cover 36%}
+:is(.g2,.g3,.g4) > :nth-child(3){animation-range:entry 16% cover 42%}
+:is(.g2,.g3,.g4) > :nth-child(4){animation-range:entry 24% cover 48%}
+/* 3. Photos: open from the centre, colour on, scan lines roll off */
+:is(.zoom,.stage,.car) img,img.ph{animation:wxImg linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+:is(.zoom,.stage){position:relative}
+:is(.zoom,.stage)::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(14,20,48,.16) 0 1px,transparent 1px 4px);animation:wxLines linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+/* 4. Numbers count up when they come into view */
+.cnt{--wxn:var(--to);counter-reset:wxc var(--wxn);animation:wxCount linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+.cnt::after{content:counter(wxc)}
+.cnt .cnt-t{display:none}
+/* 5. Mono figures: a thin orange scan line passes once */
+.mono{background:linear-gradient(90deg,transparent,rgba(242,68,5,.45),transparent) no-repeat;background-size:30% 2px;background-position:-30% 100%;animation:wxScan linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+}
+/* 6. Hover: cards lift with depth, buttons get a light sweep */
+:is(.g2,.g3,.g4) > :is(a,article,.card,.pk){transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+:is(.g2,.g3,.g4) > :is(a,article,.card,.pk):hover{transform:translateY(-6px) rotateX(4deg);box-shadow:0 28px 56px rgba(14,20,48,.16)}
+:is(.btn,.wxn-cta):not(.btn-o):not(.btn-w){background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%) !important;background-size:250% 100% !important;background-repeat:no-repeat !important;background-position:120% 0 !important}
+:is(.btn,.wxn-cta):not(.btn-o):not(.btn-w):hover{animation:wxScan .7s ease-out 1}
+@media (prefers-reduced-motion:reduce){.eb::before,h1,h1~p,h1+p,section .btn,section .lk,.mono,.cnt,:is(.g2,.g3,.g4,.top,.below)>*,section :is(h2,.h2),section :is(h2,.h2)::after,section .wrap>*,:is(.zoom,.stage,.car) img,img.ph,:is(.zoom,.stage)::after,:is(.btn,.wxn-cta):hover{animation:none !important}:is(.zoom,.stage)::after,section :is(h2,.h2)::after{display:none}:is(.g2,.g3,.g4)>*{transition:none !important}}
+</style>
+</helmet>
+<div style="font-family:'Be Vietnam Pro',sans-serif;color:#0E1430;background:#F4F3EF;min-height:100vh">
+
+<header style="position:sticky;top:0;z-index:5;padding:12px 0">
+<div class="wrap">
+<nav style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,0.72);border:1px solid rgba(255,255,255,0.9);backdrop-filter:blur(24px);border-radius:12px;padding:10px 12px 10px 20px;box-shadow:0 8px 24px rgba(14,20,48,0.08)">
+<a href="Main.dc.html" aria-label="WingX Logistics home"><img src="/_blob/27cc742c1a4e0bed59c31eaf537f386f" alt="WingX Logistics" style="height:30px;display:block"></a>
+<div class="navlinks" style="font-size:15px;font-weight:500">
+<div class="dd">
+<button type="button" class="dd-btn" aria-haspopup="true">Our services<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="dd-menu"><div>
+<a href="WhLanding5.dc.html">Warehouse</a>
+<a href="TrLanding1.dc.html">Transport &amp; Express</a>
+<a href="AioLanding5.dc.html">All in one</a>
+</div></div>
+</div>
+<a href="Tracking.dc.html" style="color:#0E1430;text-decoration:none">Tracking</a>
+<a href="AboutUs2.dc.html" style="color:#0E1430;text-decoration:none">About us</a>
+</div>
+<div style="display:flex;align-items:center;gap:12px">
+<button type="button" aria-label="Switch language" style="height:36px;padding:0 10px;border:1px solid #9FA1AC;border-radius:8px;background:transparent;font:500 13px 'JetBrains Mono',monospace;color:#0E1430;cursor:pointer">EN | VI</button>
+<a class="btn" href="Quote.dc.html" style="background:#C43A0E;color:#fff;height:40px">Get a quote</a>
+</div>
+</nav>
+</div>
+</header>
+
+<section class="hero-bg" style="position:relative;overflow:hidden;margin-top:-76px;padding:160px 0 96px">
+<img src="/_blob/1d5ba5224bb4d9cb53ef43525887fa33" alt="" aria-hidden="true" class="ghost" style="position:absolute;right:-80px;bottom:-120px;width:520px;opacity:0.09">
+<div class="wrap" style="position:relative">
+<div style="display:flex;flex-direction:column;gap:24px;max-width:760px">
+<div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#4A5170">One-stop logistics for SMEs</div>
+<h1 class="h1" style="margin:0;font-size:56px;line-height:1.08;font-weight:600;letter-spacing:-0.02em">Your goods arrive. We handle the rest.</h1>
+<p style="margin:0;font-size:20px;line-height:1.55;color:#4A5170;max-width:520px">Warehousing and transport for SMEs in Ho Chi Minh City (including former Binh Duong) and Dong Nai. See warehouse prices instantly, or talk to a real person.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+<a class="btn" href="Quote.dc.html" style="background:#C43A0E;color:#fff">Get a quote</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="position:relative;overflow:hidden;font-family:'Be Vietnam Pro',sans-serif;color:#0E1430;background:#fff;padding:96px 0">
+<div class="wrap g2" style="position:relative;gap:64px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:24px">
+<div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#4A5170">Why one partner</div>
+<h2 class="h2" style="margin:0;font-size:39px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">Three vendors, three contracts, three calls when something goes wrong.</h2>
+<p style="margin:0;font-size:20px;line-height:1.55;color:#4A5170">Most SMEs juggle a warehouse, a trucking company and a broker. We bring it into one contact and one invoice.</p>
+<div style="display:flex;flex-direction:column;gap:0;margin-top:8px">
+<div style="display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid #CFD0D6"><span style="font:500 13px 'JetBrains Mono',monospace;color:#C43A0E">01</span><span><b style="font-weight:600">One contact.</b> <span style="color:#4A5170">Who handles your order, by name.</span></span></div>
+<div style="display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid #CFD0D6"><span style="font:500 13px 'JetBrains Mono',monospace;color:#C43A0E">02</span><span><b style="font-weight:600">One invoice.</b> <span style="color:#4A5170">Storage and transport together.</span></span></div>
+<div style="display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid #CFD0D6;border-bottom:1px solid #CFD0D6"><span style="font:500 13px 'JetBrains Mono',monospace;color:#C43A0E">03</span><span><b style="font-weight:600">Prices up front.</b> <span style="color:#4A5170">Warehouse rates on this site.</span></span></div>
+</div>
+</div>
+<div class="invstage" style="position:relative;height:560px">
+<div aria-hidden="true" class="invpaper" style="position:absolute;left:20px;top:40px;width:300px;height:360px;background:#FBFAF9;border:1px dashed #9FA1AC;border-radius:12px;transform:rotate(-9deg);padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;color:#565B6E">
+<div style="font:500 12px 'JetBrains Mono',monospace;letter-spacing:0.06em">INVOICE · WAREHOUSE</div>
+<div style="height:8px;width:70%;background:#E7E7EA;border-radius:4px"></div><div style="height:8px;width:50%;background:#E7E7EA;border-radius:4px"></div><div style="height:8px;width:60%;background:#E7E7EA;border-radius:4px"></div>
+</div>
+<div aria-hidden="true" class="invpaper" style="position:absolute;left:70px;top:20px;width:300px;height:360px;background:#FBFAF9;border:1px dashed #9FA1AC;border-radius:12px;transform:rotate(-4deg);padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;color:#565B6E">
+<div style="font:500 12px 'JetBrains Mono',monospace;letter-spacing:0.06em">INVOICE · TRUCKING</div>
+<div style="height:8px;width:70%;background:#E7E7EA;border-radius:4px"></div><div style="height:8px;width:50%;background:#E7E7EA;border-radius:4px"></div><div style="height:8px;width:60%;background:#E7E7EA;border-radius:4px"></div>
+</div>
+<div aria-hidden="true" class="invpaper" style="position:absolute;left:120px;top:10px;width:300px;height:360px;background:#FBFAF9;border:1px dashed #9FA1AC;border-radius:12px;transform:rotate(1deg);padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;color:#565B6E">
+<div style="font:500 12px 'JetBrains Mono',monospace;letter-spacing:0.06em">INVOICE · BROKER</div>
+<div style="height:8px;width:70%;background:#E7E7EA;border-radius:4px"></div><div style="height:8px;width:50%;background:#E7E7EA;border-radius:4px"></div><div style="height:8px;width:60%;background:#E7E7EA;border-radius:4px"></div>
+</div>
+<div class="invcard" style="position:absolute;right:0;top:70px;width:380px;background:#fff;border-radius:16px;box-shadow:0 24px 48px rgba(14,20,48,0.16);padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center"><img src="/_blob/27cc742c1a4e0bed59c31eaf537f386f" alt="WingX Logistics" style="height:30px"><span style="font:500 13px 'JetBrains Mono',monospace;color:#4A5170">WX-INV-0142</span></div>
+<div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#4A5170">One invoice, every month</div>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #E7E7EA"><span>Storage, 200 m²</span><span style="font:500 15px 'JetBrains Mono',monospace">[PRICE]</span></div>
+<div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #E7E7EA"><span>Transport, FTL</span><span style="font:500 15px 'JetBrains Mono',monospace">[PRICE]</span></div>
+<div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #E7E7EA"><span>Handling</span><span style="font:500 15px 'JetBrains Mono',monospace">[PRICE]</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 0 0;border-top:2px solid #0E1430;font-weight:600"><span>Total</span><span style="font:500 17px 'JetBrains Mono',monospace;color:#C43A0E">[TOTAL]</span></div>
+</div>
+<div style="display:flex;gap:12px;align-items:center;background:#F4F3EF;border-radius:8px;padding:12px"><img src="/_blob/8fd5e29fdbaa1776483b38b38124d2ef" alt="" width="40" height="40" style="width:40px;height:40px"><div style="font-size:13px;line-height:1.4"><b style="font-weight:600">Your coordinator: [NAME]</b><br><span style="color:#4A5170">Replies as soon as possible</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="position:relative;overflow:hidden;background:radial-gradient(circle at 88% 10%,#F24405 0%,#FF8A5C 9%,#FFC9A8 22%,#AAB8F0 46%,#F4F3EF 74%);padding:96px 0">
+<svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;opacity:0.05;pointer-events:none"><filter id="svcg"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.055 0 0 0 0 0.078 0 0 0 0 0.188 0 0 0 1 0"/></filter><rect width="100%" height="100%" filter="url(#svcg)"/></svg>
+<div class="wrap" style="position:relative">
+<div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#4A5170;margin-bottom:12px">Services</div>
+<h2 class="h2" style="margin:0 0 48px;font-size:39px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">Store it, move it, with one team.</h2>
+<div class="g3" style="gap:12px">
+<a href="WhLanding5.dc.html" style="display:block;text-decoration:none;color:#0E1430;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(14,20,48,0.06)">
+<div style="padding:28px 24px 0"><img src="/_blob/9b88277a560f6a629d84db96cfea3420" alt="" width="48" height="48" style="display:block;width:48px;height:48px"></div>
+<div style="padding:24px 24px 28px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:25px;font-weight:600">Warehouse</div>
+<div style="color:#4A5170;line-height:1.55">Rent by m² or by pallet, from 1 month. General cargo. Price shown instantly.</div>
+<div style="font:500 13px 'JetBrains Mono',monospace;margin-top:8px">From 150,000 VND/m²/month</div>
+<span class="lk" style="margin-top:8px">View warehouses</span>
+</div>
+</a>
+<a href="TrLanding1.dc.html" style="display:block;text-decoration:none;color:#0E1430;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(14,20,48,0.06)">
+<div style="padding:28px 24px 0"><img src="/_blob/477dedb51c64d4b71c312130fdb71edf" alt="" width="48" height="48" style="display:block;width:48px;height:48px"></div>
+<div style="padding:24px 24px 28px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:25px;font-weight:600">Transport &amp; Express</div>
+<div style="color:#4A5170;line-height:1.55">Full and shared containers (FCL, LCL) between Ho Chi Minh City, Hanoi and Hai Phong. Full and shared truckloads in the South.</div>
+<div style="font:500 13px 'JetBrains Mono',monospace;margin-top:8px">Last mile and Express: coming soon</div>
+<span class="lk" style="margin-top:8px">See routes</span>
+</div>
+</a>
+<a href="AioLanding5.dc.html" style="display:block;text-decoration:none;color:#0E1430;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(14,20,48,0.06)">
+<div style="padding:28px 24px 0;display:flex;align-items:center;gap:8px"><img src="/_blob/9b88277a560f6a629d84db96cfea3420" alt="" width="48" height="48" style="display:block;width:48px;height:48px"><span style="font:500 16px 'JetBrains Mono',monospace;color:#C43A0E">+</span><img src="/_blob/477dedb51c64d4b71c312130fdb71edf" alt="" width="48" height="48" style="display:block;width:48px;height:48px"></div>
+<div style="padding:24px 24px 28px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:25px;font-weight:600">All in one</div>
+<div style="color:#4A5170;line-height:1.55">Warehouse, Transport &amp; Express and customs clearance for imports. One contract, one invoice and one contact from inbound to delivery.</div>
+<div style="font:500 13px 'JetBrains Mono',monospace;margin-top:8px">One quote for storage, transport and customs</div>
+<span class="lk" style="margin-top:8px">Get a bundled quote</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+<section id="quote" style="background:#EEF1FC;padding:96px 0">
+<div class="wrap g2" style="align-items:center">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#4A5170">Instant estimate</div>
+<h2 class="h2" style="margin:0;font-size:39px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">What would your space cost?</h2>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#4A5170">Pick a warehouse to see a reference price. Your final price comes in your quote. Prices exclude VAT. Under 50 m², pallets or handling: we quote by email.</p>
+</div>
+<div style="background:#fff;border-radius:16px;padding:32px;box-shadow:0 24px 48px rgba(14,20,48,0.12);display:flex;flex-direction:column;gap:20px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Warehouse
+<select value="{{wh}}" onChange="{{setWh}}" style="height:48px;border:1px solid #818490;border-radius:8px;padding:0 12px;font:500 16px 'Be Vietnam Pro',sans-serif;color:#0E1430;background:#fff"><option value="AS">AS An Suong, Ho Chi Minh City</option><option value="DG">DG Dangerous goods</option><option value="HP">HP Hiep Phuoc, Ho Chi Minh City</option><option value="ST1">ST1 Song Than 1, Ho Chi Minh City (former Binh Duong)</option><option value="ST3">ST3 Song Than 3, Ho Chi Minh City (former Binh Duong)</option><option value="LD">LD Long Duc, Dong Nai</option></select></label>
+<div class="g2" style="gap:16px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Area (m²)
+<input type="number" min="50" value="{{area}}" onChange="{{setArea}}" style="height:48px;border:1px solid #818490;border-radius:8px;padding:0 14px;font:500 18px 'JetBrains Mono',monospace;color:#0E1430"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Duration (months)
+<input type="number" min="1" value="{{months}}" onChange="{{setMonths}}" style="height:48px;border:1px solid #818490;border-radius:8px;padding:0 14px;font:500 18px 'JetBrains Mono',monospace;color:#0E1430"></label>
+</div>
+<div style="border-top:1px solid #CFD0D6;padding-top:20px;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;color:#4A5170">{{rateLine}}</div>
+<div style="font:500 34px 'JetBrains Mono',monospace;letter-spacing:-0.01em">{{total}}</div>
+<div style="font-size:13px;color:#4A5170">{{perLine}}</div>
+</div>
+<a class="btn" href="Quote.dc.html" style="background:#C43A0E;color:#fff;justify-content:center">Get the full quote by email</a>
+</div>
+</div>
+</section>
+
+<section style="background:#fff;padding:96px 0">
+<div class="wrap g2" style="align-items:center">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#4A5170">Warehouse network</div>
+<h2 class="h2" style="margin:0;font-size:39px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">Warehouses close to your customers.</h2>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#4A5170">Six warehouses across Ho Chi Minh City (including former Binh Duong) and Dong Nai, including one licensed for dangerous goods. Pick one, or let us advise.</p>
+<a class="btn btn-o" href="WhLanding5.dc.html" style="background:#fff;color:#0E1430;border:1px solid #0E1430;align-self:start">View all warehouses</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<div style="position:relative;background:#fff;border-radius:16px;aspect-ratio:5/4;box-shadow:0 1px 2px rgba(14,20,48,0.06);overflow:hidden">
+<div style="{{mapStyle}}">
+<svg class="wxmap" viewBox="0 0 500 400" role="img" aria-label="Detailed map of the six warehouses, roads, rivers and districts, with routes from Cat Lai port" style="width:100%;height:100%;display:block"><defs><pattern id="g4" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#EEF1FC"/></pattern></defs><rect width="500" height="400" fill="#FBFBFE"/><rect width="500" height="400" fill="url(#g4)"/><path d="M255 400 L300 360 L360 372 L420 384 L500 338 L500 400 Z" fill="#DDE3F9"/><g stroke="#8B97CA" stroke-width="1.2" stroke-dasharray="5 3" vector-effect="non-scaling-stroke"><path d="M60 250 L95 215 L140 205 L170 200 L200 232 L220 260 L212 300 L190 340 L150 352 L90 350 L70 300 Z" fill="#EEF1FC"/><path d="M170 200 L185 150 L220 110 L250 90 L300 95 L340 110 L332 160 L320 210 L270 238 L220 260 L200 232 Z" fill="#FBFBFE"/><path d="M320 210 L332 160 L340 110 L400 120 L450 150 L470 210 L460 280 L410 300 L360 300 L300 292 L260 275 L220 260 L270 238 Z" fill="#F4F6FD"/></g><g fill="none" stroke="#AAB8F0" stroke-width="5" stroke-linecap="round"><path d="M300 40 Q262 150 232 228 Q214 282 250 338 Q272 372 300 400" /><path d="M500 120 Q420 170 332 214 Q282 240 246 300"/></g><g fill="none" stroke-linecap="round"><g stroke="#CFD0D6" stroke-width="5"><path d="M0 335 Q200 250 500 228"/><path d="M175 272 Q230 150 282 20"/><path d="M120 252 Q190 182 290 210 Q330 262 262 332"/><path d="M215 285 Q290 300 360 292 Q420 285 500 240"/></g><g stroke="#fff" stroke-width="2.5"><path d="M0 335 Q200 250 500 228"/><path d="M175 272 Q230 150 282 20"/><path d="M120 252 Q190 182 290 210 Q330 262 262 332"/><path d="M215 285 Q290 300 360 292 Q420 285 500 240"/></g></g><g font-family="JetBrains Mono, monospace" font-size="7" fill="#5C6690" letter-spacing=".06em"><text x="440" y="222">QL1A</text><text x="262" y="40">QL13</text><text x="466" y="258">CT01</text><text x="188" y="262">TAN SON NHAT</text></g><g font-family="Be Vietnam Pro" font-size="7" fill="#5C6690"><text x="70" y="272">Cu Chi</text><text x="150" y="236">Go Vap</text><text x="196" y="286">District 1</text><text x="222" y="372">Nha Be</text><text x="196" y="182">Thu Dau Mot</text><text x="292" y="170">Tan Uyen</text><text x="352" y="206">Bien Hoa</text><text x="396" y="285">Long Thanh</text><text x="250" y="256">Thu Duc</text><text x="296" y="320">Nhon Trach</text></g><path class="rt" d="M300 280 Q230 218 140 245" fill="none" stroke="#F24405" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round" opacity=".85"/><path class="rt" d="M300 280 Q228 253 168 300" fill="none" stroke="#F24405" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round" opacity=".85"/><path class="rt" d="M300 280 Q241 285 215 338" fill="none" stroke="#F24405" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round" opacity=".85"/><path class="rt" d="M300 280 Q294 224 243 200" fill="none" stroke="#F24405" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round" opacity=".85"/><path class="rt" d="M300 280 Q313 220 268 178" fill="none" stroke="#F24405" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round" opacity=".85"/><path class="rt" d="M300 280 Q356 300 402 262" fill="none" stroke="#F24405" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round" opacity=".85"/><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="3.20s" begin="0.0s" repeatCount="indefinite" path="M300 280 Q230 218 140 245"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="3.20s" begin="1.6s" repeatCount="indefinite" path="M300 280 Q230 218 140 245"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="3.55s" begin="0.3s" repeatCount="indefinite" path="M300 280 Q228 253 168 300"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="3.55s" begin="1.9s" repeatCount="indefinite" path="M300 280 Q228 253 168 300"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="3.90s" begin="0.6s" repeatCount="indefinite" path="M300 280 Q241 285 215 338"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="3.90s" begin="2.2s" repeatCount="indefinite" path="M300 280 Q241 285 215 338"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="4.25s" begin="0.9s" repeatCount="indefinite" path="M300 280 Q294 224 243 200"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="4.25s" begin="2.5s" repeatCount="indefinite" path="M300 280 Q294 224 243 200"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="4.60s" begin="1.2s" repeatCount="indefinite" path="M300 280 Q313 220 268 178"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="4.60s" begin="2.8s" repeatCount="indefinite" path="M300 280 Q313 220 268 178"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="4.95s" begin="1.5s" repeatCount="indefinite" path="M300 280 Q356 300 402 262"/></circle><circle class="mv" r="2.6" fill="#C43A0E"><animateMotion dur="4.95s" begin="3.1s" repeatCount="indefinite" path="M300 280 Q356 300 402 262"/></circle><circle class="pulse" cx="300" cy="280" r="7" fill="#F24405"/><rect x="295" y="275" width="10" height="10" fill="#0E1430" stroke="#fff" stroke-width="1.5"/><text x="310" y="296" font-family="JetBrains Mono" font-size="8" font-weight="500" fill="#0E1430" letter-spacing=".06em">CAT LAI PORT</text><g font-family="Be Vietnam Pro" font-size="13" font-weight="600" fill="#0E1430"><text x="78" y="336">Ho Chi Minh City</text><text x="232" y="140">Former Binh Duong</text><text x="372" y="232">Dong Nai</text></g><g transform="translate(30 34)" font-family="JetBrains Mono, monospace" font-size="9" fill="#0E1430"><path d="M0 -14 L5 2 L0 -2 L-5 2 Z"/><text x="-3" y="14">N</text></g><g transform="translate(20 380)" font-family="JetBrains Mono, monospace" font-size="7" fill="#4A5170"><path d="M0 0H60M0 -3V3M60 -3V3" stroke="#4A5170"/><text x="0" y="-6">0</text><text x="48" y="-6">10 km</text></g></svg>
+<sc-for list="{{pins}}" as="w" hint-placeholder-count="6">
+<button type="button" onClick="{{w.pick}}" aria-label="{{w.aria}}" style="{{w.box}}"><span class="pinring" aria-hidden="true"></span><span style="{{w.dot}}"></span><span style="{{w.tag}}">{{w.code}}</span></button>
+</sc-for>
+</div>
+<div class="glass" style="position:absolute;right:16px;top:16px;max-width:70%;color:#0E1430;border-radius:12px;padding:12px 16px;font-size:13px;display:flex;flex-direction:column;gap:6px"><div style="font-weight:600">{{cardTitle}}</div><sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}"><div style="color:#4A5170">{{selLine}}</div><a class="lk" href="WarehouseDetail.dc.html" style="margin-top:4px">View warehouse</a></sc-if></div>
+<div style="position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(14,20,48,0.08);overflow:hidden">
+<button type="button" aria-label="Zoom in" onClick="{{zoomIn}}" style="width:44px;height:44px;border:0;border-bottom:1px solid #CFD0D6;background:#fff;color:#0E1430;font:500 20px 'JetBrains Mono',monospace;cursor:pointer">+</button>
+<button type="button" aria-label="Zoom out" onClick="{{zoomOut}}" style="width:44px;height:44px;border:0;border-bottom:1px solid #CFD0D6;background:#fff;color:#0E1430;font:500 20px 'JetBrains Mono',monospace;cursor:pointer">−</button>
+<button type="button" aria-label="Show the whole map" onClick="{{zoomReset}}" style="width:44px;height:44px;border:0;background:#fff;color:#0E1430;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{regions}}" as="r" hint-placeholder-count="4"><button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="{{r.box}}">{{r.name}}</button></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#4A5170">
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#F24405;border:2px solid #fff;box-shadow:0 1px 2px rgba(14,20,48,0.3)"></span>Warehouse</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:#0E1430"></span>Port</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:20px;border-top:2px dashed #F24405"></span>Route from port</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:20px;height:4px;border-radius:2px;background:#fff;outline:1px solid #CFD0D6"></span>Road</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:20px;height:4px;border-radius:2px;background:#AAB8F0"></span>River</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:14px;height:10px;border:1px dashed #8B97CA;border-radius:2px"></span>Province</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:#fff;padding:0 0 96px">
+<div class="wrap">
+<h2 class="h2" style="margin:0 0 48px;font-size:39px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">How it works.</h2>
+<div class="g3" style="gap:12px">
+<div style="border-top:2px solid #F24405;padding-top:20px"><div style="font:500 28px 'JetBrains Mono',monospace;color:#C43A0E">01</div><div style="font-size:20px;font-weight:600;margin-top:12px">Tell us what you need</div><div style="color:#4A5170;margin-top:6px;line-height:1.55">Space, cargo, route and dates. Two minutes on our form.</div></div>
+<div style="border-top:2px solid #F24405;padding-top:20px"><div style="font:500 28px 'JetBrains Mono',monospace;color:#C43A0E">02</div><div style="font-size:20px;font-weight:600;margin-top:12px">Get a quote by email</div><div style="color:#4A5170;margin-top:6px;line-height:1.55">By email, with every fee written out.</div></div>
+<div style="border-top:2px solid #F24405;padding-top:20px"><div style="font:500 28px 'JetBrains Mono',monospace;color:#C43A0E">03</div><div style="font-size:20px;font-weight:600;margin-top:12px">We store and move it</div><div style="color:#4A5170;margin-top:6px;line-height:1.55">One contact the whole way, from inbound to delivery.</div></div>
+</div>
+</div>
+</section>
+
+<section style="position:relative;overflow:hidden;background:#fff;padding:96px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+<div class="g2" style="align-items:end"><div style="display:flex;flex-direction:column;gap:16px"><div class="eb" style="color:#4A5170">What you can hold us to</div><h2 class="h2" style="margin:0;font-size:49px;line-height:1.12;font-weight:600;letter-spacing:-0.02em">Every promise has proof on the back.</h2></div><p style="margin:0;font-size:20px;line-height:1.55;color:#4A5170">Fair, accountable, caring and transparent. Four values behind how we store, move and report on your goods, whatever your size.</p></div>
+<div class="g4" style="gap:12px">
+<button type="button" class="{{fc0}}" onClick="{{ft0}}" aria-pressed="{{fp0}}" aria-label="Fair: Know the price before the pallet moves. Rates are on this site from day one and match the service you actually use. No surprise lines on the invoice."><div class="in"><div class="fa" style="background:radial-gradient(circle at 90% 10%,#F24405 0%,#FF8A5C 12%,#FFC9A8 30%,#AAB8F0 58%,#EEF1FC 85%)"><svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;opacity:0.05;pointer-events:none"><filter id="gm0"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.055 0 0 0 0 0.078 0 0 0 0 0.188 0 0 0 1 0"/></filter><rect width="100%" height="100%" filter="url(#gm0)"/></svg><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start"><img class="ic" src="/_blob/9237084a4c3d60f9210b5bba693f8522" alt="" width="80" height="80" style="width:80px;height:80px"><span style="font:500 13px 'JetBrains Mono',monospace;color:#0E1430">01</span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="fword" style="font-size:39px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">Fair</div></div></div><div class="bk"><div class="eb" style="color:#C43A0E">Fair</div><div style="font-size:25px;line-height:1.3;font-weight:600">Know the price before the pallet moves.</div><div style="font-size:16px;line-height:1.55;color:#4A5170">Rates are on this site from day one and match the service you actually use. No surprise lines on the invoice.</div><div class="tag" style="margin-top:auto;padding-top:16px;border-top:1px solid #E7E7EA">PRICE SHOWN FIRST</div></div></div></button>
+<button type="button" class="{{fc1}}" onClick="{{ft1}}" aria-pressed="{{fp1}}" aria-label="Accountable: A name, not a hotline. One coordinator owns your order from intake to delivery."><div class="in"><div class="fa" style="background:radial-gradient(circle at 10% 10%,#F24405 0%,#FF8A5C 12%,#FFC9A8 30%,#AAB8F0 58%,#EEF1FC 85%)"><svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;opacity:0.05;pointer-events:none"><filter id="gm1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.055 0 0 0 0 0.078 0 0 0 0 0.188 0 0 0 1 0"/></filter><rect width="100%" height="100%" filter="url(#gm1)"/></svg><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start"><img class="ic" src="/_blob/8fd5e29fdbaa1776483b38b38124d2ef" alt="" width="80" height="80" style="width:80px;height:80px"><span style="font:500 13px 'JetBrains Mono',monospace;color:#0E1430">02</span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="fword" style="font-size:39px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">Accountable</div></div></div><div class="bk"><div class="eb" style="color:#C43A0E">Accountable</div><div style="font-size:25px;line-height:1.3;font-weight:600">A name, not a hotline.</div><div style="font-size:16px;line-height:1.55;color:#4A5170">One coordinator owns your order from intake to delivery.</div><div class="tag" style="margin-top:auto;padding-top:16px;border-top:1px solid #E7E7EA">ONE NAMED CONTACT</div></div></div></button>
+<button type="button" class="{{fc2}}" onClick="{{ft2}}" aria-pressed="{{fp2}}" aria-label="Caring: Fifty m² or five thousand, the same care. Every customer gets the same team, the same process and the same reply time. Your size never decides how you are treated."><div class="in"><div class="fa" style="background:radial-gradient(circle at 90% 90%,#F24405 0%,#FF8A5C 12%,#FFC9A8 30%,#AAB8F0 58%,#EEF1FC 85%)"><svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;opacity:0.05;pointer-events:none"><filter id="gm2"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.055 0 0 0 0 0.078 0 0 0 0 0.188 0 0 0 1 0"/></filter><rect width="100%" height="100%" filter="url(#gm2)"/></svg><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start"><img class="ic" src="/_blob/b61a86595a3a496387cb9f94825d9c1e" alt="" width="80" height="80" style="width:80px;height:80px"><span style="font:500 13px 'JetBrains Mono',monospace;color:#0E1430">03</span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="fword" style="font-size:39px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">Caring</div></div></div><div class="bk"><div class="eb" style="color:#C43A0E">Caring</div><div style="font-size:25px;line-height:1.3;font-weight:600">Fifty m² or five thousand, the same care.</div><div style="font-size:16px;line-height:1.55;color:#4A5170">Every customer gets the same team, the same process and the same reply time. Your size never decides how you are treated.</div><div class="tag" style="margin-top:auto;padding-top:16px;border-top:1px solid #E7E7EA">SAME TEAM, ANY SIZE</div></div></div></button>
+<button type="button" class="{{fc3}}" onClick="{{ft3}}" aria-pressed="{{fp3}}" aria-label="Transparent: See it all before you sign. Real warehouse photos, free space with the date we checked it, and a clear list of what we cannot do yet."><div class="in"><div class="fa" style="background:radial-gradient(circle at 10% 90%,#F24405 0%,#FF8A5C 12%,#FFC9A8 30%,#AAB8F0 58%,#EEF1FC 85%)"><svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;opacity:0.05;pointer-events:none"><filter id="gm3"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.055 0 0 0 0 0.078 0 0 0 0 0.188 0 0 0 1 0"/></filter><rect width="100%" height="100%" filter="url(#gm3)"/></svg><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start"><img class="ic" src="/_blob/1f459be1fb0e34c8dc806b9a0c1193bc" alt="" width="80" height="80" style="width:80px;height:80px"><span style="font:500 13px 'JetBrains Mono',monospace;color:#0E1430">04</span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="fword" style="font-size:39px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">Transparent</div></div></div><div class="bk"><div class="eb" style="color:#C43A0E">Transparent</div><div style="font-size:25px;line-height:1.3;font-weight:600">See it all before you sign.</div><div style="font-size:16px;line-height:1.55;color:#4A5170">Real warehouse photos, free space with the date we checked it, and a clear list of what we cannot do yet.</div><div class="tag" style="margin-top:auto;padding-top:16px;border-top:1px solid #E7E7EA">REAL PHOTOS, REAL SPACE</div></div></div></button>
+</div>
+</div>
+</section>
+
+<footer style="position:relative;overflow:hidden;background:#0E1430;color:#C4CDF4;padding:64px 0;font-size:14px">
+<img src="/_blob/1d5ba5224bb4d9cb53ef43525887fa33" alt="" aria-hidden="true" style="position:absolute;right:-20px;bottom:-60px;width:260px;opacity:0.09;filter:invert(1);pointer-events:none">
+<div class="wrap" style="position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px">
+<img src="/_blob/5b7449ec1eab461d121e7d3a93370f48" alt="WingX Logistics" style="height:30px">
+<div>WingX Investment JSC, tax code [MST], [Office address]</div>
+<div>info@wingx-logistics.vn, [Hotline], Privacy, Terms</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4800}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { area: 200, months: 6, wh: 'ST3', z: 1, cx: 250, cy: 200, sel: null, reg: 'All', flip: [false,false,false,false] }; }
+  renderVals() {
+    const a = Number(this.state.area) || 0, m = Number(this.state.months) || 0;
+    const tiers = [[50,[191000,186000,180000,175000]],[100,[184000,178000,173000,168000]],[250,[177000,172000,167000,162000]],[550,[170000,165000,160000,156000]],[1050,[163000,159000,154000,150000]]];
+    const col = m >= 12 ? 3 : m >= 6 ? 2 : m >= 3 ? 1 : 0;
+    let rate = 0; tiers.forEach(t => { if (a >= t[0]) rate = t[1][col]; });
+    const fmt = n => n.toLocaleString('en-US');
+    const WN = { AS: 'An Suong', DG: 'Dangerous goods', HP: 'Hiep Phuoc', ST1: 'Song Than 1', ST3: 'Song Than 3', LD: 'Long Duc' };
+    const dg = this.state.wh === 'DG', whName = WN[this.state.wh] || '';
+    const ok = rate > 0 && m >= 1 && !dg;
+    const W = [
+      { code: 'AS', name: 'An Suong', region: 'Ho Chi Minh City', x: 140, y: 245, line: 'Fulfillment and distribution · 1,000 m² free' },
+      { code: 'DG', name: 'Dangerous goods', region: 'Ho Chi Minh City', x: 168, y: 300, line: 'Licensed dangerous-goods storage' },
+      { code: 'HP', name: 'Hiep Phuoc', region: 'Ho Chi Minh City', x: 215, y: 338, line: 'Nha Be · docks with levelers · 1,000 m² free' },
+      { code: 'ST1', name: 'Song Than 1', region: 'Ho Chi Minh City (former Binh Duong)', x: 243, y: 200, line: 'Di An · docks with levelers · 1,000 m² free' },
+      { code: 'ST3', name: 'Song Than 3', region: 'Ho Chi Minh City (former Binh Duong)', x: 268, y: 178, line: 'Di An · docks with levelers · 1,000 m² free' },
+      { code: 'LD', name: 'Long Duc', region: 'Dong Nai', x: 402, y: 262, line: 'Bonded, CFS and cross-border e-commerce' }
+    ];
+    const { z, cx, cy, sel } = this.state;
+    const view = (nz, x, y, extra) => { nz = Math.max(1, Math.min(4, nz)); const hx = 250 / nz, hy = 200 / nz;
+      this.setState({ z: nz, cx: Math.max(hx, Math.min(500 - hx, x)), cy: Math.max(hy, Math.min(400 - hy, y)), ...(extra || {}) }); };
+    const fx = cx / 500, fy = cy / 400;
+    const mapStyle = { position: 'absolute', inset: 0, transformOrigin: '0 0', transform: 'translate(' + ((0.5 - fx * z) * 100) + '%,' + ((0.5 - fy * z) * 100) + '%) scale(' + z + ')', transition: 'transform .5s ease' };
+    const pins = W.map((w, i) => ({ code: w.code, aria: 'Zoom to ' + w.name + ', ' + w.region,
+      pick: () => view(3, w.x, w.y, { sel: i, reg: w.region }),
+      box: { position: 'absolute', left: (w.x / 5) + '%', top: (w.y / 4) + '%', width: '44px', height: '44px', margin: '-22px 0 0 -22px', transform: 'scale(' + (1 / z) + ')', transition: 'transform .5s ease', border: 0, background: 'transparent', padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+      dot: { position: 'relative', width: '18px', height: '18px', borderRadius: '50%', background: sel === i ? '#0E1430' : '#F24405', border: '3px solid #fff', boxShadow: '0 1px 2px rgba(14,20,48,0.3)', boxSizing: 'border-box' },
+      tag: { position: 'absolute', left: '36px', top: '50%', transform: 'translateY(-50%)', whiteSpace: 'nowrap', font: "500 12px 'JetBrains Mono',monospace", background: '#fff', color: '#0E1430', padding: '3px 6px', borderRadius: '6px', boxShadow: '0 1px 2px rgba(14,20,48,0.15)', opacity: z >= 2 ? 1 : 0, transition: 'opacity .3s', pointerEvents: 'none' } }));
+    const R = [['All', 250, 200, 1], ['Ho Chi Minh City', 165, 285, 2.2], ['Former Binh Duong', 275, 160, 2.2], ['Dong Nai', 390, 225, 2.2]];
+    const regions = R.map(([n, x, y, rz]) => { const on = this.state.reg === n; return { name: n, on, pick: () => view(rz, x, y, { reg: n, sel: null }),
+      box: { minHeight: '44px', padding: '0 14px', borderRadius: '8px', border: on ? '2px solid #0E1430' : '1px solid #818490', background: on ? '#0E1430' : '#fff', color: on ? '#F4F3EF' : '#0E1430', font: "500 14px 'Be Vietnam Pro',sans-serif", cursor: 'pointer' } }; });
+    const s = sel === null ? null : W[sel];
+    const fl = {}; this.state.flip.forEach((on, k) => { fl['fc'+k] = on ? 'fc on' : 'fc'; fl['fp'+k] = on; fl['ft'+k] = () => { const f = this.state.flip.slice(); f[k] = !f[k]; this.setState({ flip: f }); }; });
+    return {
+      ...fl,
+      area: this.state.area, months: this.state.months,
+      mapStyle, pins, regions, hasSel: !!s, selLine: s ? s.line : '',
+      cardTitle: s ? s.code + ' ' + s.name + ' · ' + s.region : 'Tap a pin or a region to zoom in',
+      zoomIn: () => view(z * 1.6, cx, cy, { reg: '' }),
+      zoomOut: () => view(z / 1.6, cx, cy, { reg: z / 1.6 <= 1 ? 'All' : '' }),
+      zoomReset: () => view(1, 250, 200, { reg: 'All', sel: null }),
+      setArea: e => this.setState({ area: e.target.value }),
+      setMonths: e => this.setState({ months: e.target.value }),
+      wh: this.state.wh, setWh: e => this.setState({ wh: e.target.value }),
+      perLine: ok ? 'per month, reference price, excl. VAT' : 'We reply by email as soon as possible',
+      rateLine: dg ? 'Dangerous goods are quoted by email after we review your MSDS.' : (ok ? whName + ': ' + fmt(rate) + ' VND/m²/month × ' + fmt(a) + ' m²' : 'Under 50 m²? We quote by email.'),
+      total: ok ? fmt(rate * a) + ' VND' : 'Ask us'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+import { defineField, defineType } from 'sanity';
+
+// Trường bám theo design/handoff-2026-12-17/04-content/warehouses.json. Nhập dữ liệu ở R3.
+export const warehouse = defineType({
+  name: 'warehouse',
+  title: 'Kho',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'name',
+      title: 'Tên kho',
+      type: 'string',
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'slug',
+      title: 'Đường dẫn',
+      type: 'slug',
+      options: { source: 'name' },
+      validation: (r) => r.required(),
+    }),
+    defineField({ name: 'code', title: 'Mã kho', type: 'string', validation: (r) => r.required() }),
+    defineField({ name: 'region', title: 'Vùng', type: 'string' }),
+    defineField({ name: 'mapUrl', title: 'Link Google Maps', type: 'url' }),
+    defineField({
+      name: 'dangerousGoods',
+      title: 'Kho hàng nguy hiểm (báo giá qua email)',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({ name: 'order', title: 'Thứ tự hiển thị', type: 'number' }),
+  ],
+  orderings: [{ title: 'Thứ tự', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
+  preview: { select: { title: 'name', subtitle: 'region' } },
+});

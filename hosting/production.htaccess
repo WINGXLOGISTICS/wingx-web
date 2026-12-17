@@ -1,0 +1,5 @@
+# Chỉ web thật. Bảng chuyển hướng link cũ wing-xpress.vn thêm ở R7 (SPEC.md).
+<IfModule mod_headers.c>
+  # Bỏ dòng này vào ngày ra mắt (R7).
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>

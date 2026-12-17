@@ -1,0 +1,65 @@
+name: deploy
+
+# Gộp vào main → tải lên staging. Tag v* → tải lên web thật (bật từ R7).
+# Quay về bản cũ: Run workflow, nhập commit hoặc tag cũ vào "ref".
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      target:
+        description: staging hoặc production
+        required: true
+        default: staging
+        type: choice
+        options: [staging, production]
+      ref:
+        description: Commit, nhánh hoặc tag cần tải lên (để trống = main)
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.event.inputs.target || (startsWith(github.ref, 'refs/tags/') && 'production' || 'staging') }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ github.event.inputs.target || (startsWith(github.ref, 'refs/tags/') && 'production' || 'staging') }}
+    env:
+      TARGET: ${{ github.event.inputs.target || (startsWith(github.ref, 'refs/tags/') && 'production' || 'staging') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Build
+        run: npm run build && scripts/assemble-release.sh "$TARGET"
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          SANITY_TELEMETRY_DISABLED: 1
+          SITE_ENV: ${{ env.TARGET }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+      - name: Upload over SSH
+        run: scripts/deploy.sh "$TARGET"
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      - name: Smoke test
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -u "${{ secrets.BASIC_AUTH }}" "${{ vars.SITE_URL }}/version.txt")
+          body=$(curl -s -u "${{ secrets.BASIC_AUTH }}" "${{ vars.SITE_URL }}/version.txt")
+          echo "HTTP $code, version $body"
+          test "$code" = 200 && test "$body" = "$(git rev-parse HEAD)"

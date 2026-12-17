@@ -1,0 +1,66 @@
+# RUNBOOK: vận hành wingx-web
+
+Việc cần làm khi có sự cố hoặc khi đổi cấu hình. Ghi thêm mỗi khi xử lý một sự cố mới.
+
+## Hạ tầng
+
+| Thứ | Ở đâu | Ghi chú |
+| --- | --- | --- |
+| Tên miền | Mắt Bão, wingx-logistics.vn | NS ns1/ns2.matbao.vn, hết hạn 17/12/2027 |
+| DNS | Mắt Bão → Bản ghi DNS | A `@`, `www`, `staging`, `mail` → 103.221.221.94; MX 10 mail.wingx-logistics.vn; SPF, DKIM `default._domainkey`, DMARC `p=none` |
+| Hosting | AZDIGI, cPanel user `khvobsfh` | SSH cổng 2210, chỉ đăng nhập bằng khóa |
+| Thư mục web thật | `/home/khvobsfh/wingx-logistics.vn/current` | `current` là symlink tới `releases/<thời điểm>`. Đã thử 17/12: Apache theo symlink được |
+| Thư mục staging | `/home/khvobsfh/staging.wingx-logistics.vn/current` | Như trên |
+| SSL | cPanel AutoSSL / Let's Encrypt | Tự gia hạn, hết hạn đầu tiên 17/03/2027 |
+| Email | Hộp thư info@ trên hosting | Gửi qua mailgateway.azdigihost.com |
+| Backup hosting | JetBackup 5 trong cPanel | Hằng ngày và hằng tháng, lưu FPT NAS |
+| Code | github.com/WINGXLOGISTICS/wingx-web | `main` khóa bằng ruleset `protect-main` |
+| Nội dung | Sanity, project `zr3zhc01`, dataset `production` | |
+
+Mật khẩu và khóa: Bitwarden. Không ghi vào file này.
+
+## Khóa và biến cho GitHub Actions
+
+| Tên | Loại | Ở đâu | Ghi chú |
+| --- | --- | --- | --- |
+| `SSH_HOST`, `SSH_PORT`, `SSH_USER` | Variable (repo) | 103.221.221.94, 2210, khvobsfh | Không bí mật |
+| `SITE_URL` | Variable (environment) | staging / production | `https://staging.wingx-logistics.vn`, `https://wingx-logistics.vn` |
+| `SSH_KNOWN_HOSTS` | Secret (repo) | `ssh-keyscan -p 2210 103.221.221.94` | Đổi khi AZDIGI đổi server |
+| `SSH_PRIVATE_KEY` | Secret (repo) | Khóa `github_actions_deploy` (ed25519), tạo 17/12/2026 | Khóa công khai đã authorize trong cPanel → SSH Access |
+| `BASIC_AUTH` | Secret (environment staging) | `user:mật khẩu` của staging | Dùng cho bước kiểm tra sau khi tải lên |
+
+Đổi khóa deploy: tạo khóa mới, import và authorize trong cPanel, thay `SSH_PRIVATE_KEY`, rồi deauthorize và xóa khóa cũ.
+
+## Tải lên (deploy)
+
+Tự động. Gộp PR vào `main` → GitHub Actions build → tải lên staging. Web thật tải lên khi tạo tag `v*` (từ R7).
+
+Mỗi lần tải lên tạo thư mục mới `releases/YYYYMMDD-HHMMSS-<commit>` rồi đổi symlink `current`. Giữ 5 bản gần nhất.
+
+## Quay về bản trước (rollback)
+
+Cách 1, nhanh nhất (vài giây), cần SSH:
+
+```bash
+ssh -p 2210 khvobsfh@103.221.221.94
+cd ~/staging.wingx-logistics.vn            # hoặc ~/wingx-logistics.vn
+ls -1t releases | head                      # xem các bản
+ln -sfn "releases/<bản cần quay về>" current
+```
+
+Cách 2, không cần SSH: GitHub → Actions → workflow `deploy` → Run workflow, nhập commit hoặc tag cũ. Khoảng 5 phút. Với web thật, ở ô "Use workflow from" phải chọn một tag `v*` (môi trường production chỉ nhận tag).
+
+## Sự cố thường gặp
+
+| Hiện tượng | Kiểm tra |
+| --- | --- |
+| Web trắng hoặc 404 sau khi tải lên | `ls -l current` có trỏ đúng thư mục không; quay về bản trước |
+| Sửa nội dung Sanity không thấy | Actions có chạy build lại không; trang HTML có bị cache (header `Cache-Control`) |
+| Báo giá không gửi được | cPanel → Track Delivery; giới hạn gửi mỗi giờ của AZDIGI |
+| Email vào Spam | SPF, DKIM, DMARC bằng `dig TXT`; "Hiện bản gốc" trong Gmail |
+| SSL hết hạn | cPanel → SSL/TLS Status; DNS còn trỏ đúng IP không |
+
+## Liên hệ
+
+- Hosting: hỗ trợ AZDIGI (ticket trong trang khách hàng AZDIGI).
+- Tên miền, DNS: Mắt Bão.

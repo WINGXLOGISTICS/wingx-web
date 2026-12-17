@@ -1,0 +1,32 @@
+# deps
+node_modules/
+vendor/
+
+# build output
+web/out/
+web/.next/
+studio/dist/
+studio/.sanity/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_ed25519*
+.clasprc.json
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+release/
+web/next-env.d.ts
+*.tsbuildinfo
