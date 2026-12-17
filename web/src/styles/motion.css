@@ -1,0 +1,201 @@
+/*
+ * WingX motion system v2, chuyển từ design/handoff-2026-12-17/03-design-reference/code-snippets/motion.css.
+ * Khác bản gốc: màu đổi sang token, selector "section" giới hạn trong <main>.
+ * Trình duyệt không hỗ trợ animation-timeline thì hiện trạng thái cuối. Có tắt theo prefers-reduced-motion.
+ */
+@property --wxn {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes wxIn {
+  from {
+    opacity: 0;
+    translate: 0 72px;
+    rotate: x 22deg;
+    scale: 0.94;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: x 0deg;
+    scale: 1;
+    filter: none;
+  }
+}
+
+@keyframes wxWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.2;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes wxBar {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  85% {
+    left: 100%;
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes wxBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes wxScan {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+
+/* 1. Khi tải trang: ô vuông cam nhấp nháy ở eyebrow, H1 hiện kiểu wipe, đoạn dẫn và nút trượt lên */
+.eb-live::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  vertical-align: 1px;
+  background: var(--wx-accent);
+  box-shadow: 0 0 8px var(--wx-accent);
+  animation: wxBlink 1s steps(1) 4;
+}
+
+main h1 {
+  animation: wxWipe 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+main h1 ~ p {
+  animation: wxIn 0.9s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+main > section:first-of-type .btn {
+  animation: wxIn 0.8s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* 2. Khi cuộn: H2 wipe kèm vệt sáng cam, khối nghiêng dựng lên, phần tử lưới hiện lần lượt */
+:is(.g2, .g3, .g4) {
+  perspective: 1200px;
+}
+
+@supports (animation-timeline: view()) {
+  main > section:not(:first-of-type) .h2 {
+    position: relative;
+    animation: wxWipe linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  main > section:not(:first-of-type) .h2::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--wx-accent);
+    box-shadow: 0 0 14px 2px color-mix(in srgb, var(--wx-accent) 70%, transparent);
+    animation: wxBar linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+    pointer-events: none;
+  }
+
+  main > section:not(:first-of-type) :is(.g2, .g3, .g4) > * {
+    transform-origin: 50% 100%;
+    animation: wxIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  :is(.g2, .g3, .g4) > :nth-child(2) {
+    animation-range: entry 8% cover 36%;
+  }
+
+  :is(.g2, .g3, .g4) > :nth-child(3) {
+    animation-range: entry 16% cover 42%;
+  }
+
+  :is(.g2, .g3, .g4) > :nth-child(4) {
+    animation-range: entry 24% cover 48%;
+  }
+
+  /* 5. Số liệu mono: một vệt cam mảnh chạy qua một lần */
+  .mono-scan {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        color-mix(in srgb, var(--wx-accent) 45%, transparent),
+        transparent
+      )
+      no-repeat;
+    background-size: 30% 2px;
+    background-position: -30% 100%;
+    animation: wxScan linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+}
+
+/* 6. Hover: thẻ nổi lên, nút có vệt sáng chạy qua */
+:is(.g2, .g3, .g4) > :is(a, article) {
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s;
+}
+
+:is(.g2, .g3, .g4) > :is(a, article):hover {
+  transform: translateY(-6px) rotateX(4deg);
+  box-shadow: 0 28px 56px color-mix(in srgb, var(--wx-text) 16%, transparent);
+}
+
+.btn:not(.btn-o) {
+  background-image: linear-gradient(
+    110deg,
+    transparent 35%,
+    color-mix(in srgb, var(--wx-on-cta) 32%, transparent) 50%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  background-position: 120% 0;
+}
+
+.btn:not(.btn-o):hover {
+  animation: wxScan 0.7s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  main > section .h2::after {
+    display: none;
+  }
+}

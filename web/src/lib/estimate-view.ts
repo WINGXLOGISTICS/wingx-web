@@ -1,0 +1,42 @@
+import { estimateWarehouse, type WarehousePriceTable } from '@wingx/pricing';
+
+export interface EstimateLines {
+  rateLine: string;
+  total: string;
+  perLine: string;
+  hasPrice: boolean;
+}
+
+const fmt = (n: number) => n.toLocaleString('en-US');
+
+/** Chữ hiển thị trong ô ước tính giá. Chữ lấy theo mockup Main.dc.html. */
+export function estimateLines(
+  table: WarehousePriceTable,
+  warehouse: { name: string; dangerousGoods: boolean },
+  input: { area: number; months: number },
+): EstimateLines {
+  const result = estimateWarehouse(table, { ...input, dangerousGoods: warehouse.dangerousGoods });
+  if (result.kind === 'estimate') {
+    return {
+      rateLine: `${warehouse.name}: ${fmt(result.ratePerM2)} VND/m²/month × ${fmt(input.area)} m²`,
+      total: `${fmt(result.monthlyTotal)} VND`,
+      perLine: 'per month, reference price, excl. VAT',
+      hasPrice: true,
+    };
+  }
+  return {
+    rateLine:
+      result.reason === 'dangerous-goods'
+        ? 'Dangerous goods are quoted by email after we review your MSDS.'
+        : 'Under 50 m²? We quote by email.',
+    total: 'Ask us',
+    perLine: 'We reply by email as soon as possible',
+    hasPrice: false,
+  };
+}
+
+/** Giá thấp nhất trong bảng, cho dòng "From … VND/m²/month". */
+export function lowestRate(table: WarehousePriceTable): number | undefined {
+  const all = table.tiers.flatMap((t) => t.rates).filter((r) => r > 0);
+  return all.length ? Math.min(...all) : undefined;
+}

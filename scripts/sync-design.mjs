@@ -11,6 +11,13 @@ export const COPIES = [
   [`${HANDOFF}/logo/favicon/favicon.svg`, 'web/public/favicon.svg'],
   [`${HANDOFF}/logo/favicon/apple-touch-icon.png`, 'web/public/apple-touch-icon.png'],
   [`${HANDOFF}/logo/wingx-logistics-logo-primary.svg`, 'web/public/logo.svg'],
+  [`${HANDOFF}/logo/wingx-logistics-logo-reversed.svg`, 'web/public/logo-reversed.svg'],
+  [`${HANDOFF}/logo/wingx-ghost-x.svg`, 'web/public/ghost-x.svg'],
+  [`${HANDOFF}/icons/feature-light/svg`, 'web/public/icons'],
+  [
+    'design/handoff-2026-12-17/03-design-reference/code-snippets/home-warehouse-map.svg',
+    'web/public/home-map.svg',
+  ],
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
