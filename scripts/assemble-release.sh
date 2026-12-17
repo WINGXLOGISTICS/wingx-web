@@ -4,6 +4,10 @@
 set -euo pipefail
 target="${1:?staging hoặc production}"
 case "$target" in staging|production) ;; *) echo "Sai môi trường: $target" >&2; exit 1 ;; esac
+if [ -n "${WINGX_FIXTURE:-}" ]; then
+  echo "WINGX_FIXTURE đang bật: không đóng gói dữ liệu mẫu lên hosting." >&2
+  exit 1
+fi
 
 out=release
 rm -rf "$out"
