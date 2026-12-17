@@ -48,7 +48,7 @@ ls -1t releases | head                      # xem các bản
 ln -sfn "releases/<bản cần quay về>" current
 ```
 
-Cách 2, không cần SSH: GitHub → Actions → workflow `deploy` → Run workflow, nhập commit hoặc tag cũ. Khoảng 5 phút.
+Cách 2, không cần SSH: GitHub → Actions → workflow `deploy` → Run workflow, nhập commit hoặc tag cũ. Khoảng 5 phút. Với web thật, ở ô "Use workflow from" phải chọn một tag `v*` (môi trường production chỉ nhận tag).
 
 ## Sự cố thường gặp
 
