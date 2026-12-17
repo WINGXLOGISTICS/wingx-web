@@ -60,7 +60,7 @@ Xong khi:
 
 Chưa làm trong R1: trang thật, form, PHP, Apps Script, chuyển hướng.
 
-## R2: trang Home (đang làm)
+## R2: trang Home (xong 18/12/2026, trừ 1 mục)
 
 Mockup: `Main.dc.html` (desktop 1440px, mobile 390px). Hiệu ứng: `motion.css`.
 
@@ -92,10 +92,54 @@ Quyết định cho R2 (Nhi có thể đổi):
 
 ### Xong khi
 
-- [ ] Giống mockup ở 1440px và 390px (so ảnh chụp, ghi trong PR).
-- [ ] Không có chữ giữ chỗ dạng `[...]` hay `{{...}}` trên trang.
-- [ ] Màu chỉ dùng token `--wx-*` (lint kiểm tra không có mã hex trong CSS của `web/src`).
-- [ ] Bản đồ: bấm ghim thì zoom và hiện thẻ kho; chip vùng; nút +, −, xem toàn bộ; dùng được bằng bàn phím.
-- [ ] Hiệu ứng theo `motion.css`; tắt hết khi người dùng chọn giảm chuyển động.
-- [ ] Test unit cho logic bản đồ và ước tính giá; Playwright + axe cho Home (không có lỗi serious, critical), chạy trong CI.
-- [ ] Lighthouse Accessibility từ 95 trên staging.
+- [x] Giống mockup ở 1440px và 390px (so ảnh chụp, ghi trong PR).
+- [x] Không có chữ giữ chỗ dạng `[...]` hay `{{...}}` trên trang.
+- [x] Màu chỉ dùng token `--wx-*` (lint kiểm tra không có mã hex trong CSS của `web/src`).
+- [x] Bản đồ: bấm ghim thì zoom và hiện thẻ kho; chip vùng; nút +, −, xem toàn bộ; dùng được bằng bàn phím.
+- [x] Hiệu ứng theo `motion.css`; tắt hết khi người dùng chọn giảm chuyển động.
+- [x] Test unit cho logic bản đồ và ước tính giá; Playwright + axe cho Home (không có lỗi serious, critical), chạy trong CI.
+- [ ] Lighthouse Accessibility từ 95 trên staging (bản build ở máy đạt 96; trên staging chưa đo vì cần mật khẩu).
+
+## R3: trang Kho và Chi tiết kho (đang làm)
+
+Mockup: `WhLanding5.dc.html` (`/warehouse/`) và `WarehouseDetail.dc.html` (`/warehouse/[slug]/`), desktop 1440px, mobile 390px.
+
+### Trang Kho `/warehouse/`
+
+| # | Khối | Nội dung lấy từ |
+| --- | --- | --- |
+| 1 | Hero: eyebrow, H1, đoạn dẫn | Code |
+| 2 | "What do you store?": 3 chip loại hàng, dòng "N WAREHOUSES FIT", danh sách kho hợp | Sanity (kho, loại hàng nhận). Chữ chip trong code |
+| 3 | "Walk through every warehouse": 6 thẻ kéo ngang, mỗi thẻ 2 ảnh, mã, vùng, tên, mô tả, link | Sanity |
+| 4 | All in one: 3 gói Storage only, Storage + transport, One-stop | Code. Không có giá (mockup để `[PRICE]`) |
+
+### Trang Chi tiết kho `/warehouse/[slug]/`
+
+| # | Khối | Nội dung lấy từ |
+| --- | --- | --- |
+| 1 | Đường dẫn Warehouse / vùng / tên, hàng nút 6 kho, eyebrow, H1, khu vực | Sanity |
+| 2 | Ảnh: ảnh lớn, nút trước/sau, số thứ tự, hàng ảnh nhỏ, nút "Open in Google Maps" | Sanity (ảnh + alt, link bản đồ) |
+| 3 | Ước tính giá: m², số tháng, giá/tháng, nút báo giá, "We reply as soon as possible." | Bảng giá Sanity + `packages/pricing`. Chưa có bảng giá xác nhận thì chỉ hiện nút báo giá. Kho hàng nguy hiểm luôn báo giá qua email |
+| 4 | Key facts: diện tích trống, PCCC, an ninh, bốc xếp, loại hàng, thuê từ, hệ thống | Sanity. Ô nào trống thì không hiện |
+| 5 | What this warehouse does: danh sách dịch vụ + mã, ghi chú (kho DG) | Sanity |
+| 6 | Other warehouses: 5 kho còn lại | Sanity |
+
+Quyết định cho R3 (Nhi có thể đổi):
+
+- Ảnh kho để trong Sanity cùng dữ liệu kho (team tự thay ảnh, sửa alt). Ảnh lấy qua CDN của Sanity, có cỡ nhỏ cho mobile. File seed nhập ảnh từ `design/handoff-2026-12-17/02-photos`.
+- Mockup đổi kho bằng nút trên cùng một trang. Web làm mỗi kho một trang riêng (`/warehouse/an-suong/`...), nút là link. Lý do: link chia sẻ được, Google đọc được từng kho, chạy không cần JavaScript.
+- Chip "What do you store?" lọc theo trường "Loại hàng nhận" của kho trong Sanity (hàng thường, hóa chất, ngoại quan), không gắn cứng theo mã kho như mockup. Mặc định chọn "General cargo".
+- Thẻ kho ở trang Kho dùng 2 ảnh đầu của kho. Mô tả thẻ là "mô tả ngắn. PCCC." lấy từ Sanity (mockup ghi "Automatic sprinklers", dữ liệu kho ghi "Automatic fire protection": theo dữ liệu kho).
+- Diện tích trống (1,000 m²) lưu trong Sanity kèm ngày cập nhật, theo quy tắc số liệu phải có ngày. Không có ngày thì ẩn ô này.
+- Gói All in one giữ nhãn "MOST CHOSEN" như mockup. Nếu chưa có số liệu chứng minh, Nhi có thể đổi thành nhãn khác.
+- Test e2e dùng dữ liệu mẫu như R2; ảnh trong dữ liệu mẫu là file tĩnh trong repo, không gọi Sanity.
+
+### Xong khi
+
+- [ ] Giống mockup ở 1440px và 390px (ảnh chụp trong PR).
+- [ ] 6 trang chi tiết kho build ra tĩnh, đúng slug trong SPEC; slug lạ ra 404.
+- [ ] Ảnh: nút trước/sau, ảnh nhỏ, dùng được bằng bàn phím; không có JavaScript vẫn thấy ảnh đầu và đủ chữ.
+- [ ] Bộ lọc loại hàng có test unit; ước tính giá dùng lại `packages/pricing`.
+- [ ] Không có chữ giữ chỗ, không nhắc tên chủ kho (alt ảnh, tên file, slug).
+- [ ] Playwright + axe cho 2 trang (không có lỗi serious, critical), chạy trong CI.
+- [ ] Lighthouse Accessibility từ 95.
