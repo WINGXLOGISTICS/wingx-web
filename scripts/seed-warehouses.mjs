@@ -1,12 +1,16 @@
 // Sinh studio/seed/warehouses.ndjson từ gói hand-off, để nhập 6 kho vào Sanity.
 // Dùng: npm run seed:warehouses. Cách nhập: docs/RUNBOOK.md, mục "Nhập dữ liệu kho".
-// Chỉ lấy trường R2 cần. Link bản đồ, ảnh, chi tiết kho để R3.
+// Ảnh nhập từ gói hand-off qua đường dẫn tương đối (tính từ studio/seed/).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const SOURCE = 'design/handoff-2026-12-17/04-content/warehouses.json';
 export const OUT = 'studio/seed/warehouses.ndjson';
+
+/** Ngày của gói hand-off: diện tích trống đúng tại ngày này. */
+export const AS_OF = '2026-12-17';
+const PHOTO_BASE = 'image@file://./../../design/handoff-2026-12-17/';
 
 /** Slug theo SPEC.md ("Slug kho"). */
 export const SLUGS = {
@@ -17,6 +21,25 @@ export const SLUGS = {
   ST3: 'song-than-3',
   LD: 'long-duc',
 };
+
+/** "1,000 m2, or sized to your needs" -> 1000 */
+function parseArea(space) {
+  const m = /^([\d,]+)\s*m2/.exec(space ?? '');
+  if (!m) throw new Error(`Không đọc được diện tích: ${space}`);
+  return Number(m[1].replaceAll(',', ''));
+}
+
+/** Loại hàng kho nhận, để lọc ở trang Kho. */
+function cargoTypes(w) {
+  const codes = (w.services ?? []).map((s) => s.code);
+  const types = [];
+  if (/^general cargo/i.test(w.cargo)) types.push('general');
+  if (codes.includes('DG')) types.push('chemicals');
+  if (codes.includes('BONDED') || codes.includes('CBEC')) types.push('bonded');
+  return types;
+}
+
+const key = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export function buildDocuments(warehouses) {
   return warehouses.map((w, i) => {
@@ -29,7 +52,32 @@ export function buildDocuments(warehouses) {
       name: w.name,
       slug: { _type: 'slug', current: slug },
       region: w.region,
+      area: w.area,
+      mapUrl: w.map,
       short: w.short,
+      fire: w.fire,
+      loading: w.loading,
+      cargo: w.cargo,
+      security: w.security,
+      systems: w.systems,
+      availableArea: parseArea(w.space),
+      availableAreaAsOf: AS_OF,
+      cargoTypes: cargoTypes(w),
+      services: (w.services ?? []).map((s) => ({ _key: key(s.code), name: s.name, code: s.code })),
+      ...(w.note ? { note: w.note } : {}),
+      photos: [...(w.photos ?? [])]
+        .sort((a, b) => Number(b.cover) - Number(a.cover))
+        .map((p) => ({
+          _type: 'image',
+          _key: key(
+            p.file
+              .split('/')
+              .pop()
+              .replace(/\.\w+$/, ''),
+          ),
+          _sanityAsset: PHOTO_BASE + p.file,
+          alt: p.alt,
+        })),
       dangerousGoods: w.code === 'DG',
       order: i + 1,
     };

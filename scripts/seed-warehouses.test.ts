@@ -34,23 +34,82 @@ describe('file kho cho Sanity', () => {
     expect(docs.filter((d) => d.dangerousGoods).map((d) => d.code)).toEqual(['DG']);
   });
 
-  it('chỉ có các trường R2 cần, mô tả ngắn không quá 60 ký tự', () => {
+  it('đủ trường cho Home và trang Chi tiết kho, mô tả ngắn không quá 60 ký tự', () => {
     for (const d of docs) {
-      expect(Object.keys(d).sort()).toEqual(
+      const keys = Object.keys(d).filter((k) => k !== 'note');
+      expect(keys.sort()).toEqual(
         [
           '_id',
           '_type',
+          'area',
+          'availableArea',
+          'availableAreaAsOf',
+          'cargo',
+          'cargoTypes',
           'code',
           'dangerousGoods',
+          'fire',
+          'loading',
+          'mapUrl',
           'name',
           'order',
+          'photos',
           'region',
+          'security',
+          'services',
           'short',
           'slug',
+          'systems',
         ].sort(),
       );
       expect((d.short as string).length).toBeLessThanOrEqual(60);
     }
+  });
+
+  it('diện tích trống là số, kèm ngày của gói hand-off', () => {
+    expect(docs.map((d) => d.availableArea)).toEqual([1000, 1000, 1000, 1000, 1000, 1000]);
+    expect(new Set(docs.map((d) => d.availableAreaAsOf))).toEqual(new Set(['2026-12-17']));
+  });
+
+  it('loại hàng nhận suy ra từ dữ liệu kho', () => {
+    expect(Object.fromEntries(docs.map((d) => [d.code, d.cargoTypes]))).toEqual({
+      AS: ['general'],
+      DG: ['chemicals'],
+      HP: ['general'],
+      ST1: ['general'],
+      ST3: ['general'],
+      LD: ['general', 'bonded'],
+    });
+  });
+
+  it('ảnh: đủ số ảnh, ảnh đại diện đứng đầu, có alt, đường dẫn tương đối tới gói hand-off', () => {
+    const photos = docs.map(
+      (d) => d.photos as { _type: string; _key: string; _sanityAsset: string; alt: string }[],
+    );
+    expect(photos.map((p) => p.length)).toEqual([5, 6, 5, 7, 2, 6]);
+    for (const [i, list] of photos.entries()) {
+      const code = docs[i]!.code as string;
+      expect(list[0]!._sanityAsset).toBe(
+        `image@file://./../../design/handoff-2026-12-17/02-photos/warehouses/${code}/${code}-01.jpg`,
+      );
+      for (const p of list) {
+        expect(p._type).toBe('image');
+        expect(p.alt.length).toBeGreaterThan(0);
+        expect(p._key).toMatch(/^[a-z0-9-]+$/);
+      }
+    }
+  });
+
+  it('dịch vụ giữ tên và mã, ghi chú rỗng thì bỏ qua', () => {
+    const ld = docs.find((d) => d.code === 'LD')!;
+    expect((ld.services as { code: string }[]).map((s) => s.code)).toEqual([
+      'eCom FFM',
+      'Retail FFM',
+      'DC',
+      'BONDED',
+      'CBEC',
+    ]);
+    expect(docs.filter((d) => d.note).map((d) => d.code)).toEqual(['DG']);
   });
 
   it('báo lỗi nếu hand-off có kho chưa có slug trong SPEC', () => {
