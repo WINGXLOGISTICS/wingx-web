@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { SiteFooter } from '@/components/SiteFooter';
+import { SiteHeader } from '@/components/SiteHeader';
+import { getHomeData } from '@/lib/sanity';
 import { site } from '@/lib/site';
 import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: 'WingX Logistics', template: '%s | WingX Logistics' },
-  description: 'Warehousing, transport and express services in Vietnam.',
+  description:
+    'Warehousing and transport for SMEs in Ho Chi Minh City and Dong Nai. See warehouse prices instantly, or talk to a real person.',
   // Chỉ mở cho Google index khi ra mắt web thật (SPEC: yêu cầu chung).
   robots: site.indexable ? undefined : { index: false, follow: false },
   icons: {
@@ -15,10 +19,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const { settings } = await getHomeData();
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter settings={settings} />
+      </body>
     </html>
   );
 }
