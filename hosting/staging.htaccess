@@ -1,0 +1,10 @@
+# Chỉ staging: có mật khẩu và không cho máy tìm kiếm index.
+# File mật khẩu tạo trong cPanel > Directory Privacy (hoặc htpasswd), nằm ngoài thư mục web.
+AuthType Basic
+AuthName "WingX staging"
+AuthUserFile /home/khvobsfh/.htpasswds/staging.wingx-logistics.vn/passwd
+Require valid-user
+
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Tải thư mục release/ lên hosting rồi đổi symlink current. Chỉ chạy trong GitHub Actions.
+# Cấu trúc trên server: ~/<tên miền>/releases/<thời điểm>-<commit>/ và ~/<tên miền>/current -> releases/...
+set -euo pipefail
+target="${1:?staging hoặc production}"
+case "$target" in
+  staging) domain=staging.wingx-logistics.vn ;;
+  production) domain=wingx-logistics.vn ;;
+  *) echo "Sai môi trường: $target" >&2; exit 1 ;;
+esac
+: "${SSH_HOST:?}" "${SSH_PORT:?}" "${SSH_USER:?}" "${SSH_PRIVATE_KEY:?}" "${SSH_KNOWN_HOSTS:?}"
+
+keep=5
+release="$(date -u +%Y%m%d-%H%M%S)-$(git rev-parse --short HEAD)"
+base="/home/$SSH_USER/$domain"
+
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+ssh_cmd=(ssh -p "$SSH_PORT" -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
+
+"${ssh_cmd[@]}" "$SSH_USER@$SSH_HOST" "mkdir -p '$base/releases'"
+rsync -a --delete -e "${ssh_cmd[*]}" release/ "$SSH_USER@$SSH_HOST:$base/releases/$release/"
+
+"${ssh_cmd[@]}" "$SSH_USER@$SSH_HOST" bash -s -- "$base" "$release" "$keep" <<'REMOTE'
+set -euo pipefail
+base="$1"; release="$2"; keep="$3"
+cd "$base"
+# Lần đầu: cPanel tạo current là thư mục rỗng. Chỉ xóa nếu rỗng, không thì dừng.
+if [ -d current ] && [ ! -L current ]; then rmdir current; fi
+ln -sfn "releases/$release" current.new && mv -Tf current.new current
+ls -1dt releases/*/ | tail -n +$((keep + 1)) | xargs -r rm -rf
+echo "current -> $(readlink current)"
+REMOTE
+rm -f ~/.ssh/deploy_key

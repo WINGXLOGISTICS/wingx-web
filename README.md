@@ -16,7 +16,7 @@ Next.js xuất trang tĩnh + Sanity CMS, chạy trên hosting AZDIGI. Lý do ch�
 
 ## Cài đặt máy
 
-Cần Node 22 (xem `.nvmrc`) và git.
+Cần Node 26 LTS (xem `.nvmrc`) và git.
 
 ```bash
 git clone https://github.com/WINGXLOGISTICS/wingx-web.git

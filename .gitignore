@@ -27,3 +27,6 @@ id_ed25519*
 !.vscode/extensions.json
 .idea/
 *.log
+release/
+web/next-env.d.ts
+*.tsbuildinfo

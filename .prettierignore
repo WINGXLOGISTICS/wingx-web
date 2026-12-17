@@ -1,0 +1,10 @@
+design/
+packages/ui/tokens.css
+web/.next/
+web/out/
+studio/dist/
+studio/.sanity/
+package-lock.json
+*.md
+release/
+web/next-env.d.ts
