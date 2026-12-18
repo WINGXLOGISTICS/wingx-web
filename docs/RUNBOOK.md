@@ -136,6 +136,17 @@ Không có file seed. Số trên trang (dải số ở Transport, About us) nh�
 - Duyệt: điền "Người duyệt" và "Ngày duyệt", bấm Publish, rồi dựng lại web thật (tag mới hoặc chạy workflow `deploy` với target production). Trang, link ở chân trang, link ở form báo giá và dòng trong sitemap cùng hiện.
 - Sửa nội dung sau này: sửa trong Studio, đổi "Ngày cập nhật", dựng lại web.
 
+## Xóa dữ liệu quá hạn (SPEC R8 Đợt 3, mục 3)
+
+Đúng như trang Privacy: lead xóa sau 24 tháng từ lần liên hệ cuối (lúc nhận form hoặc lần gửi báo giá cuối), lượt gửi form (IP băm) xóa sau 1 ngày.
+
+- MySQL: mỗi lần deploy, `scripts/deploy.sh` ghi (hoặc ghi lại) một dòng crontab chạy `api/purge.php` lúc 03:00 hằng ngày, kết quả ghi vào `~/<tên miền>/purge.log`. Log deploy có dòng "Cron xóa dữ liệu quá hạn: 1 dòng". Logic: `api/src/Retention.php`.
+- Sheet Leads (Nhi làm 1 lần cho mỗi project Apps Script nhận lead, staging và production):
+  1. Mở project Apps Script nhận lead, bấm biểu tượng đồng hồ "Triggers" ở cột trái.
+  2. "Add Trigger": hàm `purgeOld`, deployment "Head", nguồn "Time-driven", "Week timer", "Every Monday", giờ "3am to 4am". Lưu, cấp quyền nếu Google hỏi.
+  3. Muốn chạy thử: chọn hàm `purgeOld` trong trình sửa rồi bấm Run (chỉ xóa dòng đã quá 24 tháng).
+- Logic sheet: `apps-script/src/retention.ts`. Đổi thời hạn thì sửa cả hai chỗ và trang Privacy trong Sanity.
+
 ## Database và file cấu hình (làm 1 lần cho mỗi môi trường)
 
 Actions → server-setup → Run workflow, chọn môi trường. Workflow:

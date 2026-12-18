@@ -12,6 +12,7 @@ interface GasSheet {
   setFrozenRows(n: number): void;
   getRange(row: number, col: number, rows?: number, cols?: number): GasRange;
   getDataRange(): GasRange;
+  deleteRow(row: number): void;
 }
 interface GasResponse {
   getResponseCode(): number;

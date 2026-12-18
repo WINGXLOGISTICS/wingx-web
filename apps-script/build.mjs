@@ -17,7 +17,10 @@ const opts = {
 
 mkdirSync(`${here}dist`, { recursive: true });
 await build({ ...opts, entryPoints: [`${here}src/main.ts`], outfile: `${here}dist/Code.js` });
-appendFileSync(`${here}dist/Code.js`, '\nfunction doPost(e) {\n  return WX.doPost(e);\n}\n');
+appendFileSync(
+  `${here}dist/Code.js`,
+  ['doPost', 'purgeOld'].map((f) => `\nfunction ${f}(e) {\n  return WX.${f}(e);\n}\n`).join(''),
+);
 copyFileSync(`${here}appsscript.json`, `${here}dist/appsscript.json`);
 
 const out = `${here}dist-dashboard`;

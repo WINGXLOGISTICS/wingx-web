@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Tự xóa dữ liệu quá hạn: lead sau 24 tháng từ lần liên hệ cuối (MySQL hằng ngày, sheet Leads hằng tuần), lượt gửi form sau 1 ngày.
 - Trang Privacy policy (/privacy/), nội dung trong Sanity. Web thật chỉ hiện khi đã duyệt; staging hiện bản nháp. Link ở chân trang và dưới ô đồng ý của form báo giá.
 
 ## v1.3.1 (18/12/2026)
