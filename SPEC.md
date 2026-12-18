@@ -384,3 +384,69 @@ Hiện trang mời "enter your number to see where your goods are" và có mục
 
 - Ảnh chia sẻ chung: logo trên nền Midnight như mục 1.
 - Chữ mới trang Tracking theo bảng mục 4.
+
+## R8: sửa sau audit, Đợt 2: tăng số lead (Nhi duyệt 18/12/2026)
+
+Nguồn: Claude Doc "Audit website WingX Logistics (18/12/2026)", các mục #1, #8, #15. Mục tiêu: khách đã chọn kho, diện tích, dịch vụ thì không phải nhập lại, và trên điện thoại luôn thấy nút báo giá.
+
+### 1. Nút báo giá mang theo lựa chọn, form tự điền (#1)
+
+Hiện mọi nút "Get a quote" trỏ tới `/quote/` trống. Form đã đọc sẵn `?service=` và `?warehouse=` nhưng chưa nút nào truyền vào.
+
+| Nút | Link | Form điền sẵn |
+| --- | --- | --- |
+| Máy tính giá trang chủ ("Get the full quote by email") | `/quote/?service=warehouse&warehouse=<slug>&unit=m2&qty=<m²>&months=<tháng>` | Dịch vụ Warehouse, kho, "Rent by" m², diện tích, số tháng |
+| "Get a quote for this warehouse" ở 6 trang kho | như trên, kho của trang; có máy tính giá thì kèm diện tích, số tháng đang nhập | như trên |
+| Nút từng dịch vụ ở trang Transport ("Get a full container quote"…) | `/quote/?service=transport&tr=<FCL\|LCL\|FTL\|LTL>` | Dịch vụ Transport, tick sẵn loại vận tải |
+| Nút từng dịch vụ ở trang All in one | `/quote/?service=all-in-one&tr=<mã>` | Dịch vụ All in one, tick sẵn loại vận tải |
+| 3 thẻ gói ở /warehouse/ và /all-in-one/ | gói chỉ kho: `?service=warehouse`; gói có vận tải: `?service=all-in-one` | Dịch vụ tương ứng |
+| Nút ở header, CTA cuối trang, trang lỗi | giữ `/quote/` trống | không |
+
+- Một hàm dựng link và một hàm đọc link, dùng chung (`web/src/lib/quote-link.ts`), có unit test.
+- Form chỉ điền giá trị hợp lệ theo đúng luật của `packages/quote` (kho có trong danh sách, diện tích số nguyên 1 đến 1,000,000, tháng 1 đến 120, mã vận tải là dịch vụ đang mở). Giá trị sai thì bỏ qua, không báo lỗi.
+- Diện tích, số tháng chỉ truyền khi máy tính giá đang hợp lệ (mục 2). Dịch vụ "soon" (Last mile, Express) không truyền `tr`, giữ như hiện nay.
+- Khách vẫn sửa được mọi ô. Link chỉ chứa lựa chọn dịch vụ, không có thông tin cá nhân.
+
+### 2. Máy tính giá báo đúng lỗi (#8)
+
+Hiện: số tháng 0 lại báo "Under 50 m²?"; 99,999,999 m² ra giá 15,399,999,846,000 VND; 50.5 m² báo "For 50.5 m² we quote by email".
+
+| Trường hợp | Hiện chữ |
+| --- | --- |
+| Diện tích trống, 0, âm hoặc số lẻ | Dưới ô diện tích: "Enter a whole number of m², like 200." Không hiện giá. |
+| Số tháng trống, 0, số lẻ hoặc trên 120 | Dưới ô số tháng: "Enter 1 to 120 months." Không hiện giá. |
+| Dưới bậc nhỏ nhất (hiện 50 m²) | Giữ "Under 50 m²? We quote by email." |
+| Trên mức trần | "For more than <trần> m² at <tên kho>, we quote by email." |
+| Hàng nguy hiểm | Giữ nguyên câu hiện có. |
+
+- Mức trần: diện tích trống của kho trong Sanity (`availableArea`, chỉ khi có ngày kiểm tra `availableAreaAsOf`, giống cách trang kho đang hiện); kho chưa có thì 1,000,000 m² như form.
+- Luật nằm trong `packages/pricing` (thêm lý do `invalid-area`, `invalid-months`, `above-max-area`), Apps Script dùng chung. Ô lỗi có `aria-invalid` và câu lỗi gắn `aria-describedby`, như form báo giá.
+- Áp dụng cho máy tính giá trang chủ và 6 trang kho.
+
+### 3. Trang kho trên điện thoại: nút báo giá luôn thấy (#15)
+
+Hiện ở 375px, 6 nút chọn kho chiếm khoảng 230px trước tên kho; máy tính giá ở khoảng 920px; không có nút báo giá nào luôn hiện.
+
+- Dưới 768px: 6 nút chọn kho thành một hàng cuộn ngang (kho đang xem cuộn vào giữa), cao tối đa 48px. Desktop giữ nguyên.
+- Dưới 768px: thanh dính đáy màn hình, nền trắng đặc (không phải glass), có tên kho và nút "Get a quote" (link như mục 1). Thanh ẩn khi nút báo giá trong trang đang hiện trên màn hình, để không có 2 nút giống nhau cùng lúc. Có chừa chỗ đáy trang để thanh không che chân trang.
+- Chỉ ở 6 trang kho. Trang khác giữ như hiện nay.
+
+### Cách làm
+
+- 3 PR: (a) máy tính giá báo lỗi đúng, (b) link báo giá và form tự điền, (c) trang kho trên điện thoại. Mỗi PR có test trước, cập nhật CHANGELOG. Gộp cả 3 thì tag `v1.2.0`.
+- Không cần dữ liệu mới trong Sanity; Nhi không phải nhập gì.
+
+### Xong khi (R8 Đợt 2)
+
+- [ ] Unit test `packages/pricing`: diện tích 0, âm, số lẻ; tháng 0, số lẻ, 121; trên mức trần; dưới bậc nhỏ nhất.
+- [ ] Unit test `quote-link`: dựng link, đọc link, bỏ qua giá trị sai.
+- [ ] Playwright: chọn ST3, 300 m², 12 tháng ở trang chủ, bấm nút, form có sẵn Warehouse, ST3, 300, 12. Tương tự 1 trang kho và nút Full container ở trang Transport.
+- [ ] Playwright: số tháng 0 báo đúng ô, không hiện "Under 50 m²".
+- [ ] Playwright 390px: trang kho, hàng chọn kho cao tối đa 48px; thanh báo giá hiện khi cuộn qua nút trong trang, ẩn khi nút trong trang hiện lại; không che chân trang.
+- [ ] Không lỗi axe serious hoặc critical ở trang chủ, trang kho, /quote/.
+- [ ] Lighthouse mobile không thấp hơn ngày 18/12/2026 (trang chủ 88/96/100/100, Tracking 100).
+
+### Nhi đã chốt (18/12/2026)
+
+- Mức trần máy tính giá: theo diện tích trống của từng kho, như mục 2.
+- Thanh báo giá dính đáy: chỉ 6 trang kho, như mục 3.
