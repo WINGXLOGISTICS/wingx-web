@@ -13,9 +13,16 @@ export interface WarehouseInfo {
   dangerousGoods: boolean;
 }
 
+export interface SiteSettings {
+  hotline?: string | null;
+  legalName?: string | null;
+  address?: string | null;
+}
+
 export interface SanityData {
   priceTable: WarehousePriceTable | null;
   warehouses: WarehouseInfo[];
+  settings?: SiteSettings | null;
 }
 
 export const STATUS = {
@@ -96,31 +103,55 @@ function warehousePart(lead: Lead, data: SanityData): WarehouseResult {
 }
 
 /**
- * Email nháp báo giá kho. MẪU TẠM: chờ Nhi gửi mẫu chính thức (SPEC R5, "Cần Nhi cung cấp").
- * Chỉ nằm trong sheet, không gửi đi ở R5a.
+ * Email nháp báo giá kho, theo mẫu "Email khách sẽ nhận" trong demo (artboard Dashboard).
+ * Chỉ nằm trong sheet, không gửi đi ở R5a. Thiếu hotline, địa chỉ trên Sanity thì bỏ dòng đó.
  */
 export function warehouseDraft(lead: Lead, data: SanityData, r: WarehouseResult) {
   if (r.monthly === undefined || r.rate === undefined) return { subject: '', body: '' };
   const wh = data.warehouses.find((w) => w.slug === str(lead.wh_warehouse));
+  const whName = wh ? `${wh.code} ${wh.name}` : '';
+  const area = Number(str(lead.wh_qty));
   const months = Number(str(lead.wh_months));
-  const name = str(lead.name);
-  const subject = `WingX Logistics: warehouse quote ${str(lead.ref)}`.trim();
+  const services = str(lead.wh_services);
+  const ref = str(lead.ref);
+  const s = data.settings ?? {};
+  const cargo = str(lead.wh_cargo);
+  const subject = `Your WingX Logistics warehouse quote, ${ref}`;
+  const terms = [
+    'Prices exclude VAT, charged at the current rate.',
+    'Quote valid for 14 days.',
+    /handling|fulfillment/i.test(services) ? '' : 'Handling is quoted separately.',
+  ]
+    .filter(Boolean)
+    .join(' ');
   const body = [
-    `Dear ${name},`,
+    `Hi ${str(lead.name)},`,
     '',
-    `Thank you for your request ${str(lead.ref)}. Here is our quote for warehouse space.`,
+    'Thanks for your request. Here is your warehouse quote, based on the details you sent.',
     '',
-    `Warehouse: ${wh ? `${wh.code} ${wh.name}` : 'we will advise the best fit'}`,
-    `Area: ${fmt(Number(str(lead.wh_qty)))} m²`,
+    'YOUR REQUEST',
+    'Service: Warehouse only',
+    'Rent by: m²',
+    `Area: ${fmt(area)} m²`,
     `Duration: ${months} months`,
-    `Services: ${str(lead.wh_services)}`,
-    `Rate: ${fmt(r.rate)} VND/m²/month`,
-    `Monthly total: ${fmt(r.monthly)} VND, excl. VAT`,
+    ...(cargo ? [`Cargo: ${cargo}`] : []),
+    `Services: ${services}`,
+    `Warehouse: ${whName || 'We advise'}`,
     '',
-    'You are welcome to visit the warehouse before you book. Reply to this email and we will arrange it.',
+    'YOUR QUOTE',
+    `Storage${whName ? `, ${whName}` : ''}: ${fmt(r.rate)} VND/m²/month × ${fmt(area)} m² = ${fmt(r.monthly)} VND`,
+    `Monthly total: ${fmt(r.monthly)} VND`,
+    terms,
     '',
-    'WingX Logistics',
-    'info@wingx-logistics.vn',
+    'NEXT STEPS',
+    '01 Reply to this email to book a visit or hold the space.',
+    '02 We sign one contract and you move in on your chosen date.',
+    '',
+    'The WingX Logistics team',
+    ['info@wingx-logistics.vn', s.hotline].filter(Boolean).join(' · '),
+    ...(s.legalName || s.address
+      ? [[s.legalName, s.address?.replace(/\s*\n\s*/g, ', ')].filter(Boolean).join(' · ')]
+      : []),
   ].join('\n');
   return { subject, body };
 }

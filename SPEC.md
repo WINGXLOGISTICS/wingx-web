@@ -253,7 +253,7 @@ Quyết định:
 
 ### Cần Nhi cung cấp
 
-- R5a: tạo database MySQL + user trong cPanel (mật khẩu Nhi tự đặt, lưu Bitwarden); tài khoản Google cho Sheet và Apps Script, đăng nhập clasp 1 lần; mẫu email báo giá Kho; thuế suất VAT.
+- R5a: tạo database MySQL + user trong cPanel (mật khẩu Nhi tự đặt, lưu Bitwarden); tài khoản Google cho Sheet và Apps Script, đăng nhập clasp 1 lần; mẫu email báo giá Kho (đã có: artboard Dashboard trong demo); VAT ghi "Prices exclude VAT, charged at the current rate", không cần số cụ thể.
 - R5b: danh sách email sales được mở dashboard; giá vận tải tham khảo.
 
 ### Xong khi (R5a)

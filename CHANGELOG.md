@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Email nháp báo giá kho trong sheet Leads theo mẫu của demo: phần yêu cầu, báo giá, ghi chú VAT và hiệu lực 14 ngày, bước tiếp theo; hotline và địa chỉ lấy từ Sanity.
 - Workflow server-setup nhận thêm địa chỉ web app Apps Script và tự ghi vào file cấu hình trên hosting.
 - Lead báo giá được ghi vào sheet "Leads" qua Apps Script: lead Kho trong bảng giá có sẵn email nháp, ngoài bảng giá gắn "Cần xem lại", lead có vận tải gắn "Chờ báo giá".
 - Trang Get a quote `/quote/`: chọn Kho, Vận tải hoặc All in one, form hiện đúng phần theo lựa chọn (tắt JavaScript vẫn gửi được), báo lỗi ngay ô sai, gửi xong hiện mã yêu cầu. Thêm trang `/quote/sent/` và `/quote/error/` cho trường hợp tắt JavaScript.

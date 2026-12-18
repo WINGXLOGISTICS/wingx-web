@@ -13,6 +13,7 @@ const data: SanityData = {
     { slug: 'kho-a', code: 'A1', name: 'Kho A', dangerousGoods: false },
     { slug: 'kho-dg', code: 'D1', name: 'Kho D', dangerousGoods: true },
   ],
+  settings: { hotline: '0900 000 000', legalName: 'Công ty Mẫu', address: 'Địa chỉ mẫu' },
 };
 
 const base: Lead = {
@@ -40,9 +41,38 @@ describe('leadRow', () => {
     expect(row).toHaveLength(HEADERS.length);
     expect(col(row, 'Trạng thái')).toBe(STATUS.draft);
     expect(col(row, 'Ước tính (VND/tháng, chưa VAT)')).toBe('400,000');
-    expect(col(row, 'Email nháp')).toContain('Rate: 2,000 VND/m²/month');
-    expect(col(row, 'Email nháp')).toContain('A1 Kho A');
-    expect(col(row, 'Email nháp')).not.toMatch(/\[[A-Z]+\]/);
+    expect(col(row, 'Tiêu đề email nháp')).toBe(
+      'Your WingX Logistics warehouse quote, WX-2026-0001',
+    );
+    const body = col(row, 'Email nháp');
+    expect(body).toMatch(/^Hi Tran Thi B,\n/);
+    expect(body).toContain('Warehouse: A1 Kho A');
+    expect(body).toContain('Storage, A1 Kho A: 2,000 VND/m²/month × 200 m² = 400,000 VND');
+    expect(body).toContain('Monthly total: 400,000 VND');
+    expect(body).toContain(
+      'Prices exclude VAT, charged at the current rate. Quote valid for 14 days. Handling is quoted separately.',
+    );
+    expect(body).toContain('01 Reply to this email to book a visit or hold the space.');
+    expect(body).toContain('info@wingx-logistics.vn · 0900 000 000');
+    expect(body).toContain('Công ty Mẫu · Địa chỉ mẫu');
+    expect(body).not.toMatch(/\[[^\]]+\]/);
+  });
+
+  it('email nháp: có bốc xếp thì không ghi "Handling is quoted separately"', () => {
+    const body = col(leadRow({ ...base, wh_services: 'Storage + handling' }, data), 'Email nháp');
+    expect(body).toContain('Quote valid for 14 days.');
+    expect(body).not.toContain('Handling is quoted separately');
+  });
+
+  it('email nháp: thiếu hotline, địa chỉ trên Sanity thì bỏ, không để chữ giữ chỗ', () => {
+    const body = col(
+      leadRow({ ...base, wh_warehouse: '' }, { ...data, settings: null }),
+      'Email nháp',
+    );
+    expect(body).toContain('Warehouse: We advise');
+    expect(body).toContain('Storage: 2,000 VND/m²/month');
+    expect(body).toMatch(/info@wingx-logistics\.vn$/m);
+    expect(body).not.toMatch(/\[[^\]]+\]|undefined|null/);
   });
 
   it.each([

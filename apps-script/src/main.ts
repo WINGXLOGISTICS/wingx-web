@@ -46,7 +46,8 @@ declare const ContentService: {
 
 const QUERY = `{
   "priceTable": *[_id == "warehousePriceTable" && defined(confirmedAt)][0]{ durationBands, "tiers": tiers[]{ minArea, maxArea, rates } },
-  "warehouses": *[_type == "warehouse" && defined(slug.current)]{ code, name, "slug": slug.current, "dangerousGoods": coalesce(dangerousGoods, false) }
+  "warehouses": *[_type == "warehouse" && defined(slug.current)]{ code, name, "slug": slug.current, "dangerousGoods": coalesce(dangerousGoods, false) },
+  "settings": *[_id == "siteSettings"][0]{ hotline, legalName, address }
 }`;
 
 function json(body: object) {
