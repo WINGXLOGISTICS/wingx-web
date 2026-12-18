@@ -10,6 +10,7 @@ export default tseslint.config(
       'design/**',
       'release/**',
       'apps-script/dist/**',
+      'apps-script/dist-dashboard/**',
       'web/.next/**',
       'web/out/**',
       'web/next-env.d.ts',

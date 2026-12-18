@@ -9,3 +9,4 @@ package-lock.json
 release/
 web/next-env.d.ts
 apps-script/dist/
+apps-script/dist-dashboard/

@@ -133,3 +133,18 @@ Cột "Trạng thái" trong sheet:
 - "Có nháp": kho trong bảng giá, có email nháp theo mẫu "Email khách sẽ nhận" trong demo (artboard Dashboard). Hotline, tên công ty, địa chỉ lấy từ Sanity (Cài đặt chung).
 - "Cần xem lại": thuê pallet, hàng nguy hiểm, diện tích ngoài bảng giá.
 - "Chờ báo giá": có vận tải.
+- "Đã gửi", "Từ chối": do dashboard ghi (kèm cột Người xử lý, Xử lý lúc).
+
+## Apps Script: dashboard duyệt báo giá (R5b, làm 1 lần cho mỗi môi trường)
+
+Dashboard là project Apps Script thứ hai, chạy dưới tài khoản người mở. Chỉ email trong `SALES_EMAILS` vào được.
+
+1. Bằng tài khoản Google của WingX: tạo project mới "wingx-dashboard-staging". Script properties:
+   - `SALES_EMAILS`: email Google của sales, cách nhau bằng dấu phẩy.
+   - `SHEET_ID`, `SANITY_URL`: như project nhận lead.
+   - `SEND_URL`: `https://staging.wingx-logistics.vn/api/send-quote.php` (production: tên miền chính).
+   - `SECRET`: Nhi dán, cùng giá trị `apps_script_secret` như project nhận lead.
+2. GitHub → Environments → staging: secret `APPS_SCRIPT_DASHBOARD_ID` = Script ID. Chạy workflow apps-script.
+3. Deploy → New deployment → Web app, Execute as "User accessing the web app", Who has access "Anyone with Google account". Cấp quyền khi được hỏi. Chép Deployment ID vào secret `APPS_SCRIPT_DASHBOARD_DEPLOYMENT_ID`.
+4. Chia sẻ sheet Leads (quyền sửa) cho từng email trong `SALES_EMAILS`. Mỗi người mở link `/exec` lần đầu sẽ được hỏi cấp quyền.
+5. Staging: bấm gửi thì thư về info@ với tiêu đề "[STAGING]", không bao giờ tới khách.

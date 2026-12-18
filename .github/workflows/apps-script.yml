@@ -5,6 +5,7 @@ name: apps-script
 #   CLASPRC_JSON                nội dung ~/.clasprc.json sau khi đăng nhập clasp
 #   APPS_SCRIPT_ID              id project Apps Script của môi trường đó
 #   APPS_SCRIPT_DEPLOYMENT_ID   id bản web app (giữ nguyên địa chỉ khi cập nhật)
+#   APPS_SCRIPT_DASHBOARD_ID, APPS_SCRIPT_DASHBOARD_DEPLOYMENT_ID   như trên, cho dashboard duyệt báo giá (R5b)
 on:
   push:
     branches: [main]
@@ -34,6 +35,8 @@ jobs:
       CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
       APPS_SCRIPT_ID: ${{ secrets.APPS_SCRIPT_ID }}
       APPS_SCRIPT_DEPLOYMENT_ID: ${{ secrets.APPS_SCRIPT_DEPLOYMENT_ID }}
+      APPS_SCRIPT_DASHBOARD_ID: ${{ secrets.APPS_SCRIPT_DASHBOARD_ID }}
+      APPS_SCRIPT_DASHBOARD_DEPLOYMENT_ID: ${{ secrets.APPS_SCRIPT_DASHBOARD_DEPLOYMENT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,13 +53,21 @@ jobs:
           fi
           umask 077
           printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json
-          printf '{"scriptId":"%s","rootDir":"dist"}' "$APPS_SCRIPT_ID" > apps-script/.clasp.json
           cd apps-script
-          npx -y @google/clasp@2.4.2 push --force
-          if [ -n "$APPS_SCRIPT_DEPLOYMENT_ID" ]; then
-            npx -y @google/clasp@2.4.2 deploy -i "$APPS_SCRIPT_DEPLOYMENT_ID" -d "${GITHUB_SHA::7}"
+          push() { # push <scriptId> <thư mục> <deploymentId> <tên>
+            printf '{"scriptId":"%s","rootDir":"%s"}' "$1" "$2" > .clasp.json
+            npx -y @google/clasp@2.4.2 push --force
+            if [ -n "$3" ]; then
+              npx -y @google/clasp@2.4.2 deploy -i "$3" -d "${GITHUB_SHA::7}"
+            else
+              echo "$4: đã đẩy code, chưa có deployment id nên chưa cập nhật bản web app."
+            fi
+          }
+          push "$APPS_SCRIPT_ID" dist "$APPS_SCRIPT_DEPLOYMENT_ID" "Nhận lead"
+          if [ -n "$APPS_SCRIPT_DASHBOARD_ID" ]; then
+            push "$APPS_SCRIPT_DASHBOARD_ID" dist-dashboard "$APPS_SCRIPT_DASHBOARD_DEPLOYMENT_ID" "Dashboard"
           else
-            echo "Chưa có APPS_SCRIPT_DEPLOYMENT_ID: đã đẩy code, chưa cập nhật bản web app."
+            echo "Chưa có APPS_SCRIPT_DASHBOARD_ID: bỏ qua dashboard."
           fi
       - name: Xóa thông tin đăng nhập
         if: always()
