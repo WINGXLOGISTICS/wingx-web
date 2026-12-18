@@ -71,3 +71,14 @@ export function warehouseOgImage(photos: { url: string; alt: string }[], name: s
     alt: first.alt || `${name} warehouse, ${SITE_NAME}`,
   };
 }
+
+/** Ảnh chia sẻ của bài blog: ảnh bìa cắt 1200×630 (SPEC R9); không có thì ảnh chung. */
+export function postOgImage(cover: { url: string; alt: string } | null, title: string): OgImage {
+  if (!cover || !cover.url.startsWith(SANITY_CDN)) return OG_IMAGE;
+  return {
+    url: `${cover.url}?w=1200&h=630&fit=crop&auto=format&q=80`,
+    width: 1200,
+    height: 630,
+    alt: cover.alt || title,
+  };
+}

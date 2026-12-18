@@ -1,0 +1,108 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+// SPEC R9: trang bài theo mẫu T2-v6. Dữ liệu: bài mẫu trong tests/fixtures/home.json.
+
+const URL = '/blog/sample-post-for-tests/';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(URL);
+  await page.waitForLoadState('networkidle');
+});
+
+test('phần đầu: đường dẫn, tiêu đề, mô tả, ngày, thời gian đọc', async ({ page }) => {
+  const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
+  await expect(crumbs.getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog/');
+  await expect(crumbs.getByRole('link', { name: 'Costs and tips' })).toHaveAttribute(
+    'href',
+    '/blog/topic/costs-and-tips/',
+  );
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Sample post for tests: preparing warehouse space before Tet',
+  );
+  await expect(page.locator('main')).toContainText('18 Dec 2026 · 6 min read · WingX Logistics');
+});
+
+test('mục lục lấy từ H2, có mục Sources, link nhảy đúng neo', async ({ page }) => {
+  const toc = page.getByRole('navigation', { name: 'Contents' });
+  await expect(toc.getByRole('link')).toHaveText([
+    'First sample section',
+    'Second sample section',
+    'Third sample section',
+    'Sources',
+  ]);
+  await toc.getByRole('link', { name: 'Third sample section' }).click();
+  await expect(page).toHaveURL(/#third-sample-section$/);
+  await expect(page.locator('#third-sample-section')).toBeInViewport();
+});
+
+test('đủ các khối nội dung', async ({ page }) => {
+  const article = page.locator('article').first();
+  await expect(
+    article.getByRole('heading', { level: 2, name: 'First sample section' }),
+  ).toBeVisible();
+  await expect(
+    article.getByRole('heading', { level: 3, name: 'A smaller sample heading' }),
+  ).toBeVisible();
+  await expect(article.locator('strong', { hasText: 'automated tests' })).toBeVisible();
+  await expect(article.getByRole('link', { name: 'link to the quote page' })).toHaveAttribute(
+    'href',
+    '/quote/',
+  );
+  await expect(article.locator('ul > li')).toHaveCount(2);
+  await expect(article.locator('ol:not(section ol) > li')).toHaveCount(2);
+  // Hình: số thứ tự tự động, chú thích và nguồn.
+  await expect(article.getByRole('img', { name: 'Sample figure image' })).toBeVisible();
+  await expect(article.getByText('Figure 1. Sample figure caption')).toBeVisible();
+  await expect(article.getByText('Source: WingX')).toBeVisible();
+  await expect(article.locator('blockquote')).toHaveText('A sample quote used only in tests.');
+  await expect(article.getByText('Sample source', { exact: true })).toBeVisible();
+  await expect(article.locator('aside')).toContainText('Sample note');
+});
+
+test('mục Nguồn: đủ mục, link mở tab mới, ngày nếu có', async ({ page }) => {
+  const items = page.locator('section[aria-labelledby="sources"] li');
+  await expect(items).toHaveCount(3);
+  await expect(items.nth(0)).toHaveText('Sample publisher, “Sample source one”, 25 Nov 2026.');
+  await expect(items.nth(0).getByRole('link')).toHaveAttribute('target', '_blank');
+  await expect(items.nth(1)).toHaveText('Sample publisher, “Sample source two”.');
+});
+
+test('khung báo giá dẫn tới /quote/; chỉ 1 bài cùng chủ đề nên không có Related posts', async ({
+  page,
+}) => {
+  await expect(
+    page.getByRole('heading', { name: 'Need a warehouse or truck for your next shipment?' }),
+  ).toBeVisible();
+  await expect(page.locator('aside').getByRole('link', { name: 'Get a quote' })).toHaveAttribute(
+    'href',
+    '/quote/',
+  );
+  await expect(page.getByRole('heading', { name: 'Related posts' })).toHaveCount(0);
+});
+
+test('SEO: tiêu đề, mô tả, canonical', async ({ page }) => {
+  await expect(page).toHaveTitle(
+    'Sample post for tests: preparing warehouse space before Tet | WingX Logistics',
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    /^Fixture post used only/,
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/blog\/sample-post-for-tests\/$/,
+  );
+});
+
+test('tối đa 1 Ghost X, không có lỗi axe serious hoặc critical', async ({ page }) => {
+  expect(await page.locator('main [class*="ghost"]').count()).toBeLessThanOrEqual(1);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+});
+
+test('bài không có thì không có trang', async ({ page }) => {
+  const res = await page.goto('/blog/no-such-post/');
+  expect(res?.status()).toBe(404);
+});

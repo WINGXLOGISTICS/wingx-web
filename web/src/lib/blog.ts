@@ -95,3 +95,13 @@ export function blogRecommended<T extends PostSummary>(sorted: T[]): T[] {
     latest.recommended.filter((s) => s !== latest.slug),
   );
 }
+
+export const RELATED_MAX = 3;
+
+/** "Related posts": bài cùng chủ đề, bỏ bài đang đọc, mới nhất trước. */
+export function relatedPosts<T extends PostSummary>(all: T[], current: PostSummary): T[] {
+  return sortPosts(all.filter((p) => p.topic === current.topic && p.slug !== current.slug)).slice(
+    0,
+    RELATED_MAX,
+  );
+}

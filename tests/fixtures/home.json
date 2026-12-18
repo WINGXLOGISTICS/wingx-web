@@ -500,7 +500,205 @@
         "height": 630
       },
       "text": "sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample sample",
-      "recommended": []
+      "recommended": [],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "b1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "This sample body exists only for "
+            },
+            {
+              "_type": "span",
+              "text": "automated tests",
+              "marks": ["strong"]
+            },
+            {
+              "_type": "span",
+              "text": ". It shows every block type the article page can render."
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_type": "block",
+          "_key": "b2",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "text": "First sample section"
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_type": "block",
+          "_key": "b3",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "A paragraph under the first section, with a "
+            },
+            {
+              "_type": "span",
+              "text": "link to the quote page",
+              "marks": ["lk1"]
+            },
+            {
+              "_type": "span",
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "lk1",
+              "_type": "link",
+              "href": "/quote/"
+            }
+          ]
+        },
+        {
+          "_type": "figure",
+          "_key": "f1",
+          "image": {
+            "url": "/og.png",
+            "width": 1200,
+            "height": 630
+          },
+          "alt": "Sample figure image",
+          "caption": "Sample figure caption",
+          "credit": "WingX"
+        },
+        {
+          "_type": "block",
+          "_key": "b4",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Second sample section"
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_type": "block",
+          "_key": "b5",
+          "style": "h3",
+          "children": [
+            {
+              "_type": "span",
+              "text": "A smaller sample heading"
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_type": "block",
+          "_key": "l1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "First bullet item"
+            }
+          ],
+          "markDefs": [],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "l2",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Second bullet item"
+            }
+          ],
+          "markDefs": [],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "pullQuote",
+          "_key": "q1",
+          "text": "A sample quote used only in tests.",
+          "attribution": "Sample source"
+        },
+        {
+          "_type": "block",
+          "_key": "b6",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Third sample section"
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_type": "callout",
+          "_key": "c1",
+          "title": "Sample note",
+          "text": "A sample callout box used only in tests."
+        },
+        {
+          "_type": "block",
+          "_key": "n1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Step one"
+            }
+          ],
+          "markDefs": [],
+          "listItem": "number",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "n2",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "text": "Step two"
+            }
+          ],
+          "markDefs": [],
+          "listItem": "number",
+          "level": 1
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sample source one",
+          "publisher": "Sample publisher",
+          "date": "2026-11-25",
+          "url": "https://example.com/one"
+        },
+        {
+          "title": "Sample source two",
+          "publisher": "Sample publisher",
+          "date": null,
+          "url": null
+        },
+        {
+          "title": "Sample source three",
+          "publisher": "WingX Logistics",
+          "date": "2026-12-18",
+          "url": null
+        }
+      ]
     }
   ]
 }

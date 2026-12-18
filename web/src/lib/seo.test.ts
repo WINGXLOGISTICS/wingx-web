@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OG_IMAGE, pageMeta, siteDescription, warehouseOgImage } from './seo';
+import { OG_IMAGE, pageMeta, postOgImage, siteDescription, warehouseOgImage } from './seo';
 
 // SPEC R8 Đợt 1, mục 1 và 2: thẻ chia sẻ link và tiêu đề trang chủ.
 
@@ -78,5 +78,28 @@ describe('warehouseOgImage', () => {
   it('không có ảnh, hoặc ảnh không phải Sanity: dùng ảnh chung', () => {
     expect(warehouseOgImage([], 'An Suong')).toBe(OG_IMAGE);
     expect(warehouseOgImage([{ url: '/local.jpg', alt: 'x' }], 'An Suong')).toBe(OG_IMAGE);
+  });
+});
+
+// SPEC R9: ảnh chia sẻ của bài là ảnh bìa.
+describe('postOgImage', () => {
+  it('ảnh bìa Sanity cắt 1200×630, alt lấy từ ảnh bìa', () => {
+    const img = postOgImage(
+      {
+        url: 'https://cdn.sanity.io/images/p/production/c.jpg',
+        alt: 'Racks',
+      },
+      'Post',
+    );
+    expect(img).toEqual({
+      url: 'https://cdn.sanity.io/images/p/production/c.jpg?w=1200&h=630&fit=crop&auto=format&q=80',
+      width: 1200,
+      height: 630,
+      alt: 'Racks',
+    });
+  });
+
+  it('không có ảnh bìa Sanity thì dùng ảnh chung', () => {
+    expect(postOgImage(null, 'Post')).toBe(OG_IMAGE);
   });
 });

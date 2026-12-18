@@ -5,6 +5,7 @@ import {
   matchesQuery,
   postsInTopic,
   readingMinutes,
+  relatedPosts,
   recommendedPosts,
   sortPosts,
   topicCounts,
@@ -143,5 +144,26 @@ describe('blogRecommended', () => {
 
   it('chưa có bài thì rỗng', () => {
     expect(blogRecommended([])).toEqual([]);
+  });
+});
+
+describe('relatedPosts', () => {
+  // SPEC R9: "Bài liên quan" hiện 3 bài cùng chủ đề, mới nhất trước.
+  it('cùng chủ đề, bỏ bài đang đọc, mới nhất trước, tối đa 3', () => {
+    const all = [
+      post({ slug: 'a', topic: 'glossary', publishedAt: '2026-12-01' }),
+      post({ slug: 'cur', topic: 'glossary', publishedAt: '2026-12-10' }),
+      post({ slug: 'b', topic: 'glossary', publishedAt: '2026-12-15' }),
+      post({ slug: 'c', topic: 'market-news', publishedAt: '2026-12-16' }),
+      post({ slug: 'd', topic: 'glossary', publishedAt: '2026-12-05' }),
+      post({ slug: 'e', topic: 'glossary', publishedAt: '2026-12-03' }),
+    ];
+    const current = all[1]!;
+    expect(relatedPosts(all, current).map((p) => p.slug)).toEqual(['b', 'd', 'e']);
+  });
+
+  it('không có bài cùng chủ đề thì rỗng', () => {
+    const only = post({ slug: 'x' });
+    expect(relatedPosts([only], only)).toEqual([]);
   });
 });
