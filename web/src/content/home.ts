@@ -25,6 +25,8 @@ export const nav = {
   ],
   cta: 'Get a quote',
   menu: 'Menu',
+  close: 'Close',
+  home: 'Home',
 };
 
 export const hero = {

@@ -62,6 +62,10 @@ export const landing = {
   walk: {
     title: 'Walk through every warehouse',
     hint: (n: number) => `SCROLL SIDEWAYS · ${n} WAREHOUSES`,
+    // Có chuột: nút mũi tên thay cho lời nhắc vuốt (SPEC R8 Đợt 4, mục 3).
+    count: (n: number) => `${n} WAREHOUSES`,
+    prev: 'Previous warehouse',
+    next: 'Next warehouse',
     label: 'All warehouses',
   },
   plans: {

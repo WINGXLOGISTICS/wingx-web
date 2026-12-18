@@ -617,7 +617,7 @@ Hiện tiêu đề mờ (blur 12px) và nhạt dần theo thanh cuộn, nên lú
 
 - [x] Playwright: tiêu đề không còn `filter: blur` ở trạng thái cuối; axe và Lighthouse không báo tương phản ở Warehouse, Transport, About.
 - [x] Playwright: đường dẫn sai trả 404, có 3 nút đúng; tiêu đề tab đúng.
-- [ ] Playwright: nút mũi tên cuộn dải ảnh trên desktop; menu mobile đóng khi chạm ngoài và Esc, có Home, chữ đổi Close; "Our services" có aria-expanded đúng.
+- [x] Playwright: nút mũi tên cuộn dải ảnh trên desktop; menu mobile đóng khi chạm ngoài và Esc, có Home, chữ đổi Close; "Our services" có aria-expanded đúng.
 - [ ] Playwright: thẻ giá trị có dòng gợi ý; ô chọn kho không có mã nội bộ; form căn hàng khi báo lỗi (ảnh chụp).
 - [ ] Trang Transport có thẻ tóm tắt bên phải trên desktop; About không còn "the team behind" khi chưa có người.
 - [ ] Lighthouse mobile: trang kho LCP dưới 2.5 s; /quote/ và /warehouse/ Performance từ 90.
