@@ -40,3 +40,21 @@ test('chân trang không có lỗi axe serious hoặc critical', async ({ page }
   const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => v.id)).toEqual([]);
 });
+
+// SPEC R8 Đợt 3, mục 4: hàng link điều hướng, lấy từ menu. Privacy thêm khi trang lên web.
+test('chân trang có link điều hướng đúng', async ({ page }) => {
+  const nav = page.locator('footer').getByRole('navigation', { name: 'Footer' });
+  const expected = [
+    ['Warehouse', '/warehouse/'],
+    ['Transport & Express', '/transport/'],
+    ['All in one', '/all-in-one/'],
+    ['Tracking', '/tracking/'],
+    ['About us', '/about/'],
+    ['Get a quote', '/quote/'],
+  ];
+  const links = nav.getByRole('link');
+  await expect(links).toHaveText(expected.map(([name]) => name!));
+  for (const [i, [, href]] of expected.entries()) {
+    await expect(links.nth(i)).toHaveAttribute('href', href!);
+  }
+});
