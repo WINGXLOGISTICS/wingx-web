@@ -4,6 +4,10 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.1.0 (18/12/2026)
+
+R8 Đợt 1 (sửa sau audit), cùng v1.0.1 và v1.0.2.
+
 - Trang Tracking: nói rõ tracking trực tuyến chưa mở; mã đúng định dạng có nút email kèm sẵn mã, ví dụ mã đơn đúng dạng WX-2026-0142.
 - Thẻ giá trị trang chủ: chữ "Accountable", "Transparent" không còn bị cắt ở màn laptop.
 - Link chia sẻ lên Facebook, LinkedIn, Zalo có ảnh và tiêu đề xem trước; trang kho dùng ảnh kho.
