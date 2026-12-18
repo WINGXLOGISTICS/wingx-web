@@ -1,0 +1,36 @@
+/* Trang 404. Chỉ dùng token --wx-*. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--wx-space-24);
+  min-height: 62vh;
+  padding-top: var(--wx-space-96);
+  padding-bottom: var(--wx-space-96);
+}
+
+.h1 {
+  margin: 0;
+  font-size: 49px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-12);
+}
+
+@media (max-width: 767px) {
+  .h1 {
+    font-size: 34px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}

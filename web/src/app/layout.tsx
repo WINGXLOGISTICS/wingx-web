@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { RevealOnScroll } from '@/components/shared/RevealOnScroll';
 import { privacyState } from '@/lib/privacy';
 import { getSiteData } from '@/lib/sanity';
 import { OG_IMAGE, SITE_NAME, siteDescription } from '@/lib/seo';
@@ -42,6 +43,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </a>
         <SiteHeader />
         <main id="main">{children}</main>
+        <RevealOnScroll />
         <SiteFooter settings={settings} showPrivacy={showPrivacy} />
       </body>
     </html>
