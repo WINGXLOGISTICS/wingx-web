@@ -11,10 +11,10 @@ namespace Wingx;
 final class QuoteRules
 {
     public const FIELD_ORDER = [
-        'service', 'wh_unit', 'wh_qty', 'wh_months', 'wh_cargo', 'wh_services', 'wh_movein',
+        'service', 'cargo', 'special', 'wh_unit', 'wh_qty', 'wh_months', 'wh_cargo', 'wh_services', 'wh_movein',
         'wh_warehouse', 'wh_notes', 'tr', 'fcl_route', 'fcl_size', 'fcl_qty', 'lcl_route',
         'lcl_vol', 'lcl_qty', 'ftl_to', 'ftl_truck', 'ftl_trips', 'ltl_route', 'ltl_load',
-        'tr_date', 'tr_start', 'tr_volume', 'cargo', 'special', 'need', 'name', 'department',
+        'tr_date', 'tr_start', 'tr_volume', 'need', 'name', 'department',
         'company', 'phone', 'email', 'channel', 'consent',
     ];
 

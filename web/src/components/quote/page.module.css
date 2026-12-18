@@ -1,0 +1,27 @@
+/* Khung trang Báo giá. Chỉ dùng token --wx-*. */
+
+.page {
+  max-width: 920px;
+  padding-bottom: var(--wx-space-96);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-12);
+  padding: var(--wx-space-32) 0;
+}
+
+.h1 {
+  margin: 0;
+  font-size: 49px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 900px) {
+  .h1 {
+    font-size: 31px;
+  }
+}

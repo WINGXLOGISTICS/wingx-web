@@ -77,6 +77,7 @@ final class LeadHandler
                 $lead[$k] = array_values(array_filter($v, 'is_string'));
             }
         }
+        $lead = self::onlySelected($lead);
         $local = $now->setTimezone(new \DateTimeZone('Asia/Ho_Chi_Minh'));
         $lead['consent_at'] = $local->format(\DATE_ATOM);
         $lead['created_at'] = $local->format(\DATE_ATOM);
@@ -103,6 +104,43 @@ final class LeadHandler
         }
 
         return ['status' => 200, 'body' => ['ok' => true, 'ref' => $ref]];
+    }
+
+    /**
+     * Form không có JavaScript gửi cả ô của phần bị ẩn: chỉ giữ ô thuộc dịch vụ đã chọn.
+     *
+     * @param array<string, mixed> $lead
+     * @return array<string, mixed>
+     */
+    private static function onlySelected(array $lead): array
+    {
+        $service = (string) ($lead['service'] ?? '');
+        $tr = QuoteRules::needsTransport($service) ? (array) ($lead['tr'] ?? []) : [];
+        $groups = [
+            'wh_' => QuoteRules::needsWarehouse($service),
+            'fcl_' => in_array('FCL', $tr, true),
+            'lcl_' => in_array('LCL', $tr, true),
+            'ftl_' => in_array('FTL', $tr, true),
+            'ltl_' => in_array('LTL', $tr, true),
+        ];
+        foreach (array_keys($lead) as $k) {
+            foreach ($groups as $prefix => $keep) {
+                if (!$keep && str_starts_with($k, $prefix)) {
+                    unset($lead[$k]);
+                }
+            }
+        }
+        if ($service === 'all-in-one') {
+            unset($lead['wh_cargo']);
+        }
+        if (!QuoteRules::needsTransport($service)) {
+            foreach (['tr', 'tr_date', 'tr_start', 'tr_volume', 'cargo', 'cargo_other', 'special', 'need'] as $k) {
+                unset($lead[$k]);
+            }
+        } elseif (!in_array('Other', (array) ($lead['cargo'] ?? []), true)) {
+            unset($lead['cargo_other']);
+        }
+        return $lead;
     }
 
     /** @param array<string, mixed> $server */

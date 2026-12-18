@@ -9,6 +9,8 @@ export type QuoteInput = Record<string, string | string[] | undefined>;
 /** Thứ tự ô trong danh sách lỗi (cũng là thứ tự trên form). */
 export const FIELD_ORDER = [
   'service',
+  'cargo',
+  'special',
   'wh_unit',
   'wh_qty',
   'wh_months',
@@ -32,8 +34,6 @@ export const FIELD_ORDER = [
   'tr_date',
   'tr_start',
   'tr_volume',
-  'cargo',
-  'special',
   'need',
   'name',
   'department',
