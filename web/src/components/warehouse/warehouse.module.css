@@ -420,3 +420,52 @@
 .field[aria-invalid='true'] {
   border-color: var(--wx-error);
 }
+
+/* Điện thoại: hàng chọn kho cuộn ngang, thanh báo giá dính đáy (SPEC R8 Đợt 2, mục 3). */
+.quoteBar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .pick {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-height: 48px;
+  }
+
+  .pick::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pick a {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .quoteBar[data-show='true'] {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--wx-space-12);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--wx-line);
+    background: var(--wx-surface-raised);
+    box-shadow: var(--wx-shadow-e3);
+  }
+
+  .quoteBarName {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Chừa chỗ để thanh không che chân trang (luôn chừa, để trang không nhảy khi thanh hiện). */
+  :global(body):has(.quoteBar) {
+    padding-bottom: 72px;
+  }
+}
