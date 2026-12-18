@@ -10,7 +10,8 @@ import {
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
 // Bài viết blog (SPEC R9). Ô bắt buộc dùng validation required: thiếu thì Studio không cho Publish.
-// Tên ô (name) là hợp đồng với thread nội dung nạp bài bằng token Editor: đổi tên thì báo Nhi.
+// Tên ô (name) là hợp đồng với lệnh post:publish (SPEC R9b): đổi tên thì báo Nhi.
+// Ô bắt buộc phải khớp REQUIRED trong @wingx/blog (có test).
 
 const credit = (description: string) =>
   defineField({
