@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang Transport & Express `/transport/`: chọn 6 dịch vụ (dữ liệu Sanity), How it works, What we carry, dải số liệu (chỉ hiện khi có số có nguồn).
 - Studio: thêm "Dịch vụ vận tải" và "Số liệu" (số trên trang, bắt buộc nguồn và ngày).
 - Trang Tracking `/tracking/`: form theo loại booking, mã nào cũng báo không hợp lệ và mời liên hệ (chưa có tracking trực tuyến), câu hỏi thường gặp.
 - Trang Home theo mockup Main.dc.html: hero, Why one partner, Services, ước tính giá kho, bản đồ kho có zoom, How it works, 4 thẻ Values, menu và chân trang dùng chung.

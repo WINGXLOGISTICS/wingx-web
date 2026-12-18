@@ -22,7 +22,14 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const { settings } = await getSiteData();
   return (
-    <html lang="en">
+    // suppressHydrationWarning: lớp "js" do đoạn script dưới gắn trước khi React chạy.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Đánh dấu có JavaScript trước khi vẽ trang, để khối chỉ ẩn nội dung khi có JS. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content
