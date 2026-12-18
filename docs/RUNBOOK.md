@@ -124,7 +124,7 @@ Mật khẩu, mã bí mật và nội dung `.clasprc.json` chỉ Nhi dán, khôn
 6. Actions → apps-script → Run workflow (staging). Code được đẩy lên project.
 7. Trong trình sửa Apps Script: Deploy → New deployment → Web app, Execute as "Me", Who has access "Anyone". Cấp quyền khi được hỏi.
    - Chép Deployment ID vào secret `APPS_SCRIPT_DEPLOYMENT_ID` (lần sau workflow cập nhật đúng bản này, địa chỉ giữ nguyên).
-   - Chép địa chỉ Web app (đuôi `/exec`) vào `apps_script_url` trong `wingx-config.php`.
+   - Actions → server-setup → Run workflow: chọn môi trường, dán địa chỉ Web app (đuôi `/exec`) vào ô `apps_script_url`. Workflow ghi vào `wingx-config.php` và gửi 1 lead thử.
 8. Gửi 1 lead thử trên staging, kiểm tra sheet có dòng mới.
 
 Lead nào Apps Script lỗi vẫn nằm trong bảng `leads` (cột `forwarded_at` trống).
