@@ -2,14 +2,20 @@
 
 import { useId, useState } from 'react';
 import { tracking } from '@/content/tracking';
-import { track, trackingFields, type BookingType } from '@/lib/tracking';
+import {
+  track,
+  trackingFields,
+  trackingMailto,
+  type BookingType,
+  type TrackResult,
+} from '@/lib/tracking';
 import styles from './tracking.module.css';
 
-export function TrackingForm() {
+export function TrackingForm({ email, hotline }: { email: string; hotline: string | null }) {
   const id = useId();
   const [type, setType] = useState<BookingType>('transport');
   const [code, setCode] = useState('');
-  const [invalid, setInvalid] = useState(false);
+  const [result, setResult] = useState<TrackResult | null>(null);
   const fields = trackingFields(type);
 
   return (
@@ -17,7 +23,7 @@ export function TrackingForm() {
       className={styles.form}
       onSubmit={(e) => {
         e.preventDefault();
-        setInvalid(!track(code).valid);
+        setResult(track(type, code));
       }}
     >
       <div className={styles.bar}>
@@ -28,7 +34,7 @@ export function TrackingForm() {
             value={type}
             onChange={(e) => {
               setType(e.target.value as BookingType);
-              setInvalid(false);
+              setResult(null);
             }}
           >
             {tracking.types.map((t) => (
@@ -61,7 +67,22 @@ export function TrackingForm() {
         ))}
       </p>
       <div role="alert" className={styles.alertSlot}>
-        {invalid && <p className={styles.invalid}>{tracking.invalid}</p>}
+        {result?.kind === 'invalid' && <p className={styles.invalid}>{tracking.invalid}</p>}
+        {result?.kind === 'not-open' && (
+          <div className={styles.notOpen}>
+            <p>{tracking.notOpen}</p>
+            <p className={styles.contact}>
+              <a className="btn" href={trackingMailto(email, result.code)}>
+                {tracking.emailButton(result.code)}
+              </a>
+              {hotline && (
+                <span className="muted">
+                  {tracking.orCall} <a href={`tel:${hotline.replace(/\s+/g, '')}`}>{hotline}</a>
+                </span>
+              )}
+            </p>
+          </div>
+        )}
       </div>
     </form>
   );

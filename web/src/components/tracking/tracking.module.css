@@ -101,6 +101,29 @@
   font-size: 15px;
 }
 
+/* Mã đúng định dạng: chưa có tracking, mời email (SPEC R8 Đợt 1, mục 4). */
+.notOpen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-16);
+  padding: var(--wx-space-16) 20px;
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-card);
+  background: var(--wx-surface-raised);
+  font-size: 15px;
+}
+
+.notOpen p {
+  margin: 0;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wx-space-16);
+}
+
 .faqs {
   max-width: 860px;
   margin-top: var(--wx-space-8);

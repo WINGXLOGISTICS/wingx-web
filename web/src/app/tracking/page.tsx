@@ -4,6 +4,7 @@ import { TrackingForm } from '@/components/tracking/TrackingForm';
 import styles from '@/components/tracking/tracking.module.css';
 import { tracking } from '@/content/tracking';
 import { getSiteData } from '@/lib/sanity';
+import { site } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
   title: 'Tracking',
@@ -12,17 +13,17 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function TrackingPage() {
-  const { warehouses } = await getSiteData();
+  const { warehouses, settings } = await getSiteData();
+  // Email, hotline lấy từ Sanity "Thông tin chung" như chân trang; thiếu thì email mặc định.
+  const email = settings?.email ?? site.email;
+  const hotline = settings?.hotline ?? null;
   return (
     <div className={`wrap ${styles.page}`}>
       <h1 className={styles.h1}>{tracking.title}</h1>
-      <p className={styles.lead}>
-        Choose <b>Transport</b> or <b>Warehouse</b> and enter your number to see where your goods
-        are.
-      </p>
-      <TrackingForm />
+      <p className={styles.lead}>{tracking.lead}</p>
+      <TrackingForm email={email} hotline={hotline} />
       <div className={styles.faqs}>
-        {tracking.faqs.map((f) => (
+        {tracking.faqs(email, hotline).map((f) => (
           <details key={f.q} className={styles.faq}>
             <summary>
               {f.q}
