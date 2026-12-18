@@ -12,10 +12,11 @@ interface Props {
   topics: TopicCount[];
   current?: string;
   total: number;
+  recommended: PostSummary[];
 }
 
 /** Dùng chung cho /blog/ và /blog/topic/[slug]/ (mẫu B2). */
-export async function BlogPage({ title, posts, topics, current, total }: Props) {
+export async function BlogPage({ title, posts, topics, current, total, recommended }: Props) {
   // Ghost X nhúng thẳng lúc build, như trang Home.
   const ghost = await readFile(path.join(process.cwd(), 'public/ghost-x.svg'), 'utf8');
   return (
@@ -29,7 +30,14 @@ export async function BlogPage({ title, posts, topics, current, total }: Props) 
         />
       }
       cards={posts.map((p, i) => toCard(p, i === 0))}
-      sidebar={<BlogSidebar topics={topics} total={total} {...(current ? { current } : {})} />}
+      sidebar={
+        <BlogSidebar
+          topics={topics}
+          total={total}
+          recommended={recommended.map((p) => ({ slug: p.slug, title: p.title }))}
+          {...(current ? { current } : {})}
+        />
+      }
     />
   );
 }

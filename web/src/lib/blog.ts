@@ -85,3 +85,13 @@ export function coverCrop(url: string, width: number, height: number): string {
 
 export const postPath = (slug: string) => `/blog/${slug}/`;
 export const topicPath = (slug: string) => `/blog/topic/${slug}/`;
+
+/** Mục "Recommended" ở cột phải /blog/: bài gợi ý của bài mới nhất (Nhi chốt 18/12/2026, cách A). */
+export function blogRecommended<T extends PostSummary>(sorted: T[]): T[] {
+  const latest = sorted[0];
+  if (!latest) return [];
+  return recommendedPosts(
+    sorted,
+    latest.recommended.filter((s) => s !== latest.slug),
+  );
+}

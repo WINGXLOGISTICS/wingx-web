@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  blogRecommended,
   coverCrop,
   matchesQuery,
   postsInTopic,
@@ -127,5 +128,20 @@ describe('coverCrop', () => {
 
   it('ảnh khác giữ nguyên', () => {
     expect(coverCrop('/og.png', 420, 270)).toBe('/og.png');
+  });
+});
+
+describe('blogRecommended', () => {
+  // Nhi chốt 18/12/2026 (cách A): /blog/ dùng 3 bài gợi ý của bài mới nhất.
+  it('lấy theo bài mới nhất, bỏ chính bài đó', () => {
+    const all = sortPosts([
+      post({ slug: 'old', publishedAt: '2026-12-10', recommended: ['x'] }),
+      post({ slug: 'new', publishedAt: '2026-12-18', recommended: ['new', 'old'] }),
+    ]);
+    expect(blogRecommended(all).map((p) => p.slug)).toEqual(['old']);
+  });
+
+  it('chưa có bài thì rỗng', () => {
+    expect(blogRecommended([])).toEqual([]);
   });
 });
