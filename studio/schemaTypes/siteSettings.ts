@@ -15,7 +15,25 @@ export const siteSettings = defineType({
     defineField({ name: 'hotline', title: 'Hotline', type: 'string' }),
     defineField({ name: 'legalName', title: 'Tên pháp nhân', type: 'string' }),
     defineField({ name: 'taxCode', title: 'Mã số thuế', type: 'string' }),
-    defineField({ name: 'address', title: 'Địa chỉ', type: 'text', rows: 2 }),
+    defineField({
+      name: 'headOffice',
+      title: 'Trụ sở chính (theo giấy đăng ký doanh nghiệp)',
+      type: 'text',
+      rows: 2,
+    }),
+    defineField({
+      name: 'address',
+      title: 'Địa chỉ văn phòng',
+      description: 'Hiện ở chân trang và chân email báo giá.',
+      type: 'text',
+      rows: 2,
+    }),
+    defineField({
+      name: 'transportLicence',
+      title: 'Số giấy phép kinh doanh vận tải',
+      description: 'Chỉ ghi số, ví dụ 792665629/GPKDVT.',
+      type: 'string',
+    }),
   ],
   preview: { prepare: () => ({ title: 'Thông tin chung' }) },
 });

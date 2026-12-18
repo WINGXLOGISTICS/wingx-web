@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Chân trang hiện thêm trụ sở chính và số giấy phép kinh doanh vận tải (Sanity "Thông tin chung").
 - Gửi báo giá qua SMTP của hộp thư info@ (hosting tắt `mail()` của PHP).
 - Dashboard duyệt báo giá (Apps Script, chỉ email sales): xem lead, điền giá, xem trước email, Duyệt và gửi / Lưu nháp / Từ chối.
 - `/api/send-quote.php`: gửi email báo giá từ info@ cho đúng email khách của lead, lưu lại nội dung đã gửi (bảng `quote_sends`). Staging chỉ gửi về info@ với tiêu đề [STAGING].
