@@ -1,3 +1,4 @@
+import { post } from './post';
 import { privacyPolicy } from './privacyPolicy';
 import { siteSettings } from './siteSettings';
 import { stat } from './stat';
@@ -12,5 +13,6 @@ export const schemaTypes = [
   transportService,
   stat,
   privacyPolicy,
+  post,
 ];
 export const singletonTypes = new Set(['siteSettings', 'warehousePriceTable', 'privacyPolicy']);

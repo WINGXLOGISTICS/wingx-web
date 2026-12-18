@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Studio: loại nội dung "Bài viết" cho blog, thiếu ô bắt buộc thì không Publish được.
 - Web tự dựng lại khi Publish bài blog tiếng Anh trong Sanity (cần cài webhook, xem RUNBOOK), và mỗi ngày 6:00.
 - Trang Privacy policy (/privacy/), nội dung trong Sanity. Web thật chỉ hiện khi đã duyệt; staging hiện bản nháp. Link ở chân trang và dưới ô đồng ý của form báo giá.
 

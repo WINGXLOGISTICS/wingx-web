@@ -6,6 +6,7 @@ export default defineConfig({
       'apps-script/src/**/*.test.ts',
       'packages/**/*.test.ts',
       'scripts/**/*.test.ts',
+      'studio/schemaTypes/**/*.test.ts',
       'web/src/**/*.test.ts',
     ],
   },
