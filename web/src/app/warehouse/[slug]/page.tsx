@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { quoteHref } from '@/lib/quote-link';
 import { pageMeta, warehouseOgImage } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { routes } from '@/content/home';
 import { detail, month } from '@/content/warehouse';
 import { Gallery } from '@/components/warehouse/Gallery';
+import { PickScroll, QuoteBar } from '@/components/warehouse/QuoteBar';
 import { WarehouseEstimate } from '@/components/warehouse/WarehouseEstimate';
 import styles from '@/components/warehouse/warehouse.module.css';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
@@ -47,7 +49,7 @@ export default async function WarehouseDetail({ params }: Props) {
         <nav aria-label="Breadcrumb" className={styles.crumb}>
           <a href={routes.warehouse}>{detail.crumb}</a> / {w.region} / {w.name}
         </nav>
-        <nav aria-label={detail.pickLabel} className={styles.pick}>
+        <nav id="warehouse-pick" aria-label={detail.pickLabel} className={styles.pick}>
           {warehouses.map((o) => (
             <a
               key={o.slug}
@@ -69,6 +71,8 @@ export default async function WarehouseDetail({ params }: Props) {
         <Gallery name={w.name} photos={w.photos} mapUrl={w.mapUrl} />
         <WarehouseEstimate table={priceTable} warehouse={w} />
       </div>
+      <PickScroll navId="warehouse-pick" />
+      <QuoteBar name={w.name} href={quoteHref({ service: 'warehouse', warehouse: w.slug })} />
 
       <div className={`wrap ${styles.below}`}>
         <section aria-labelledby="facts">

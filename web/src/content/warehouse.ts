@@ -4,6 +4,7 @@
 export const detail = {
   crumb: 'Warehouse',
   pickLabel: 'Choose a warehouse',
+  quoteBar: { label: 'Quote for this warehouse', cta: 'Get a quote' },
   titleSuffix: 'warehouse',
   photos: {
     label: (name: string) => `Photos of ${name}`,
