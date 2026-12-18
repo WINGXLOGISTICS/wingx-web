@@ -98,6 +98,14 @@ Tuyến LCL chưa chốt nên ô Coverage của LCL để trống; khi có thì 
 
 Không có file seed. Số trên trang (dải số ở Transport, About us) nhập tay trong Studio, mục "Số liệu", bắt buộc có nguồn và ngày. Trang chưa có số nào thì ẩn cả dải.
 
+## Database và file cấu hình (làm 1 lần cho mỗi môi trường)
+
+Actions → server-setup → Run workflow, chọn môi trường. Workflow:
+- tạo database và user MySQL `khvobsfh_wxstg` (staging) hoặc `khvobsfh_wxprod` (web thật) bằng `uapi`;
+- sinh mật khẩu database, `ip_salt`, `apps_script_secret` ngay trên server, ghi vào `~/<tên miền>/wingx-config.php` (quyền 600), không in ra log;
+- chạy migration; với staging gửi thêm 1 lead thử.
+Đã có file cấu hình thì không tạo lại. Cần xem hay đổi giá trị: mở file trong cPanel File Manager. Đổi mật khẩu database trong cPanel thì sửa `db_pass` trong file theo.
+
 ## Apps Script: sheet Leads (làm 1 lần cho mỗi môi trường)
 
 Lead từ form đi: `api/lead.php` → MySQL → Apps Script → sheet "Leads". Staging dùng sheet thử, không gửi email cho khách.
@@ -106,7 +114,7 @@ Mật khẩu, mã bí mật và nội dung `.clasprc.json` chỉ Nhi dán, khôn
 1. Bằng tài khoản Google của WingX: tạo Google Sheet "WingX Leads (staging)". Id sheet là đoạn giữa `/d/` và `/edit` trong địa chỉ.
 2. Vào https://script.google.com/home/usersettings, bật "Google Apps Script API".
 3. Tạo project mới "wingx-leads-staging". Project Settings: chép Script ID. Thêm Script properties:
-   - `SECRET`: một chuỗi ngẫu nhiên dài (lưu Bitwarden), trùng `apps_script_secret` trong `wingx-config.php`.
+   - `SECRET`: chép giá trị `apps_script_secret` trong `wingx-config.php` (mở bằng cPanel File Manager).
    - `SHEET_ID`: id sheet ở bước 1.
    - `SANITY_URL`: `https://zr3zhc01.apicdn.sanity.io/v2024-01-01/data/query/production`
 4. Trên Mac: `npx @google/clasp@2.4.2 login`, đăng nhập đúng tài khoản ở bước 1.
