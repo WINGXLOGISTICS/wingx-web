@@ -28,6 +28,14 @@ export const warehouse = defineType({
       description: 'Dòng dưới tên kho, ví dụ "Song Than 3 Industrial Park, Di An".',
       type: 'string',
     }),
+    defineField({
+      name: 'locality',
+      title: 'Khu vực ngắn',
+      description:
+        'Tên quận/thành phố cũ quen gọi, ví dụ "Di An". Hiện trong ô chọn kho: "Song Than 3 (Di An)".',
+      type: 'string',
+      validation: (r) => r.max(20),
+    }),
     defineField({ name: 'mapUrl', title: 'Link Google Maps', type: 'url' }),
     defineField({
       name: 'short',

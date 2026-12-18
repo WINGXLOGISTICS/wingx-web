@@ -143,6 +143,9 @@ export const values = {
   eyebrow: 'What you can hold us to',
   title: 'Every promise has proof on the back.',
   lead: 'Fair, accountable, caring and transparent. Four values behind how we store, move and report on your goods, whatever your size.',
+  // Gợi ý lật thẻ (SPEC R8 Đợt 4, mục 5): màn cảm ứng "Tap", có chuột "Click".
+  hintTouch: 'Tap a card to see the proof',
+  hintPointer: 'Click a card to see the proof',
   cards: [
     {
       word: 'Fair',

@@ -131,3 +131,22 @@ test('không có lỗi axe serious hoặc critical', async ({ page }) => {
   const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
 });
+
+// SPEC R8 Đợt 4, mục 7 và 10.
+test('ô chọn kho: không có mã nội bộ, ghi tên kho và khu vực ngắn', async ({ page }) => {
+  await page.getByLabel(/Warehouse only/).check();
+  const options = await page
+    .locator('#q-wh_warehouse option')
+    .evaluateAll((os) => os.map((o) => o.textContent ?? ''));
+  expect(options).toContain('Song Than 3 (Di An)');
+  for (const o of options) expect(o).not.toMatch(/^(AS|DG|HP|ST1|ST3|LD) /);
+});
+
+test('báo lỗi: các ô cùng hàng vẫn thẳng nhau', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'mobile một cột, mỗi ô một hàng');
+  await page.getByLabel(/Warehouse only/).check();
+  await page.getByRole('button', { name: 'Send request' }).click();
+  await expect(page.locator('#q-wh_qty')).toHaveAttribute('aria-invalid', 'true');
+  const top = async (sel: string) => (await page.locator(sel).boundingBox())?.y ?? -1;
+  expect(await top('#q-wh_unit')).toBe(await top('#q-wh_qty'));
+});

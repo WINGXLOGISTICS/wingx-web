@@ -7,6 +7,7 @@ import { useFreshArea } from '@/components/warehouse/FreeSpace';
 import { estimateLines, fieldError } from '@/lib/estimate-view';
 import { quoteHref } from '@/lib/quote-link';
 import type { MapWarehouse } from '@/lib/sanity';
+import { warehouseLabel } from '@/lib/warehouse-label';
 import styles from './Estimate.module.css';
 
 /** Ô ước tính giá kho. Trang chỉ hiện khối này khi Sanity có bảng giá đã xác nhận. */
@@ -60,7 +61,7 @@ export function Estimate({
           >
             {warehouses.map((w) => (
               <option key={w.code} value={w.code}>
-                {w.code} {w.name}, {w.region}
+                {warehouseLabel(w)}
               </option>
             ))}
           </select>

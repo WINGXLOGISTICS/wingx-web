@@ -7,6 +7,7 @@ import styles from '@/components/quote/page.module.css';
 import { privacyState } from '@/lib/privacy';
 import { getSiteData } from '@/lib/sanity';
 import { site } from '@/lib/site';
+import { warehouseLabel } from '@/lib/warehouse-label';
 
 export const metadata: Metadata = pageMeta({
   title: 'Get a quote',
@@ -25,7 +26,7 @@ export default async function QuotePage() {
       <QuoteForm
         warehouses={warehouses.map((w) => ({
           slug: w.slug,
-          label: `${w.code} ${w.name}, ${w.region}`,
+          label: warehouseLabel(w),
         }))}
         hotline={settings?.hotline ?? null}
         privacyHref={privacyState(privacy, site.env) === 'hidden' ? null : routes.privacy}

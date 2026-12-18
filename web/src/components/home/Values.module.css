@@ -148,6 +148,26 @@
   border-top: 1px solid var(--wx-line);
 }
 
+.hint {
+  margin: calc(var(--wx-space-24) * -1) 0 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.hintPointer {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hintPointer {
+    display: inline;
+  }
+
+  .hintTouch {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   .title {
     font-size: 28px;
@@ -177,6 +197,26 @@
 
   .bk {
     font-size: 14px;
+  }
+}
+
+/* Điện thoại: 1 cột, thẻ cao khoảng 1/3 màn hình, mặt sau vừa chữ (SPEC R8 Đợt 4, mục 5).
+   Nền vẫn là một dải chung, xếp dọc: thẻ thứ i lấy phần thứ i. */
+@media (max-width: 599px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fc {
+    height: 280px;
+  }
+
+  .fa {
+    padding-inline: 20px;
+    --ew: 120%;
+    --eh: 30%;
+    background-size: 100% calc(400% + 3 * var(--gap));
+    background-position: 0 calc(var(--i) * 100% / 3);
   }
 }
 
