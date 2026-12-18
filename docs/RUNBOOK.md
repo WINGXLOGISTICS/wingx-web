@@ -27,7 +27,8 @@ Mật khẩu và khóa: Bitwarden. Không ghi vào file này.
 | `SITE_URL` | Variable (environment) | staging / production | `https://staging.wingx-logistics.vn`, `https://wingx-logistics.vn` |
 | `SSH_KNOWN_HOSTS` | Secret (repo) | `ssh-keyscan -p 2210 103.221.221.94` | Đổi khi AZDIGI đổi server |
 | `SSH_PRIVATE_KEY` | Secret (repo) | Khóa `github_actions_deploy` (ed25519), tạo 17/12/2026 | Khóa công khai đã authorize trong cPanel → SSH Access |
-| `BASIC_AUTH` | Secret (environment staging, production) | `user:mật khẩu` của từng môi trường | Dùng cho bước kiểm tra sau khi tải lên. Production: bỏ secret này vào ngày ra mắt |
+| `BASIC_AUTH` | Secret (environment staging, production) | `user:mật khẩu` của từng môi trường | Dùng cho bước kiểm tra sau khi tải lên. Production: xóa ngày ra mắt |
+| `SITE_INDEXABLE` | Variable (environment production) | Trống hoặc `true` | `true` = đã ra mắt: bỏ mật khẩu, cho index. Xem "Ngày ra mắt" |
 
 Đổi khóa deploy: tạo khóa mới, import và authorize trong cPanel, thay `SSH_PRIVATE_KEY`, rồi deauthorize và xóa khóa cũ.
 
@@ -35,11 +36,23 @@ Mật khẩu và khóa: Bitwarden. Không ghi vào file này.
 
 1. cPanel → Directory Privacy → thư mục `wingx-logistics.vn` → bật "Password protect", tạo user và mật khẩu (Nhi tự đặt, lưu Bitwarden).
 2. GitHub → Environments → production: secret `BASIC_AUTH` = `user:mật khẩu` vừa tạo.
-3. Ngày ra mắt (R7): xóa khối mật khẩu trong `hosting/production.htaccess`, tắt Directory Privacy, xóa secret.
+
+Khối mật khẩu và `noindex` nằm trong `hosting/prelaunch.htaccess`, chỉ được ghép khi `SITE_INDEXABLE` chưa bằng `true`.
+
+## Ngày ra mắt
+
+1. GitHub → Settings → Environments → production → Add environment variable: `SITE_INDEXABLE` = `true`.
+2. Tạo tag `v1.0.0` (Releases → Draft a new release, hoặc `git tag v1.0.0 && git push origin v1.0.0`). Workflow deploy tải lên web thật.
+3. cPanel → Directory Privacy → `wingx-logistics.vn` → bỏ tick "Password protect", Save. (Bước này cần thiết: cPanel tự đặt thêm 1 file mật khẩu ở thư mục cha.)
+4. GitHub → environment production: xóa secret `BASIC_AUTH`.
+5. Kiểm tra trong cửa sổ ẩn danh: trang chủ mở không hỏi mật khẩu; `https://wingx-logistics.vn/robots.txt` có dòng `Sitemap`; `https://wingx-logistics.vn/sitemap.xml` có danh sách trang; gửi 1 lead thử.
+6. Search Console: thêm `wingx-logistics.vn`, gửi `sitemap.xml`. Đặt link web trên Google Business, Facebook, LinkedIn, Zalo OA, chữ ký email.
+
+Có sự cố cần đóng web lại: bật lại Directory Privacy, xóa variable `SITE_INDEXABLE`, Actions → deploy → Run workflow (production, ô "Use workflow from" chọn tag mới nhất).
 
 ## Tải lên (deploy)
 
-Tự động. Gộp PR vào `main` → GitHub Actions build → tải lên staging. Web thật tải lên khi tạo tag `v*` (từ R7).
+Tự động. Gộp PR vào `main` → GitHub Actions build → tải lên staging. Web thật tải lên khi tạo tag `v*`.
 
 Mỗi lần tải lên tạo thư mục mới `releases/YYYYMMDD-HHMMSS-<commit>` rồi đổi symlink `current`. Giữ 5 bản gần nhất.
 

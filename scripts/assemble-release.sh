@@ -14,17 +14,13 @@ rm -rf "$out"
 mkdir -p "$out/studio"
 cp -R web/out/. "$out/"
 cp -R studio/dist/. "$out/studio/"
-{
-  cat "hosting/$target.htaccess"
-  echo
-  cat hosting/common.htaccess
-} > "$out/.htaccess"
+# .htaccess và robots.txt theo môi trường và trạng thái ra mắt (SITE_INDEXABLE, SPEC R7).
+node scripts/release-files.mjs "$target" "$out"
 # PHP nhận form: chỉ file cần chạy, kèm danh sách lựa chọn dùng chung và migration.
 mkdir -p "$out/api/src" "$out/api/migrations"
 cp api/lead.php api/send-quote.php api/migrate.php api/bootstrap.php api/.htaccess "$out/api/"
 cp api/src/*.php "$out/api/src/"
 cp packages/quote/options.json "$out/api/options.json"
 cp db/migrations/*.sql "$out/api/migrations/"
-if [ "$target" = staging ]; then cp hosting/robots.staging.txt "$out/robots.txt"; fi
 git rev-parse HEAD > "$out/version.txt" 2>/dev/null || echo unknown > "$out/version.txt"
 echo "Đã gom $target vào $out/ ($(du -sh "$out" | cut -f1))"

@@ -295,7 +295,7 @@ Ra mắt sớm nhất có thể. Web cũ wing-xpress.vn chưa từng ra mắt n�
   - Trống: có mật khẩu, `noindex`, `robots.txt` chặn hết (như hiện nay).
   - `true`: không mật khẩu, cho index, `robots.txt` trỏ tới sitemap, chặn `/studio/` và `/api/`.
 - Khối mật khẩu và `noindex` tách ra `hosting/prelaunch.htaccess`. `.htaccess` và `robots.txt` do `scripts/release-files.mjs` ghép theo môi trường và biến trên; không sửa tay ngày ra mắt.
-- `sitemap.xml` sinh lúc build: 7 trang (không có Tracking) + các trang kho có trong Sanity.
+- `sitemap.xml` sinh lúc build: 6 trang (không có Tracking) + các trang kho có trong Sanity.
 - Bước kiểm tra sau tải lên chỉ gửi mật khẩu khi có secret `BASIC_AUTH`.
 
 ### Ngày ra mắt

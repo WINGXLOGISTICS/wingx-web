@@ -1,24 +1,4 @@
-# Chỉ web thật. Bảng chuyển hướng link cũ wing-xpress.vn thêm ở R7 (SPEC.md).
-
-# Mật khẩu đến ngày ra mắt. Bỏ cả khối này vào ngày ra mắt (R7).
-# File mật khẩu tạo trong cPanel > Directory Privacy cho thư mục wingx-logistics.vn, nằm ngoài thư mục web.
-AuthType Basic
-AuthName "WingX"
-AuthUserFile /home/khvobsfh/.htpasswds/wingx-logistics.vn/passwd
-Require valid-user
-
-# Dashboard (Apps Script) gọi send-quote.php bằng mã bí mật riêng, không có mật khẩu trang.
-# (Hosting chạy LiteSpeed: không hiểu <If>, dùng Satisfy Any.) Bỏ cùng khối trên vào ngày ra mắt.
-<Files "send-quote.php">
-  Satisfy Any
-  Order allow,deny
-  Allow from all
-</Files>
-
-<IfModule mod_headers.c>
-  # Bỏ dòng này vào ngày ra mắt (R7).
-  Header always set X-Robots-Tag "noindex, nofollow"
-</IfModule>
+# Chỉ web thật. Trước ngày ra mắt ghép thêm prelaunch.htaccess (mật khẩu, chặn index).
 
 # File cấu hình của api/lead.php (MySQL, Apps Script), nằm ngoài thư mục web. Mẫu: api/config.example.php.
 SetEnv WINGX_CONFIG /home/khvobsfh/wingx-logistics.vn/wingx-config.php
