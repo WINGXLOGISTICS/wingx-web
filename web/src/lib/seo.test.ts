@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { OG_IMAGE, pageMeta, postOgImage, siteDescription, warehouseOgImage } from './seo';
+import {
+  articleJsonLd,
+  jsonLdScript,
+  OG_IMAGE,
+  pageMeta,
+  postOgImage,
+  siteDescription,
+  warehouseOgImage,
+} from './seo';
 
 // SPEC R8 Đợt 1, mục 1 và 2: thẻ chia sẻ link và tiêu đề trang chủ.
 
@@ -101,5 +109,55 @@ describe('postOgImage', () => {
 
   it('không có ảnh bìa Sanity thì dùng ảnh chung', () => {
     expect(postOgImage(null, 'Post')).toBe(OG_IMAGE);
+  });
+});
+
+// SPEC R9: mỗi bài có schema Article.
+describe('articleJsonLd', () => {
+  const ld = articleJsonLd(
+    {
+      title: 'HCMC warehouses are 99.1% full',
+      description: 'What to do before Tet.',
+      slug: 'hcmc-full',
+      publishedAt: '2026-12-18',
+      cover: { url: 'https://cdn.sanity.io/images/p/production/c.jpg', alt: 'Racks' },
+    },
+    'https://wingx-logistics.vn/',
+  );
+
+  it('đủ trường Google cần, địa chỉ tuyệt đối', () => {
+    expect(ld).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'HCMC warehouses are 99.1% full',
+      description: 'What to do before Tet.',
+      datePublished: '2026-12-18',
+      mainEntityOfPage: 'https://wingx-logistics.vn/blog/hcmc-full/',
+      image: [
+        'https://cdn.sanity.io/images/p/production/c.jpg?w=1200&h=630&fit=crop&auto=format&q=80',
+      ],
+      author: {
+        '@type': 'Organization',
+        name: 'WingX Logistics',
+        url: 'https://wingx-logistics.vn/',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'WingX Logistics',
+        logo: { '@type': 'ImageObject', url: 'https://wingx-logistics.vn/logo.svg' },
+      },
+    });
+  });
+
+  it('không có ảnh bìa thì dùng ảnh chia sẻ chung, địa chỉ tuyệt đối', () => {
+    const noCover = articleJsonLd(
+      { title: 'T', description: 'D', slug: 's', publishedAt: '2026-12-18', cover: null },
+      'https://wingx-logistics.vn',
+    );
+    expect(noCover.image).toEqual(['https://wingx-logistics.vn/og.png']);
+  });
+
+  it('jsonLdScript chặn </script> trong chữ', () => {
+    expect(jsonLdScript({ a: '</script><x>' })).toBe('{"a":"\\u003c/script>\\u003cx>"}');
   });
 });

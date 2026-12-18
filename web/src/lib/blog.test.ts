@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   blogRecommended,
   coverCrop,
+  withBlogLink,
   matchesQuery,
   postsInTopic,
   readingMinutes,
@@ -165,5 +166,22 @@ describe('relatedPosts', () => {
   it('không có bài cùng chủ đề thì rỗng', () => {
     const only = post({ slug: 'x' });
     expect(relatedPosts([only], only)).toEqual([]);
+  });
+});
+
+describe('withBlogLink', () => {
+  // Nhi chốt 18/12/2026: "Blog" sau Tracking, trước About us; chỉ hiện khi có ít nhất 1 bài tiếng Anh.
+  const links = [
+    { label: 'Tracking', href: '/tracking/' },
+    { label: 'About us', href: '/about/' },
+  ];
+
+  it('có bài: chèn Blog ngay sau Tracking', () => {
+    expect(withBlogLink(links, true).map((l) => l.label)).toEqual(['Tracking', 'Blog', 'About us']);
+    expect(withBlogLink(links, true)[1]?.href).toBe('/blog/');
+  });
+
+  it('chưa có bài: giữ nguyên', () => {
+    expect(withBlogLink(links, false)).toEqual(links);
   });
 });

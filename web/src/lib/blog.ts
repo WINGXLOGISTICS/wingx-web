@@ -105,3 +105,17 @@ export function relatedPosts<T extends PostSummary>(all: T[], current: PostSumma
     RELATED_MAX,
   );
 }
+
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+/** Menu và chân trang: "Blog" ngay sau Tracking, chỉ khi có bài tiếng Anh (Nhi chốt 18/12/2026). */
+export function withBlogLink(links: NavLink[], hasPosts: boolean): NavLink[] {
+  if (!hasPosts) return links;
+  const i = links.findIndex((l) => l.href === '/tracking/');
+  const out = [...links];
+  out.splice(i + 1, 0, { label: 'Blog', href: '/blog/' });
+  return out;
+}

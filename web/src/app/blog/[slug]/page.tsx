@@ -14,7 +14,8 @@ import { postPath, readingMinutes, relatedPosts, topicPath } from '@/lib/blog';
 import { dayLabel } from '@/lib/free-space';
 import { tableOfContents } from '@/lib/post-body';
 import { getPost, getSiteData } from '@/lib/sanity';
-import { pageMeta, postOgImage } from '@/lib/seo';
+import { articleJsonLd, jsonLdScript, pageMeta, postOgImage } from '@/lib/seo';
+import { site } from '@/lib/site';
 
 // SPEC R9: trang bài theo mẫu T2-v6 (docs/r9). Chỉ bài tiếng Anh đã Publish.
 interface Props {
@@ -58,6 +59,10 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(articleJsonLd(post, site.url)) }}
+      />
       <section className={`${list.hero} ${styles.hero}`}>
         <div
           aria-hidden="true"

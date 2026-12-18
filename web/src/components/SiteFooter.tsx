@@ -3,16 +3,20 @@ import { footerLines, socialLinks } from '@/lib/footer';
 import { nav, routes } from '@/content/home';
 import { privacy } from '@/content/privacy';
 import { site } from '@/lib/site';
+import { withBlogLink } from '@/lib/blog';
 import styles from './SiteFooter.module.css';
 
 /** Chân trang. Thông tin pháp nhân lấy từ Sanity; mục nào trống thì không hiện. */
 export function SiteFooter({
   settings,
   showPrivacy = false,
+  showBlog = false,
 }: {
   settings: SiteSettings | null;
   /** Trang Privacy có trên bản dựng này (SPEC R8 Đợt 3, mục 3). */
   showPrivacy?: boolean;
+  /** Có bài blog tiếng Anh (SPEC R9). */
+  showBlog?: boolean;
 }) {
   const company = footerLines(settings);
   const email = settings?.email || site.email;
@@ -39,7 +43,7 @@ export function SiteFooter({
   // Link điều hướng lấy từ menu (một nguồn), thêm nút báo giá (SPEC R8 Đợt 3, mục 4).
   const navLinks = [
     ...nav.serviceLinks,
-    ...nav.links,
+    ...withBlogLink(nav.links, showBlog),
     { label: nav.cta, href: routes.quote },
     ...(showPrivacy ? [{ label: privacy.link, href: routes.privacy }] : []),
   ];
