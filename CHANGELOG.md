@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Máy tính giá báo lỗi ngay dưới ô sai (số tháng 0, diện tích lẻ); diện tích lớn hơn diện tích trống của kho thì mời báo giá qua email.
 ## v1.1.0 (18/12/2026)
 
 R8 Đợt 1 (sửa sau audit), cùng v1.0.1 và v1.0.2.

@@ -23,6 +23,8 @@ describe('estimateLines', () => {
       total: '3,600,000 VND',
       perLine: 'per month, reference price, excl. VAT',
       hasPrice: true,
+      areaError: null,
+      monthsError: null,
     });
   });
 
@@ -40,17 +42,73 @@ describe('estimateLines', () => {
     });
   });
 
-  it('dưới 50 m² hoặc số nhập sai thì báo giá qua email', () => {
-    for (const input of [
-      { area: 20, months: 6 },
-      { area: 200, months: 0 },
-    ]) {
-      expect(estimateLines(table, { name: 'X', dangerousGoods: false }, input)).toMatchObject({
-        rateLine: 'Under 50 m²? We quote by email.',
-        total: 'Ask us',
-        perLine: 'We reply by email as soon as possible',
+  it('dưới 50 m² thì báo giá qua email', () => {
+    expect(
+      estimateLines(table, { name: 'X', dangerousGoods: false }, { area: 20, months: 6 }),
+    ).toMatchObject({
+      rateLine: 'Under 50 m²? We quote by email.',
+      total: 'Ask us',
+      perLine: 'We reply by email as soon as possible',
+      areaError: null,
+      monthsError: null,
+    });
+  });
+
+  // SPEC R8 Đợt 2, mục 2: báo đúng ô đang sai, không hiện giá.
+  it('số tháng 0 báo ở ô số tháng, không nói "Under 50 m²"', () => {
+    const r = estimateLines(table, { name: 'X', dangerousGoods: false }, { area: 200, months: 0 });
+    expect(r).toEqual({
+      rateLine: '',
+      total: '',
+      perLine: '',
+      hasPrice: false,
+      areaError: null,
+      monthsError: 'Enter 1 to 120 months.',
+    });
+  });
+
+  it('diện tích lẻ hoặc 0 báo ở ô diện tích; sai cả hai thì báo cả hai', () => {
+    for (const area of [50.5, 0]) {
+      expect(
+        estimateLines(table, { name: 'X', dangerousGoods: false }, { area, months: 6 }),
+      ).toMatchObject({
+        areaError: 'Enter a whole number of m², like 200.',
+        monthsError: null,
+        hasPrice: false,
+        total: '',
       });
     }
+    expect(
+      estimateLines(table, { name: 'X', dangerousGoods: false }, { area: 0, months: 121 }),
+    ).toMatchObject({
+      areaError: 'Enter a whole number of m², like 200.',
+      monthsError: 'Enter 1 to 120 months.',
+    });
+  });
+
+  it('trên diện tích trống của kho thì mời báo giá qua email', () => {
+    expect(
+      estimateLines(
+        table,
+        { name: 'Song Than 3', dangerousGoods: false, availableArea: 1000 },
+        { area: 1500, months: 6 },
+      ),
+    ).toMatchObject({
+      rateLine: 'For more than 1,000 m² at Song Than 3, we quote by email.',
+      total: 'Ask us',
+      hasPrice: false,
+      areaError: null,
+    });
+  });
+
+  it('kho chưa có diện tích trống: trần là 1,000,000 m²', () => {
+    expect(
+      estimateLines(
+        table,
+        { name: 'X', dangerousGoods: false, availableArea: null },
+        { area: 99_999_999, months: 6 },
+      ),
+    ).toMatchObject({ rateLine: 'For more than 1,000,000 m² at X, we quote by email.' });
   });
 });
 
@@ -68,6 +126,8 @@ describe('estimateLines trên trang Chi tiết kho', () => {
       total: '3,600,000 VND',
       perLine: 'per month, excl. VAT',
       hasPrice: true,
+      areaError: null,
+      monthsError: null,
     });
   });
 

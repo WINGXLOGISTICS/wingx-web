@@ -42,6 +42,28 @@ test('ước tính giá theo bảng giá và báo giá qua email khi cần', asy
   await expect(result).toContainText('Under 50 m²? We quote by email.');
 });
 
+// SPEC R8 Đợt 2, mục 2: báo đúng ô đang sai.
+test('máy tính giá: số sai báo đúng ô, quá diện tích trống thì mời email', async ({ page }) => {
+  const result = page.locator('output');
+  const area = page.getByLabel('Area (m²)');
+  const months = page.getByLabel('Duration (months)');
+
+  await months.fill('0');
+  await expect(months).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByText('Enter 1 to 120 months.')).toBeVisible();
+  await expect(result).not.toContainText('Under 50');
+  await expect(result).not.toContainText('VND');
+
+  await months.fill('6');
+  await area.fill('50.5');
+  await expect(area).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByText('Enter a whole number of m², like 200.')).toBeVisible();
+
+  await area.fill('99999999');
+  await expect(area).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(result).toContainText('For more than 1,000 m² at Song Than 3, we quote by email.');
+});
+
 test('bản đồ: bấm ghim thì hiện kho, nút toàn bản đồ thì quay lại', async ({ page }) => {
   const pin = page.getByRole('button', { name: /Zoom to Long Duc/ });
   await pin.click();

@@ -4,7 +4,7 @@ import { useId, useState } from 'react';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { routes } from '@/content/home';
 import { detail } from '@/content/warehouse';
-import { estimateLines } from '@/lib/estimate-view';
+import { estimateLines, fieldError } from '@/lib/estimate-view';
 import styles from './warehouse.module.css';
 
 /**
@@ -16,19 +16,14 @@ export function WarehouseEstimate({
   warehouse,
 }: {
   table: WarehousePriceTable | null;
-  warehouse: { name: string; dangerousGoods: boolean };
+  warehouse: { name: string; dangerousGoods: boolean; availableArea: number | null };
 }) {
   const id = useId();
   const [area, setArea] = useState(String(detail.estimate.defaults.area));
   const [months, setMonths] = useState(String(detail.estimate.defaults.months));
   const lines =
     table &&
-    estimateLines(
-      table,
-      warehouse,
-      { area: Number(area) || 0, months: Number(months) || 0 },
-      'detail',
-    );
+    estimateLines(table, warehouse, { area: Number(area), months: Number(months) }, 'detail');
 
   return (
     <aside className={styles.side}>
@@ -46,7 +41,13 @@ export function WarehouseEstimate({
             min={1}
             value={area}
             onChange={(e) => setArea(e.target.value)}
+            {...fieldError(lines.areaError, `${id}-area-err`)}
           />
+          {lines.areaError && (
+            <span id={`${id}-area-err`} className={styles.err}>
+              {lines.areaError}
+            </span>
+          )}
           <label className={styles.label} htmlFor={`${id}-months`}>
             {detail.estimate.months}
           </label>
@@ -58,7 +59,13 @@ export function WarehouseEstimate({
             min={1}
             value={months}
             onChange={(e) => setMonths(e.target.value)}
+            {...fieldError(lines.monthsError, `${id}-months-err`)}
           />
+          {lines.monthsError && (
+            <span id={`${id}-months-err`} className={styles.err}>
+              {lines.monthsError}
+            </span>
+          )}
           <output className={styles.result} htmlFor={`${id}-area ${id}-months`} aria-live="polite">
             <span className="muted">{lines.rateLine}</span>
             <span className={`mono ${styles.total}`}>{lines.total}</span>

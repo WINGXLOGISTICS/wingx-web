@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { estimateWarehouse, type WarehousePriceTable } from './warehouse';
+import {
+  estimateWarehouse,
+  isValidArea,
+  isValidMonths,
+  MAX_AREA,
+  MAX_MONTHS,
+  type WarehousePriceTable,
+} from './warehouse';
 
 // Bảng giá này chỉ dùng cho test, chép từ mockup WarehouseDetail.dc.html (chưa xác nhận).
 // Giá thật nằm trong Sanity, không đặt ở code.
@@ -45,19 +52,61 @@ describe('estimateWarehouse', () => {
     });
   });
 
-  it('dưới 1 tháng hoặc số không hợp lệ thì không tính', () => {
-    for (const input of [
-      { area: 200, months: 0 },
-      { area: 200, months: 0.5 },
-      { area: -5, months: 6 },
-      { area: Number.NaN, months: 6 },
-      { area: 200, months: Number.POSITIVE_INFINITY },
-    ]) {
-      expect(estimateWarehouse(table, input)).toEqual({
+  // SPEC R8 Đợt 2, mục 2: báo đúng ô đang sai.
+  it.each([0, -5, 50.5, Number.NaN, Number.POSITIVE_INFINITY])(
+    'diện tích %s không hợp lệ: báo ô diện tích',
+    (area) => {
+      expect(estimateWarehouse(table, { area, months: 6 })).toEqual({
         kind: 'quote-by-email',
-        reason: 'invalid-input',
+        reason: 'invalid-area',
       });
-    }
+    },
+  );
+
+  it.each([0, 0.5, 121, -1, Number.NaN])('số tháng %s không hợp lệ: báo ô số tháng', (months) => {
+    expect(estimateWarehouse(table, { area: 200, months })).toEqual({
+      kind: 'quote-by-email',
+      reason: 'invalid-months',
+    });
+  });
+
+  it('cả hai ô sai thì báo diện tích trước', () => {
+    expect(estimateWarehouse(table, { area: 0, months: 0 })).toMatchObject({
+      reason: 'invalid-area',
+    });
+  });
+
+  it('120 tháng vẫn tính', () => {
+    expect(estimateWarehouse(table, { area: 200, months: 120 })).toMatchObject({
+      kind: 'estimate',
+      ratePerM2: 168000,
+    });
+  });
+
+  it('trên mức trần thì báo giá qua email; mặc định trần bằng giới hạn của form', () => {
+    expect(estimateWarehouse(table, { area: 1001, months: 6, maxArea: 1000 })).toEqual({
+      kind: 'quote-by-email',
+      reason: 'above-max-area',
+    });
+    expect(estimateWarehouse(table, { area: 1000, months: 6, maxArea: 1000 })).toMatchObject({
+      kind: 'estimate',
+    });
+    expect(estimateWarehouse(table, { area: 99_999_999, months: 6 })).toEqual({
+      kind: 'quote-by-email',
+      reason: 'above-max-area',
+    });
+    expect(estimateWarehouse(table, { area: MAX_AREA, months: 6 })).toMatchObject({
+      kind: 'estimate',
+    });
+  });
+
+  it('kiểm tra từng ô dùng chung luật với form báo giá', () => {
+    expect([1, 200, MAX_AREA].every(isValidArea)).toBe(true);
+    expect([0, 1.5, -3].some(isValidArea)).toBe(false);
+    expect(MAX_MONTHS).toBe(120);
+    expect([1, 12, 120].every((m) => isValidMonths(m))).toBe(true);
+    expect([0, 2.5, 121].some((m) => isValidMonths(m))).toBe(false);
+    expect(isValidMonths(2, 3)).toBe(false);
   });
 
   describe('bậc có diện tích tối đa (Đến m²)', () => {

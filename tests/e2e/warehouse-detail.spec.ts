@@ -43,6 +43,9 @@ test('ước tính giá cho kho đang xem', async ({ page }) => {
   await expect(result).toContainText('34,600,000 VND');
   await page.getByLabel('Area (m²)').fill('20');
   await expect(result).toContainText('Under 50 m²? We quote by email.');
+  await page.getByLabel('Duration (months)').fill('0');
+  await expect(page.getByText('Enter 1 to 120 months.')).toBeVisible();
+  await expect(result).not.toContainText('Under 50');
 });
 
 test('kho hàng nguy hiểm: báo giá qua email, có ghi chú MSDS', async ({ page }) => {
