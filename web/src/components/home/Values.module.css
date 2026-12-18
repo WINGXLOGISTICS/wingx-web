@@ -79,6 +79,8 @@
     var(--wx-surface-tint) 85%
   );
   box-shadow: var(--wx-shadow-e1);
+  /* Cỡ chữ .word tính theo bề rộng thẻ (SPEC R8 Đợt 1, mục 3). */
+  container-type: inline-size;
 }
 
 .faTop {
@@ -101,8 +103,9 @@
 }
 
 .word {
-  /* Mockup để 39px, "Accountable" tràn thẻ ở 1440px nên giảm còn 31px */
-  font-size: 31px;
+  /* Mockup để 39px. Co theo bề rộng thẻ để "Accountable", "Transparent" không tràn:
+     tối đa 31px, tối thiểu 20px (SPEC R8 Đợt 1, mục 3). */
+  font-size: clamp(20px, 15cqi, 31px);
   line-height: 1.15;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -143,8 +146,12 @@
     padding: 20px;
   }
 
+  /* Thẻ hẹp nhất (375px, 2 cột) cần thêm chỗ cho chữ 20px. */
+  .fa {
+    padding-inline: 16px;
+  }
+
   .word {
-    font-size: 20px;
     letter-spacing: -0.01em;
   }
 
