@@ -170,6 +170,53 @@ Nhi làm (Claude không tạo token và không xem giá trị token):
 Dựng lại bằng tay: GitHub → Actions → content-rebuild → Run workflow.
 Token hết hạn thì webhook báo lỗi 401 trong Sanity (mục Webhooks → Attempts): tạo token mới, dán lại ở bước 2. Lần chạy 6:00 vẫn chạy vì không cần token.
 
+## Đăng bài blog (SPEC R9b)
+
+Phiên nội dung (Claude Code, thư mục WINGX) soạn bài, Nhi duyệt trong chat, rồi một lệnh đăng cả 2 bản lên Sanity. Webhook ở mục trên dựng lại web, khoảng 2 phút sau bài lên wingx-logistics.vn.
+
+**Thư mục bài:** `WINGX/blog/<slug>/`, cạnh repo, không đưa lên GitHub. Mẫu đầy đủ: `tests/fixtures/blog-post/` (bài mẫu chỉ dùng cho test, không đăng).
+
+- `post.md`: phần đầu giữa hai dòng `---` (YAML) với các ô `title`, `slug`, `description`, `publishedAt` (YYYY-MM-DD), `topic`, `outline`, `coverImage` (`file`, `alt`, `credit`), `sources` (3 đến 5 mục: `title`, `publisher`, `date`, `url`), `recommended` (slug bài tiếng Anh đã đăng, tối đa 3). Sau đó là thân bài tiếng Anh.
+- `post.vi.md`: chỉ có `title`, `description`, `coverImage.alt`, có thể có `sources` (không có thì dùng nguồn bản Anh). Slug, chủ đề, sườn, ngày, ảnh bìa lấy từ bản Anh.
+- Ảnh .jpg, .png, .webp nằm ngay trong thư mục, tối đa 5 MB. Ảnh bìa rộng ít nhất 1200px.
+
+**Thân bài:** đoạn văn (ngăn bằng dòng trống), `##` H2, `###` H3, `- ` hoặc `1. ` danh sách, `**đậm**`, `*nghiêng*`, `[chữ](https://...)`. Ba khối riêng:
+
+```text
+::: figure file=chart.png
+alt: ...
+caption: ...
+credit: ...
+:::
+
+::: quote
+text: ...
+attribution: ...
+:::
+
+::: callout
+title: ... (không bắt buộc)
+text: ...
+:::
+```
+
+Cú pháp khác (H1, H4, bảng, ảnh Markdown, HTML, `>`, code) bị báo lỗi.
+
+**Các bước (chạy trong thư mục `wingx-web`):**
+
+1. `npm run post:check -- ../blog/<slug>`: chỉ kiểm tra, không ghi gì. Sửa hết lỗi.
+2. Gửi Nhi bài và kết quả kiểm tra. Chờ Nhi trả lời "Duyệt".
+3. `npm run post:publish -- ../blog/<slug>`: kiểm tra lại rồi nhập cả bản Anh và bản Việt (đã Publish) vào Sanity.
+4. Khoảng 2 phút sau mở link lệnh in ra, kiểm tra bài đã lên, báo Nhi.
+
+Sửa bài đã đăng bằng lệnh này: sửa file rồi chạy lại kèm `--update`. Bài tạo trong Studio thì sửa trong Studio. Gỡ hoặc xóa bài: làm trong Studio (Unpublish), lệnh không làm việc đó.
+
+**Cần có trên máy:**
+- Đăng nhập Sanity CLI (`cd studio && npx sanity login`, Nhi đăng nhập). Lệnh dùng phiên này, không cần khóa API.
+- `WINGX/.blog-banned-names.txt`: danh sách tên chủ kho chép từ Bitwarden, mỗi dòng một tên. Không có file thì lệnh in cảnh báo và bỏ qua bước rà tên. File này không đưa vào repo.
+
+Lệnh không kiểm tra được: số liệu có nguồn trong bài, giọng văn, ảnh người do AI tạo. Phiên nội dung tự rà trước khi gửi Nhi duyệt.
+
 ## Database và file cấu hình (làm 1 lần cho mỗi môi trường)
 
 Actions → server-setup → Run workflow, chọn môi trường. Workflow:

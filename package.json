@@ -24,7 +24,9 @@
     "e2e": "playwright test",
     "build:fixture": "WINGX_FIXTURE=home npm run build -w web",
     "seed:warehouses": "node scripts/seed-warehouses.mjs",
-    "seed:transport": "node scripts/seed-transport.mjs"
+    "seed:transport": "node scripts/seed-transport.mjs",
+    "post:check": "jiti scripts/post/cli.ts check",
+    "post:publish": "jiti scripts/post/cli.ts publish"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -32,12 +34,15 @@
     "@next/eslint-plugin-next": "^16.5.3",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
+    "@wingx/blog": "0.1.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
+    "jiti": "2.7.0",
     "prettier": "^3.10.3",
     "serve": "^14.2.8",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "2.9.1"
   }
 }
