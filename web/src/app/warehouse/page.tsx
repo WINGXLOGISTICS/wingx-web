@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { routes } from '@/content/home';
 import { detail, landing } from '@/content/warehouse';
+import { Plans } from '@/components/shared/Plans';
 import { Finder } from '@/components/warehouse/Finder';
 import styles from '@/components/warehouse/landing.module.css';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
@@ -50,37 +51,13 @@ export default async function WarehouseLanding() {
         </section>
       )}
 
-      <section className={`section ${styles.plans}`}>
-        <div className={`wrap ${styles.stack48}`}>
-          <div className={`g2 ${styles.plansHead}`}>
-            <div className={styles.stack12}>
-              <p className="eb">{landing.plans.eyebrow}</p>
-              <h2 className="h2">{landing.plans.title}</h2>
-            </div>
-            <p className="lead">{landing.plans.lead}</p>
-          </div>
-          <div className="g3">
-            {landing.plans.items.map((p) => (
-              <article key={p.name} className={`${styles.plan} ${'best' in p ? styles.best : ''}`}>
-                <span className={`tag ${'best' in p ? styles.code : 'muted'}`}>{p.tag}</span>
-                <h3 className={styles.h3}>{p.name}</h3>
-                <p className="muted">{p.text}</p>
-                <ul className={styles.points}>
-                  {p.points(count).map((t) => (
-                    <li key={t}>
-                      <Check />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <a className={`btn ${'best' in p ? '' : 'btn-o'}`} href={routes.quote}>
-                  {landing.plans.cta}
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Plans
+        eyebrow={landing.plans.eyebrow}
+        title={landing.plans.title}
+        lead={landing.plans.lead}
+        cta={landing.plans.cta}
+        items={landing.plans.items.map((p) => ({ ...p, points: p.points(count) }))}
+      />
     </>
   );
 }
@@ -118,23 +95,5 @@ function Card({ w }: { w: Warehouse }) {
         </a>
       </div>
     </article>
-  );
-}
-
-function Check() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12.5l4.5 4.5L19 7.5" />
-    </svg>
   );
 }

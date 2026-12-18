@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { hero, routes, services, steps, whyOne } from '@/content/home';
+import { InvoiceStage } from '@/components/shared/InvoiceStage';
 import styles from './home.module.css';
 
 export async function Hero() {
@@ -48,37 +49,12 @@ export function WhyOnePartner() {
             ))}
           </ol>
         </div>
-        <div className={styles.invStage}>
-          {whyOne.papers.map((label, i) => (
-            <div
-              key={label}
-              aria-hidden="true"
-              className={`${styles.paper} ${styles[`paper${i}`]}`}
-            >
-              <div className="tag">{label}</div>
-              <div className={styles.bar} style={{ width: '70%' }} />
-              <div className={styles.bar} style={{ width: '50%' }} />
-              <div className={styles.bar} style={{ width: '60%' }} />
-            </div>
-          ))}
-          <div className={styles.invCard}>
-            <img src="/logo.svg" alt="WingX Logistics" className={styles.invLogo} />
-            <p className="eb">{whyOne.invoiceTitle}</p>
-            <ul className={styles.invLines}>
-              {whyOne.invoiceLines.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-            <div className={styles.coord}>
-              <img src="/icons/wingx-coordinator-light.svg" alt="" width={40} height={40} />
-              <div>
-                <b>Your coordinator</b>
-                <br />
-                <span className="muted">{whyOne.coordinatorReply}</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <InvoiceStage
+          papers={whyOne.papers}
+          title={whyOne.invoiceTitle}
+          lines={whyOne.invoiceLines.map((label) => ({ label }))}
+          reply={whyOne.coordinatorReply}
+        />
       </div>
     </section>
   );
