@@ -4,6 +4,10 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.2.0 (18/12/2026)
+
+R8 Đợt 2: tăng số lead.
+
 - Trang kho trên điện thoại: hàng chọn kho gọn một dòng cuộn ngang; thanh "Get a quote" dính đáy màn hình khi nút báo giá trong trang bị khuất.
 - Bấm báo giá từ máy tính giá, trang kho, trang Transport, All in one: form điền sẵn dịch vụ, kho, diện tích, số tháng, loại vận tải.
 - Máy tính giá báo lỗi ngay dưới ô sai (số tháng 0, diện tích lẻ); diện tích lớn hơn diện tích trống của kho thì mời báo giá qua email.

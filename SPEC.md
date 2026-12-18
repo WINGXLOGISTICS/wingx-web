@@ -438,12 +438,12 @@ Hiện ở 375px, 6 nút chọn kho chiếm khoảng 230px trước tên kho; m�
 
 ### Xong khi (R8 Đợt 2)
 
-- [ ] Unit test `packages/pricing`: diện tích 0, âm, số lẻ; tháng 0, số lẻ, 121; trên mức trần; dưới bậc nhỏ nhất.
-- [ ] Unit test `quote-link`: dựng link, đọc link, bỏ qua giá trị sai.
-- [ ] Playwright: chọn ST3, 300 m², 12 tháng ở trang chủ, bấm nút, form có sẵn Warehouse, ST3, 300, 12. Tương tự 1 trang kho và nút Full container ở trang Transport.
-- [ ] Playwright: số tháng 0 báo đúng ô, không hiện "Under 50 m²".
-- [ ] Playwright 390px: trang kho, hàng chọn kho cao tối đa 48px; thanh báo giá hiện khi cuộn qua nút trong trang, ẩn khi nút trong trang hiện lại; không che chân trang.
-- [ ] Không lỗi axe serious hoặc critical ở trang chủ, trang kho, /quote/.
+- [x] Unit test `packages/pricing`: diện tích 0, âm, số lẻ; tháng 0, số lẻ, 121; trên mức trần; dưới bậc nhỏ nhất.
+- [x] Unit test `quote-link`: dựng link, đọc link, bỏ qua giá trị sai.
+- [x] Playwright: chọn ST3, 300 m², 12 tháng ở trang chủ, bấm nút, form có sẵn Warehouse, ST3, 300, 12. Tương tự 1 trang kho và nút Full container ở trang Transport.
+- [x] Playwright: số tháng 0 báo đúng ô, không hiện "Under 50 m²".
+- [x] Playwright 390px: trang kho, hàng chọn kho cao tối đa 48px; thanh báo giá hiện khi cuộn qua nút trong trang, ẩn khi nút trong trang hiện lại; không che chân trang.
+- [x] Không lỗi axe serious hoặc critical ở trang chủ, trang kho, /quote/.
 - [ ] Lighthouse mobile không thấp hơn ngày 18/12/2026 (trang chủ 88/96/100/100, Tracking 100).
 
 ### Nhi đã chốt (18/12/2026)
