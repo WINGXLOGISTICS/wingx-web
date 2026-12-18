@@ -196,7 +196,7 @@ Quyết định cho R4 (Nhi có thể đổi):
 
 - Tracking: mockup có 3 mã mẫu (WX-DEMO-001...) hiện hành trình giả và "Your contact: [Name]". Web bỏ hết, theo quy tắc không hứa tracking trực tuyến. Không gửi số người dùng nhập đi đâu cả.
 - Dịch vụ "sắp mở" (Last mile, Express): nút "Join the waiting list" / "Tell me when it opens" dẫn tới `/quote/` (R5), không có danh sách chờ riêng.
-- Thẻ "Prices and quotes" ở Tracking dẫn tới `/quote/`. Nút "Contact us" mở email info@wingx-logistics.vn.
+- Link ở 3 thẻ cuối trang Tracking theo mockup: "View prices" tới `/warehouse/`, "View warehouses" tới `/warehouse/`, "Contact us" tới `/quote/`.
 - Số đếm chạy: số luôn có trong HTML (đọc được khi tắt CSS, JavaScript hay giảm chuyển động); hiệu ứng đếm chỉ thêm khi trình duyệt hỗ trợ.
 - About: chữ giá trị lấy đúng mockup AboutUs2 (khác chữ thẻ lật ở Home).
 
