@@ -17,7 +17,8 @@ export const metadata: Metadata = {
   // Chỉ mở cho Google index khi ra mắt web thật (SPEC: yêu cầu chung).
   robots: site.indexable ? undefined : { index: false, follow: false },
   icons: {
-    icon: [{ url: '/favicon.svg' }, { url: '/favicon.ico' }],
+    // ?v=2: favicon nền trong suốt (18/12/2026). File cache 1 năm, đổi địa chỉ để trình duyệt tải lại.
+    icon: [{ url: '/favicon.svg?v=2' }, { url: '/favicon.ico?v=2' }],
     apple: '/apple-touch-icon.png',
   },
 };
