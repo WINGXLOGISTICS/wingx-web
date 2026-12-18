@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-// Nạp class (hosting không chạy composer). Không gọi trực tiếp từ web: .htaccess chỉ mở lead.php.
-foreach (['QuoteRules', 'LeadStore', 'PdoLeadStore', 'Forwarder', 'AppsScriptForwarder', 'LeadHandler'] as $class) {
+// Nạp class (hosting không chạy composer). Không gọi trực tiếp từ web: .htaccess chỉ mở lead.php và send-quote.php.
+foreach (['QuoteRules', 'LeadStore', 'PdoLeadStore', 'Forwarder', 'AppsScriptForwarder', 'LeadHandler', 'QuoteSendStore', 'PdoQuoteSendStore', 'Mailer', 'NativeMailer', 'QuoteSendHandler'] as $class) {
     require_once __DIR__ . '/src/' . $class . '.php';
 }
 

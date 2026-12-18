@@ -6,6 +6,7 @@ namespace Wingx\Tests;
 
 use PHPUnit\Framework\TestCase;
 use Wingx\PdoLeadStore;
+use Wingx\PdoQuoteSendStore;
 
 /** Chạy migration thật trên MySQL (CI có dịch vụ MySQL). Không có biến WINGX_TEST_DSN thì bỏ qua. */
 final class PdoLeadStoreTest extends TestCase
@@ -20,7 +21,7 @@ final class PdoLeadStoreTest extends TestCase
         }
         $this->db = new \PDO($dsn, (string) getenv('WINGX_TEST_USER'), (string) getenv('WINGX_TEST_PASS'));
         $this->db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-        $this->db->exec('DROP TABLE IF EXISTS leads, lead_attempts');
+        $this->db->exec('DROP TABLE IF EXISTS leads, lead_attempts, quote_sends');
         foreach (glob(__DIR__ . '/../../db/migrations/*.sql') ?: [] as $file) {
             $this->db->exec((string) file_get_contents($file));
         }
@@ -43,5 +44,17 @@ final class PdoLeadStoreTest extends TestCase
 
         $store->markForwarded($ref, $now);
         self::assertNotNull($this->db->query("SELECT forwarded_at FROM leads WHERE ref = '$ref'")->fetchColumn());
+    }
+
+    public function testQuoteSends(): void
+    {
+        $now = new \DateTimeImmutable('2026-12-18 03:00:00');
+        $ref = (new PdoLeadStore($this->db))->insert('warehouse', 'b@b.vn', ['name' => 'B'], 'h1', null, $now);
+        $sends = new PdoQuoteSendStore($this->db);
+        self::assertSame('b@b.vn', $sends->leadEmail($ref));
+        self::assertNull($sends->leadEmail('WX-2026-9999'));
+        self::assertSame(0, $sends->sendCount($ref));
+        $sends->recordSend($ref, 'b@b.vn', 'sales@wingx-logistics.vn', 'Tiêu đề', 'chữ', '<p>html</p>', $now);
+        self::assertSame(1, $sends->sendCount($ref));
     }
 }
