@@ -1,7 +1,9 @@
 /*
  * WingX motion system v2, chuyển từ design/handoff-2026-12-17/03-design-reference/code-snippets/motion.css.
  * Khác bản gốc: màu đổi sang token, selector "section" giới hạn trong <main>.
- * Trình duyệt không hỗ trợ animation-timeline thì hiện trạng thái cuối. Có tắt theo prefers-reduced-motion.
+ * R8 Đợt 4 (#9): bỏ blur; tiêu đề và lưới chạy một lần theo thời gian khi khối vào màn hình
+ * (data-in do RevealOnScroll gắn), không gắn vào thanh cuộn nên không nhòe, không chạy ngược.
+ * Không có JS thì hiện trạng thái cuối. Có tắt theo prefers-reduced-motion.
  */
 @property --wxn {
   syntax: '<integer>';
@@ -12,17 +14,13 @@
 @keyframes wxIn {
   from {
     opacity: 0;
-    translate: 0 72px;
-    rotate: x 22deg;
-    scale: 0.94;
-    filter: blur(12px);
+    translate: 0 32px;
+    rotate: x 12deg;
   }
   to {
     opacity: 1;
     translate: 0 0;
     rotate: x 0deg;
-    scale: 1;
-    filter: none;
   }
 }
 
@@ -137,15 +135,18 @@ main > section:first-of-type .btn {
   }
 }
 
-@supports (animation-timeline: view()) {
-  main > section:not(:first-of-type) .h2 {
-    position: relative;
-    animation: wxWipe linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 30%;
+/* Chưa vào màn hình: ẩn (chỉ khi có JS). Vào rồi: chạy một lần trong khoảng 0.7 s. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js main > section:not(:first-of-type):not([data-in]) :is(.h2, :is(.g2, .g3, .g4) > *) {
+    opacity: 0;
   }
 
-  main > section:not(:first-of-type) .h2::after {
+  main > section[data-in]:not(:first-of-type) .h2 {
+    position: relative;
+    animation: wxIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  main > section[data-in]:not(:first-of-type) .h2::after {
     content: '';
     position: absolute;
     top: -4px;
@@ -153,31 +154,29 @@ main > section:first-of-type .btn {
     width: 2px;
     background: var(--wx-accent);
     box-shadow: 0 0 14px 2px color-mix(in srgb, var(--wx-accent) 70%, transparent);
-    animation: wxBar linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 30%;
+    animation: wxBar 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     pointer-events: none;
   }
 
-  main > section:not(:first-of-type) :is(.g2, .g3, .g4) > * {
+  main > section[data-in]:not(:first-of-type) :is(.g2, .g3, .g4) > * {
     transform-origin: 50% 100%;
-    animation: wxIn linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 30%;
+    animation: wxIn 0.6s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  :is(.g2, .g3, .g4) > :nth-child(2) {
-    animation-range: entry 8% cover 36%;
+  main > section[data-in] :is(.g2, .g3, .g4) > :nth-child(2) {
+    animation-delay: 0.18s;
   }
 
-  :is(.g2, .g3, .g4) > :nth-child(3) {
-    animation-range: entry 16% cover 42%;
+  main > section[data-in] :is(.g2, .g3, .g4) > :nth-child(3) {
+    animation-delay: 0.26s;
   }
 
-  :is(.g2, .g3, .g4) > :nth-child(4) {
-    animation-range: entry 24% cover 48%;
+  main > section[data-in] :is(.g2, .g3, .g4) > :nth-child(n + 4) {
+    animation-delay: 0.34s;
   }
+}
 
+@supports (animation-timeline: view()) {
   /* 5. Số liệu mono: một vệt cam mảnh chạy qua một lần */
   .mono-scan {
     background: linear-gradient(
