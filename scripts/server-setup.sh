@@ -21,7 +21,7 @@ source "$(dirname "$0")/ssh-setup.sh"
 
 "${ssh_cmd[@]}" "$SSH_USER@$SSH_HOST" bash -s -- "$SSH_USER" "$domain" "$target" "$suffix" "$apps_url" <<'REMOTE'
 set -euo pipefail
-user="$1"; domain="$2"; env="$3"; db="${1}_$4"; apps_url="$5"
+user="$1"; domain="$2"; env="$3"; db="${1}_$4"; apps_url="${5:-}" # ssh bỏ mất tham số rỗng
 base="/home/$user/$domain"
 cfg="$base/wingx-config.php"
 if [ -f "$cfg" ]; then
