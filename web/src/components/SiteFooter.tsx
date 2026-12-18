@@ -1,5 +1,5 @@
 import type { SiteSettings } from '@/lib/sanity';
-import { footerLines } from '@/lib/footer';
+import { footerLines, socialLinks } from '@/lib/footer';
 import { site } from '@/lib/site';
 import styles from './SiteFooter.module.css';
 
@@ -25,6 +25,11 @@ export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
           {settings?.hotline && (
             <a href={`tel:${settings.hotline.replace(/\s+/g, '')}`}>{settings.hotline}</a>
           )}
+          {socialLinks(settings).map((l) => (
+            <a key={l.label} href={l.href} rel="me noopener">
+              {l.label}
+            </a>
+          ))}
         </div>
       </div>
     </footer>

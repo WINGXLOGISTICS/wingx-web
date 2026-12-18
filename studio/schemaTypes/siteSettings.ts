@@ -34,6 +34,18 @@ export const siteSettings = defineType({
       description: 'Chỉ ghi số, ví dụ 792665629/GPKDVT.',
       type: 'string',
     }),
+    defineField({
+      name: 'linkedinUrl',
+      title: 'Trang LinkedIn',
+      type: 'url',
+      validation: (r) => r.uri({ scheme: ['https'] }),
+    }),
+    defineField({
+      name: 'facebookUrl',
+      title: 'Trang Facebook',
+      type: 'url',
+      validation: (r) => r.uri({ scheme: ['https'] }),
+    }),
   ],
   preview: { prepare: () => ({ title: 'Thông tin chung' }) },
 });
