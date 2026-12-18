@@ -4,13 +4,15 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.6.0 (18/12/2026)
+
 - Menu chính và chân trang có "Blog" (sau Tracking) khi đã có bài tiếng Anh. Sitemap có /blog/, trang chủ đề và mọi bài. Trang bài có schema Article.
 - Trang bài /blog/[slug]/ (mẫu T2-v6): mục lục tự động từ các tiêu đề H2, hình có số thứ tự và nguồn, trích dẫn, khung ghi chú, mục Nguồn, khung báo giá, 3 bài cùng chủ đề. Ảnh chia sẻ là ảnh bìa.
 - Blog: cột phải có mục "Recommended", lấy theo bài mới nhất.
 - Trang /blog/ và trang chủ đề /blog/topic/[slug]/ (mẫu B2): bài mới nhất làm thẻ lớn, ô tìm kiếm lọc ngay trên trang, cột phải có chủ đề và khung báo giá. Chưa có bài tiếng Anh thì chưa có trang.
 - Studio: loại nội dung "Bài viết" cho blog, thiếu ô bắt buộc thì không Publish được.
 - Web tự dựng lại khi Publish bài blog tiếng Anh trong Sanity (cần cài webhook, xem RUNBOOK), và mỗi ngày 6:00.
-- Trang Privacy policy (/privacy/), nội dung trong Sanity. Web thật chỉ hiện khi đã duyệt; staging hiện bản nháp. Link ở chân trang và dưới ô đồng ý của form báo giá.
+- Trang Privacy policy (/privacy/), nội dung trong Sanity. Web thật chỉ hiện khi đã duyệt (chưa duyệt, nên chưa hiện); staging hiện bản nháp. Link ở chân trang và dưới ô đồng ý của form báo giá.
 
 ## v1.5.0 (18/12/2026)
 
