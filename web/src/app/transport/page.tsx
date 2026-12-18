@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { routes } from '@/content/home';
 import { transport } from '@/content/transport';
 import { CtaBand } from '@/components/shared/CtaBand';
@@ -8,11 +9,11 @@ import styles from '@/components/transport/transport.module.css';
 import { getSiteData } from '@/lib/sanity';
 import { statsFor } from '@/lib/transport-view';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Transport & Express',
   description: transport.hero.title,
-  alternates: { canonical: routes.transport },
-};
+  path: routes.transport,
+});
 
 export default async function TransportPage() {
   const { transportServices, stats } = await getSiteData();

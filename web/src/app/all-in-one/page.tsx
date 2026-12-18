@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { routes } from '@/content/home';
 import { allInOne } from '@/content/all-in-one';
 import { WarehouseCards } from '@/components/aio/WarehouseCards';
@@ -8,11 +9,11 @@ import { Plans } from '@/components/shared/Plans';
 import { ServicePicker } from '@/components/shared/ServicePicker';
 import { getSiteData } from '@/lib/sanity';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'All in one',
   description: allInOne.hero.title,
-  alternates: { canonical: routes.allInOne },
-};
+  path: routes.allInOne,
+});
 
 export default async function AllInOnePage() {
   const { warehouses, transportServices } = await getSiteData();

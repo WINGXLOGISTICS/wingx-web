@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { TrackingForm } from '@/components/tracking/TrackingForm';
 import styles from '@/components/tracking/tracking.module.css';
 import { tracking } from '@/content/tracking';
 import { getSiteData } from '@/lib/sanity';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Tracking',
   description: 'Ask your WingX contact where your shipment or warehouse order is.',
-  alternates: { canonical: '/tracking/' },
-};
+  path: '/tracking/',
+});
 
 export default async function TrackingPage() {
   const { warehouses } = await getSiteData();

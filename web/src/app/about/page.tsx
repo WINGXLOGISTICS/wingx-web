@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { about } from '@/content/about';
 import { routes } from '@/content/home';
 import styles from '@/components/about/about.module.css';
@@ -9,11 +10,11 @@ import { Stats } from '@/components/shared/Stats';
 import { getSiteData } from '@/lib/sanity';
 import { statsFor } from '@/lib/transport-view';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'About us',
   description: about.hero.title,
-  alternates: { canonical: routes.about },
-};
+  path: routes.about,
+});
 
 export default async function AboutPage() {
   const { warehouses, stats } = await getSiteData();

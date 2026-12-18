@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta, warehouseOgImage } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { routes } from '@/content/home';
 import { detail, month } from '@/content/warehouse';
@@ -28,11 +29,12 @@ async function find(params: Props['params']) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { warehouse: w } = await find(params);
-  return {
+  return pageMeta({
     title: `${w.name} ${detail.titleSuffix}`,
     description: [w.short, w.area].filter(Boolean).join('. ') + '.',
-    alternates: { canonical: `${routes.warehouse}${w.slug}/` },
-  };
+    path: `${routes.warehouse}${w.slug}/`,
+    image: warehouseOgImage(w.photos, w.name),
+  });
 }
 
 export default async function WarehouseDetail({ params }: Props) {

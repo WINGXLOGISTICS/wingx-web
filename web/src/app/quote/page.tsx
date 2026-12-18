@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { routes } from '@/content/home';
 import { quote } from '@/content/quote';
 import { QuoteForm } from '@/components/quote/QuoteForm';
 import styles from '@/components/quote/page.module.css';
 import { getSiteData } from '@/lib/sanity';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Get a quote',
   description: quote.title,
-  alternates: { canonical: routes.quote },
-};
+  path: routes.quote,
+});
 
 export default async function QuotePage() {
   const { warehouses, settings } = await getSiteData();

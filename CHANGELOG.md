@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Link chia sẻ lên Facebook, LinkedIn, Zalo có ảnh và tiêu đề xem trước; trang kho dùng ảnh kho.
+- Tiêu đề tab trang chủ: "Warehouse & transport in Ho Chi Minh City | WingX Logistics".
 - wing-xpress.vn chuyển hướng về wingx-logistics.vn.
 - Trang chủ có canonical.
 
