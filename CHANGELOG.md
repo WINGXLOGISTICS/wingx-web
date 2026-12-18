@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang Transport: thẻ tóm tắt FCL, LCL, FTL, LTL ở đầu trang, câu mô tả lấy từ Sanity.
+- Trang About: khối cuối đổi tiêu đề thành "Talk to us directly." cho tới khi có người thật.
 - Thẻ giá trị: dòng gợi ý "Tap/Click a card to see the proof"; trên điện thoại xếp 1 cột, thẻ thấp hơn, nền vẫn một dải chung.
 - Ô chọn kho ghi tên và khu vực ngắn, ví dụ "Song Than 3 (Di An)", không còn mã nội bộ. Khu vực ngắn sửa trong Sanity ("Khu vực ngắn").
 - Form báo giá: các ô cùng hàng thẳng nhau khi có dòng báo lỗi.

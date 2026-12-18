@@ -18,10 +18,16 @@ export const metadata: Metadata = pageMeta({
 export default async function TransportPage() {
   const { transportServices, stats } = await getSiteData();
   const pageStats = statsFor(stats, 'transport');
+  // 4 kiểu đang chạy, theo thứ tự cố định; dịch vụ chưa có câu mô tả thì bỏ.
+  const glance = transport.hero.glanceCodes.flatMap((code) =>
+    transportServices.filter((t) => t.code === code && t.status === 'live' && t.summary),
+  );
 
   return (
     <>
-      <section className={`wrap ${styles.hero} ${pageStats.length ? '' : styles.heroSolo}`}>
+      <section
+        className={`wrap ${styles.hero} ${pageStats.length || glance.length ? '' : styles.heroSolo}`}
+      >
         <div className={styles.heroText}>
           <p className="eb eb-live">{transport.hero.eyebrow}</p>
           <h1 className={styles.h1}>{transport.hero.title}</h1>
@@ -37,7 +43,26 @@ export default async function TransportPage() {
             )}
           </div>
         </div>
-        <Stats stats={pageStats} className={`glass ${styles.stats}`} />
+        {(glance.length > 0 || pageStats.length > 0) && (
+          <div className={styles.heroSide}>
+            {glance.length > 0 && (
+              <aside className={styles.glance} aria-label={transport.hero.glance}>
+                <ul>
+                  {glance.map((s) => (
+                    <li key={s.code}>
+                      <img src={`/icons/wingx-${s.icon}-light.svg`} alt="" width={40} height={40} />
+                      <div>
+                        <span className="tag">{s.code}</span>
+                        <p className="muted">{s.summary}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )}
+            <Stats stats={pageStats} className={`glass ${styles.stats}`} />
+          </div>
+        )}
       </section>
 
       {transportServices.length > 0 && (
