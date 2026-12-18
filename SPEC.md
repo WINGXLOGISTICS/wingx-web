@@ -324,7 +324,7 @@ Ra mắt sớm nhất có thể. Web cũ wing-xpress.vn chưa từng ra mắt n�
 - Giá kho thật trong Sanity; nội dung tiếng Việt; email Google của sales khi có.
 - Search Console và link trên các kênh (bước 4).
 
-## R8: sửa sau audit, Đợt 1 (chờ Nhi duyệt)
+## R8: sửa sau audit, Đợt 1 (Nhi duyệt 18/12/2026)
 
 Nguồn: Claude Doc "Audit website WingX Logistics (18/12/2026)", các mục #3, #4, #5, #16. Làm trước khi đăng link web lên mạng xã hội. Đợt 2 đến 4 viết SPEC riêng sau.
 
@@ -380,7 +380,7 @@ Hiện trang mời "enter your number to see where your goods are" và có mục
 - [ ] Lighthouse không thấp hơn hiện nay ở trang chủ và Tracking.
 - [ ] Nhi dán link trang chủ và 1 trang kho vào Zalo hoặc Facebook, thấy ảnh và tiêu đề.
 
-### Cần Nhi quyết khi duyệt
+### Nhi đã chốt (18/12/2026)
 
-- Ảnh chia sẻ chung: logo trên nền Midnight như mục 1, hay ảnh kho thật.
-- Chữ mới trang Tracking ở bảng mục 4.
+- Ảnh chia sẻ chung: logo trên nền Midnight như mục 1.
+- Chữ mới trang Tracking theo bảng mục 4.
