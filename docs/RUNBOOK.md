@@ -147,5 +147,6 @@ Dashboard là project Apps Script thứ hai, chạy dưới tài khoản ngườ
 2. GitHub → Environments → staging: secret `APPS_SCRIPT_DASHBOARD_ID` = Script ID. Chạy workflow apps-script.
 3. Deploy → New deployment → Web app, Execute as "User accessing the web app", Who has access "Anyone with Google account". Cấp quyền khi được hỏi. Chép Deployment ID vào secret `APPS_SCRIPT_DASHBOARD_DEPLOYMENT_ID`.
 4. Chia sẻ sheet Leads (quyền sửa) cho từng email trong `SALES_EMAILS`. Mỗi người mở link `/exec` lần đầu sẽ được hỏi cấp quyền.
+   - Mở dashboard trong hồ sơ Chrome chỉ đăng nhập 1 tài khoản Google (hoặc cửa sổ ẩn danh). Chrome đăng nhập nhiều tài khoản Google thì Google báo "Không tìm thấy trang".
 5. Mật khẩu SMTP: chạy workflow server-setup (thêm ô `smtp_pass` trống vào `wingx-config.php`), rồi Nhi mở file bằng cPanel File Manager, dán mật khẩu hộp thư info@ vào ô `smtp_pass`, lưu. Đổi mật khẩu info@ thì sửa lại ô này.
 6. Staging: bấm gửi thì thư về info@ với tiêu đề "[STAGING]", không bao giờ tới khách. Thư không tới: chạy workflow mail-check và xem Track Delivery trong cPanel.
