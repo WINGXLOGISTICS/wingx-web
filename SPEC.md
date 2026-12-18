@@ -212,3 +212,54 @@ Quyết định cho R4 (Nhi có thể đổi):
 Đo Lighthouse trên bản build dữ liệu thật (18/12/2026), Performance / Accessibility / Best practices, mobile và desktop như nhau:
 Transport 100 / 97 / 100, All in one 100 / 97 / 100, About us 100 / 96 / 100, Tracking 100 / 100 / 100.
 Điểm trừ Accessibility là ảnh chụp giữa lúc hiệu ứng tiêu đề chạy; màu sau hiệu ứng đạt tương phản.
+
+## R5: Báo giá (đang làm)
+
+Mockup: `Quote.dc.html`, `TransportForm.dc.html`. Kế hoạch chia 2 phần: R5a (trang báo giá, PHP nhận form, MySQL, sheet Leads, tự soạn email báo giá Kho) và R5b (dashboard duyệt, gửi từ info@ qua PHP).
+
+### Trang Báo giá `/quote/`
+
+| # | Khối | Ghi chú |
+| --- | --- | --- |
+| 1 | Chọn dịch vụ: Warehouse only, Transport only, All in one | Link từ trang khác chọn sẵn: `?service=warehouse\|transport\|all-in-one`, thêm `&warehouse=<slug>` từ trang chi tiết kho |
+| 2 | Kho: thuê theo m² hoặc pallet, diện tích hoặc số pallet, số tháng, loại hàng, dịch vụ, ngày dọn vào, kho muốn thuê, yêu cầu riêng | Danh sách kho lấy từ Sanity |
+| 3 | Vận tải: chọn FCL, LCL, FTL, LTL (Last mile, Express hiện "sắp mở", không chọn được); tuyến và khối lượng theo từng dịch vụ; ngày lấy hàng, khi nào bắt đầu, tổng khối lượng mỗi tháng | Tuyến lấy đúng mockup |
+| 4 | Hàng hóa: loại hàng (chọn nhiều), hàng đặc biệt, mô tả lô hàng (bắt buộc với vận tải) | All in one: hỏi loại hàng 1 lần |
+| 5 | Liên hệ: tên, phòng ban, công ty, điện thoại, email công việc, kênh liên hệ, ô đồng ý | Ô đồng ý bắt buộc, lưu thời điểm đồng ý |
+| 6 | Đã gửi: mã yêu cầu, 3 bước tiếp theo, link xem kho, gửi yêu cầu khác | Có hotline trong Sanity thì hiện "Need it sooner? Call …", không có thì ẩn |
+
+Quyết định:
+
+- Form là form HTML thật gửi tới `/api/lead.php`. Không có JavaScript vẫn gửi được: CSS hiện đúng phần theo dịch vụ đã chọn, PHP kiểm tra lại và chuyển sang trang "Đã gửi". Có JavaScript thì kiểm tra ngay khi nhập và gửi không tải lại trang.
+- Các phần luôn mở sẵn (mockup gập lại), để khách thấy hết câu hỏi và trình đọc màn hình đọc được.
+- Bỏ khỏi mockup: nút "fill sample answers", khung "For the developer", tên mẫu "Lan", `[hotline]`.
+- Thuê theo pallet hoặc diện tích nằm ngoài bảng giá: không tính giá tự động, lead gắn "Cần xem lại" (R5a, Apps Script).
+- Quy tắc kiểm tra viết 2 lần (TypeScript cho trình duyệt, PHP cho máy chủ) nhưng chung 1 bộ ca kiểm thử `tests/fixtures/quote-cases.json`, Vitest và PHPUnit cùng chạy. Lệch nhau là CI đỏ.
+
+### API `/api/lead.php`
+
+- Chỉ nhận POST cùng tên miền. Lọc bot: ô ẩn, gửi nhanh dưới 3 giây sau khi mở trang, tối đa 5 lần mỗi giờ mỗi IP (lưu IP dạng băm).
+- Lưu 1 dòng vào MySQL (`db/migrations/001_leads.sql`): mã yêu cầu `WX-<năm>-<số>`, loại, dữ liệu form (JSON), thời điểm đồng ý, thời điểm đã chuyển sang sheet.
+- Chuyển lead sang Apps Script (webhook có mã bí mật). Apps Script lỗi hoặc chưa cấu hình thì lead vẫn nằm trong MySQL, cột "đã chuyển" để trống để gửi lại sau.
+- Cấu hình (MySQL, địa chỉ Apps Script, mã bí mật) nằm trong file ngoài `public_html`: `~/<tên miền>/wingx-config.php`, mỗi môi trường 1 file. Mẫu: `api/config.example.php`.
+- Test: PHPUnit chạy trong CI (PHP 8.2 như hosting).
+
+### Apps Script và sheet Leads (R5a)
+
+- Code trong `apps-script/`, đẩy bằng clasp từ GitHub Actions. Ghi lead vào sheet "Leads".
+- Kho: tính giá bằng `packages/pricing` (đóng gói vào Apps Script) với bảng giá đọc từ Sanity, soạn sẵn email báo giá. Ngoài bảng giá thì "Cần xem lại".
+- Vận tải: trạng thái "Chờ báo giá".
+- Staging dùng sheet thử, không bao giờ gửi email cho khách.
+
+### Cần Nhi cung cấp
+
+- R5a: tạo database MySQL + user trong cPanel (mật khẩu Nhi tự đặt, lưu Bitwarden); tài khoản Google cho Sheet và Apps Script, đăng nhập clasp 1 lần; mẫu email báo giá Kho; thuế suất VAT.
+- R5b: danh sách email sales được mở dashboard; giá vận tải tham khảo.
+
+### Xong khi (R5a)
+
+- [ ] 3 chế độ form giống mockup ở 1440px và 390px; gửi được cả khi tắt JavaScript.
+- [ ] Bộ ca kiểm thử chung qua cả Vitest và PHPUnit; PHPUnit chạy trong CI.
+- [ ] Lead thử trên staging vào MySQL và sheet Leads; lead Kho có email nháp đúng giá.
+- [ ] Bot (ô ẩn, gửi quá nhanh, quá 5 lần/giờ) bị chặn, có test.
+- [ ] Playwright + axe cho `/quote/`.
