@@ -182,7 +182,9 @@ export function dashLead(row: Row, data: SanityData): DashLead | null {
     email: g('Email'),
     service: vi(service),
     summary,
-    fields: customerFields(lead),
+    fields: customerFields(lead).map((f) =>
+      f.k === 'Kho' && wh?.name ? { k: 'Kho', v: wh.name } : f,
+    ),
     quote,
     prices,
     hints,

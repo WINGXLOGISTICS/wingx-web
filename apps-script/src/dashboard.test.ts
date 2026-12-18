@@ -87,6 +87,7 @@ describe('dashLead', () => {
     expect(d.hints[0]).toContain('Tự tính');
     expect(d.deadline).toBe(new Date('2026-12-18T11:00:00+07:00').toISOString());
     expect(d.fields).toContainEqual({ k: 'Loại hàng (kho)', v: 'Hàng thường' });
+    expect(d.fields).toContainEqual({ k: 'Kho', v: 'A1 Kho A' });
   });
 
   it('vận tải: chưa có giá, giá đã lưu được dùng lại', () => {
