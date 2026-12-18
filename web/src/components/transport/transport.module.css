@@ -1,0 +1,151 @@
+/* Trang Transport & Express, chuyển từ TrLanding1.dc.html. Chỉ dùng token --wx-*. */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--wx-space-48);
+  align-items: end;
+  padding-top: 56px;
+}
+
+.heroSolo {
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.h1 {
+  margin: 0;
+  font-size: 49px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.dark {
+  color: var(--wx-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-16);
+  align-items: center;
+}
+
+.stats {
+  padding: 28px;
+  border-radius: var(--wx-radius-block);
+}
+
+.stack32 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-32);
+}
+
+.stack48 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-48);
+}
+
+.tint {
+  background: var(--wx-surface-tint);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-12);
+  max-width: 720px;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 2px solid var(--wx-accent);
+}
+
+.steps p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.accent {
+  color: var(--wx-cta);
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.cargo {
+  gap: var(--wx-space-48);
+  align-items: start;
+}
+
+.cargoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cargoList li {
+  display: flex;
+  gap: var(--wx-space-16);
+  padding: 18px 0;
+  border-top: 1px solid var(--wx-midnight-20);
+}
+
+.cargoList svg {
+  flex: none;
+}
+
+.cargoList p {
+  margin: 0;
+}
+
+.cargoList .muted {
+  margin-top: var(--wx-space-4);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.cargoTitle {
+  font-weight: 600;
+}
+
+.yes {
+  color: var(--wx-success);
+}
+
+.no {
+  color: var(--wx-error);
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .heroSolo {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--wx-space-32);
+  }
+
+  .h1 {
+    font-size: 31px;
+  }
+}

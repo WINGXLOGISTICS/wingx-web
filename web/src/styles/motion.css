@@ -101,6 +101,42 @@ main > section:first-of-type .btn {
   perspective: 1200px;
 }
 
+@keyframes wxCount {
+  from {
+    --wxn: 0;
+  }
+  to {
+    --wxn: var(--to);
+  }
+}
+
+/* Số đếm chạy: số thật luôn có trong HTML (.cnt-t); chỉ đổi sang bộ đếm khi trình duyệt hỗ trợ
+   và người dùng không chọn giảm chuyển động. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cnt {
+      --wxn: var(--to);
+      counter-reset: wxc var(--wxn);
+      animation: wxCount linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    .cnt::after {
+      content: counter(wxc) / '';
+    }
+
+    .cnt-t {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
 @supports (animation-timeline: view()) {
   main > section:not(:first-of-type) .h2 {
     position: relative;

@@ -1,0 +1,151 @@
+/* Khối chọn dịch vụ vận tải, chuyển từ TrLanding1.dc.html. Chỉ dùng token --wx-*. */
+
+.picker {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: var(--wx-gutter);
+  align-items: start;
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  grid-row: 1 / span 6;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--wx-space-12);
+  min-height: 44px;
+  padding: 14px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--wx-radius-card);
+  background: transparent;
+  color: var(--wx-text);
+  font: 600 15px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.tab:hover {
+  background: var(--wx-surface-raised);
+}
+
+.tab[aria-selected='true'] {
+  border: 2px solid var(--wx-cta);
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e1);
+}
+
+.tabName {
+  flex: 1;
+}
+
+.live {
+  color: var(--wx-success);
+}
+
+.panel {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-24);
+  padding: 40px;
+  border-radius: var(--wx-radius-block);
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e3);
+}
+
+:global(.js) .inactive {
+  display: none;
+}
+
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--wx-space-16);
+}
+
+.panelHead img {
+  flex: none;
+}
+
+.panelText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 31px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--wx-midnight-5);
+}
+
+.rows > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-4);
+  padding: var(--wx-space-16) var(--wx-space-16) var(--wx-space-16) 0;
+  border-bottom: 1px solid var(--wx-midnight-5);
+}
+
+.rows dt {
+  font-size: 12px;
+}
+
+.rows dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.panelCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wx-space-16);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tabs {
+    grid-row: auto;
+  }
+
+  .panel {
+    grid-column: 1;
+    padding: var(--wx-space-24);
+  }
+
+  .panelHead img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

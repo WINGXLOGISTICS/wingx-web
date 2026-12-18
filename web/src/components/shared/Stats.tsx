@@ -1,0 +1,26 @@
+import type { CSSProperties } from 'react';
+import type { Stat } from '@/lib/sanity';
+import styles from './shared.module.css';
+
+/**
+ * Dải số liệu (số đếm chạy). Chỉ nhận số đã có nguồn và ngày trong Sanity;
+ * không có số nào thì không hiện gì (quy tắc số liệu).
+ */
+export function Stats({ stats, className }: { stats: Stat[]; className?: string }) {
+  if (stats.length === 0) return null;
+  return (
+    <dl className={`${styles.stats} ${className ?? ''}`}>
+      {stats.map((s) => (
+        <div key={s.label}>
+          <dt className={styles.statLabel}>{s.label}</dt>
+          <dd className={`mono ${styles.statValue}`}>
+            <span className="cnt" style={{ '--to': s.value } as CSSProperties}>
+              <span className="cnt-t">{s.value.toLocaleString('en-US')}</span>
+            </span>
+            {s.unit}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
