@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Menu mobile: có Home, chữ đổi Close khi mở, chạm ra ngoài hoặc Esc thì đóng. Menu "Our services" mở bằng nút, báo trạng thái cho trình đọc màn hình, Esc đóng.
+- Dải ảnh "Walk through every warehouse" có nút mũi tên trên máy tính.
 - Tiêu đề và thẻ không còn mờ (blur) khi cuộn; hiệu ứng chạy một lần khi khối vào màn hình, không chạy ngược khi cuộn lên.
 - Trang 404 theo giao diện web: 3 nút Home, View warehouses, Get a quote.
 - Tự xóa dữ liệu quá hạn: lead sau 24 tháng từ lần liên hệ cuối (MySQL hằng ngày, sheet Leads hằng tuần), lượt gửi form sau 1 ngày.

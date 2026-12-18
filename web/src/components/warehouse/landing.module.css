@@ -127,6 +127,60 @@
   gap: var(--wx-space-16);
 }
 
+.walkNav {
+  display: flex;
+  align-items: center;
+  gap: var(--wx-space-16);
+}
+
+.arrows {
+  display: none;
+  gap: var(--wx-space-8);
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--wx-text);
+  border-radius: var(--wx-radius-button);
+  background: var(--wx-surface-raised);
+  color: var(--wx-text);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.arrow:hover:not(:disabled) {
+  background: var(--wx-surface);
+}
+
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.hintPointer {
+  display: none;
+}
+
+/* Có chuột: hiện nút, bỏ lời nhắc vuốt */
+@media (hover: hover) and (pointer: fine) {
+  .arrows {
+    display: flex;
+  }
+
+  .hintPointer {
+    display: inline;
+  }
+
+  .hintTouch {
+    display: none;
+  }
+}
+
 .car {
   display: grid;
   grid-auto-flow: column;

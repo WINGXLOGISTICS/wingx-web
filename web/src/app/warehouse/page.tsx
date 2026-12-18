@@ -7,6 +7,7 @@ import { planItems } from '@/content/plans';
 import { Finder } from '@/components/warehouse/Finder';
 import { FreeSpaceLead } from '@/components/warehouse/FreeSpace';
 import styles from '@/components/warehouse/landing.module.css';
+import { WalkStrip } from '@/components/warehouse/WalkStrip';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
 
@@ -43,15 +44,11 @@ export default async function WarehouseLanding() {
       {count > 0 && (
         <section className="section">
           <div className={`wrap ${styles.stack}`}>
-            <div className={styles.walkHead}>
-              <h2 className="h2">{landing.walk.title}</h2>
-              <span className="tag muted">{landing.walk.hint(count)}</span>
-            </div>
-            <div className={styles.car} role="region" aria-label={landing.walk.label} tabIndex={0}>
+            <WalkStrip count={count}>
               {warehouses.map((w) => (
                 <Card key={w.slug} w={w} />
               ))}
-            </div>
+            </WalkStrip>
           </div>
         </section>
       )}

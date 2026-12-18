@@ -99,12 +99,12 @@
 }
 
 .dd:hover .menu,
-.dd:focus-within .menu {
+.dd[data-open] .menu {
   display: block;
 }
 
 .dd:hover .ddBtn svg,
-.dd:focus-within .ddBtn svg {
+.dd[data-open] .ddBtn svg {
   transform: rotate(180deg);
 }
 
