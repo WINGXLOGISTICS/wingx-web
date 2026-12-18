@@ -541,8 +541,8 @@ Hiện thẻ "Prices and quotes" ở trang Tracking ghi "Warehouse rates for all
 - [x] Unit test: định dạng ngày "18 Dec 2026"; ẩn diện tích khi ngày quá 60 ngày.
 - [x] Playwright: trang kho thấy "reference price" và "Checked …"; /warehouse/ và /all-in-one/ cùng 3 tên gói, không còn "MOST CHOSEN".
 - [x] Playwright: chân trang có 6 link đúng (Privacy thêm cùng trang Privacy); thẻ Tracking trỏ đúng chỗ.
-- [ ] Playwright: /privacy/ có đủ các mục; ô đồng ý ở /quote/ có link Privacy; /privacy/ trong sitemap.
-- [ ] Test xóa dữ liệu quá hạn (PHPUnit cho MySQL, unit cho Apps Script); chạy thử trên staging.
+- [x] Playwright: /privacy/ có đủ các mục; ô đồng ý ở /quote/ có link Privacy; bản nháp không vào sitemap, bản đã duyệt có (unit test).
+- [x] Test xóa dữ liệu quá hạn (PHPUnit cho MySQL, unit cho Apps Script); chạy thử trên staging (deploy 18/12/2026: cron có, purge.php chạy được). Trigger hằng tuần của sheet: Nhi tạo theo RUNBOOK.
 - [ ] Nhi hoặc người tư vấn duyệt nội dung Privacy trên staging.
 
 ### Nhi đã chốt (18/12/2026)
@@ -552,3 +552,79 @@ Hiện thẻ "Prices and quotes" ở trang Tracking ghi "Warehouse rates for all
 - Lưu dữ liệu khách 24 tháng từ lần liên hệ cuối rồi xóa; khách đã ký hợp đồng thì theo hợp đồng, ngoài web (mục 3).
 - Cả 3 thẻ gói ghi "PLAN", bỏ "MOST CHOSEN" (mục 5).
 - Người duyệt nội dung Privacy: chưa chốt; trang chỉ lên web thật khi có người duyệt (mục 3).
+
+## R8: sửa sau audit, Đợt 4: hoàn thiện (chờ Nhi duyệt)
+
+Nguồn: Claude Doc "Audit website WingX Logistics (18/12/2026)", các mục #9, #10, #14, #17 đến #24. Không mục nào chặn khách; mục tiêu là web trông xong và dễ dùng hơn.
+
+### 1. Hiệu ứng hiện chữ không làm mờ tiêu đề (#9)
+
+Hiện tiêu đề mờ (blur 12px) và nhạt dần theo thanh cuộn, nên lúc chưa cuộn đủ xa chữ bị nhòe; Lighthouse báo thiếu tương phản ở Warehouse, Transport, About.
+
+- Bỏ blur ở tiêu đề. Chữ chỉ trượt lên và hiện hẳn trong khoảng ngắn khi khối vừa vào màn hình, chạy một lần, không chạy ngược khi cuộn lên.
+- Giữ cách tắt hiệu ứng khi máy đặt "giảm chuyển động".
+- Xong khi Lighthouse không còn báo tương phản ở 3 trang trên.
+
+### 2. Trang 404 theo giao diện web (#10)
+
+- Tiêu đề "We can't find that page.", một câu ngắn, 3 nút: Home, View warehouses, Get a quote. Có đầu trang và chân trang như mọi trang.
+- Tiêu đề tab "Page not found | WingX Logistics", không index. Hosting trả đúng mã 404 (hiện `.htaccess` đã trỏ ErrorDocument tới trang này; kiểm lại).
+
+### 3. Dải ảnh "Walk through every warehouse" có nút mũi tên (#14)
+
+- Desktop (chuột): 2 nút trái/phải cạnh tiêu đề dải, cuộn mỗi lần một ảnh, tự mờ ở đầu và cuối dải. Màn cảm ứng giữ vuốt như hiện nay.
+- Chữ gợi ý đổi thành "6 WAREHOUSES" khi có nút (bỏ "SCROLL SIDEWAYS" trên desktop).
+
+### 4. Menu mobile (#17) và menu "Our services" (#22)
+
+- Mobile: chạm ra ngoài hoặc bấm Esc thì đóng; chữ "Menu" đổi thành "Close" khi mở; thêm mục "Home" đầu danh sách.
+- Desktop: nút "Our services" báo trạng thái mở/đóng cho trình đọc màn hình (`aria-expanded`), Esc đóng và trả focus về nút.
+
+### 5. Thẻ giá trị: gợi ý lật, thấp hơn trên mobile (#18)
+
+- Dòng nhỏ dưới khối: "Tap a card to see the proof" (mobile) / "Click a card to see the proof" (desktop).
+- Mobile: thẻ thấp hơn (khoảng 1/3 màn hình thay vì gần 1/2), giữ nền chung một dải (v1.2.2).
+
+### 6. Phần đầu trang Transport có hình bên phải (#19)
+
+- Thẻ tóm tắt 4 kiểu vận chuyển (FCL, LCL, FTL, LTL), mỗi dòng một icon trong bộ handoff và một câu, cùng kiểu thẻ ở trang All in one. Không vẽ hình mới, không ảnh mẫu.
+- Tối đa 1 thẻ glass mỗi màn hình: thẻ này dùng nền thường nếu màn đã có glass.
+
+### 7. Ô chọn kho dễ đọc (#20)
+
+- Máy tính giá trang chủ và form báo giá: bỏ mã nội bộ ("AS", "ST3"), ghi "Song Than 3 (Di An)" theo tên kho và khu vực ngắn trong Sanity. Không bị cắt chữ ở 375px.
+
+### 8. Trang About không hứa gặp người khi chưa có người (#21)
+
+- Chưa có tên và ảnh thật: đổi tiêu đề khối thành câu không hứa mặt người, ví dụ "Talk to us directly.", giữ email và hotline.
+- Khi Nhi gửi tên, vai trò, ảnh (người trong ảnh đồng ý đăng): thêm khối người trong Sanity (document mới "Thành viên"), có thì hiện, không có thì ẩn. Không dùng ảnh mẫu.
+
+### 9. Tốc độ trên mobile (#23)
+
+- Ảnh đầu trang kho: trên mobile tải bản rộng 640px thay vì bản lớn (hiện LCP 3.6 s).
+- /quote/ và /warehouse/: chỉ tải phần JavaScript của form/bộ lọc khi cần, mục tiêu Lighthouse mobile Performance từ 90 trở lên, TBT dưới 200 ms.
+
+### 10. Form báo giá: các ô cùng hàng thẳng nhau khi báo lỗi (#24)
+
+- Ô "Rent by" và "Area" (và các cặp ô khác) căn theo cạnh trên; dòng báo lỗi không đẩy ô bên cạnh.
+
+### Cách làm
+
+- 5 PR: (a) hiệu ứng chữ + 404, (b) menu + dải ảnh có nút, (c) thẻ giá trị + ô chọn kho + căn form, (d) Transport + About, (e) tốc độ mobile. Mỗi PR có test trước, cập nhật CHANGELOG, ảnh chụp 1440 và 390.
+- Lên web thật một lần khi xong cả 5 (tag `v1.5.0`; `v1.4.0` để dành cho trang Privacy khi được duyệt).
+
+### Xong khi (R8 Đợt 4)
+
+- [ ] Playwright: tiêu đề không còn `filter: blur` ở trạng thái cuối; axe và Lighthouse không báo tương phản ở Warehouse, Transport, About.
+- [ ] Playwright: đường dẫn sai trả 404, có 3 nút đúng; tiêu đề tab đúng.
+- [ ] Playwright: nút mũi tên cuộn dải ảnh trên desktop; menu mobile đóng khi chạm ngoài và Esc, có Home, chữ đổi Close; "Our services" có aria-expanded đúng.
+- [ ] Playwright: thẻ giá trị có dòng gợi ý; ô chọn kho không có mã nội bộ; form căn hàng khi báo lỗi (ảnh chụp).
+- [ ] Trang Transport có thẻ tóm tắt bên phải trên desktop; About không còn "the team behind" khi chưa có người.
+- [ ] Lighthouse mobile: trang kho LCP dưới 2.5 s; /quote/ và /warehouse/ Performance từ 90.
+
+### Nhi cần chốt
+
+- Câu thay cho "Talk to the team behind WingX." khi chưa có người thật (đề xuất "Talk to us directly."), và có muốn thêm tên, ảnh coordinator sau này không.
+- Khu vực ngắn trong ô chọn kho: dùng tên quận/thành phố cũ quen gọi (đề xuất, ví dụ "Di An", "Long Duc") hay tên phường mới sau sáp nhập.
+- Thẻ tóm tắt bên phải trang Transport (đề xuất) hay ảnh xe/container thật nếu WingX có ảnh.
+
