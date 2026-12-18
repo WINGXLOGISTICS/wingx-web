@@ -2,9 +2,9 @@
 
 import { useId, useState } from 'react';
 import type { WarehousePriceTable } from '@wingx/pricing';
-import { routes } from '@/content/home';
 import { detail } from '@/content/warehouse';
 import { estimateLines, fieldError } from '@/lib/estimate-view';
+import { quoteHref } from '@/lib/quote-link';
 import styles from './warehouse.module.css';
 
 /**
@@ -16,7 +16,7 @@ export function WarehouseEstimate({
   warehouse,
 }: {
   table: WarehousePriceTable | null;
-  warehouse: { name: string; dangerousGoods: boolean; availableArea: number | null };
+  warehouse: { slug: string; name: string; dangerousGoods: boolean; availableArea: number | null };
 }) {
   const id = useId();
   const [area, setArea] = useState(String(detail.estimate.defaults.area));
@@ -73,7 +73,14 @@ export function WarehouseEstimate({
           </output>
         </form>
       )}
-      <a className={`btn ${styles.cta}`} href={routes.quote}>
+      <a
+        className={`btn ${styles.cta}`}
+        href={quoteHref({
+          service: 'warehouse',
+          warehouse: warehouse.slug,
+          ...(lines ? { area: Number(area), months: Number(months) } : {}),
+        })}
+      >
         {detail.estimate.cta}
       </a>
       <p className={`muted ${styles.reply}`}>{detail.estimate.reply}</p>

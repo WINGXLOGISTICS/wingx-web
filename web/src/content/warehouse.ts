@@ -71,6 +71,7 @@ export const landing = {
       {
         tag: 'PLAN',
         name: 'Storage only',
+        service: 'warehouse' as const,
         text: 'Space by m² or pallet, from 1 month.',
         points: (n: number) => [
           `Storage in 1 of ${n} warehouses`,
@@ -82,12 +83,14 @@ export const landing = {
         tag: 'MOST CHOSEN',
         best: true,
         name: 'Storage + transport',
+        service: 'all-in-one' as const,
         text: 'Your warehouse and your trucks, planned together.',
         points: () => ['Everything in Storage', 'FCL, LCL, FTL or LTL', 'One invoice for both'],
       },
       {
         tag: 'PLAN',
         name: 'One-stop',
+        service: 'all-in-one' as const,
         text: 'From the port to your customer.',
         points: () => [
           'Everything in Storage + transport',

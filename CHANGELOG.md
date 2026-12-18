@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Bấm báo giá từ máy tính giá, trang kho, trang Transport, All in one: form điền sẵn dịch vụ, kho, diện tích, số tháng, loại vận tải.
 - Máy tính giá báo lỗi ngay dưới ô sai (số tháng 0, diện tích lẻ); diện tích lớn hơn diện tích trống của kho thì mời báo giá qua email.
 ## v1.1.0 (18/12/2026)
 
