@@ -3,6 +3,7 @@
  * Không gọi dịch vụ Google ở đây để test được bằng Vitest.
  */
 import { estimateWarehouse, type WarehousePriceTable } from '@wingx/pricing';
+import { buildEmail, quoteFromLead } from './quote';
 
 export type Lead = Record<string, string | string[] | undefined>;
 
@@ -103,57 +104,14 @@ function warehousePart(lead: Lead, data: SanityData): WarehouseResult {
 }
 
 /**
- * Email nháp báo giá kho, theo mẫu "Email khách sẽ nhận" trong demo (artboard Dashboard).
- * Chỉ nằm trong sheet, không gửi đi ở R5a. Thiếu hotline, địa chỉ trên Sanity thì bỏ dòng đó.
+ * Email nháp báo giá kho (chỉ nằm trong sheet). Cùng mẫu với email dashboard gửi: xem quote.ts.
  */
 export function warehouseDraft(lead: Lead, data: SanityData, r: WarehouseResult) {
   if (r.monthly === undefined || r.rate === undefined) return { subject: '', body: '' };
   const wh = data.warehouses.find((w) => w.slug === str(lead.wh_warehouse));
-  const whName = wh ? `${wh.code} ${wh.name}` : '';
-  const area = Number(str(lead.wh_qty));
-  const months = Number(str(lead.wh_months));
-  const services = str(lead.wh_services);
-  const ref = str(lead.ref);
-  const s = data.settings ?? {};
-  const cargo = str(lead.wh_cargo);
-  const subject = `Your WingX Logistics warehouse quote, ${ref}`;
-  const terms = [
-    'Prices exclude VAT, charged at the current rate.',
-    'Quote valid for 14 days.',
-    /handling|fulfillment/i.test(services) ? '' : 'Handling is quoted separately.',
-  ]
-    .filter(Boolean)
-    .join(' ');
-  const body = [
-    `Hi ${str(lead.name)},`,
-    '',
-    'Thanks for your request. Here is your warehouse quote, based on the details you sent.',
-    '',
-    'YOUR REQUEST',
-    'Service: Warehouse only',
-    'Rent by: m²',
-    `Area: ${fmt(area)} m²`,
-    `Duration: ${months} months`,
-    ...(cargo ? [`Cargo: ${cargo}`] : []),
-    `Services: ${services}`,
-    `Warehouse: ${whName || 'We advise'}`,
-    '',
-    'YOUR QUOTE',
-    `Storage${whName ? `, ${whName}` : ''}: ${fmt(r.rate)} VND/m²/month × ${fmt(area)} m² = ${fmt(r.monthly)} VND`,
-    `Monthly total: ${fmt(r.monthly)} VND`,
-    terms,
-    '',
-    'NEXT STEPS',
-    '01 Reply to this email to book a visit or hold the space.',
-    '02 We sign one contract and you move in on your chosen date.',
-    '',
-    'The WingX Logistics team',
-    ['info@wingx-logistics.vn', s.hotline].filter(Boolean).join(' · '),
-    ...(s.legalName || s.address
-      ? [[s.legalName, s.address?.replace(/\s*\n\s*/g, ', ')].filter(Boolean).join(' · ')]
-      : []),
-  ].join('\n');
-  return { subject, body };
+  const q = quoteFromLead(lead, { name: wh ? `${wh.code} ${wh.name}` : '', rate: r.rate });
+  const email = buildEmail(q, [r.rate], data.settings);
+  return email ? { subject: email.subject, body: email.text } : { subject: '', body: '' };
 }
 
 function transportSummary(lead: Lead): string {
