@@ -1,5 +1,5 @@
-# Chỉ mở lead.php cho web. Class, cấu hình mẫu, migration không truy cập được.
+# Chỉ mở lead.php và send-quote.php cho web. Class, cấu hình mẫu, migration không truy cập được.
 Require all denied
-<Files "lead.php">
+<FilesMatch "^(lead|send-quote)\.php$">
   Require all granted
-</Files>
+</FilesMatch>

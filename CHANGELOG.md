@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- `/api/send-quote.php`: gửi email báo giá từ info@ cho đúng email khách của lead, lưu lại nội dung đã gửi (bảng `quote_sends`). Staging chỉ gửi về info@ với tiêu đề [STAGING].
 - Email nháp báo giá kho trong sheet Leads theo mẫu của demo: phần yêu cầu, báo giá, ghi chú VAT và hiệu lực 14 ngày, bước tiếp theo; hotline và địa chỉ lấy từ Sanity.
 - Workflow server-setup nhận thêm địa chỉ web app Apps Script và tự ghi vào file cấu hình trên hosting.
 - Lead báo giá được ghi vào sheet "Leads" qua Apps Script: lead Kho trong bảng giá có sẵn email nháp, ngoài bảng giá gắn "Cần xem lại", lead có vận tải gắn "Chờ báo giá".
