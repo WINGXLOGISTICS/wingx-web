@@ -1,4 +1,5 @@
 import { createClient } from '@sanity/client';
+import type { PostSummary } from './blog';
 import type { PrivacyPolicy } from './privacy';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { site } from './site';
@@ -93,6 +94,8 @@ export interface SiteData {
   stats: Stat[];
   settings: SiteSettings | null;
   privacy: PrivacyPolicy | null;
+  /** Bài blog tiếng Anh đã Publish, mới nhất trước (SPEC R9). */
+  posts: PostSummary[];
 }
 
 const query = `{
@@ -119,6 +122,16 @@ const query = `{
     page, value, unit, label
   },
   "privacy": *[_id == "privacyPolicy"][0]{ updatedAt, approvedAt, "sections": coalesce(sections[]{ heading, body }, []) },
+  "posts": *[_type == "post" && language == "en" && defined(slug.current) && defined(publishedAt)] | order(publishedAt desc) {
+    title, "slug": slug.current, description, publishedAt, topic,
+    "cover": select(defined(coverImage.asset) => {
+      "url": coverImage.asset->url, "alt": coverImage.alt, "credit": coverImage.credit,
+      "width": coverImage.asset->metadata.dimensions.width,
+      "height": coverImage.asset->metadata.dimensions.height
+    }, null),
+    "text": coalesce(pt::text(body), ""),
+    "recommended": coalesce(recommended[]->slug.current, [])
+  },
   "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address, headOffice, transportLicence, linkedinUrl, facebookUrl }
 }`;
 
