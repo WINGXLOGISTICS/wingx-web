@@ -33,15 +33,45 @@
 .contact {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--wx-space-16);
+  gap: var(--wx-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.contact a {
-  color: inherit;
+/* Nút liên hệ có icon (SPEC R8, chân trang). Icon lấy màu chữ qua mask. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wx-space-8);
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-small);
+  color: var(--wx-text-secondary);
+  text-decoration: none;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
 }
 
-.contact a:hover {
+.chip:hover,
+.chip:focus-visible {
+  border-color: var(--wx-text-secondary);
   color: var(--wx-text);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--wx-focus);
+  outline-offset: 2px;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
 }
 
 .legal {

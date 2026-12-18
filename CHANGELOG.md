@@ -4,6 +4,10 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.2.1 (18/12/2026)
+
+- Chân trang: email, hotline, LinkedIn, Facebook thành nút có icon.
+
 ## v1.2.0 (18/12/2026)
 
 R8 Đợt 2: tăng số lead.
