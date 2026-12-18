@@ -341,7 +341,9 @@
     "hotline": null,
     "legalName": null,
     "taxCode": null,
-    "address": null
+    "address": null,
+    "headOffice": null,
+    "transportLicence": null
   },
   "transportServices": [
     {

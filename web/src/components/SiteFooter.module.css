@@ -42,3 +42,13 @@
 .contact a:hover {
   color: var(--wx-text);
 }
+
+.legal {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.legal p {
+  margin: 0;
+  line-height: 1.6;
+}
