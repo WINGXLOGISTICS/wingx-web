@@ -1,0 +1,18 @@
+<?php
+
+// Mẫu file cấu hình. Bản thật đặt NGOÀI thư mục web, mỗi môi trường 1 file:
+//   ~/staging.wingx-logistics.vn/wingx-config.php
+//   ~/wingx-logistics.vn/wingx-config.php
+// Đường dẫn khai báo bằng SetEnv WINGX_CONFIG trong hosting/<môi trường>.htaccess.
+// Giá trị thật lưu trong Bitwarden. Không commit file thật.
+
+return [
+    'env' => 'staging', // local | staging | production
+    'origin' => 'https://staging.wingx-logistics.vn', // form chỉ nhận từ đúng tên miền này
+    'db_dsn' => 'mysql:host=localhost;dbname=khvobsfh_wingx_staging;charset=utf8mb4',
+    'db_user' => 'khvobsfh_wingx_staging',
+    'db_pass' => '',
+    'ip_salt' => '', // chuỗi ngẫu nhiên dài, để băm IP
+    'apps_script_url' => '', // URL web app Apps Script (staging dùng sheet thử)
+    'apps_script_secret' => '', // mã bí mật dùng chung với Apps Script
+];

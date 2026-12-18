@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+// Nạp class (hosting không chạy composer). Không gọi trực tiếp từ web: .htaccess chỉ mở lead.php.
+foreach (['QuoteRules', 'LeadStore', 'PdoLeadStore', 'Forwarder', 'AppsScriptForwarder', 'LeadHandler'] as $class) {
+    require_once __DIR__ . '/src/' . $class . '.php';
+}
+
+/** @return array<string, string> */
+function wingx_config(): array
+{
+    // Đường dẫn file cấu hình đặt bằng SetEnv trong .htaccess của từng môi trường.
+    $path = getenv('WINGX_CONFIG') ?: ($_SERVER['WINGX_CONFIG'] ?? $_SERVER['REDIRECT_WINGX_CONFIG'] ?? '');
+    if (!is_string($path) || $path === '' || !is_file($path)) {
+        throw new RuntimeException('WINGX_CONFIG chưa đặt hoặc không có file');
+    }
+    $config = require $path;
+    if (!is_array($config)) {
+        throw new RuntimeException('File cấu hình phải trả về mảng');
+    }
+    return $config;
+}

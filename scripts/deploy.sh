@@ -36,6 +36,12 @@ base="$1"; release="$2"; keep="$3"
 cd "$base"
 # Lần đầu: current là thư mục thật do cPanel tạo. Đổi tên để giữ lại, không xóa.
 if [ -d current ] && [ ! -L current ]; then mv current "cpanel-original-$(date +%s)"; fi
+# Cấu trúc MySQL: chạy migration mới trước khi đổi bản (chỉ khi đã có file cấu hình).
+if [ -f "$base/wingx-config.php" ]; then
+  WINGX_CONFIG="$base/wingx-config.php" php "releases/$release/api/migrate.php"
+else
+  echo "Chưa có $base/wingx-config.php: bỏ qua migration, form báo giá chưa chạy."
+fi
 ln -sfn "releases/$release" current.new && mv -Tf current.new current
 ls -1dt releases/*/ | tail -n +$((keep + 1)) | xargs -r rm -rf
 echo "current -> $(readlink current)"

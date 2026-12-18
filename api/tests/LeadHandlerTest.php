@@ -1,0 +1,188 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Wingx\Tests;
+
+use PHPUnit\Framework\TestCase;
+use Wingx\Forwarder;
+use Wingx\LeadHandler;
+use Wingx\LeadStore;
+use Wingx\QuoteRules;
+
+final class MemoryStore implements LeadStore
+{
+    /** @var list<array{string, \DateTimeImmutable}> */
+    public array $attempts = [];
+    /** @var array<string, array<string, mixed>> */
+    public array $leads = [];
+    /** @var list<string> */
+    public array $forwarded = [];
+
+    public function recordAttempt(string $ipHash, \DateTimeImmutable $now, \DateTimeImmutable $since): int
+    {
+        $this->attempts[] = [$ipHash, $now];
+        return count(array_filter($this->attempts, static fn ($a) => $a[0] === $ipHash && $a[1] > $since));
+    }
+
+    public function insert(string $service, string $email, array $payload, string $ipHash, ?string $userAgent, \DateTimeImmutable $now): string
+    {
+        $ref = sprintf('WX-%s-%04d', $now->format('Y'), count($this->leads) + 1);
+        $this->leads[$ref] = $payload;
+        return $ref;
+    }
+
+    public function markForwarded(string $ref, \DateTimeImmutable $now): void
+    {
+        $this->forwarded[] = $ref;
+    }
+}
+
+final class FakeForwarder implements Forwarder
+{
+    /** @var list<array<string, mixed>> */
+    public array $sent = [];
+
+    public function __construct(private readonly bool $ok = true, private readonly bool $throw = false)
+    {
+    }
+
+    public function send(array $lead): bool
+    {
+        if ($this->throw) {
+            throw new \RuntimeException('down');
+        }
+        $this->sent[] = $lead;
+        return $this->ok;
+    }
+}
+
+final class LeadHandlerTest extends TestCase
+{
+    private const ORIGIN = 'https://staging.wingx-logistics.vn';
+
+    private MemoryStore $store;
+    private FakeForwarder $forwarder;
+    private \DateTimeImmutable $now;
+
+    protected function setUp(): void
+    {
+        $this->store = new MemoryStore();
+        $this->forwarder = new FakeForwarder();
+        $this->now = new \DateTimeImmutable('2026-12-18T03:00:00Z');
+    }
+
+    private function handler(?FakeForwarder $f = null): LeadHandler
+    {
+        return new LeadHandler(
+            QuoteRules::fromFile(__DIR__ . '/../../packages/quote/options.json'),
+            $this->store,
+            $f ?? $this->forwarder,
+            self::ORIGIN,
+            'salt',
+            'staging',
+        );
+    }
+
+    /** @return array<string, mixed> */
+    private function post(array $extra = []): array
+    {
+        return array_merge([
+            'service' => 'warehouse', 'wh_unit' => 'm2', 'wh_qty' => '200', 'wh_months' => '6',
+            'wh_cargo' => 'General cargo', 'wh_services' => 'Storage only', 'wh_movein' => '',
+            'wh_warehouse' => 'song-than-3', 'wh_notes' => '', 'name' => ' Tran Thi B ',
+            'department' => '', 'company' => 'B Trading', 'phone' => '0903 456 218',
+            'email' => 'b@btrading.vn', 'channel' => 'Email', 'consent' => 'yes', 'website' => '',
+            'started_at' => (string) ((int) $this->now->format('Uv') - 60_000), 'evil' => 'x',
+        ], $extra);
+    }
+
+    /** @return array<string, mixed> */
+    private function server(array $extra = []): array
+    {
+        return array_merge([
+            'REQUEST_METHOD' => 'POST', 'HTTP_ORIGIN' => self::ORIGIN, 'REMOTE_ADDR' => '1.2.3.4',
+            'HTTP_USER_AGENT' => 'test',
+        ], $extra);
+    }
+
+    public function testStoresAndForwardsValidLead(): void
+    {
+        $r = $this->handler()->handle($this->post(), $this->server(), $this->now);
+
+        self::assertSame(200, $r['status']);
+        self::assertSame(['ok' => true, 'ref' => 'WX-2026-0001'], $r['body']);
+        $lead = $this->store->leads['WX-2026-0001'];
+        self::assertSame('Tran Thi B', $lead['name']);
+        self::assertSame('2026-12-18T10:00:00+07:00', $lead['consent_at']);
+        self::assertSame('staging', $lead['env']);
+        self::assertArrayNotHasKey('evil', $lead);
+        self::assertArrayNotHasKey('website', $lead);
+        self::assertSame('WX-2026-0001', $this->forwarder->sent[0]['ref']);
+        self::assertSame(['WX-2026-0001'], $this->store->forwarded);
+    }
+
+    public function testKeepsLeadWhenAppsScriptFails(): void
+    {
+        foreach ([new FakeForwarder(false), new FakeForwarder(true, true)] as $f) {
+            $this->store = new MemoryStore();
+            $r = $this->handler($f)->handle($this->post(), $this->server(), $this->now);
+            self::assertSame(200, $r['status']);
+            self::assertCount(1, $this->store->leads);
+            self::assertSame([], $this->store->forwarded);
+        }
+    }
+
+    public function testRejectsInvalidFields(): void
+    {
+        $r = $this->handler()->handle($this->post(['phone' => '123', 'consent' => '']), $this->server(), $this->now);
+        self::assertSame(422, $r['status']);
+        self::assertSame(['phone', 'consent'], $r['body']['fields']);
+        self::assertSame([], $this->store->leads);
+    }
+
+    public function testOnlyPostFromOwnSite(): void
+    {
+        $h = $this->handler();
+        self::assertSame(405, $h->handle($this->post(), $this->server(['REQUEST_METHOD' => 'GET']), $this->now)['status']);
+        self::assertSame(403, $h->handle($this->post(), $this->server(['HTTP_ORIGIN' => 'https://evil.example']), $this->now)['status']);
+        $noOrigin = $this->server();
+        unset($noOrigin['HTTP_ORIGIN']);
+        self::assertSame(403, $h->handle($this->post(), $noOrigin, $this->now)['status']);
+        $noOrigin['HTTP_REFERER'] = self::ORIGIN . '/quote/';
+        self::assertSame(200, $h->handle($this->post(), $noOrigin, $this->now)['status']);
+    }
+
+    public function testHoneypotLooksAcceptedButStoresNothing(): void
+    {
+        $r = $this->handler()->handle($this->post(['website' => 'http://spam']), $this->server(), $this->now);
+        self::assertSame(['ok' => true, 'ref' => null], $r['body']);
+        self::assertSame([], $this->store->leads);
+        self::assertSame([], $this->forwarder->sent);
+    }
+
+    public function testTooFastIsRejected(): void
+    {
+        $started = (string) ((int) $this->now->format('Uv') - 1500);
+        $r = $this->handler()->handle($this->post(['started_at' => $started]), $this->server(), $this->now);
+        self::assertSame(['ok' => false, 'error' => 'too_fast'], $r['body']);
+        // Không có started_at (trình duyệt tắt JavaScript) thì vẫn nhận.
+        $post = $this->post();
+        unset($post['started_at']);
+        self::assertSame(200, $this->handler()->handle($post, $this->server(), $this->now)['status']);
+    }
+
+    public function testFivePerHourPerIp(): void
+    {
+        $h = $this->handler();
+        for ($i = 0; $i < 5; $i++) {
+            self::assertSame(200, $h->handle($this->post(), $this->server(), $this->now)['status']);
+        }
+        self::assertSame(429, $h->handle($this->post(), $this->server(), $this->now)['status']);
+        // IP khác vẫn gửi được; 1 giờ sau IP cũ gửi lại được.
+        self::assertSame(200, $h->handle($this->post(), $this->server(['REMOTE_ADDR' => '5.6.7.8']), $this->now)['status']);
+        self::assertSame(200, $h->handle($this->post(), $this->server(), $this->now->modify('+61 minutes'))['status']);
+        // IP không lưu dạng thô.
+        self::assertNotContains('1.2.3.4', array_column($this->store->attempts, 0));
+    }
+}
