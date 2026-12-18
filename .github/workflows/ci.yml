@@ -16,6 +16,15 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      # MySQL thử cho test PHP (migration thật trong db/migrations).
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: test
+          MYSQL_DATABASE: wingx_test
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -ptest" --health-interval=5s --health-timeout=3s --health-retries=20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,6 +33,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2' # như hosting AZDIGI
+          extensions: curl, mbstring, pdo_mysql
+          tools: composer
+      - name: PHP (PHPUnit, chung bộ ca với Vitest)
+        working-directory: api
+        run: composer update --no-interaction --no-progress && vendor/bin/phpunit
+        env:
+          WINGX_TEST_DSN: mysql:host=127.0.0.1;port=3306;dbname=wingx_test;charset=utf8mb4
+          WINGX_TEST_USER: root
+          WINGX_TEST_PASS: test
       - name: E2E (Home, dữ liệu mẫu)
         run: npm run build:fixture && npm run e2e
         env:

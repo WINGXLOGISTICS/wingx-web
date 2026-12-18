@@ -1,0 +1,30 @@
+{
+  "name": "wingx/api",
+  "description": "PHP nhận form báo giá. Chỉ dùng composer để chạy test; hosting không cần.",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "ext-curl": "*",
+    "ext-mbstring": "*",
+    "ext-pdo": "*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "Wingx\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Wingx\\Tests\\": "tests/"
+    },
+    "classmap": [
+      "tests/"
+    ]
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

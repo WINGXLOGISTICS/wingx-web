@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/bootstrap.php';
+
+use Wingx\AppsScriptForwarder;
+use Wingx\LeadHandler;
+use Wingx\PdoLeadStore;
+use Wingx\QuoteRules;
+
+$wantsJson = str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
+
+try {
+    $c = wingx_config();
+    $handler = new LeadHandler(
+        QuoteRules::fromFile(__DIR__ . '/options.json'),
+        new PdoLeadStore(new PDO($c['db_dsn'], $c['db_user'], $c['db_pass'])),
+        new AppsScriptForwarder($c['apps_script_url'] ?? '', $c['apps_script_secret'] ?? ''),
+        $c['origin'],
+        $c['ip_salt'],
+        $c['env'],
+    );
+    $result = $handler->handle($_POST, $_SERVER, new DateTimeImmutable('now', new DateTimeZone('UTC')));
+} catch (Throwable $e) {
+    error_log('wingx lead.php: ' . $e->getMessage());
+    $result = ['status' => 500, 'body' => ['ok' => false, 'error' => 'server']];
+}
+
+header('Cache-Control: no-store');
+if ($wantsJson) {
+    http_response_code($result['status']);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($result['body'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// Không có JavaScript: chuyển sang trang tĩnh tương ứng.
+$ok = $result['body']['ok'] ?? false;
+header('Location: ' . ($ok ? '/quote/sent/' : '/quote/?error=' . rawurlencode((string) ($result['body']['error'] ?? 'server'))), true, 303);

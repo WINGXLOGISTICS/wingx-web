@@ -1,0 +1,46 @@
+{
+  "_note": "Nguồn duy nhất cho các lựa chọn của form báo giá. Web (TypeScript) và api/lead.php (PHP) cùng đọc file này.",
+  "service": ["warehouse", "transport", "all-in-one"],
+  "wh_unit": ["m2", "pallet"],
+  "wh_cargo": [
+    "General cargo",
+    "Dry food",
+    "Chemicals or dangerous goods (MSDS needed)",
+    "Other, describe below"
+  ],
+  "wh_services": ["Storage only", "Storage + handling", "Fulfillment"],
+  "cargo": [
+    "Consumer goods (FMCG)",
+    "Electronics or parts",
+    "Documents or e-commerce parcels",
+    "Dry food or F&B",
+    "Other"
+  ],
+  "special": [
+    "Fragile",
+    "High value, over 100 million VND per load",
+    "Oversized",
+    "Chemicals or dangerous goods (MSDS needed)"
+  ],
+  "tr": ["FCL", "LCL", "FTL", "LTL"],
+  "tr_soon": ["Last mile", "Express"],
+  "city": ["Ho Chi Minh City", "Hanoi", "Hai Phong"],
+  "fcl_size": ["20ft", "40ft", "Both"],
+  "ftl_to": ["Binh Duong", "Dong Nai", "Vung Tau", "Other, within 200 km"],
+  "ftl_truck": ["Advise me", "2 tonnes", "5 tonnes", "8 tonnes", "15 tonnes"],
+  "ltl_route": [
+    "Ho Chi Minh City to Can Tho",
+    "Can Tho to Ho Chi Minh City",
+    "Other, tell us below"
+  ],
+  "tr_start": ["This week", "This month", "In 1 to 3 months", "Just comparing prices"],
+  "tr_volume": [
+    "Not sure yet",
+    "Under 10 tonnes",
+    "10 to 50 tonnes",
+    "50 to 200 tonnes",
+    "Over 200 tonnes"
+  ],
+  "department": ["Logistics", "Purchasing", "Accounting", "Other"],
+  "channel": ["Email", "Phone call", "Zalo"]
+}

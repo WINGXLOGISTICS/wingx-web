@@ -8,3 +8,6 @@ Require valid-user
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow"
 </IfModule>
+
+# File cấu hình của api/lead.php (MySQL, Apps Script), nằm ngoài thư mục web. Mẫu: api/config.example.php.
+SetEnv WINGX_CONFIG /home/khvobsfh/staging.wingx-logistics.vn/wingx-config.php

@@ -1,0 +1,124 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Wingx;
+
+/**
+ * Xử lý 1 lần gửi form báo giá. Không đọc biến toàn cục: lead.php truyền $_POST, $_SERVER và giờ hiện tại vào.
+ */
+final class LeadHandler
+{
+    public const MAX_PER_HOUR = 5;
+    public const MIN_FILL_MS = 3000;
+
+    /** Các ô được lưu; ô khác trong $_POST bị bỏ. */
+    private const KEEP = [
+        'service', 'wh_unit', 'wh_qty', 'wh_months', 'wh_cargo', 'wh_services', 'wh_movein',
+        'wh_warehouse', 'wh_notes', 'tr', 'fcl_from', 'fcl_to', 'fcl_size', 'fcl_qty', 'lcl_from',
+        'lcl_to', 'lcl_vol', 'lcl_qty', 'ftl_to', 'ftl_truck', 'ftl_trips', 'ltl_route', 'ltl_load',
+        'tr_date', 'tr_start', 'tr_volume', 'cargo', 'cargo_other', 'special', 'need', 'name',
+        'department', 'company', 'phone', 'email', 'channel',
+    ];
+
+    public function __construct(
+        private readonly QuoteRules $rules,
+        private readonly LeadStore $store,
+        private readonly Forwarder $forwarder,
+        private readonly string $origin,
+        private readonly string $ipSalt,
+        private readonly string $env,
+    ) {
+    }
+
+    /**
+     * @param array<string, mixed> $post
+     * @param array<string, mixed> $server
+     * @return array{status: int, body: array<string, mixed>}
+     */
+    public function handle(array $post, array $server, \DateTimeImmutable $now): array
+    {
+        if (($server['REQUEST_METHOD'] ?? '') !== 'POST') {
+            return self::fail(405, 'method');
+        }
+        if (!$this->sameOrigin($server)) {
+            return self::fail(403, 'origin');
+        }
+
+        $ipHash = hash_hmac('sha256', (string) ($server['REMOTE_ADDR'] ?? ''), $this->ipSalt);
+        $count = $this->store->recordAttempt($ipHash, $now, $now->modify('-1 hour'));
+        if ($count > self::MAX_PER_HOUR) {
+            return self::fail(429, 'rate');
+        }
+
+        // Ô ẩn: người không thấy, bot hay điền. Trả lời như đã nhận để bot không thử cách khác.
+        if (trim((string) ($post['website'] ?? '')) !== '') {
+            return ['status' => 200, 'body' => ['ok' => true, 'ref' => null]];
+        }
+        $started = $post['started_at'] ?? '';
+        if (is_string($started) && preg_match('/^\d{10,16}$/', $started)) {
+            $elapsed = (int) $now->format('Uv') - (int) $started;
+            if ($elapsed >= 0 && $elapsed < self::MIN_FILL_MS) {
+                return self::fail(429, 'too_fast');
+            }
+        }
+
+        $errors = $this->rules->validate($post);
+        if ($errors !== []) {
+            return ['status' => 422, 'body' => ['ok' => false, 'error' => 'invalid', 'fields' => $errors]];
+        }
+
+        $lead = [];
+        foreach (self::KEEP as $k) {
+            $v = $post[$k] ?? null;
+            if (is_string($v)) {
+                $lead[$k] = trim($v);
+            } elseif (is_array($v)) {
+                $lead[$k] = array_values(array_filter($v, 'is_string'));
+            }
+        }
+        $local = $now->setTimezone(new \DateTimeZone('Asia/Ho_Chi_Minh'));
+        $lead['consent_at'] = $local->format(\DATE_ATOM);
+        $lead['created_at'] = $local->format(\DATE_ATOM);
+        $lead['source'] = 'website /quote/';
+        $lead['env'] = $this->env;
+
+        $ref = $this->store->insert(
+            (string) $lead['service'],
+            (string) $lead['email'],
+            $lead,
+            $ipHash,
+            isset($server['HTTP_USER_AGENT']) ? (string) $server['HTTP_USER_AGENT'] : null,
+            $now,
+        );
+        $lead['ref'] = $ref;
+
+        try {
+            if ($this->forwarder->send($lead)) {
+                $this->store->markForwarded($ref, $now);
+            }
+        } catch (\Throwable $e) {
+            // Lead đã nằm trong MySQL; gửi lại sau.
+            error_log('wingx lead forward failed for ' . $ref . ': ' . $e->getMessage());
+        }
+
+        return ['status' => 200, 'body' => ['ok' => true, 'ref' => $ref]];
+    }
+
+    /** @param array<string, mixed> $server */
+    private function sameOrigin(array $server): bool
+    {
+        $origin = (string) ($server['HTTP_ORIGIN'] ?? '');
+        if ($origin !== '') {
+            return $origin === $this->origin;
+        }
+        $referer = (string) ($server['HTTP_REFERER'] ?? '');
+        return $referer !== '' && str_starts_with($referer, $this->origin . '/');
+    }
+
+    /** @return array{status: int, body: array<string, mixed>} */
+    private static function fail(int $status, string $error): array
+    {
+        return ['status' => $status, 'body' => ['ok' => false, 'error' => $error]];
+    }
+}
