@@ -7,6 +7,25 @@ import styles from './SiteFooter.module.css';
 export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
   const company = footerLines(settings);
   const email = settings?.email || site.email;
+  // Icon: SPEC R8, chân trang. Hotline từ bộ thương hiệu; email vẽ theo kiểu utility; logo hãng.
+  const social = { LinkedIn: 'linkedin-white.svg', Facebook: 'facebook-white.svg' } as const;
+  const contacts: { href: string; label: string; icon: string; rel?: string }[] = [
+    { href: `mailto:${email}`, label: email, icon: 'wingx-email-white.svg' },
+    ...(settings?.hotline
+      ? [
+          {
+            href: `tel:${settings.hotline.replace(/\s+/g, '')}`,
+            label: settings.hotline,
+            icon: 'wingx-hotline-white.svg',
+          },
+        ]
+      : []),
+    ...socialLinks(settings).map((l) => ({
+      ...l,
+      icon: social[l.label as keyof typeof social],
+      rel: 'me noopener',
+    })),
+  ];
 
   return (
     <footer className={styles.footer} data-theme="dark">
@@ -20,17 +39,21 @@ export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
             ))}
           </div>
         )}
-        <div className={styles.contact}>
-          <a href={`mailto:${email}`}>{email}</a>
-          {settings?.hotline && (
-            <a href={`tel:${settings.hotline.replace(/\s+/g, '')}`}>{settings.hotline}</a>
-          )}
-          {socialLinks(settings).map((l) => (
-            <a key={l.label} href={l.href} rel="me noopener">
-              {l.label}
-            </a>
+        <ul className={styles.contact} aria-label="Contact">
+          {contacts.map((c) => (
+            <li key={c.href}>
+              <a className={styles.chip} href={c.href} {...(c.rel ? { rel: c.rel } : {})}>
+                <span
+                  data-icon
+                  aria-hidden="true"
+                  className={styles.icon}
+                  style={{ ['--icon' as string]: `url(/icons/${c.icon})` }}
+                />
+                {c.label}
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </footer>
   );

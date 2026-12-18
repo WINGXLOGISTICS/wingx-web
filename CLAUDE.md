@@ -25,7 +25,7 @@ Kế hoạch tổng: Claude Doc "Kế hoạch xây lại website WingX Logistics
 - Email liên hệ duy nhất: info@wingx-logistics.vn.
 - Màu cam #F24405 chỉ làm điểm nhấn. Nút CTA dùng #C43A0E.
 - Mỗi màn hình tối đa 1 thẻ glass và 1 Ghost X.
-- Icon dùng đúng file trong `design/handoff-2026-12-17/01-brand/icons`, không vẽ lại.
+- Icon dùng đúng file trong `design/handoff-2026-12-17/01-brand/icons`, không vẽ lại. Ngoại lệ đã duyệt: icon email (vẽ theo kiểu utility) và logo LinkedIn, Facebook ở chân trang (SPEC R8, chân trang).
 - Số liệu trên trang phải có nguồn và ngày trong Sanity. Không có thì ẩn khối, không để chữ giữ chỗ.
 
 ## Cấu trúc

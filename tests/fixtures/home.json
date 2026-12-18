@@ -338,14 +338,14 @@
   },
   "settings": {
     "email": "info@wingx-logistics.vn",
-    "hotline": null,
+    "hotline": "0389001004",
     "legalName": null,
     "taxCode": null,
     "address": null,
     "headOffice": null,
     "transportLicence": null,
-    "linkedinUrl": null,
-    "facebookUrl": null
+    "linkedinUrl": "https://www.linkedin.com/company/wingx-logistics/",
+    "facebookUrl": "https://www.facebook.com/wingxlogistics/"
   },
   "transportServices": [
     {

@@ -444,9 +444,25 @@ Hiện ở 375px, 6 nút chọn kho chiếm khoảng 230px trước tên kho; m�
 - [x] Playwright: số tháng 0 báo đúng ô, không hiện "Under 50 m²".
 - [x] Playwright 390px: trang kho, hàng chọn kho cao tối đa 48px; thanh báo giá hiện khi cuộn qua nút trong trang, ẩn khi nút trong trang hiện lại; không che chân trang.
 - [x] Không lỗi axe serious hoặc critical ở trang chủ, trang kho, /quote/.
-- [ ] Lighthouse mobile không thấp hơn ngày 18/12/2026 (trang chủ 88/96/100/100, Tracking 100).
+- [x] Lighthouse mobile không thấp hơn ngày 18/12/2026 (trang chủ 88/96/100/100, Tracking 100). Sau v1.2.0: trang chủ 100/96/100/100, Song Than 3 94/100/100/100, /quote/ 100.
 
 ### Nhi đã chốt (18/12/2026)
 
 - Mức trần máy tính giá: theo diện tích trống của từng kho, như mục 2.
 - Thanh báo giá dính đáy: chỉ 6 trang kho, như mục 3.
+
+## R8: chân trang, liên hệ có icon (Nhi chọn hướng A, 18/12/2026)
+
+Nhi yêu cầu: email, hotline, LinkedIn, Facebook ở chân trang có icon và trình bày rõ hơn. Bộ icon thương hiệu chỉ có hotline.
+
+- Mỗi mục là một nút viền mảnh trên nền tối: icon 20px bên trái, chữ bên phải. Icon lấy màu chữ (giống quy tắc utility icon), sáng lên khi rê chuột hoặc focus.
+- Hotline: `wingx-hotline-white.svg` của bộ thương hiệu, chép nguyên file.
+- Email: vẽ theo kiểu utility của bộ (một nét, dày 1.75 ở 24px, đầu tròn). Khi designer có icon email chính thức thì thay file.
+- LinkedIn, Facebook: logo chính thức của từng hãng, bản đơn sắc, không đổi hình.
+- File icon nằm trong `web/public/icons/`; chữ và link vẫn lấy từ Sanity như hiện nay. Mục nào trống trong Sanity thì không hiện.
+- Không đổi phần thông tin pháp nhân bên trái.
+
+### Xong khi
+
+- [x] Playwright: chân trang có 4 nút liên hệ, mỗi nút có icon và tên đọc được; link đúng mailto, tel, LinkedIn, Facebook.
+- [x] Không lỗi axe serious hoặc critical; ảnh chụp 1440 và 375px.
