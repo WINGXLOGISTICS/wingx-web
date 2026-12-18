@@ -45,6 +45,8 @@ export interface Warehouse extends MapWarehouse {
   cargoTypes: string[];
   /** Chỉ có khi Sanity có cả số và ngày (quy tắc số liệu). */
   availableArea: number | null;
+  /** Ngày kiểm tra diện tích trống, dạng 2026-12-18. */
+  availableAreaAsOf: string | null;
   services: WarehouseService[];
   note: string | null;
 }
@@ -96,6 +98,7 @@ const query = `{
     area, mapUrl, fire, security, loading, cargo, systems, note,
     "cargoTypes": coalesce(cargoTypes, []),
     "availableArea": select(defined(availableAreaAsOf) => availableArea, null),
+    "availableAreaAsOf": select(defined(availableArea) => availableAreaAsOf, null),
     "services": coalesce(services[]{ name, code }, []),
     "photos": coalesce(photos[defined(asset)]{
       alt,

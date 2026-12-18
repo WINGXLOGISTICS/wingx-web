@@ -50,7 +50,8 @@
           "width": 500,
           "height": 400
         }
-      ]
+      ],
+      "availableAreaAsOf": "2026-12-18"
     },
     {
       "code": "DG",
@@ -102,7 +103,8 @@
           "width": 500,
           "height": 400
         }
-      ]
+      ],
+      "availableAreaAsOf": "2026-12-18"
     },
     {
       "code": "HP",
@@ -154,7 +156,8 @@
           "width": 500,
           "height": 400
         }
-      ]
+      ],
+      "availableAreaAsOf": "2026-12-18"
     },
     {
       "code": "ST1",
@@ -202,7 +205,8 @@
           "width": 500,
           "height": 400
         }
-      ]
+      ],
+      "availableAreaAsOf": "2026-12-18"
     },
     {
       "code": "ST3",
@@ -248,7 +252,8 @@
           "width": 500,
           "height": 400
         }
-      ]
+      ],
+      "availableAreaAsOf": "2026-12-18"
     },
     {
       "code": "LD",
@@ -308,7 +313,8 @@
           "width": 500,
           "height": 400
         }
-      ]
+      ],
+      "availableAreaAsOf": "2026-12-18"
     }
   ],
   "priceTable": {

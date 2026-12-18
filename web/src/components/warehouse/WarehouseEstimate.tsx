@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { detail } from '@/content/warehouse';
+import { useFreshArea } from '@/components/warehouse/FreeSpace';
 import { estimateLines, fieldError } from '@/lib/estimate-view';
 import { quoteHref } from '@/lib/quote-link';
 import styles from './warehouse.module.css';
@@ -16,14 +17,26 @@ export function WarehouseEstimate({
   warehouse,
 }: {
   table: WarehousePriceTable | null;
-  warehouse: { slug: string; name: string; dangerousGoods: boolean; availableArea: number | null };
+  warehouse: {
+    slug: string;
+    name: string;
+    dangerousGoods: boolean;
+    availableArea: number | null;
+    availableAreaAsOf: string | null;
+  };
 }) {
   const id = useId();
   const [area, setArea] = useState(String(detail.estimate.defaults.area));
   const [months, setMonths] = useState(String(detail.estimate.defaults.months));
+  const freshAvailable = useFreshArea(warehouse.availableArea, warehouse.availableAreaAsOf);
   const lines =
     table &&
-    estimateLines(table, warehouse, { area: Number(area), months: Number(months) }, 'detail');
+    estimateLines(
+      table,
+      { ...warehouse, availableArea: freshAvailable },
+      { area: Number(area), months: Number(months) },
+      'detail',
+    );
 
   return (
     <aside className={styles.side}>
@@ -71,6 +84,7 @@ export function WarehouseEstimate({
             <span className={`mono ${styles.total}`}>{lines.total}</span>
             <span className="muted">{lines.perLine}</span>
           </output>
+          {lines.hasPrice && <p className={`muted ${styles.reply}`}>{detail.estimate.final}</p>}
         </form>
       )}
       <a

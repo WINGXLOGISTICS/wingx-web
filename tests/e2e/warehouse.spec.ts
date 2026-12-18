@@ -4,6 +4,8 @@ import { expect, test } from '@playwright/test';
 // SPEC R3: trang Kho. Dữ liệu từ tests/fixtures/home.json (WINGX_FIXTURE=home).
 
 test.beforeEach(async ({ page }) => {
+  // Diện tích trống trong fixture kiểm tra 18/12/2026: cố định giờ để số còn hiện.
+  await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
   await page.goto('/warehouse/');
   await page.waitForLoadState('networkidle');
 });
@@ -14,7 +16,9 @@ test('đủ khối, số liệu lấy từ dữ liệu kho, không có chữ gi�
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Space for your goods, sized to what you store.',
   );
-  await expect(page.getByText('6 warehouses, each with about 1,000 m² free now')).toBeVisible();
+  await expect(
+    page.getByText('6 warehouses, each with about 1,000 m² free (checked 18 Dec 2026)'),
+  ).toBeVisible();
   await expect(page.getByText('Storage in 1 of 6 warehouses')).toBeVisible();
   await expect(page.getByRole('region', { name: 'All warehouses' }).locator('article')).toHaveCount(
     6,

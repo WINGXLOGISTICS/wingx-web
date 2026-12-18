@@ -4,6 +4,7 @@ import { pageMeta, warehouseOgImage } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { routes } from '@/content/home';
 import { detail, month } from '@/content/warehouse';
+import { FreeSpaceFact } from '@/components/warehouse/FreeSpace';
 import { Gallery } from '@/components/warehouse/Gallery';
 import { PickScroll, QuoteBar } from '@/components/warehouse/QuoteBar';
 import { WarehouseEstimate } from '@/components/warehouse/WarehouseEstimate';
@@ -80,11 +81,17 @@ export default async function WarehouseDetail({ params }: Props) {
             {detail.facts.title}
           </h2>
           <dl className={styles.facts}>
-            {w.availableArea != null && (
-              <Fact label={detail.facts.space} mono note={detail.facts.spaceNote}>
-                {w.availableArea.toLocaleString('en-US')} m²
-              </Fact>
-            )}
+            <FreeSpaceFact
+              area={w.availableArea}
+              asOf={w.availableAreaAsOf}
+              label={detail.facts.space}
+              note={detail.facts.spaceNote}
+              classes={{
+                fact: styles.fact ?? '',
+                big: styles.big ?? '',
+                small: styles.small ?? '',
+              }}
+            />
             <Fact label={detail.facts.fire}>{w.fire}</Fact>
             <Fact label={detail.facts.security}>{w.security}</Fact>
             <Fact label={detail.facts.loading}>{w.loading}</Fact>

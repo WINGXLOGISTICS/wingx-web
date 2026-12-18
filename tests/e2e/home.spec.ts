@@ -44,6 +44,9 @@ test('ước tính giá theo bảng giá và báo giá qua email khi cần', asy
 
 // SPEC R8 Đợt 2, mục 2: báo đúng ô đang sai.
 test('máy tính giá: số sai báo đúng ô, quá diện tích trống thì mời email', async ({ page }) => {
+  // Diện tích trống chỉ dùng khi ngày kiểm tra (fixture 18/12/2026) còn trong 60 ngày.
+  await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
+  await page.goto('/');
   const result = page.locator('output');
   const area = page.getByLabel('Area (m²)');
   const months = page.getByLabel('Duration (months)');
