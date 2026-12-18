@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/seo';
 import { routes } from '@/content/home';
 import { detail, landing } from '@/content/warehouse';
 import { Plans } from '@/components/shared/Plans';
+import { planItems } from '@/content/plans';
 import { Finder } from '@/components/warehouse/Finder';
 import { FreeSpaceLead } from '@/components/warehouse/FreeSpace';
 import styles from '@/components/warehouse/landing.module.css';
@@ -60,7 +61,7 @@ export default async function WarehouseLanding() {
         title={landing.plans.title}
         lead={landing.plans.lead}
         cta={landing.plans.cta}
-        items={landing.plans.items.map((p) => ({ ...p, points: p.points(count) }))}
+        items={planItems(count)}
       />
     </>
   );

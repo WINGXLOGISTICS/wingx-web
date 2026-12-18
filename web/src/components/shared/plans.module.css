@@ -38,11 +38,6 @@
   margin-top: auto;
 }
 
-.best {
-  box-shadow: var(--wx-shadow-e3);
-  outline: 2px solid var(--wx-cta);
-}
-
 .points {
   display: flex;
   flex-direction: column;
@@ -70,8 +65,4 @@
   font-size: 25px;
   line-height: 1.3;
   font-weight: 600;
-}
-
-.best .tag {
-  color: var(--wx-cta);
 }

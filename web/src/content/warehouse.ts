@@ -69,37 +69,5 @@ export const landing = {
     title: 'Start with storage. Add the rest when you need it.',
     lead: 'Every plan has the same named coordinator. You only pay for what you use.',
     cta: 'Get a quote',
-    items: [
-      {
-        tag: 'PLAN',
-        name: 'Storage only',
-        service: 'warehouse' as const,
-        text: 'Space by m² or pallet, from 1 month.',
-        points: (n: number) => [
-          `Storage in 1 of ${n} warehouses`,
-          'Inbound and outbound handling',
-          'Stock report',
-        ],
-      },
-      {
-        tag: 'MOST CHOSEN',
-        best: true,
-        name: 'Storage + transport',
-        service: 'all-in-one' as const,
-        text: 'Your warehouse and your trucks, planned together.',
-        points: () => ['Everything in Storage', 'FCL, LCL, FTL or LTL', 'One invoice for both'],
-      },
-      {
-        tag: 'PLAN',
-        name: 'One-stop',
-        service: 'all-in-one' as const,
-        text: 'From the port to your customer.',
-        points: () => [
-          'Everything in Storage + transport',
-          'Customs clearance for imports',
-          'One coordinator end to end',
-        ],
-      },
-    ],
   },
 } as const;

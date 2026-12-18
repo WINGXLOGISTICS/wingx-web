@@ -6,6 +6,7 @@ import { WarehouseCards } from '@/components/aio/WarehouseCards';
 import styles from '@/components/aio/aio.module.css';
 import { InvoiceStage } from '@/components/shared/InvoiceStage';
 import { Plans } from '@/components/shared/Plans';
+import { planItems } from '@/content/plans';
 import { ServicePicker } from '@/components/shared/ServicePicker';
 import { getSiteData } from '@/lib/sanity';
 
@@ -77,7 +78,7 @@ export default async function AllInOnePage() {
         title={plans.title}
         lead={plans.lead}
         cta={plans.cta}
-        items={plans.items(warehouses.length)}
+        items={planItems(warehouses.length)}
       />
     </>
   );

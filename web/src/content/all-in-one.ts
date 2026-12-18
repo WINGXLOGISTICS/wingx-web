@@ -35,38 +35,5 @@ export const allInOne = {
     title: 'Pick how much you want us to handle.',
     lead: 'Every plan has the same named coordinator. You only pay for what you use.',
     cta: 'Get a quote',
-    items: (count: number) => [
-      {
-        tag: 'PLAN',
-        name: 'Warehouse only',
-        service: 'warehouse' as const,
-        text: 'Space by m² or pallet, from 1 month.',
-        points: [
-          `Storage in 1 of ${count} warehouses`,
-          'Inbound and outbound handling',
-          'Stock report',
-        ],
-      },
-      {
-        tag: 'MOST CHOSEN',
-        name: 'Warehouse + transport',
-        service: 'all-in-one' as const,
-        text: 'Your storage and your trucks, planned together.',
-        points: ['Everything in Warehouse', 'FCL, LCL, FTL or LTL', 'One invoice for both'],
-        best: true,
-      },
-      {
-        tag: 'PLAN',
-        name: 'All in one',
-        service: 'all-in-one' as const,
-        text: "From inbound to your customer's door.",
-        points: [
-          'Everything in Warehouse + transport',
-          'Customs clearance for imports',
-          'Last mile and Express when they open',
-          'One coordinator end to end',
-        ],
-      },
-    ],
   },
 } as const;

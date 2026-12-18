@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function TrackingPage() {
-  const { warehouses, settings } = await getSiteData();
+  const { settings, priceTable } = await getSiteData();
   // Email, hotline lấy từ Sanity "Thông tin chung" như chân trang; thiếu thì email mặc định.
   const email = settings?.email ?? site.email;
   const hotline = settings?.hotline ?? null;
@@ -36,7 +36,7 @@ export default async function TrackingPage() {
         ))}
       </div>
       <div className={styles.cards}>
-        {tracking.cards(warehouses.length).map((c) => (
+        {tracking.cards(priceTable !== null).map((c) => (
           <section key={c.title} className={styles.card}>
             <h2 className={styles.cardTitle}>{c.title}</h2>
             <p className="muted">{c.text}</p>

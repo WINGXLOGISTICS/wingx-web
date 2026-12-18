@@ -54,7 +54,7 @@ test('câu hỏi mở được, thẻ cuối trang dẫn đúng chỗ, không c�
   await page.getByText('How do I find out where my goods are?').click();
   await expect(page.getByText(/with your order number. Your coordinator replies/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Contact us' })).toHaveAttribute('href', '/quote/');
-  await expect(page.getByText('Warehouse rates for all 6 warehouses')).toBeVisible();
+  await expect(page.getByText(/reference price for your space/)).toBeVisible();
   expect(await page.locator('body').innerText()).not.toMatch(/\[[A-Za-z0-9 ]+\]|\{\{/);
 });
 
@@ -62,4 +62,17 @@ test('không có lỗi axe serious hoặc critical', async ({ page }) => {
   const { violations } = await new AxeBuilder({ page }).analyze();
   const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+});
+
+// SPEC R8 Đợt 3, mục 6: thẻ giá không hứa bảng giá, mở máy tính giá trang chủ.
+test('thẻ "Prices and quotes" trỏ máy tính giá', async ({ page }) => {
+  await page.goto('/tracking/');
+  await expect(page.getByText('Warehouse rates for all')).toHaveCount(0);
+  await expect(
+    page.getByText('Pick a warehouse to see a reference price for your space'),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Estimate a price' })).toHaveAttribute(
+    'href',
+    '/#estimate',
+  );
 });
