@@ -1,0 +1,31 @@
+name: mail-check
+
+# Chạy tay khi email từ PHP (send-quote.php) không tới: in cấu hình mail và gửi 2 thư thử tới info@.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: staging hoặc production
+        required: true
+        default: staging
+        type: choice
+        options: [staging, production]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: ${{ github.event.inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/mail-check.sh "$TARGET"
+        env:
+          TARGET: ${{ github.event.inputs.target }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
