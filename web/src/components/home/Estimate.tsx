@@ -3,7 +3,7 @@
 import { useId, useState } from 'react';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { estimate, routes } from '@/content/home';
-import { estimateLines } from '@/lib/estimate-view';
+import { estimateLines, fieldError } from '@/lib/estimate-view';
 import type { MapWarehouse } from '@/lib/sanity';
 import styles from './Estimate.module.css';
 
@@ -13,7 +13,7 @@ export function Estimate({
   warehouses,
 }: {
   table: WarehousePriceTable;
-  warehouses: MapWarehouse[];
+  warehouses: (MapWarehouse & { availableArea?: number | null })[];
 }) {
   const id = useId();
   const [code, setCode] = useState(
@@ -26,8 +26,12 @@ export function Estimate({
   const wh = warehouses.find((w) => w.code === code) ?? warehouses[0];
   const lines = estimateLines(
     table,
-    { name: wh?.name ?? '', dangerousGoods: wh?.dangerousGoods ?? false },
-    { area: Number(area) || 0, months: Number(months) || 0 },
+    {
+      name: wh?.name ?? '',
+      dangerousGoods: wh?.dangerousGoods ?? false,
+      availableArea: wh?.availableArea ?? null,
+    },
+    { area: Number(area), months: Number(months) },
   );
 
   return (
@@ -67,7 +71,13 @@ export function Estimate({
                 min={1}
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
+                {...fieldError(lines.areaError, `${id}-area-err`)}
               />
+              {lines.areaError && (
+                <span id={`${id}-area-err`} className={styles.err}>
+                  {lines.areaError}
+                </span>
+              )}
             </div>
             <div className={styles.col}>
               <label className={styles.label} htmlFor={`${id}-months`}>
@@ -81,7 +91,13 @@ export function Estimate({
                 min={1}
                 value={months}
                 onChange={(e) => setMonths(e.target.value)}
+                {...fieldError(lines.monthsError, `${id}-months-err`)}
               />
+              {lines.monthsError && (
+                <span id={`${id}-months-err`} className={styles.err}>
+                  {lines.monthsError}
+                </span>
+              )}
             </div>
           </div>
           <output

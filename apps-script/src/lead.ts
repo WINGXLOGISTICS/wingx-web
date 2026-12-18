@@ -100,7 +100,9 @@ function warehousePart(lead: Lead, data: SanityData): WarehouseResult {
     'dangerous-goods': 'Kho hàng nguy hiểm, báo giá riêng',
     'below-min-area': 'Diện tích dưới bậc nhỏ nhất',
     'outside-tiers': 'Diện tích nằm giữa hai bậc giá',
-    'invalid-input': 'Diện tích hoặc số tháng không hợp lệ',
+    'above-max-area': 'Diện tích lớn hơn mức máy tính giá nhận',
+    'invalid-area': 'Diện tích không hợp lệ',
+    'invalid-months': 'Số tháng không hợp lệ',
   } as const;
   return { status: STATUS.review, reason: reasons[result.reason] };
 }

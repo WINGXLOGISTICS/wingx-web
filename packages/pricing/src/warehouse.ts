@@ -18,17 +18,38 @@ export interface WarehousePriceTable {
   tiers: WarehousePriceTier[];
 }
 
+/** Giới hạn giống form báo giá (packages/quote): diện tích nguyên 1..MAX_AREA, tháng nguyên 1..MAX_MONTHS. */
+export const MAX_AREA = 1_000_000;
+export const MAX_MONTHS = 120;
+
+const wholeIn = (n: number, min: number, max: number) =>
+  Number.isInteger(n) && n >= min && n <= max;
+
+/** Diện tích hợp lệ cho ô "Area (m²)": số nguyên từ 1. Lớn hơn mức trần thì là 'above-max-area'. */
+export const isValidArea = (area: number) => wholeIn(area, 1, Number.MAX_SAFE_INTEGER);
+
+/** Số tháng hợp lệ: số nguyên từ cột giá đầu tiên (mặc định 1) đến MAX_MONTHS. */
+export const isValidMonths = (months: number, min = 1) => wholeIn(months, min, MAX_MONTHS);
+
 export interface WarehouseEstimateInput {
   area: number;
   months: number;
   dangerousGoods?: boolean;
+  /** Mức trần (m²), ví dụ diện tích trống của kho. Bỏ trống = MAX_AREA. */
+  maxArea?: number | null;
 }
 
 export type WarehouseEstimate =
   | { kind: 'estimate'; ratePerM2: number; monthlyTotal: number }
   | {
       kind: 'quote-by-email';
-      reason: 'dangerous-goods' | 'below-min-area' | 'outside-tiers' | 'invalid-input';
+      reason:
+        | 'dangerous-goods'
+        | 'below-min-area'
+        | 'outside-tiers'
+        | 'above-max-area'
+        | 'invalid-area'
+        | 'invalid-months';
     };
 
 export function estimateWarehouse(
@@ -41,8 +62,11 @@ export function estimateWarehouse(
 
   const { area, months } = input;
   const firstBand = table.durationBands[0] ?? 1;
-  if (!Number.isFinite(area) || !Number.isFinite(months) || area <= 0 || months < firstBand) {
-    return { kind: 'quote-by-email', reason: 'invalid-input' };
+  if (!isValidArea(area)) return { kind: 'quote-by-email', reason: 'invalid-area' };
+  if (!isValidMonths(months, firstBand))
+    return { kind: 'quote-by-email', reason: 'invalid-months' };
+  if (area > Math.min(input.maxArea ?? MAX_AREA, MAX_AREA)) {
+    return { kind: 'quote-by-email', reason: 'above-max-area' };
   }
 
   const tier = [...table.tiers]
@@ -60,7 +84,7 @@ export function estimateWarehouse(
     if (months >= band) col = i;
   });
   const ratePerM2 = tier.rates[col];
-  if (ratePerM2 === undefined) return { kind: 'quote-by-email', reason: 'invalid-input' };
+  if (ratePerM2 === undefined) return { kind: 'quote-by-email', reason: 'invalid-months' };
 
   return { kind: 'estimate', ratePerM2, monthlyTotal: Math.round(ratePerM2 * area) };
 }
