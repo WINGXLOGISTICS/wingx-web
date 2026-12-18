@@ -637,3 +637,78 @@ Nhi duyệt theo đề xuất:
 - Khu vực ngắn trong ô chọn kho: dùng tên quận/thành phố cũ quen gọi (đề xuất, ví dụ "Di An", "Long Duc") hay tên phường mới sau sáp nhập.
 - Thẻ tóm tắt bên phải trang Transport (đề xuất) hay ảnh xe/container thật nếu WingX có ảnh.
 
+
+## R9: Blog (Nhi duyệt 18/12/2026)
+
+Mục này thêm vào SPEC.md của repo wingx-web.
+
+Ảnh mẫu đã duyệt lưu trong `docs/r9/` (B2-gradient-sidebar-don-gian, T2-v6-english).
+
+### Mục tiêu
+
+Mỗi ngày có 1 bài blog. Blog đăng bằng tiếng Anh, giọng tự nhiên và thân thiện (Nhi chốt 18/12/2026). Bản tiếng Việt của mỗi bài được lưu sẵn, sẽ đưa lên khi web có tiếng Việt. Bài được soạn và Nhi duyệt trong thread kế hoạch nội dung, rồi đưa lên web. Mỗi bài viết sâu hơn một chủ đề đã đăng trên mạng xã hội, có từ 3 đến 5 nguồn thật.
+
+### Trang
+
+| Trang | Đường dẫn | Mẫu đã duyệt |
+| --- | --- | --- |
+| Danh sách bài | /blog/ | B2-gradient-sidebar-don-gian.png |
+| Bài theo chủ đề | /blog/topic/[slug]/ | B2, lọc theo chủ đề |
+| Chi tiết bài | /blog/[slug]/ | T2-v6-english.png |
+
+Khi web có tiếng Việt: bản tiếng Việt ở /vi/blog/, làm trong Round tiếng Việt, không thuộc R9.
+
+Menu chính thêm mục "Blog". Chân trang thêm link "Blog".
+
+Bài đầu tiên: "HCMC warehouses are 99.1% full: how to make sure you have space this Tet" (bản Việt: "Kho TP.HCM đã kín 99,1%: chuẩn bị gì để Tết này không lo thiếu chỗ").
+
+### Nội dung trong Sanity: loại "Bài viết" (post)
+
+Ô nào có dấu * là bắt buộc. Thiếu ô bắt buộc thì Studio không cho Publish.
+
+- Ngôn ngữ* (en hoặc vi) và liên kết tới bản dịch. R9 chỉ dựng trang cho bài en; bài vi nằm trong Studio, chưa hiện trên web.
+- Tiêu đề*, slug*, mô tả ngắn* (tối đa 160 ký tự, dùng cho SEO), ngày đăng*.
+- Chủ đề*, chọn 1 trong các pillar: Market news, Our warehouses, Why WingX, Glossary, By industry, Costs and tips (tên tiếng Việt lưu kèm cho sau này).
+- Sườn bài*, chọn 1 trong 5 sườn. Ô này chỉ dùng nội bộ, không hiện trên web.
+- Ảnh bìa*, kèm mô tả ảnh (alt)* và nguồn ảnh*.
+- Nội dung*, gồm các khối:
+  - Đoạn văn, tiêu đề mục (H2, H3), danh sách.
+  - Hình: ảnh, alt*, chú thích*, nguồn*. Biểu đồ cũng đưa vào dạng hình, nguồn ghi bên dưới.
+  - Trích dẫn, kèm tên người hoặc tổ chức được trích*.
+  - Khung ghi chú.
+- Nguồn*: từ 3 đến 5 mục. Mỗi mục có tên bài, đơn vị đăng, ngày đăng và link nếu có.
+- Bài nên đọc: chọn tay, tối đa 3 bài, hiện ở cột phải mục "Recommended". Ô này thay cho "Đọc nhiều" trong mẫu B2, vì web chưa có số lượt xem để xếp hạng thật.
+
+### Hành vi
+
+- Thời gian đọc tính tự động từ số chữ.
+- Mục lục bên trái lấy tự động từ các tiêu đề H2.
+- Ô tìm kiếm lọc theo tiêu đề và mô tả ngay trên trang. Nếu trình duyệt tắt JavaScript, trang vẫn hiện đủ danh sách bài.
+- Mục "Bài liên quan" hiện 3 bài cùng chủ đề, mới nhất trước.
+- Khung "Cần kho hoặc xe cho lô hàng tới?" dẫn tới /quote/.
+- SEO: mỗi bài có title, description, canonical và schema Article. Ảnh chia sẻ là ảnh bìa. Mọi bài đều có trong sitemap.xml.
+- Đăng bài:
+  - Bấm Publish trong Studio thì web tự dựng lại, qua webhook Sanity gọi workflow deploy.
+  - Mỗi ngày 6:00 còn có thêm một lần dựng lại dự phòng.
+
+### Quy tắc nội dung
+
+- Mọi số liệu có nguồn trong bài. Không có nguồn thì không đưa số đó vào bài.
+- Không nêu tên chủ kho.
+- Không nói WingX sở hữu kho.
+- Không hứa thời gian phản hồi.
+- Không dùng từ "rẻ nhất".
+- Ảnh ngoài chỉ dùng loại có giấy phép tự do, ghi tác giả và giấy phép bên dưới ảnh.
+- Không dùng ảnh người do AI tạo.
+- Giọng văn: thân thiện, nói chuyện với người đọc ("you"), câu ngắn, theo bản T2-v6. Bản Việt theo T2-v5.
+- Tên địa danh viết không dấu trong bản tiếng Anh (HCMC, Dong Nai, Tay Ninh), số theo kiểu Anh (99.1%, VND 124,200).
+
+### Xong khi (R9)
+
+- [ ] Loại post có kiểm tra ô bắt buộc trong Studio, có test.
+- [ ] /blog/, trang chủ đề và trang bài khớp mẫu ở cả 1440px và 390px.
+- [ ] Hàm tính mục lục, thời gian đọc và bài liên quan có test unit.
+- [ ] Playwright + axe cho trang danh sách và trang bài, không có lỗi mức serious.
+- [ ] Sitemap có các bài, có test.
+- [ ] Publish trong Studio thì trong vòng 5 phút bài lên web thật.
+- [ ] Bài đầu tiên đã lên web (bản Anh), bản Việt đã lưu trong Studio.
