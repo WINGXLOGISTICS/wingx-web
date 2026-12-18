@@ -467,7 +467,7 @@ Nhi yêu cầu: email, hotline, LinkedIn, Facebook ở chân trang có icon và 
 - [x] Playwright: chân trang có 4 nút liên hệ, mỗi nút có icon và tên đọc được; link đúng mailto, tel, LinkedIn, Facebook.
 - [x] Không lỗi axe serious hoặc critical; ảnh chụp 1440 và 375px.
 
-## R8: sửa sau audit, Đợt 3: nội dung và pháp lý (chờ Nhi duyệt)
+## R8: sửa sau audit, Đợt 3: nội dung và pháp lý (Nhi duyệt 18/12/2026)
 
 Nguồn: Claude Doc "Audit website WingX Logistics (18/12/2026)", các mục #2, #6, #7, #11, #12, #13. Mục tiêu: mọi con số trên web đúng và có ngày, khách biết dữ liệu của họ được dùng thế nào, chữ thống nhất giữa các trang.
 
@@ -534,11 +534,10 @@ Hiện thẻ "Prices and quotes" ở trang Tracking ghi "Warehouse rates for all
 - [ ] Test xóa dữ liệu quá hạn (PHPUnit cho MySQL, unit cho Apps Script); chạy thử trên staging.
 - [ ] Nhi hoặc người tư vấn duyệt nội dung Privacy trên staging.
 
-### Nhi cần chốt
+### Nhi đã chốt (18/12/2026)
 
-- Giữ máy tính giá với giá tạm và ghi "reference price" (đề xuất), hay tạm ẩn cho tới khi có giá thật.
-- Ngày diện tích trống hiện tại trong Sanity có đúng không, và ai cập nhật mỗi tháng (đề xuất: ẩn tự động khi quá 60 ngày).
-- Lưu dữ liệu khách bao lâu rồi xóa (đề xuất: 24 tháng từ lần liên hệ cuối; khách đã ký hợp đồng thì theo hợp đồng, ngoài web).
-- Ai duyệt nội dung Privacy: Nhi tự duyệt, hay nhờ người tư vấn pháp lý.
-- Nhãn gói: bỏ "MOST CHOSEN", cả 3 ghi "PLAN" (đề xuất), hay đổi thành chữ khác.
-
+- Giữ máy tính giá với giá tạm, ghi "reference price" (mục 1).
+- Diện tích trống tự ẩn khi ngày kiểm tra quá 60 ngày (mục 2).
+- Lưu dữ liệu khách 24 tháng từ lần liên hệ cuối rồi xóa; khách đã ký hợp đồng thì theo hợp đồng, ngoài web (mục 3).
+- Cả 3 thẻ gói ghi "PLAN", bỏ "MOST CHOSEN" (mục 5).
+- Người duyệt nội dung Privacy: chưa chốt; trang chỉ lên web thật khi có người duyệt (mục 3).
