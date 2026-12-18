@@ -553,7 +553,7 @@ Hiện thẻ "Prices and quotes" ở trang Tracking ghi "Warehouse rates for all
 - Cả 3 thẻ gói ghi "PLAN", bỏ "MOST CHOSEN" (mục 5).
 - Người duyệt nội dung Privacy: chưa chốt; trang chỉ lên web thật khi có người duyệt (mục 3).
 
-## R8: sửa sau audit, Đợt 4: hoàn thiện (chờ Nhi duyệt)
+## R8: sửa sau audit, Đợt 4: hoàn thiện (đã duyệt 18/12/2026)
 
 Nguồn: Claude Doc "Audit website WingX Logistics (18/12/2026)", các mục #9, #10, #14, #17 đến #24. Không mục nào chặn khách; mục tiêu là web trông xong và dễ dùng hơn.
 
@@ -568,7 +568,7 @@ Hiện tiêu đề mờ (blur 12px) và nhạt dần theo thanh cuộn, nên lú
 ### 2. Trang 404 theo giao diện web (#10)
 
 - Tiêu đề "We can't find that page.", một câu ngắn, 3 nút: Home, View warehouses, Get a quote. Có đầu trang và chân trang như mọi trang.
-- Tiêu đề tab "Page not found | WingX Logistics", không index. Hosting trả đúng mã 404 (hiện `.htaccess` đã trỏ ErrorDocument tới trang này; kiểm lại).
+- Tiêu đề tab "Page not found | WingX Logistics", không index. Hosting trả đúng mã 404 (`.htaccess` đã trỏ ErrorDocument tới `/404.html`).
 
 ### 3. Dải ảnh "Walk through every warehouse" có nút mũi tên (#14)
 
@@ -622,7 +622,15 @@ Hiện tiêu đề mờ (blur 12px) và nhạt dần theo thanh cuộn, nên lú
 - [ ] Trang Transport có thẻ tóm tắt bên phải trên desktop; About không còn "the team behind" khi chưa có người.
 - [ ] Lighthouse mobile: trang kho LCP dưới 2.5 s; /quote/ và /warehouse/ Performance từ 90.
 
-### Nhi cần chốt
+### Nhi đã chốt (18/12/2026)
+
+Nhi duyệt theo đề xuất:
+
+- About: "Talk to us directly." cho tới khi có người thật; khối Thành viên làm sau khi Nhi gửi tên, ảnh.
+- Ô chọn kho: tên quận/thành phố cũ quen gọi, ví dụ "Song Than 3 (Di An)".
+- Transport: thẻ tóm tắt FCL/LCL/FTL/LTL với icon handoff.
+
+### Câu hỏi đã hỏi Nhi
 
 - Câu thay cho "Talk to the team behind WingX." khi chưa có người thật (đề xuất "Talk to us directly."), và có muốn thêm tên, ảnh coordinator sau này không.
 - Khu vực ngắn trong ô chọn kho: dùng tên quận/thành phố cũ quen gọi (đề xuất, ví dụ "Di An", "Long Duc") hay tên phường mới sau sáp nhập.
