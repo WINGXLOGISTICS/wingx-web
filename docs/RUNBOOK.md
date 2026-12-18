@@ -130,6 +130,6 @@ Mật khẩu, mã bí mật và nội dung `.clasprc.json` chỉ Nhi dán, khôn
 Lead nào Apps Script lỗi vẫn nằm trong bảng `leads` (cột `forwarded_at` trống).
 
 Cột "Trạng thái" trong sheet:
-- "Có nháp": kho trong bảng giá, có email nháp (mẫu tạm, chờ mẫu chính thức).
+- "Có nháp": kho trong bảng giá, có email nháp theo mẫu "Email khách sẽ nhận" trong demo (artboard Dashboard). Hotline, tên công ty, địa chỉ lấy từ Sanity (Cài đặt chung).
 - "Cần xem lại": thuê pallet, hàng nguy hiểm, diện tích ngoài bảng giá.
 - "Chờ báo giá": có vận tải.
