@@ -419,7 +419,7 @@ Hiện: số tháng 0 lại báo "Under 50 m²?"; 99,999,999 m² ra giá 15,399,
 | Trên mức trần | "For more than <trần> m² at <tên kho>, we quote by email." |
 | Hàng nguy hiểm | Giữ nguyên câu hiện có. |
 
-- Mức trần: diện tích trống của kho trong Sanity (`availableArea`) nếu có; kho chưa ghi thì 1,000,000 m² như form.
+- Mức trần: diện tích trống của kho trong Sanity (`availableArea`, chỉ khi có ngày kiểm tra `availableAreaAsOf`, giống cách trang kho đang hiện); kho chưa có thì 1,000,000 m² như form.
 - Luật nằm trong `packages/pricing` (thêm lý do `invalid-area`, `invalid-months`, `above-max-area`), Apps Script dùng chung. Ô lỗi có `aria-invalid` và câu lỗi gắn `aria-describedby`, như form báo giá.
 - Áp dụng cho máy tính giá trang chủ và 6 trang kho.
 
