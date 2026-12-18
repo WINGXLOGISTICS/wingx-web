@@ -34,9 +34,18 @@ if [ -f "$cfg" ]; then
     sed -i "s|^\( *'apps_script_url' => \)'[^']*',\$|\1'$apps_url',|" "$cfg"
     php -l "$cfg" >/dev/null
     echo "Đã ghi apps_script_url vào $cfg"
-  else
-    echo "Đã có $cfg: không đổi gì."
   fi
+  # R5b: ô mật khẩu SMTP của info@ (để trống, Nhi tự dán bằng cPanel File Manager).
+  if ! grep -q "^ *'smtp_pass' =>" "$cfg"; then
+    if [ "$(grep -c '^];$' "$cfg")" != 1 ]; then
+      echo "Không tìm thấy dòng kết thúc ]; trong $cfg" >&2
+      exit 1
+    fi
+    sed -i "s|^];\$|    'smtp_pass' => '', // mật khẩu hộp thư info@, Nhi tự dán\n];|" "$cfg"
+    php -l "$cfg" >/dev/null
+    echo "Đã thêm ô smtp_pass (trống) vào $cfg"
+  fi
+  echo "Đã có $cfg: xong."
   exit 0
 fi
 command -v uapi >/dev/null || { echo "Hosting không có lệnh uapi." >&2; exit 1; }
@@ -75,6 +84,7 @@ return [
     'ip_salt' => '$salt',
     'apps_script_url' => '$apps_url',
     'apps_script_secret' => '$secret',
+    'smtp_pass' => '', // mật khẩu hộp thư info@, Nhi tự dán
 ];
 PHP
 chmod 600 "$cfg"

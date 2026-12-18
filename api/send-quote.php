@@ -4,16 +4,23 @@ declare(strict_types=1);
 
 require __DIR__ . '/bootstrap.php';
 
-use Wingx\NativeMailer;
 use Wingx\PdoQuoteSendStore;
 use Wingx\QuoteSendHandler;
+use Wingx\SmtpMailer;
+use Wingx\TlsSmtpConnection;
 
 try {
     $c = wingx_config();
     $req = json_decode((string) file_get_contents('php://input'), true);
     $handler = new QuoteSendHandler(
         new PdoQuoteSendStore(new PDO($c['db_dsn'], $c['db_user'], $c['db_pass'])),
-        new NativeMailer('info@wingx-logistics.vn', 'WingX Logistics'),
+        new SmtpMailer(
+            static fn () => new TlsSmtpConnection($c['smtp_host'] ?? 'mail.wingx-logistics.vn', (int) ($c['smtp_port'] ?? 465)),
+            'info@wingx-logistics.vn',
+            (string) ($c['smtp_pass'] ?? ''),
+            'info@wingx-logistics.vn',
+            'WingX Logistics',
+        ),
         $c['apps_script_secret'] ?? '',
         $c['env'],
         'info@wingx-logistics.vn',
