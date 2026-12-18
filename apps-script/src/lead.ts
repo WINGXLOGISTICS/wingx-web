@@ -30,6 +30,8 @@ export const STATUS = {
   draft: 'Có nháp',
   review: 'Cần xem lại',
   transport: 'Chờ báo giá',
+  sent: 'Đã gửi',
+  rejected: 'Từ chối',
 } as const;
 
 export const HEADERS = [
@@ -112,6 +114,17 @@ export function warehouseDraft(lead: Lead, data: SanityData, r: WarehouseResult)
   const q = quoteFromLead(lead, { name: wh ? `${wh.code} ${wh.name}` : '', rate: r.rate });
   const email = buildEmail(q, [r.rate], data.settings);
   return email ? { subject: email.subject, body: email.text } : { subject: '', body: '' };
+}
+
+/** Dòng kho cho dashboard: tên kho, giá điền sẵn (nếu tính được) và lời gợi ý. */
+export function warehouseQuoteInput(lead: Lead, data: SanityData) {
+  const wh = data.warehouses.find((w) => w.slug === str(lead.wh_warehouse));
+  const r = warehousePart(lead, data);
+  return {
+    name: wh ? `${wh.code} ${wh.name}` : '',
+    rate: r.rate ?? null,
+    hint: r.rate !== undefined ? 'Tự tính theo bảng giá m² trên Sanity.' : r.reason,
+  };
 }
 
 function transportSummary(lead: Lead): string {
