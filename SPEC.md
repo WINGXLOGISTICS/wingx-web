@@ -251,15 +251,45 @@ Quyết định:
 - Vận tải: trạng thái "Chờ báo giá".
 - Staging dùng sheet thử, không bao giờ gửi email cho khách.
 
+### R5b: dashboard duyệt và gửi báo giá (chờ Nhi duyệt mục này)
+
+Mockup: artboard `Dashboard.dc.html` trong demo (danh sách lead bên trái, chi tiết + ô giá + email xem trước bên phải).
+
+| # | Khối | Ghi chú |
+| --- | --- | --- |
+| 1 | Thanh trên: logo, "Duyệt báo giá", số lead theo trạng thái, email người đang dùng | Đếm từ sheet Leads |
+| 2 | Danh sách lead: mã, trạng thái, công ty, tóm tắt, dịch vụ, thời gian từ lúc nhận | Mới nhất lên trên; lọc theo trạng thái |
+| 3 | Chi tiết: "Khách điền" (tiếng Việt), ô đơn giá cho từng dòng (VND, chưa VAT), gợi ý giá dưới mỗi ô | Kho trong bảng giá: điền sẵn giá tính tự động. Gợi ý vận tải lấy từ Sanity, chưa có thì ẩn |
+| 4 | "Email khách sẽ nhận": xem trước đúng email sẽ gửi, cập nhật khi sửa giá | Cùng mẫu với email nháp R5a, có thêm bản HTML (logo, đường kẻ cam) |
+| 5 | Nút: Duyệt và gửi (khóa khi còn ô giá trống), Lưu nháp, Từ chối (bắt buộc ghi lý do, không gửi gì cho khách) | Gửi xong: trạng thái "Đã gửi", ghi người gửi và giờ gửi |
+
+Quyết định:
+
+- Dashboard là web app Apps Script thứ hai (`doGet`, HtmlService), chạy dưới tài khoản người mở. Chỉ email trong Script property `SALES_EMAILS` mở được; người khác thấy "Không có quyền". Sheet Leads chia sẻ quyền sửa cho đúng các email này.
+- Gửi email: dashboard gọi `/api/send-quote.php` (POST, mã bí mật như R5a). PHP gửi từ `info@wingx-logistics.vn` bằng hộp thư trên hosting (mail() của cPanel, có DKIM/SPF sẵn), không lưu mật khẩu hộp thư ở đâu. Trả lời của khách về info@.
+- MySQL thêm `002_quote_sends.sql`: mã lead, người gửi, giờ gửi, tiêu đề, nội dung đã gửi. Gửi lại cùng mã lead bị chặn trừ khi bấm "Gửi lại" có xác nhận.
+- Staging không bao giờ gửi cho khách: PHP đổi người nhận thành info@ và thêm "[STAGING]" vào tiêu đề.
+- Email vận tải và All in one dùng cùng khung với email Kho (theo demo): lời mở đầu, Your request, Your quote, Next steps riêng cho từng loại.
+- "Hạn trả lời" trong mockup chỉ hiện nội bộ: 2 giờ làm việc từ lúc nhận. Không hiện cho khách (quy tắc không cam kết thời gian phản hồi).
+- Giá vận tải tham khảo: document `transportReferencePrices` trong Sanity (dịch vụ, tuyến hoặc khoảng cách, đơn vị, giá, người xác nhận, ngày). Chỉ là gợi ý cho sales, không bao giờ hiện trên web hay tự điền vào email.
+
+### Xong khi (R5b)
+
+- [ ] Email ngoài `SALES_EMAILS` mở dashboard thấy "Không có quyền", có test.
+- [ ] Lead Kho trong bảng giá: mở là thấy giá điền sẵn, bấm gửi được ngay.
+- [ ] Lead vận tải: nút gửi khóa tới khi điền đủ giá; email xem trước khớp email nhận được.
+- [ ] Staging: bấm gửi thì email về info@ với tiêu đề "[STAGING]", sheet đổi "Đã gửi", MySQL có bản ghi.
+- [ ] Từ chối: bắt buộc lý do, khách không nhận gì.
+
 ### Cần Nhi cung cấp
 
 - R5a: tạo database MySQL + user trong cPanel (mật khẩu Nhi tự đặt, lưu Bitwarden); tài khoản Google cho Sheet và Apps Script, đăng nhập clasp 1 lần; mẫu email báo giá Kho (đã có: artboard Dashboard trong demo); VAT ghi "Prices exclude VAT, charged at the current rate", không cần số cụ thể.
-- R5b: danh sách email sales được mở dashboard; giá vận tải tham khảo.
+- R5b: danh sách email Google của sales được mở dashboard (bắt buộc trước khi dùng thật); giá vận tải tham khảo (không bắt buộc: chưa có thì sales tự điền giá, dashboard không hiện gợi ý).
 
 ### Xong khi (R5a)
 
 - [ ] 3 chế độ form giống mockup ở 1440px và 390px; gửi được cả khi tắt JavaScript.
 - [ ] Bộ ca kiểm thử chung qua cả Vitest và PHPUnit; PHPUnit chạy trong CI.
-- [ ] Lead thử trên staging vào MySQL và sheet Leads; lead Kho có email nháp đúng giá.
+- [x] Lead thử trên staging vào MySQL và sheet Leads; lead Kho có email nháp đúng giá.
 - [ ] Bot (ô ẩn, gửi quá nhanh, quá 5 lần/giờ) bị chặn, có test.
 - [ ] Playwright + axe cho `/quote/`.
