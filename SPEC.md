@@ -451,6 +451,11 @@ Hiện ở 375px, 6 nút chọn kho chiếm khoảng 230px trước tên kho; m�
 - Mức trần máy tính giá: theo diện tích trống của từng kho, như mục 2.
 - Thanh báo giá dính đáy: chỉ 6 trang kho, như mục 3.
 
+## R8: favicon nền trong suốt (Nhi yêu cầu 18/12/2026)
+
+- `favicon.svg` lấy từ gói hand-off, bỏ ô nền trắng (`npm run sync:design`); `favicon.ico` (16, 32, 48 px) dựng lại từ đó bằng `scripts/favicon-ico.mjs`. Icon iPhone (`apple-touch-icon.png`) giữ nền trắng vì iOS tô đen phần trong suốt.
+- Xong khi: unit test kiểm `favicon.svg` = bản hand-off bỏ nền trắng và `favicon.ico` có 3 cỡ PNG.
+
 ## R8: thẻ giá trị chung một dải nền (Nhi yêu cầu 18/12/2026)
 
 - 4 thẻ giá trị ở trang chủ dùng chung một dải nền gradient trải từ thẻ 1 tới thẻ 4 (thay cho nền riêng từng thẻ, nhìn thành từng cặp). Mỗi thẻ là một khung nhìn vào đúng phần nền của nó. Lưới 2×2 trên điện thoại: nền chung 2×2.
