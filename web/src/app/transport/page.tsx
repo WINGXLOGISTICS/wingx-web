@@ -25,7 +25,9 @@ export default async function TransportPage() {
 
   return (
     <>
-      <section className={`wrap ${styles.hero} ${pageStats.length || glance.length ? '' : styles.heroSolo}`}>
+      <section
+        className={`wrap ${styles.hero} ${pageStats.length || glance.length ? '' : styles.heroSolo}`}
+      >
         <div className={styles.heroText}>
           <p className="eb eb-live">{transport.hero.eyebrow}</p>
           <h1 className={styles.h1}>{transport.hero.title}</h1>
