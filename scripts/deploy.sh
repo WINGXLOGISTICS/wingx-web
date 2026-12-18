@@ -40,6 +40,9 @@ if [ -f "$base/wingx-config.php" ]; then
   line="0 3 * * * WINGX_CONFIG=$base/wingx-config.php $(command -v php) $base/current/api/purge.php >> $base/purge.log 2>&1 $tag"
   if { crontab -l 2>/dev/null | grep -vF "$tag"; echo "$line"; } | crontab -; then
     echo "Cron xóa dữ liệu quá hạn: $(crontab -l | grep -cF "$tag") dòng"
+    # Chạy 1 lần ngay để biết lệnh chạy được trên server (chỉ xóa thứ đã quá hạn).
+    WINGX_CONFIG="$base/wingx-config.php" php "$base/current/api/purge.php" \
+      || echo "::warning::purge.php lỗi, xem log trên"
   else
     echo "::warning::Không ghi được crontab: xóa dữ liệu quá hạn chưa chạy tự động"
   fi
