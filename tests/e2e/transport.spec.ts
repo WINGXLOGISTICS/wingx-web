@@ -56,3 +56,29 @@ test('không có lỗi axe serious hoặc critical', async ({ page }) => {
   const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
 });
+
+// SPEC R8 Đợt 4, mục 6: thẻ tóm tắt 4 kiểu vận chuyển bên phải phần đầu trang.
+test('đầu trang có thẻ tóm tắt FCL, LCL, FTL, LTL với icon handoff, nền thường', async ({
+  page,
+  isMobile,
+}) => {
+  const card = page.getByRole('complementary', { name: 'Transport at a glance' });
+  await expect(card).toBeVisible();
+  const rows = card.getByRole('listitem');
+  await expect(rows).toHaveCount(4);
+  await expect(rows.nth(0)).toContainText('FCL');
+  await expect(rows.nth(0)).toContainText('A whole 20ft or 40ft container for your goods.');
+  for (const code of ['LCL', 'FTL', 'LTL']) await expect(card).toContainText(code);
+  await expect(card).not.toContainText('EXPRESS');
+  const icons = await card
+    .locator('img')
+    .evaluateAll((imgs) => imgs.map((i) => i.getAttribute('src')));
+  expect(icons).toHaveLength(4);
+  for (const src of icons) expect(src).toMatch(/^\/icons\/wingx-[a-z0-9-]+-light\.svg$/);
+  await expect(card).toHaveCSS('backdrop-filter', 'none');
+  if (!isMobile) {
+    const h1 = await page.getByRole('heading', { level: 1 }).boundingBox();
+    const box = await card.boundingBox();
+    expect(box!.x).toBeGreaterThan(h1!.x + h1!.width - 1);
+  }
+});

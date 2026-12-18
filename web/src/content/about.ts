@@ -54,7 +54,8 @@ export const about = {
     ],
   },
   band: {
-    title: 'Talk to the team behind WingX.',
+    // Chưa có tên, ảnh người thật thì không hứa gặp mặt (SPEC R8 Đợt 4, mục 8).
+    title: 'Talk to us directly.',
     lead: 'Tell us what you store and where it goes. A coordinator replies as soon as possible.',
     cta: 'Get a quote',
   },

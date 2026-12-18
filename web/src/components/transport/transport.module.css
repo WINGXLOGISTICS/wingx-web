@@ -42,6 +42,47 @@
   border-radius: var(--wx-radius-block);
 }
 
+.heroSide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-16);
+}
+
+/* Thẻ tóm tắt nền thường (màn đầu đã có thanh menu glass). SPEC R8 Đợt 4, mục 6. */
+.glance {
+  padding: var(--wx-space-24);
+  border-radius: var(--wx-radius-block);
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e1);
+}
+
+.glance ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glance li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--wx-space-16);
+  align-items: start;
+}
+
+.glance li + li {
+  padding-top: var(--wx-space-16);
+  border-top: 1px solid var(--wx-line);
+}
+
+.glance p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 .stack32 {
   display: flex;
   flex-direction: column;

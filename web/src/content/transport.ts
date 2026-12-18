@@ -7,6 +7,9 @@ export const transport = {
     lead: 'One transport team for the north to south corridor and the South. Send your route and get a price by email.',
     cta: 'Get a transport quote',
     more: 'See all services',
+    // Thẻ tóm tắt bên phải (SPEC R8 Đợt 4, mục 6). Câu mô tả lấy từ Sanity.
+    glance: 'Transport at a glance',
+    glanceCodes: ['FCL', 'LCL', 'FTL', 'LTL'],
   },
   services: {
     title: 'Pick a service to see the details',

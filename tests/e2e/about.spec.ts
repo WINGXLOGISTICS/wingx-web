@@ -16,7 +16,7 @@ test('đủ khối, số kho và số liệu lấy từ Sanity', async ({ page }
   for (const h of [
     'We do not own warehouses. We run the service.',
     'What you can hold us to.',
-    'Talk to the team behind WingX.',
+    'Talk to us directly.',
   ]) {
     await expect(page.getByRole('heading', { name: h })).toBeVisible();
   }
@@ -33,4 +33,9 @@ test('không có lỗi axe serious hoặc critical', async ({ page }) => {
   const { violations } = await new AxeBuilder({ page }).analyze();
   const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+});
+
+// SPEC R8 Đợt 4, mục 8: chưa có người thật thì không hứa gặp "the team behind".
+test('không hứa gặp người khi chưa có người', async ({ page }) => {
+  await expect(page.locator('main')).not.toContainText(/team behind/i);
 });
