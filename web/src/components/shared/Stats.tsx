@@ -6,7 +6,7 @@ import styles from './shared.module.css';
  * Dải số liệu (số đếm chạy). Chỉ nhận số đã có nguồn và ngày trong Sanity;
  * không có số nào thì không hiện gì (quy tắc số liệu).
  */
-export function Stats({ stats, className }: { stats: Stat[]; className?: string }) {
+export function Stats({ stats, className }: { stats: Stat[]; className?: string | undefined }) {
   if (stats.length === 0) return null;
   return (
     <dl className={`${styles.stats} ${className ?? ''}`}>

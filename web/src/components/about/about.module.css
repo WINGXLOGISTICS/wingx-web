@@ -1,0 +1,152 @@
+/* Trang About us, chuyển từ AboutUs2.dc.html. Chỉ dùng token --wx-*. */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-24);
+  padding-top: var(--wx-space-64);
+  padding-bottom: var(--wx-space-96);
+}
+
+.h1 {
+  max-width: 900px;
+  margin: 0;
+  font-size: 49px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 680px;
+  color: var(--wx-text);
+}
+
+/* Dải số liệu nền tối. */
+.band {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0;
+  background: var(--wx-surface);
+  color: var(--wx-text);
+}
+
+.ghost {
+  position: absolute;
+  right: -100px;
+  bottom: -200px;
+  width: 480px;
+  opacity: var(--wx-ghost-x-opacity);
+  filter: invert(1);
+  pointer-events: none;
+}
+
+.ghost > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.band .stats {
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--wx-gutter);
+}
+
+.band .stats > div {
+  padding-top: var(--wx-space-16);
+  border-top: 1px solid var(--wx-line);
+}
+
+.band .stats dd {
+  color: var(--wx-link);
+}
+
+.band .stats dt {
+  color: var(--wx-text-secondary);
+  font-size: 14px;
+}
+
+.tint {
+  background: var(--wx-surface-tint);
+}
+
+.stack48 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-48);
+}
+
+.stack12 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-12);
+}
+
+.head {
+  align-items: end;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-12);
+  padding: var(--wx-space-24);
+  border-radius: var(--wx-radius-card);
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e1);
+}
+
+.accent {
+  color: var(--wx-cta);
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-block);
+  background: var(--wx-surface-raised);
+}
+
+.valueTitle {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding-top: var(--wx-space-32);
+    padding-bottom: var(--wx-space-64);
+  }
+
+  .h1 {
+    font-size: 31px;
+  }
+
+  .band .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

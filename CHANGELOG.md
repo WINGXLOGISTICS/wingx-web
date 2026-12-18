@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang About us `/about/`: tầm nhìn, dải số liệu (chỉ hiện khi có số có nguồn), cách WingX vận hành (số kho từ Sanity), 4 cam kết.
 - Trang All in one `/all-in-one/`: hóa đơn minh họa (không có số tiền), 6 kho từ Sanity, chọn dịch vụ vận tải, 3 gói.
 - Trang Transport & Express `/transport/`: chọn 6 dịch vụ (dữ liệu Sanity), How it works, What we carry, dải số liệu (chỉ hiện khi có số có nguồn).
 - Studio: thêm "Dịch vụ vận tải" và "Số liệu" (số trên trang, bắt buộc nguồn và ngày).
