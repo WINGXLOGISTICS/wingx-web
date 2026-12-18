@@ -27,9 +27,15 @@ Mật khẩu và khóa: Bitwarden. Không ghi vào file này.
 | `SITE_URL` | Variable (environment) | staging / production | `https://staging.wingx-logistics.vn`, `https://wingx-logistics.vn` |
 | `SSH_KNOWN_HOSTS` | Secret (repo) | `ssh-keyscan -p 2210 103.221.221.94` | Đổi khi AZDIGI đổi server |
 | `SSH_PRIVATE_KEY` | Secret (repo) | Khóa `github_actions_deploy` (ed25519), tạo 17/12/2026 | Khóa công khai đã authorize trong cPanel → SSH Access |
-| `BASIC_AUTH` | Secret (environment staging) | `user:mật khẩu` của staging | Dùng cho bước kiểm tra sau khi tải lên |
+| `BASIC_AUTH` | Secret (environment staging, production) | `user:mật khẩu` của từng môi trường | Dùng cho bước kiểm tra sau khi tải lên. Production: bỏ secret này vào ngày ra mắt |
 
 Đổi khóa deploy: tạo khóa mới, import và authorize trong cPanel, thay `SSH_PRIVATE_KEY`, rồi deauthorize và xóa khóa cũ.
+
+## Mật khẩu web thật đến ngày ra mắt
+
+1. cPanel → Directory Privacy → thư mục `wingx-logistics.vn` → bật "Password protect", tạo user và mật khẩu (Nhi tự đặt, lưu Bitwarden).
+2. GitHub → Environments → production: secret `BASIC_AUTH` = `user:mật khẩu` vừa tạo.
+3. Ngày ra mắt (R7): xóa khối mật khẩu trong `hosting/production.htaccess`, tắt Directory Privacy, xóa secret.
 
 ## Tải lên (deploy)
 

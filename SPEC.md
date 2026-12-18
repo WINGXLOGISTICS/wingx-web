@@ -40,7 +40,7 @@ Bảng đầy đủ nằm trong `hosting/redirects.htaccess` (R7).
 - Không có lỗi axe mức serious hoặc critical.
 - Chạy được không cần JavaScript cho nội dung chính (trang tĩnh).
 - Form có ô đồng ý xử lý dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP), lưu thời điểm đồng ý.
-- Staging có mật khẩu và `noindex`. Web thật chỉ mở index sau khi ra mắt.
+- Staging có mật khẩu và `noindex`. Web thật (wingx-logistics.vn) cũng có mật khẩu và `noindex` đến ngày ra mắt (R7): gỡ mật khẩu, mở index cùng lúc (Nhi duyệt 18/12/2026).
 - Chân trang (mọi trang): tên pháp nhân, mã số thuế, trụ sở chính, địa chỉ văn phòng, số giấy phép kinh doanh vận tải, email, hotline, link LinkedIn và Facebook (chữ, không icon: bộ icon thương hiệu không có). Lấy từ Sanity "Thông tin chung" (ô `headOffice`, `transportLicence`, `linkedinUrl`, `facebookUrl` thêm ngày 18/12/2026, Nhi duyệt); ô nào trống thì không hiện. Dữ liệu theo hồ sơ pháp lý của công ty; không đưa thông tin cá nhân người đại diện, số tài khoản ngân hàng.
 
 ## R1: nền móng (xong 17/12/2026, trừ 1 mục)

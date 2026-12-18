@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Web thật có mật khẩu đến ngày ra mắt.
 - Chân trang có link LinkedIn và Facebook.
 - Chân trang hiện thêm trụ sở chính và số giấy phép kinh doanh vận tải (Sanity "Thông tin chung").
 - Gửi báo giá qua SMTP của hộp thư info@ (hosting tắt `mail()` của PHP).
