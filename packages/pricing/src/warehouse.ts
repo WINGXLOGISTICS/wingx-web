@@ -6,6 +6,8 @@
 export interface WarehousePriceTier {
   /** Diện tích tối thiểu (m²) để áp bậc này. */
   minArea: number;
+  /** Diện tích tối đa (m²) của bậc, tính cả mốc này. Bỏ trống = không giới hạn. */
+  maxArea?: number | null;
   /** VND/m²/tháng, chưa VAT. Phần tử thứ i ứng với durationBands[i]. */
   rates: number[];
 }
@@ -24,7 +26,10 @@ export interface WarehouseEstimateInput {
 
 export type WarehouseEstimate =
   | { kind: 'estimate'; ratePerM2: number; monthlyTotal: number }
-  | { kind: 'quote-by-email'; reason: 'dangerous-goods' | 'below-min-area' | 'invalid-input' };
+  | {
+      kind: 'quote-by-email';
+      reason: 'dangerous-goods' | 'below-min-area' | 'outside-tiers' | 'invalid-input';
+    };
 
 export function estimateWarehouse(
   table: WarehousePriceTable,
@@ -44,6 +49,10 @@ export function estimateWarehouse(
     .sort((a, b) => b.minArea - a.minArea)
     .find((t) => area >= t.minArea);
   if (!tier) return { kind: 'quote-by-email', reason: 'below-min-area' };
+  // Khoảng giữa hai bậc chưa có giá: nhân viên báo giá.
+  if (tier.maxArea != null && area > tier.maxArea) {
+    return { kind: 'quote-by-email', reason: 'outside-tiers' };
+  }
 
   // Vòng lặp thường (không dùng findLastIndex) để chạy được cả trong Apps Script.
   let col = -1;
@@ -62,6 +71,9 @@ function assertValidTable(table: WarehousePriceTable): void {
     throw new Error('Price table: durationBands must be positive and increasing');
   }
   for (const tier of table.tiers) {
+    if (tier.maxArea != null && !(tier.maxArea >= tier.minArea)) {
+      throw new Error(`Price table: tier ${tier.minArea} m² has maxArea below minArea`);
+    }
     if (tier.rates.length !== bands.length || tier.rates.some((r) => !(r > 0))) {
       throw new Error(
         `Price table: tier ${tier.minArea} m² must have ${bands.length} positive rates`,

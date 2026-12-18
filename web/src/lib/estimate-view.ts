@@ -34,12 +34,16 @@ export function estimateLines(
     rateLine:
       result.reason === 'dangerous-goods'
         ? 'Dangerous goods are quoted by email after we review your MSDS.'
-        : 'Under 50 m²? We quote by email.',
+        : result.reason === 'outside-tiers'
+          ? `For ${fmt(input.area)} m² we quote by email.`
+          : `Under ${fmt(minArea(table))} m²? We quote by email.`,
     total: 'Ask us',
     perLine: 'We reply by email as soon as possible',
     hasPrice: false,
   };
 }
+
+const minArea = (table: WarehousePriceTable) => Math.min(...table.tiers.map((t) => t.minArea));
 
 /** Giá thấp nhất trong bảng, cho dòng "From … VND/m²/month". */
 export function lowestRate(table: WarehousePriceTable): number | undefined {

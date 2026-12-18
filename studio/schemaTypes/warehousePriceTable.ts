@@ -30,6 +30,18 @@ export const warehousePriceTable = defineType({
               validation: (r) => r.required().positive(),
             }),
             defineField({
+              name: 'maxArea',
+              title: 'Đến (m²)',
+              description:
+                'Tính cả mốc này. Trống = không giới hạn. Diện tích nằm giữa hai bậc thì web chuyển báo giá qua email.',
+              type: 'number',
+              validation: (r) =>
+                r.custom((max, ctx) => {
+                  const min = (ctx.parent as { minArea?: number } | undefined)?.minArea;
+                  return max == null || min == null || max >= min || 'Phải lớn hơn hoặc bằng "Từ"';
+                }),
+            }),
+            defineField({
               name: 'rates',
               title: 'Giá VND/m²/tháng, chưa VAT, theo từng cột số tháng',
               type: 'array',
@@ -42,8 +54,10 @@ export const warehousePriceTable = defineType({
             }),
           ],
           preview: {
-            select: { title: 'minArea' },
-            prepare: ({ title }) => ({ title: `Từ ${title} m²` }),
+            select: { min: 'minArea', max: 'maxArea' },
+            prepare: ({ min, max }) => ({
+              title: max == null ? `Từ ${min} m² trở lên` : `${min}–${max} m²`,
+            }),
           },
         }),
       ],

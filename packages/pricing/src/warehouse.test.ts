@@ -60,6 +60,47 @@ describe('estimateWarehouse', () => {
     }
   });
 
+  describe('bậc có diện tích tối đa (Đến m²)', () => {
+    // Giống bảng giá dùng chung cho 6 kho: giữa các bậc có khoảng chưa quy định.
+    const gapped: WarehousePriceTable = {
+      durationBands: [1, 3, 6, 12],
+      tiers: [
+        { minArea: 50, maxArea: 50, rates: [191000, 186000, 180000, 175000] },
+        { minArea: 100, maxArea: 200, rates: [184000, 178000, 173000, 168000] },
+        { minArea: 1050, rates: [163000, 159000, 154000, 150000] },
+      ],
+    };
+
+    it.each([
+      [50, 191000],
+      [100, 184000],
+      [200, 184000],
+      [1050, 163000],
+      [9000, 163000],
+    ])('%i m² nằm trong bậc → %i VND/m²', (area, rate) => {
+      expect(estimateWarehouse(gapped, { area, months: 1 })).toMatchObject({
+        kind: 'estimate',
+        ratePerM2: rate,
+      });
+    });
+
+    it.each([51, 99, 201, 1049])('%i m² ở khoảng chưa quy định thì báo giá qua email', (area) => {
+      expect(estimateWarehouse(gapped, { area, months: 6 })).toEqual({
+        kind: 'quote-by-email',
+        reason: 'outside-tiers',
+      });
+    });
+
+    it('từ chối bậc có Đến m² nhỏ hơn Từ m²', () => {
+      expect(() =>
+        estimateWarehouse(
+          { durationBands: [1], tiers: [{ minArea: 100, maxArea: 50, rates: [1] }] },
+          { area: 100, months: 1 },
+        ),
+      ).toThrow(/maxArea/);
+    });
+  });
+
   it('kho hàng nguy hiểm luôn báo giá qua email', () => {
     expect(estimateWarehouse(table, { area: 200, months: 6, dangerousGoods: true })).toEqual({
       kind: 'quote-by-email',

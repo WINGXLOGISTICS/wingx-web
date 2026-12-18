@@ -70,4 +70,17 @@ describe('estimateLines trên trang Chi tiết kho', () => {
       hasPrice: true,
     });
   });
+
+  it('diện tích nằm giữa hai bậc thì báo giá qua email', () => {
+    const gapped: WarehousePriceTable = {
+      durationBands: [1],
+      tiers: [
+        { minArea: 50, maxArea: 50, rates: [10000] },
+        { minArea: 100, rates: [9000] },
+      ],
+    };
+    expect(
+      estimateLines(gapped, { name: 'X', dangerousGoods: false }, { area: 80, months: 1 }),
+    ).toMatchObject({ rateLine: 'For 80 m² we quote by email.', hasPrice: false });
+  });
 });
