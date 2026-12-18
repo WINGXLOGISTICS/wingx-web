@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { routes } from '@/content/home';
 import { detail, landing } from '@/content/warehouse';
 import { Plans } from '@/components/shared/Plans';
@@ -7,11 +8,11 @@ import styles from '@/components/warehouse/landing.module.css';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Warehouses',
   description: landing.hero.title,
-  alternates: { canonical: routes.warehouse },
-};
+  path: routes.warehouse,
+});
 
 /** Diện tích trống chung của mọi kho, nếu kho nào cũng có và bằng nhau. */
 function sharedArea(list: Warehouse[]) {

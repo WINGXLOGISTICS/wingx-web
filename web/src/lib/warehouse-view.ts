@@ -1,6 +1,6 @@
 // Hàm thuần cho trang Kho và Chi tiết kho. Test: warehouse-view.test.ts.
 
-const SANITY_CDN = 'https://cdn.sanity.io/';
+export const SANITY_CDN = 'https://cdn.sanity.io/';
 
 /** Ảnh Sanity ở bề rộng cần dùng (CDN tự đổi sang WebP/AVIF). Ảnh khác giữ nguyên. */
 export function photoSrc(url: string, width: number): string {

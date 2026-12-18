@@ -1,0 +1,73 @@
+// Tiêu đề, mô tả và thẻ chia sẻ link (Open Graph) cho mọi trang. SPEC R8 Đợt 1, mục 1 và 2.
+// Test: seo.test.ts.
+import type { Metadata } from 'next';
+import { SANITY_CDN } from './warehouse-view';
+
+export const SITE_NAME = 'WingX Logistics';
+
+export const siteDescription =
+  'Warehousing and transport for SMEs in Ho Chi Minh City and Dong Nai. See warehouse prices instantly, or talk to a real person.';
+
+export const homeTitle = 'Warehouse & transport in Ho Chi Minh City | WingX Logistics';
+
+export interface OgImage {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+/** Ảnh chia sẻ chung, sinh bằng scripts/og-image.mjs. */
+export const OG_IMAGE: OgImage = {
+  url: '/og.png',
+  width: 1200,
+  height: 630,
+  alt: 'WingX Logistics: warehousing and transport in Ho Chi Minh City and Dong Nai',
+};
+
+interface PageMetaInput {
+  /** Tên trang; ghép thành "<title> | WingX Logistics" trừ khi absoluteTitle. */
+  title: string;
+  absoluteTitle?: boolean;
+  description: string;
+  /** Đường dẫn canonical, ví dụ "/about/". */
+  path: string;
+  image?: OgImage;
+}
+
+export function pageMeta({
+  title,
+  absoluteTitle = false,
+  description,
+  path,
+  image = OG_IMAGE,
+}: PageMetaInput): Metadata {
+  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url: path,
+      type: 'website',
+      siteName: SITE_NAME,
+      locale: 'en_US',
+      images: [image],
+    },
+    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [image] },
+  };
+}
+
+/** Ảnh chia sẻ của trang kho: ảnh đầu tiên trong Sanity, cắt 1200×630; không có thì ảnh chung. */
+export function warehouseOgImage(photos: { url: string; alt: string }[], name: string): OgImage {
+  const first = photos[0];
+  if (!first || !first.url.startsWith(SANITY_CDN)) return OG_IMAGE;
+  return {
+    url: `${first.url}?w=1200&h=630&fit=crop&auto=format&q=80`,
+    width: 1200,
+    height: 630,
+    alt: first.alt || `${name} warehouse, ${SITE_NAME}`,
+  };
+}

@@ -3,14 +3,17 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getSiteData } from '@/lib/sanity';
+import { OG_IMAGE, SITE_NAME, siteDescription } from '@/lib/seo';
 import { site } from '@/lib/site';
 import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: 'WingX Logistics', template: '%s | WingX Logistics' },
-  description:
-    'Warehousing and transport for SMEs in Ho Chi Minh City and Dong Nai. See warehouse prices instantly, or talk to a real person.',
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  description: siteDescription,
+  // Thẻ chia sẻ mặc định cho trang không tự khai (trang lỗi, trang đã gửi). SPEC R8 Đợt 1.
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_US', images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE] },
   // Chỉ mở cho Google index khi ra mắt web thật (SPEC: yêu cầu chung).
   robots: site.indexable ? undefined : { index: false, follow: false },
   icons: {
