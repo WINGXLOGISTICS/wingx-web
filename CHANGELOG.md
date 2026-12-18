@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang Tracking: nói rõ tracking trực tuyến chưa mở; mã đúng định dạng có nút email kèm sẵn mã, ví dụ mã đơn đúng dạng WX-2026-0142.
 - Thẻ giá trị trang chủ: chữ "Accountable", "Transparent" không còn bị cắt ở màn laptop.
 - Link chia sẻ lên Facebook, LinkedIn, Zalo có ảnh và tiêu đề xem trước; trang kho dùng ảnh kho.
 - Tiêu đề tab trang chủ: "Warehouse & transport in Ho Chi Minh City | WingX Logistics".

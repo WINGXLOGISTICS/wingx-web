@@ -1,36 +1,58 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// SPEC R4: trang Tracking. Chưa có tracking thật: mã nào cũng báo không hợp lệ.
+// SPEC R4 + R8 Đợt 1 mục 4: chưa có tracking trực tuyến. Mã đúng định dạng: nói thật là chưa mở,
+// mời email; mã sai: nhắc kiểm tra. Không gửi mã đi đâu.
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/tracking/');
   await page.waitForLoadState('networkidle');
 });
 
-test('mã nào cũng báo không hợp lệ, không gửi mã đi đâu', async ({ page }) => {
+test('mã đúng định dạng: chưa mở, nút email có sẵn mã; mã sai: nhắc kiểm tra', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.url()));
   const alert = page.getByRole('alert').filter({ hasText: /./ }).first();
-  for (const code of ['WX-DEMO-001', 'MSKU1234567', 'WX-2026-0142']) {
-    await page.getByLabel('Order or container number').fill(code);
-    await page.getByRole('button', { name: 'Track' }).click();
-    await expect(alert).toHaveText(
-      'This number is not valid. Check it, or ask your WingX contact.',
-    );
-  }
-  expect(requests.filter((u) => /WX-|MSKU/.test(u))).toEqual([]);
+  const input = page.getByLabel('Order or container number');
+  const trackBtn = page.getByRole('button', { name: 'Track' });
+
+  await input.fill('WX-2026-0001');
+  await trackBtn.click();
+  await expect(alert).toContainText('Online tracking is not open yet.');
+  await expect(page.getByRole('link', { name: 'Email about WX-2026-0001' })).toHaveAttribute(
+    'href',
+    /^mailto:[^?]+\?subject=Where%20is%20my%20order%20WX-2026-0001%3F$/,
+  );
+
+  await input.fill('msku1234567');
+  await trackBtn.click();
+  await expect(page.getByRole('link', { name: 'Email about MSKU1234567' })).toBeVisible();
+
+  await input.fill('WX-DEMO-001');
+  await trackBtn.click();
+  await expect(alert).toHaveText(
+    'This does not look like an order or container number. Check it against your confirmation email.',
+  );
+  expect(requests.filter((u) => /WX-|MSKU/i.test(u))).toEqual([]);
+});
+
+test('không còn hứa xem hành trình trực tuyến', async ({ page }) => {
+  const text = await page.locator('main').innerText();
+  expect(text).toContain('Online tracking is coming soon.');
+  expect(text).not.toMatch(/see where your goods are|What will tracking show me|8 digits/);
 });
 
 test('đổi loại booking thì đổi nhãn và gợi ý', async ({ page }) => {
   await page.getByLabel('Booking type').selectOption('warehouse');
   await expect(page.getByLabel('Order or receipt number')).toBeVisible();
-  await expect(page.getByText('Order and receipt numbers start with WX')).toBeVisible();
+  await expect(
+    page.getByText('Order numbers look like WX-2026-0142 and are on your confirmation email.'),
+  ).toBeVisible();
 });
 
 test('câu hỏi mở được, thẻ cuối trang dẫn đúng chỗ, không có chữ giữ chỗ', async ({ page }) => {
-  await page.getByText('What will tracking show me?').click();
-  await expect(page.getByText(/booked, picked up, in transit/)).toBeVisible();
+  await page.getByText('How do I find out where my goods are?').click();
+  await expect(page.getByText(/with your order number. Your coordinator replies/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Contact us' })).toHaveAttribute('href', '/quote/');
   await expect(page.getByText('Warehouse rates for all 6 warehouses')).toBeVisible();
   expect(await page.locator('body').innerText()).not.toMatch(/\[[A-Za-z0-9 ]+\]|\{\{/);

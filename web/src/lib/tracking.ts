@@ -1,5 +1,5 @@
-// Trang Tracking. WingX chưa có tracking trực tuyến (CLAUDE.md, quy tắc nội dung):
-// không tra cứu, không gửi mã đi đâu, luôn báo không hợp lệ và mời liên hệ.
+// Trang Tracking. WingX chưa có tracking trực tuyến (CLAUDE.md, quy tắc nội dung; SPEC R8 Đợt 1, mục 4):
+// không tra cứu, không gửi mã đi đâu. Mã chỉ dùng để chọn câu trả lời và điền tiêu đề thư trên máy khách.
 
 export type BookingType = 'transport' | 'warehouse';
 
@@ -9,19 +9,32 @@ export function trackingFields(type: BookingType) {
         label: 'Order or container number',
         placeholder: 'e.g. WX-2026-0142 or MSKU1234567',
         help: [
-          'Order numbers start with WX and have 8 digits after it.',
-          'Container numbers have 4 letters and 7 digits.',
+          'Order numbers look like WX-2026-0142.',
+          'Container numbers have 4 letters and 7 digits, like MSKU1234567.',
         ],
       }
     : {
         label: 'Order or receipt number',
         placeholder: 'e.g. WX-2026-0142',
-        help: ['Order and receipt numbers start with WX and are on your confirmation email.'],
+        help: ['Order numbers look like WX-2026-0142 and are on your confirmation email.'],
       };
 }
 
-/** Khi có tracking thật thì tra cứu ở đây. Hiện chưa có: mã nào cũng không hợp lệ. */
-export function track(code: string): { valid: false } {
-  void code;
-  return { valid: false };
+/** Mã đơn: WX-<năm>-<số thứ tự từ 4 số>, như api/src/PdoLeadStore.php tạo. */
+const ORDER = /^WX-\d{4}-\d{4,}$/;
+/** Mã container ISO 6346: 4 chữ + 7 số (không kiểm số cuối). */
+const CONTAINER = /^[A-Z]{4}\d{7}$/;
+
+export type TrackResult = { kind: 'not-open'; code: string } | { kind: 'invalid' };
+
+/** Khi có tracking thật thì tra cứu ở đây. Hiện chỉ kiểm định dạng. */
+export function track(type: BookingType, input: string): TrackResult {
+  const code = input.trim().toUpperCase();
+  if (ORDER.test(code)) return { kind: 'not-open', code };
+  if (type === 'transport' && CONTAINER.test(code)) return { kind: 'not-open', code };
+  return { kind: 'invalid' };
+}
+
+export function trackingMailto(email: string, code: string): string {
+  return `mailto:${email}?subject=${encodeURIComponent(`Where is my order ${code}?`)}`;
 }
