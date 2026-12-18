@@ -1,0 +1,9 @@
+# Web cũ wing-xpress.vn đã gỡ (SPEC R7, Nhi yêu cầu 18/12/2026): mọi đường dẫn chuyển 301 về web mới.
+# Đặt vào public_html bởi workflow old-site; file .htaccess cũ được giữ lại thành .htaccess.before-off.
+# Email @wing-xpress.vn không liên quan tới file này.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Chừa đường dẫn cPanel dùng để gia hạn chứng chỉ SSL.
+  RewriteRule ^\.well-known/ - [L]
+  RewriteRule ^ https://wingx-logistics.vn/ [R=301,L]
+</IfModule>

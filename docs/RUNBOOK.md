@@ -50,6 +50,13 @@ Khối mật khẩu và `noindex` nằm trong `hosting/prelaunch.htaccess`, ch�
 
 Có sự cố cần đóng web lại: bật lại Directory Privacy, xóa variable `SITE_INDEXABLE`, Actions → deploy → Run workflow (production, ô "Use workflow from" chọn tag mới nhất).
 
+## Web cũ wing-xpress.vn
+
+Đã gỡ: mọi link chuyển 301 về wingx-logistics.vn. Actions → old-site → Run workflow:
+- `off`: gỡ (đặt `hosting/wing-xpress.htaccess` vào thư mục web của wing-xpress.vn, giữ file cũ thành `.htaccess.before-off`).
+- `restore`: trả lại web cũ như trước.
+Không xóa file nào; email @wing-xpress.vn không bị ảnh hưởng.
+
 ## Tải lên (deploy)
 
 Tự động. Gộp PR vào `main` → GitHub Actions build → tải lên staging. Web thật tải lên khi tạo tag `v*`.

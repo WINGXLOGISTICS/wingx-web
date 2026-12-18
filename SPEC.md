@@ -306,6 +306,12 @@ Ra mắt sớm nhất có thể. Web cũ wing-xpress.vn chưa từng ra mắt n�
 4. Search Console (tài khoản info@): property `https://wingx-logistics.vn/`, xác minh bằng file `web/public/google….html` (không xóa file này), gửi sitemap; đặt link web trên Google Business, Facebook, LinkedIn, Zalo OA, chữ ký email.
 5. Có sự cố: xóa `SITE_INDEXABLE`, chạy lại workflow deploy với tag cũ → web có mật khẩu lại.
 
+### Gỡ wing-xpress.vn (Nhi yêu cầu 18/12/2026)
+
+- Web cũ chưa từng ra mắt: mọi đường dẫn trên wing-xpress.vn chuyển 301 về `https://wingx-logistics.vn/` (chừa `/.well-known/` cho SSL).
+- File `hosting/wing-xpress.htaccess`, đặt bằng workflow `old-site` (`off` / `restore`). Không xóa file web cũ; `.htaccess` cũ giữ thành `.htaccess.before-off`. DNS và email @wing-xpress.vn không đổi.
+- Workflow tự kiểm tra sau khi đặt; sai thì tự trả lại.
+
 ### Xong khi (R7)
 
 - [x] `release-files`: production chưa ra mắt có mật khẩu, `noindex`, `robots.txt` chặn hết; đã ra mắt thì không có hai thứ đó và `robots.txt` trỏ sitemap; staging không đổi. Có test.
