@@ -4,6 +4,10 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.3.1 (18/12/2026)
+
+- Trình duyệt tải lại favicon mới (nền trong suốt) thay vì dùng bản cũ đã lưu.
+
 ## v1.3.0 (18/12/2026)
 
 - Chân trang có hàng link: Warehouse, Transport & Express, All in one, Tracking, About us, Get a quote.

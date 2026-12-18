@@ -41,3 +41,9 @@ test('trang chủ có tiêu đề mới', async ({ request }) => {
     '<title>Warehouse &amp; transport in Ho Chi Minh City | WingX Logistics</title>',
   );
 });
+
+// Favicon nền trong suốt: địa chỉ có ?v=2 để trình duyệt không dùng bản cũ đã lưu.
+test('favicon trỏ bản mới', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('link[rel="icon"][href="/favicon.svg?v=2"]')).toHaveCount(1);
+});
