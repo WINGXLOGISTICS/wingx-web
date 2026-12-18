@@ -323,3 +323,64 @@ Ra mắt sớm nhất có thể. Web cũ wing-xpress.vn chưa từng ra mắt n�
 
 - Giá kho thật trong Sanity; nội dung tiếng Việt; email Google của sales khi có.
 - Search Console và link trên các kênh (bước 4).
+
+## R8: sửa sau audit, Đợt 1 (Nhi duyệt 18/12/2026)
+
+Nguồn: Claude Doc "Audit website WingX Logistics (18/12/2026)", các mục #3, #4, #5, #16. Làm trước khi đăng link web lên mạng xã hội. Đợt 2 đến 4 viết SPEC riêng sau.
+
+### 1. Ảnh và chữ xem trước khi chia sẻ link (#4)
+
+Hiện không trang nào có thẻ Open Graph: dán link vào Facebook, LinkedIn, Zalo chỉ ra dòng chữ trần.
+
+- Mọi trang có: `og:title` (= tiêu đề trang), `og:description` (= mô tả trang), `og:url` (= canonical), `og:type` `website`, `og:site_name` `WingX Logistics`, `og:locale` `en_US`, `og:image` 1200×630 kèm `og:image:alt`, `twitter:card` `summary_large_image`. Khai báo một chỗ trong `web/src/lib/` và dùng lại cho mọi trang, không chép tay từng trang.
+- Ảnh chung `web/public/og.png` (1200×630, dưới 300 KB): nền Midnight, logo bản reversed, câu "Your goods arrive. We handle the rest." và dòng "Warehousing and transport in Ho Chi Minh City and Dong Nai". Tối đa 1 Ghost X. Màu, font lấy từ `packages/ui/tokens.css` và gói hand-off; ảnh sinh bằng script từ SVG trong repo để sửa lại được, PNG commit kèm.
+- Trang chi tiết kho: `og:image` là ảnh đầu tiên của kho trong Sanity, cắt 1200×630 qua URL ảnh Sanity; alt lấy alt ảnh trong Sanity. Kho chưa có ảnh thì dùng ảnh chung.
+- Không đưa tên chủ kho vào ảnh, alt hay chữ xem trước.
+
+### 2. Tiêu đề tab trang chủ (#16)
+
+- Trang chủ: `Warehouse & transport in Ho Chi Minh City | WingX Logistics` (59 ký tự). Các trang khác giữ mẫu `<Tên trang> | WingX Logistics`.
+
+### 3. Chữ trên thẻ giá trị không bị cắt (#5)
+
+Hiện "Accountable", "Transparent" bị cắt ở màn 1024–1200px vì cỡ chữ cố định 31px.
+
+- Cỡ chữ của từ giá trị co theo bề rộng thẻ (container query), tối đa 31px như hiện nay, tối thiểu 20px.
+- Không từ nào tràn thẻ ở 375, 768, 1024, 1280, 1440px. Mặt sau thẻ giữ nguyên.
+
+### 4. Trang Tracking nói đúng sự thật (#3)
+
+Hiện trang mời "enter your number to see where your goods are" và có mục "What will tracking show me?", rồi báo mã thật (WX-2026-0001) là "not valid". Dòng gợi ý "8 digits" không khớp mã thật `WX-2026-0001`. Giữ quy tắc: không tra cứu, không gửi mã đi đâu. Đổi chữ và kết quả như sau (thay mục Tracking của R4, dòng 1–3):
+
+| Chỗ | Chữ mới |
+| --- | --- |
+| Đoạn dưới tiêu đề | Online tracking is coming soon. Until then, your WingX coordinator tells you where your goods are. |
+| Gợi ý định dạng (Transport) | Order numbers look like WX-2026-0142. Container numbers have 4 letters and 7 digits, like MSKU1234567. |
+| Gợi ý định dạng (Warehouse) | Order numbers look like WX-2026-0142 and are on your confirmation email. |
+| Mã đúng định dạng | Online tracking is not open yet. Email us with your number and your coordinator replies as soon as possible. Nút "Email about WX-2026-0001" mở thư tới info@ với tiêu đề có sẵn mã đó; kèm số hotline. |
+| Mã sai định dạng | This does not look like an order or container number. Check it against your confirmation email. |
+| Câu hỏi 1 | Giữ "What is an order or container number?", sửa ví dụ theo định dạng trên. |
+| Câu hỏi 2 (thay "What will tracking show me?") | "How do I find out where my goods are?" — Email info@wingx-logistics.vn or call the hotline with your order number. Your coordinator replies as soon as possible. |
+
+- Định dạng: mã đơn `WX-` + năm 4 số + `-` + số thứ tự từ 4 số (khớp `api/src/PdoLeadStore.php`), không phân biệt hoa thường; mã container 4 chữ + 7 số (ISO 6346, không kiểm số cuối).
+- Email và hotline lấy từ Sanity "Thông tin chung", như chân trang.
+- Mã chỉ dùng để chọn câu trả lời và điền vào tiêu đề thư trên máy khách; không gửi đi đâu. Tracking vẫn không vào sitemap.
+- Không hứa mốc thời gian, không hứa "status updates by email" vì chưa có quy trình đó.
+
+### Cách làm
+
+- 3 PR: (a) Open Graph + tiêu đề trang chủ, (b) thẻ giá trị, (c) Tracking. Mỗi PR có test trước, cập nhật CHANGELOG. Sau khi gộp cả 3, tag `v1.1.0` đưa lên web thật.
+
+### Xong khi (R8 Đợt 1)
+
+- [ ] Test: HTML của cả 13 trang (sitemap + Tracking) có đủ thẻ ở mục 1; `og:image` trả về 200, đúng 1200×630.
+- [ ] Test: trang chủ có tiêu đề mới.
+- [ ] Playwright: từ giá trị không tràn thẻ ở 5 bề rộng ở mục 3.
+- [ ] Unit test `tracking`: mã đơn, mã container, mã sai, chữ hoa thường; Playwright: nhập WX-2026-0001 thấy câu "not open yet" và nút email đúng tiêu đề.
+- [ ] Lighthouse không thấp hơn hiện nay ở trang chủ và Tracking.
+- [ ] Nhi dán link trang chủ và 1 trang kho vào Zalo hoặc Facebook, thấy ảnh và tiêu đề.
+
+### Nhi đã chốt (18/12/2026)
+
+- Ảnh chia sẻ chung: logo trên nền Midnight như mục 1.
+- Chữ mới trang Tracking theo bảng mục 4.
