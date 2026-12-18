@@ -373,10 +373,10 @@ Hiện trang mời "enter your number to see where your goods are" và có mục
 
 ### Xong khi (R8 Đợt 1)
 
-- [ ] Test: HTML của cả 13 trang (sitemap + Tracking) có đủ thẻ ở mục 1; `og:image` trả về 200, đúng 1200×630.
-- [ ] Test: trang chủ có tiêu đề mới.
-- [ ] Playwright: từ giá trị không tràn thẻ ở 5 bề rộng ở mục 3.
-- [ ] Unit test `tracking`: mã đơn, mã container, mã sai, chữ hoa thường; Playwright: nhập WX-2026-0001 thấy câu "not open yet" và nút email đúng tiêu đề.
+- [x] Test: HTML của cả 13 trang (sitemap + Tracking) có đủ thẻ ở mục 1; `og:image` trả về 200, đúng 1200×630.
+- [x] Test: trang chủ có tiêu đề mới.
+- [x] Playwright: từ giá trị không tràn thẻ ở 5 bề rộng ở mục 3.
+- [x] Unit test `tracking`: mã đơn, mã container, mã sai, chữ hoa thường; Playwright: nhập WX-2026-0001 thấy câu "not open yet" và nút email đúng tiêu đề.
 - [ ] Lighthouse không thấp hơn hiện nay ở trang chủ và Tracking.
 - [ ] Nhi dán link trang chủ và 1 trang kho vào Zalo hoặc Facebook, thấy ảnh và tiêu đề.
 
