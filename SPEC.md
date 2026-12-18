@@ -266,7 +266,8 @@ Mockup: artboard `Dashboard.dc.html` trong demo (danh sách lead bên trái, chi
 Quyết định:
 
 - Dashboard là web app Apps Script thứ hai (`doGet`, HtmlService), chạy dưới tài khoản người mở. Chỉ email trong Script property `SALES_EMAILS` mở được; người khác thấy "Không có quyền". Sheet Leads chia sẻ quyền sửa cho đúng các email này.
-- Gửi email: dashboard gọi `/api/send-quote.php` (POST, mã bí mật như R5a). PHP gửi từ `info@wingx-logistics.vn` bằng hộp thư trên hosting (mail() của cPanel, có DKIM/SPF sẵn), không lưu mật khẩu hộp thư ở đâu. Trả lời của khách về info@.
+- Gửi email: dashboard gọi `/api/send-quote.php` (POST, mã bí mật như R5a). PHP đăng nhập SMTP của hộp thư `info@wingx-logistics.vn` trên hosting (`mail.wingx-logistics.vn:465`, TLS) và gửi từ info@ (có DKIM/SPF sẵn). Trả lời của khách về info@.
+- Hosting tắt `mail()` của PHP (`sendmail_path = /bin/true`: báo gửi được nhưng bỏ thư), nên không dùng `mail()`. Mật khẩu info@ nằm trong `wingx-config.php` (ô `smtp_pass`, ngoài thư mục web), Nhi tự dán; đổi mật khẩu info@ thì sửa cả ô này. Nhi duyệt ngày 18/12/2026.
 - MySQL thêm `002_quote_sends.sql`: mã lead, người gửi, giờ gửi, tiêu đề, nội dung đã gửi. Gửi lại cùng mã lead bị chặn trừ khi bấm "Gửi lại" có xác nhận.
 - Staging không bao giờ gửi cho khách: PHP đổi người nhận thành info@ và thêm "[STAGING]" vào tiêu đề.
 - Email vận tải và All in one dùng cùng khung với email Kho (theo demo): lời mở đầu, Your request, Your quote, Next steps riêng cho từng loại.

@@ -15,4 +15,5 @@ return [
     'ip_salt' => '', // chuỗi ngẫu nhiên dài, để băm IP
     'apps_script_url' => '', // URL web app Apps Script (staging dùng sheet thử)
     'apps_script_secret' => '', // mã bí mật dùng chung với Apps Script
+    'smtp_pass' => '', // mật khẩu hộp thư info@ (send-quote.php gửi qua SMTP mail.wingx-logistics.vn:465), Nhi tự dán
 ];
