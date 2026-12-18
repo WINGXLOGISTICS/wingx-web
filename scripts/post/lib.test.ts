@@ -1,0 +1,214 @@
+import { mkdtempSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { checkPost, imageInfo, readPostDir, splitFrontMatter, toDocuments } from './lib';
+
+// SPEC R9b: lệnh post:check / post:publish đọc thư mục một bài, kiểm tra, rồi tạo document
+// để nhập vào Sanity.
+
+const FIXTURE = resolve('tests/fixtures/blog-post');
+
+/** Chép bài mẫu sang thư mục tạm rồi sửa một file. */
+function variant(file: string, edit: (s: string) => string) {
+  const dir = mkdtempSync(join(tmpdir(), 'post-'));
+  cpSync(FIXTURE, dir, { recursive: true });
+  writeFileSync(join(dir, file), edit(readFileSync(join(dir, file), 'utf8')));
+  return dir;
+}
+
+describe('splitFrontMatter', () => {
+  it('tách phần đầu, trả số dòng để lỗi thân bài chỉ đúng dòng', () => {
+    expect(splitFrontMatter('---\na: 1\n---\nBody')).toEqual({
+      meta: { a: 1 },
+      body: 'Body',
+      lineOffset: 3,
+      errors: [],
+    });
+  });
+
+  it('thiếu phần đầu hoặc YAML sai thì báo lỗi', () => {
+    expect(splitFrontMatter('Body only').errors).toEqual([expect.stringContaining('---')]);
+    expect(splitFrontMatter('---\na: [1\n---\n').errors).toHaveLength(1);
+  });
+});
+
+describe('readPostDir', () => {
+  it('bài mẫu đọc được, bản Việt lấy slug, chủ đề, sườn, ngày, ảnh bìa, nguồn từ bản Anh', () => {
+    const { en, vi, errors } = readPostDir(FIXTURE);
+    expect(errors).toEqual([]);
+    expect(en.language).toBe('en');
+    expect(en.publishedAt).toBe('2026-12-18');
+    expect(vi.language).toBe('vi');
+    expect(vi.title).toBe('Bài mẫu dùng cho test');
+    expect(vi.slug).toBe(en.slug);
+    expect(vi.topic).toBe(en.topic);
+    expect(vi.coverImage).toEqual({ ...en.coverImage, alt: 'Logo WingX trên nền tối' });
+    expect(vi.sources).toEqual(en.sources);
+    expect(vi.recommended).toEqual([]);
+  });
+
+  it('ô lạ trong phần đầu (gõ sai tên ô) thì báo lỗi', () => {
+    const dir = variant('post.md', (s) => s.replace('description:', 'desciption:'));
+    expect(readPostDir(dir).errors).toEqual([expect.stringMatching(/post\.md.*desciption/)]);
+  });
+
+  it('bản Việt không được đặt ô chỉ lấy từ bản Anh', () => {
+    const dir = variant('post.vi.md', (s) => s.replace('---\n\n', 'slug: khac\n---\n\n'));
+    expect(readPostDir(dir).errors).toEqual([expect.stringMatching(/post\.vi\.md.*slug/)]);
+  });
+
+  it('thiếu post.vi.md thì báo lỗi', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'post-'));
+    cpSync(join(FIXTURE, 'post.md'), join(dir, 'post.md'));
+    expect(readPostDir(dir).errors).toEqual([expect.stringContaining('post.vi.md')]);
+  });
+
+  it('lỗi thân bài có tên file và số dòng trong file', () => {
+    const dir = variant('post.md', (s) => s.replace('## First section', '# First section'));
+    const md = readFileSync(join(dir, 'post.md'), 'utf8').split('\n');
+    const line = md.indexOf('# First section') + 1;
+    expect(readPostDir(dir).errors).toEqual([expect.stringContaining(`post.md dòng ${line}`)]);
+  });
+});
+
+describe('imageInfo', () => {
+  it('đọc kích thước PNG', () => {
+    expect(imageInfo(readFileSync(join(FIXTURE, 'cover.png')))).toEqual({
+      format: 'png',
+      width: 1200,
+      height: 630,
+    });
+  });
+
+  it('đọc kích thước JPEG (khung SOF) và WebP (VP8X)', () => {
+    const jpeg = Buffer.from([
+      0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0x00, 0x00, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x02, 0x76,
+      0x04, 0xb0,
+    ]);
+    expect(imageInfo(jpeg)).toEqual({ format: 'jpeg', width: 1200, height: 630 });
+    const webp = Buffer.alloc(30);
+    webp.write('RIFF', 0);
+    webp.write('WEBPVP8X', 8);
+    webp.writeUIntLE(1199, 24, 3);
+    webp.writeUIntLE(629, 27, 3);
+    expect(imageInfo(webp)).toEqual({ format: 'webp', width: 1200, height: 630 });
+  });
+
+  it('file không phải ảnh thì trả null', () => {
+    expect(imageInfo(Buffer.from('not an image'))).toBeNull();
+  });
+});
+
+describe('checkPost', () => {
+  const opts = { bannedNames: [], existing: [] };
+
+  it('bài mẫu đạt', () => {
+    expect(checkPost(FIXTURE, opts).errors).toEqual([]);
+  });
+
+  it('lỗi luật bài (validatePost) có ghi bản nào', () => {
+    const dir = variant('post.vi.md', (s) => s.replace('caption: Hình mẫu', 'caption:'));
+    expect(checkPost(dir, opts).errors).toEqual([
+      expect.stringMatching(/^vi: body\[\d\]\.caption/),
+    ]);
+  });
+
+  it('ảnh không có, sai đường dẫn hoặc ảnh bìa hẹp hơn 1200px', () => {
+    const missing = variant('post.md', (s) => s.replace('file=cover.png', 'file=chart.png'));
+    expect(checkPost(missing, opts).errors).toEqual([expect.stringContaining('chart.png')]);
+    const outside = variant('post.md', (s) => s.replace('file=cover.png', 'file=../cover.png'));
+    expect(checkPost(outside, opts).errors).toEqual([expect.stringContaining('../cover.png')]);
+    const narrow = variant('post.md', (s) => s);
+    const png = readFileSync(join(narrow, 'cover.png'));
+    png.writeUInt32BE(800, 16);
+    writeFileSync(join(narrow, 'cover.png'), png);
+    expect(checkPost(narrow, opts).errors).toEqual([
+      expect.stringMatching(/cover\.png.*800.*1200/),
+    ]);
+  });
+
+  it('slug đã có: chỉ cho ghi đè khi --update và bài do lệnh này tạo', () => {
+    const mine = [{ _id: 'post-sample-post-for-tests-en', slug: 'sample-post-for-tests' }];
+    expect(checkPost(FIXTURE, { ...opts, existing: mine }).errors).toEqual([
+      expect.stringContaining('--update'),
+    ]);
+    expect(checkPost(FIXTURE, { ...opts, existing: mine, update: true }).errors).toEqual([]);
+    const studio = [{ _id: 'a1b2c3', slug: 'sample-post-for-tests' }];
+    expect(checkPost(FIXTURE, { ...opts, existing: studio, update: true }).errors).toEqual([
+      expect.stringContaining('Studio'),
+    ]);
+  });
+
+  it('--update cho bài chưa có thì báo lỗi', () => {
+    expect(checkPost(FIXTURE, { ...opts, update: true }).errors).toEqual([
+      expect.stringContaining('chưa có'),
+    ]);
+  });
+
+  it('bài nên đọc phải là slug bài tiếng Anh đã đăng', () => {
+    const dir = variant('post.md', (s) => s.replace('recommended: []', 'recommended: [old-post]'));
+    expect(checkPost(dir, opts).errors).toEqual([expect.stringContaining('old-post')]);
+    expect(
+      checkPost(dir, { ...opts, existing: [{ _id: 'xyz', slug: 'old-post' }] }).errors,
+    ).toEqual([]);
+  });
+
+  it('tên chủ kho: lỗi ở bản có tên', () => {
+    const dir = variant('post.vi.md', (s) => s.replace('Phần một', 'Kho Acme Owner'));
+    expect(checkPost(dir, { ...opts, bannedNames: ['Acme Owner'] }).errors).toEqual([
+      expect.stringMatching(/^vi: .*chủ kho/),
+    ]);
+  });
+});
+
+describe('toDocuments', () => {
+  const read = () =>
+    checkPost(FIXTURE, { bannedNames: [], existing: [{ _id: 'xyz', slug: 'old' }] });
+
+  it('_id cố định, cả hai bản đã Publish (không có drafts.), liên kết bản dịch hai chiều', () => {
+    const [en, vi] = toDocuments(read(), FIXTURE);
+    expect(en!._id).toBe('post-sample-post-for-tests-en');
+    expect(vi!._id).toBe('post-sample-post-for-tests-vi');
+    expect(en!.translation).toEqual({ _type: 'reference', _ref: vi!._id });
+    expect(vi!.translation).toEqual({ _type: 'reference', _ref: en!._id });
+    expect(en!.slug).toEqual({ _type: 'slug', current: 'sample-post-for-tests' });
+  });
+
+  it('ảnh nhập từ file trong thư mục bài', () => {
+    const [en] = toDocuments(read(), FIXTURE);
+    const asset = `image@${pathToFileURL(join(FIXTURE, 'cover.png')).href}`;
+    expect(en!.coverImage).toEqual({
+      _type: 'image',
+      _sanityAsset: asset,
+      alt: 'WingX logo on a dark background',
+      credit: 'WingX',
+    });
+    const figure = (en!.body as { _type: string }[]).find((b) => b._type === 'figure');
+    expect(figure).toMatchObject({ image: { _type: 'image', _sanityAsset: asset } });
+    expect(figure).not.toHaveProperty('file');
+  });
+
+  it('khối và span có _key; span có _type span', () => {
+    const [en] = toDocuments(read(), FIXTURE);
+    const body = en!.body as {
+      _key: string;
+      _type: string;
+      children?: { _type: string; _key: string }[];
+    }[];
+    expect(new Set(body.map((b) => b._key)).size).toBe(body.length);
+    expect(body[0]!.children!.every((c) => c._type === 'span' && c._key)).toBe(true);
+    expect((en!.sources as { _key: string; _type: string }[])[0]).toMatchObject({
+      _key: 's0',
+      _type: 'source',
+    });
+  });
+
+  it('bài nên đọc thành reference tới _id bài đã có', () => {
+    const r = read();
+    r.en.recommended = ['old'];
+    const [en] = toDocuments(r, FIXTURE);
+    expect(en!.recommended).toEqual([{ _key: 'r0', _type: 'reference', _ref: 'xyz' }]);
+  });
+});
