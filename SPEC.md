@@ -144,7 +144,7 @@ Quyết định cho R3 (Nhi có thể đổi):
 - [x] Playwright + axe cho 2 trang (không có lỗi serious, critical), chạy trong CI.
 - [x] Lighthouse Accessibility từ 95 (bản build ở máy, dữ liệu thật: Kho 96, Chi tiết kho 100).
 
-## R4: Transport, All in one, About us, Tracking (đang làm)
+## R4: Transport, All in one, About us, Tracking (xong 18/12/2026)
 
 Mockup: `TrLanding1.dc.html`, `AioLanding5.dc.html`, `AboutUs2.dc.html`, `Tracking.dc.html` (desktop 1440px, mobile 390px).
 
@@ -202,9 +202,13 @@ Quyết định cho R4 (Nhi có thể đổi):
 
 ### Xong khi
 
-- [ ] 4 trang giống mockup ở 1440px và 390px.
-- [ ] Không có chữ giữ chỗ dạng `[...]`, không có số liệu không nguồn, không hứa thời gian phản hồi.
-- [ ] Tracking: nhập mã nào cũng báo không hợp lệ và mời liên hệ (test e2e).
-- [ ] Chọn dịch vụ vận tải dùng được bằng bàn phím; không có JavaScript vẫn đọc được đủ 6 dịch vụ.
-- [ ] Schema `transportService`, `stat` có test cho file seed; Studio build được.
-- [ ] Playwright + axe cho 4 trang, chạy trong CI. Lighthouse Accessibility từ 95.
+- [x] 4 trang giống mockup ở 1440px và 390px.
+- [x] Không có chữ giữ chỗ dạng `[...]`, không có số liệu không nguồn, không hứa thời gian phản hồi.
+- [x] Tracking: nhập mã nào cũng báo không hợp lệ và mời liên hệ (test e2e).
+- [x] Chọn dịch vụ vận tải dùng được bằng bàn phím; không có JavaScript vẫn đọc được đủ 6 dịch vụ.
+- [x] Schema `transportService`, `stat` có test cho file seed; Studio build được.
+- [x] Playwright + axe cho 4 trang, chạy trong CI. Lighthouse Accessibility từ 95.
+
+Đo Lighthouse trên bản build dữ liệu thật (18/12/2026), Performance / Accessibility / Best practices, mobile và desktop như nhau:
+Transport 100 / 97 / 100, All in one 100 / 97 / 100, About us 100 / 96 / 100, Tracking 100 / 100 / 100.
+Điểm trừ Accessibility là ảnh chụp giữa lúc hiệu ứng tiêu đề chạy; màu sau hiệu ứng đạt tương phản.
