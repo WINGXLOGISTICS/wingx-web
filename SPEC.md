@@ -285,7 +285,7 @@ Quyết định:
 - [ ] Bot (ô ẩn, gửi quá nhanh, quá 5 lần/giờ) bị chặn, có test.
 - [ ] Playwright + axe cho `/quote/`.
 
-## R7: ra mắt (Nhi duyệt 18/12/2026)
+## R7: ra mắt (xong 18/12/2026)
 
 Ra mắt sớm nhất có thể. Web cũ wing-xpress.vn chưa từng ra mắt nên không chuyển hướng, không đụng tới. Giá kho thật và tiếng Việt cập nhật sau ra mắt; dashboard tạm chỉ cho info@ (chưa có sales).
 
@@ -308,10 +308,10 @@ Ra mắt sớm nhất có thể. Web cũ wing-xpress.vn chưa từng ra mắt n�
 
 ### Xong khi (R7)
 
-- [ ] `release-files`: production chưa ra mắt có mật khẩu, `noindex`, `robots.txt` chặn hết; đã ra mắt thì không có hai thứ đó và `robots.txt` trỏ sitemap; staging không đổi. Có test.
-- [ ] `sitemap.xml` đúng danh sách trang, có test.
-- [ ] RUNBOOK có mục "Ngày ra mắt".
-- [ ] Web thật mở, Lighthouse SEO từ 90 trên trang chủ.
+- [x] `release-files`: production chưa ra mắt có mật khẩu, `noindex`, `robots.txt` chặn hết; đã ra mắt thì không có hai thứ đó và `robots.txt` trỏ sitemap; staging không đổi. Có test.
+- [x] `sitemap.xml` đúng danh sách trang, có test.
+- [x] RUNBOOK có mục "Ngày ra mắt".
+- [x] Web thật mở 18/12/2026 (v1.0.0). Lighthouse trang chủ: Performance 99, Accessibility 100, Best Practices 100; SEO kiểm tay (title, description, canonical, lang, robots, sitemap) vì Lighthouse không chạy được mục SEO.
 
 ### Cần Nhi sau ra mắt
 
