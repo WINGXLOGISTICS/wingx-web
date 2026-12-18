@@ -25,14 +25,7 @@ Ngôn ngữ: chờ anh Thương chốt chỉ tiếng Anh hay đủ 2 ngôn ngữ
 
 ## Chuyển hướng từ wing-xpress.vn (sau ra mắt)
 
-| Link cũ | Link mới |
-| --- | --- |
-| `/kho/le-minh-xuan-3-vkt` | `/warehouse/dangerous-goods` |
-| `/kho/z11-viettel` | `/warehouse/an-suong` |
-| `/kho/nha-be-vpl` | `/warehouse/hiep-phuoc` |
-| Các trang còn lại | Trang tương ứng hoặc `/` |
-
-Bảng đầy đủ nằm trong `hosting/redirects.htaccess` (R7).
+Xem mục R7. Bảng khớp theo phần đầu đường dẫn, không ghi tên chủ kho.
 
 ## Yêu cầu chung
 
@@ -40,7 +33,7 @@ Bảng đầy đủ nằm trong `hosting/redirects.htaccess` (R7).
 - Không có lỗi axe mức serious hoặc critical.
 - Chạy được không cần JavaScript cho nội dung chính (trang tĩnh).
 - Form có ô đồng ý xử lý dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP), lưu thời điểm đồng ý.
-- Staging có mật khẩu và `noindex`. Web thật (wingx-logistics.vn) cũng có mật khẩu và `noindex` đến ngày ra mắt (R7): gỡ mật khẩu, mở index cùng lúc (Nhi duyệt 18/12/2026).
+- Staging có mật khẩu và `noindex`. Web thật (wingx-logistics.vn) cũng có mật khẩu và `noindex` đến ngày ra mắt (R8): gỡ mật khẩu, mở index cùng lúc (Nhi duyệt 18/12/2026).
 - Chân trang (mọi trang): tên pháp nhân, mã số thuế, trụ sở chính, địa chỉ văn phòng, số giấy phép kinh doanh vận tải, email, hotline, link LinkedIn và Facebook (chữ, không icon: bộ icon thương hiệu không có). Lấy từ Sanity "Thông tin chung" (ô `headOffice`, `transportLicence`, `linkedinUrl`, `facebookUrl` thêm ngày 18/12/2026, Nhi duyệt); ô nào trống thì không hiện. Dữ liệu theo hồ sơ pháp lý của công ty; không đưa thông tin cá nhân người đại diện, số tài khoản ngân hàng.
 
 ## R1: nền móng (xong 17/12/2026, trừ 1 mục)
@@ -295,3 +288,67 @@ Quyết định:
 - [x] Lead thử trên staging vào MySQL và sheet Leads; lead Kho có email nháp đúng giá.
 - [ ] Bot (ô ẩn, gửi quá nhanh, quá 5 lần/giờ) bị chặn, có test.
 - [ ] Playwright + axe cho `/quote/`.
+
+## R7: chuẩn bị ra mắt (chờ Nhi duyệt mục này)
+
+Theo kế hoạch: R7 kiểm thử (20 đến 26/02), R8 ra mắt (01/03). R7 làm sẵn mọi thứ để ngày ra mắt chỉ còn bấm vài nút, có đường lui trong 5 phút. Ngày ra mắt do Nhi chốt.
+
+### Bật ra mắt bằng 1 biến
+
+- Biến `SITE_INDEXABLE` (environment production, đã có trong code) quyết định web thật đang ở trạng thái nào:
+  - Trống: như hiện nay, có mật khẩu, `noindex`, `robots.txt` chặn hết.
+  - `true`: không mật khẩu, cho index, `robots.txt` trỏ tới sitemap.
+- Khối mật khẩu và `noindex` tách ra `hosting/prelaunch.htaccess`; `assemble-release.sh` chỉ ghép khi chưa ra mắt. Không sửa tay `.htaccess` ngày ra mắt.
+- `sitemap.xml` sinh lúc build: 8 trang + 6 trang kho, địa chỉ `https://wingx-logistics.vn/...`.
+- Bước kiểm tra sau tải lên chỉ gửi mật khẩu khi có secret `BASIC_AUTH`.
+
+### Chuyển hướng 301 từ wing-xpress.vn
+
+Web cũ nằm ở `public_html` cùng hosting. Ngày ra mắt đặt `.htaccess` chuyển hướng vào đó, giữ nguyên mọi file cũ. Email @wing-xpress.vn và DNS không đổi.
+
+| Link cũ (khớp phần đầu) | Link mới |
+| --- | --- |
+| `/kho/le-minh-xuan-3-…` | `/warehouse/dangerous-goods/` |
+| `/kho/z11-…` | `/warehouse/an-suong/` |
+| `/kho/nha-be-…` | `/warehouse/hiep-phuoc/` |
+| `/kho/song-than-1-…` | `/warehouse/song-than-1/` |
+| `/kho/song-than-3-…` | `/warehouse/song-than-3/` |
+| `/kho/long-duc-…` | `/warehouse/long-duc/` |
+| `/kho` | `/warehouse/` |
+| `/van-tai/kho-van-tai`, `/giai-phap`, `/hai-quan` | `/all-in-one/` |
+| `/van-tai`, `/van-tai/van-tai-duong-bo`, `/ftl-ltl`, `/express` | `/transport/` |
+| `/ve-wingx` | `/about/` |
+| `/bao-gia` (mọi tham số), `/lien-he` | `/quote/` |
+| `/tra-cuu` | `/tracking/` |
+| `/en`, `/kien-thuc`, `/tin-tuc/…`, mọi link khác | `/` |
+
+- Bảng nằm trong `hosting/wing-xpress.htaccess`, kèm danh sách link cũ và link mới mong đợi để kiểm tra.
+- Workflow `old-site` (chạy tay, Nhi bấm), 2 chế độ:
+  - `redirect`: lưu `.htaccess` cũ thành `.htaccess.before-launch`, đặt file chuyển hướng, kiểm tra từng dòng bảng bằng curl; sai 1 dòng thì tự trả lại file cũ.
+  - `rollback`: trả lại `.htaccess` cũ, web cũ chạy lại như trước.
+- Không xóa file nào của web cũ.
+
+### Ngày ra mắt (khoảng 15 phút)
+
+1. GitHub → environment production: đặt variable `SITE_INDEXABLE` = `true`, tạo tag `v1.0.0` → web thật mở.
+2. Chạy workflow `old-site` chế độ `redirect`.
+3. Tắt Directory Privacy của `wingx-logistics.vn` trong cPanel, xóa secret `BASIC_AUTH` production.
+4. Nhi: Search Console thêm wingx-logistics.vn, gửi sitemap, khai báo đổi địa chỉ từ wing-xpress.vn; đổi link trên Google Business, Facebook, Zalo OA, chữ ký email.
+5. Có sự cố lớn: `old-site` chế độ `rollback`, xóa `SITE_INDEXABLE`, chạy lại tag cũ. Khoảng 5 phút.
+
+### Xong khi (R7)
+
+- [ ] Build production khi `SITE_INDEXABLE` trống: `.htaccess` có mật khẩu và `noindex`, `robots.txt` chặn hết. Khi `true`: không có hai thứ đó, `robots.txt` trỏ sitemap. Có test.
+- [ ] `sitemap.xml` đủ 14 địa chỉ, có test.
+- [ ] Mỗi dòng bảng chuyển hướng có 1 ca kiểm tra (link cũ → link mới); test chạy trong CI bằng Apache trong Docker, không cần hosting.
+- [ ] Workflow `old-site` thử `redirect` rồi `rollback` trên một thư mục thử của hosting (không đụng `public_html`), cả hai chạy đúng.
+- [ ] RUNBOOK có mục "Ngày ra mắt" theo đúng các bước trên.
+
+### Cần Nhi chốt trước ngày ra mắt
+
+- Ngày ra mắt (kế hoạch: 01/03, sau khi anh Thương kiểm thử).
+- Ngôn ngữ: chỉ tiếng Anh? (web cũ có `/en`; bảng trên đang chuyển hết về trang tiếng Anh).
+- Giá kho thật trong Sanity (đang là giá tạm).
+- Email Google của sales cho dashboard.
+- `/hai-quan` (hải quan) chuyển về `/all-in-one/` có đúng không.
+
