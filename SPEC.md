@@ -703,6 +703,14 @@ Bài đầu tiên: "HCMC warehouses are 99.1% full: how to make sure you have sp
 - Giọng văn: thân thiện, nói chuyện với người đọc ("you"), câu ngắn, theo bản T2-v6. Bản Việt theo T2-v5.
 - Tên địa danh viết không dấu trong bản tiếng Anh (HCMC, Dong Nai, Tay Ninh), số theo kiểu Anh (99.1%, VND 124,200).
 
+### Nhi đã chốt (18/12/2026)
+
+- 5 sườn bài (Claude Doc "WingX Blog: 5 sườn bài viết"): 1. Tin nhanh (kim tự tháp ngược), 2. Câu chuyện mở đầu (công thức Wall Street Journal), 3. Giải thích (hỏi gì đáp nấy), 4. Bài số liệu (một con số dẫn dắt), 5. Hướng dẫn (vấn đề, các bước, việc cần làm).
+- Đăng bài lên web thật: workflow `content-rebuild` nhận webhook Sanity (`repository_dispatch`) và lịch 6:00 giờ Việt Nam, rồi gọi workflow deploy cho tag phát hành mới nhất (nội dung Sanity mới, code không đổi) và cho staging. Không đổi cài đặt bảo mật của environment production. Token GitHub cho webhook do Nhi tạo (chỉ repo wingx-web, Contents đọc và ghi) và dán vào Sanity.
+- Menu chính: "Blog" đặt sau Tracking, trước About us.
+- Phần đầu /blog/: tiêu đề "Real numbers and hands-on tips on warehousing and transport.", ô tìm kiếm "Search posts, e.g. container storage fees".
+- Mặc định Claude đề xuất, Nhi không đổi: slug chủ đề market-news, our-warehouses, why-wingx, glossary, by-industry, costs-and-tips; tên tiếng Việt theo mẫu B2; thời gian đọc 200 chữ/phút; chủ đề chưa có bài thì ẩn; mục Blog chỉ hiện khi có ít nhất 1 bài tiếng Anh.
+
 ### Xong khi (R9)
 
 - [ ] Loại post có kiểm tra ô bắt buộc trong Studio, có test.

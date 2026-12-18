@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Web tự dựng lại khi Publish bài blog tiếng Anh trong Sanity (cần cài webhook, xem RUNBOOK), và mỗi ngày 6:00.
 - Trang Privacy policy (/privacy/), nội dung trong Sanity. Web thật chỉ hiện khi đã duyệt; staging hiện bản nháp. Link ở chân trang và dưới ô đồng ý của form báo giá.
 
 ## v1.5.0 (18/12/2026)

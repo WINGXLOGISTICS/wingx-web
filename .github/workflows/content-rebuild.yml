@@ -1,0 +1,47 @@
+name: content-rebuild
+
+# Dựng lại web với nội dung mới nhất từ Sanity (SPEC R9, mục Đăng bài):
+# - Publish bài trong Studio: webhook Sanity gửi repository_dispatch "sanity-publish".
+# - Mỗi ngày 6:00 giờ Việt Nam (23:00 UTC hôm trước): một lần dự phòng.
+# Web thật chỉ nhận bản dựng từ tag v* (environment production), nên workflow này không tự tải lên:
+# nó gọi workflow deploy cho tag phát hành mới nhất (code không đổi, nội dung Sanity mới),
+# và cho main trên staging. Cách cài webhook: docs/RUNBOOK.md, mục "Blog: tự dựng lại khi Publish".
+on:
+  repository_dispatch:
+    types: [sanity-publish]
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+# Publish liền nhiều bài: chỉ giữ một lần chạy đang chờ.
+concurrency:
+  group: content-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Tìm tag phát hành mới nhất
+        id: tag
+        run: echo "tag=$(git tag --list 'v*' | node scripts/latest-tag.mjs)" >> "$GITHUB_OUTPUT"
+      - name: Dựng lại web thật
+        run: gh workflow run deploy.yml --ref "$TAG" -f target=production -f ref="$TAG"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+      - name: Dựng lại staging
+        run: gh workflow run deploy.yml --ref main -f target=staging
+        env:
+          GH_TOKEN: ${{ github.token }}
