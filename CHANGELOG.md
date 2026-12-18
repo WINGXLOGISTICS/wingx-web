@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- wing-xpress.vn chuyển hướng về wingx-logistics.vn.
 - Trang chủ có canonical.
 
 ## v1.0.0 (18/12/2026)

@@ -1,0 +1,35 @@
+name: old-site
+
+# Gỡ web cũ wing-xpress.vn: off = mọi đường dẫn chuyển 301 về wingx-logistics.vn; restore = trả lại như cũ.
+# Không xóa file nào, không đổi DNS hay email. Xem docs/RUNBOOK.md "Web cũ wing-xpress.vn".
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: off (gỡ) hoặc restore (trả lại)
+        required: true
+        default: 'off'
+        type: choice
+        options: ['off', 'restore']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: old-site
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/old-site.sh "$MODE"
+        env:
+          MODE: ${{ github.event.inputs.mode }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
