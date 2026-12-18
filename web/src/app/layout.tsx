@@ -26,8 +26,10 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const { settings, privacy } = await getSiteData();
+  const { settings, privacy, posts } = await getSiteData();
   const showPrivacy = privacyState(privacy, site.env) !== 'hidden';
+  // Mục Blog chỉ hiện khi đã có bài tiếng Anh (SPEC R9).
+  const showBlog = posts.length > 0;
   return (
     // suppressHydrationWarning: lớp "js" do đoạn script dưới gắn trước khi React chạy.
     <html lang="en" suppressHydrationWarning>
@@ -43,10 +45,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader showBlog={showBlog} />
         <main id="main">{children}</main>
         <RevealOnScroll />
-        <SiteFooter settings={settings} showPrivacy={showPrivacy} />
+        <SiteFooter settings={settings} showPrivacy={showPrivacy} showBlog={showBlog} />
       </body>
     </html>
   );

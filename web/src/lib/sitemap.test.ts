@@ -28,3 +28,23 @@ describe('sitemapUrls', () => {
     expect(sitemapUrls('https://wingx-logistics.vn/', [])[0]).toBe('https://wingx-logistics.vn/');
   });
 });
+
+// SPEC R9: mọi bài đều có trong sitemap.xml, kèm /blog/ và trang chủ đề.
+describe('sitemapUrls: blog', () => {
+  it('có bài: thêm /blog/, trang chủ đề và trang bài', () => {
+    const urls = sitemapUrls('https://wingx-logistics.vn', [], false, {
+      topics: ['market-news'],
+      posts: ['hcmc-warehouses-full'],
+    });
+    expect(urls.slice(-3)).toEqual([
+      'https://wingx-logistics.vn/blog/',
+      'https://wingx-logistics.vn/blog/topic/market-news/',
+      'https://wingx-logistics.vn/blog/hcmc-warehouses-full/',
+    ]);
+  });
+
+  it('chưa có bài: không có link blog nào', () => {
+    const urls = sitemapUrls('https://wingx-logistics.vn', [], false, { topics: [], posts: [] });
+    expect(urls.some((u) => u.includes('/blog/'))).toBe(false);
+  });
+});

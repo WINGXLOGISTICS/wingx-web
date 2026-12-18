@@ -82,3 +82,32 @@ export function postOgImage(cover: { url: string; alt: string } | null, title: s
     alt: cover.alt || title,
   };
 }
+
+interface ArticleInput {
+  title: string;
+  description: string;
+  slug: string;
+  publishedAt: string;
+  cover: { url: string; alt: string } | null;
+}
+
+/** Schema Article cho trang bài (SPEC R9). Địa chỉ đều tuyệt đối. */
+export function articleJsonLd(post: ArticleInput, siteUrl: string) {
+  const root = siteUrl.replace(/\/+$/, '');
+  const abs = (u: string) => (u.startsWith('http') ? u : root + u);
+  const org = { '@type': 'Organization', name: SITE_NAME };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.publishedAt,
+    mainEntityOfPage: `${root}/blog/${post.slug}/`,
+    image: [abs(postOgImage(post.cover, post.title).url)],
+    author: { ...org, url: `${root}/` },
+    publisher: { ...org, logo: { '@type': 'ImageObject', url: `${root}/logo.svg` } },
+  };
+}
+
+/** JSON cho thẻ <script type="application/ld+json">, chặn "</script>" trong chữ. */
+export const jsonLdScript = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');

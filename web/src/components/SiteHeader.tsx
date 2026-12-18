@@ -3,9 +3,11 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { nav, routes } from '@/content/home';
+import { withBlogLink } from '@/lib/blog';
 import styles from './SiteHeader.module.css';
 
-export function SiteHeader() {
+export function SiteHeader({ showBlog = false }: { showBlog?: boolean }) {
+  const links = withBlogLink(nav.links, showBlog);
   // Menu "Our services" (desktop): mở bằng nút, Esc đóng và trả focus. SPEC R8 Đợt 4, mục 4.
   const [servicesOpen, setServicesOpen] = useState(false);
   const ddRef = useRef<HTMLDivElement>(null);
@@ -91,7 +93,7 @@ export function SiteHeader() {
                 </div>
               </div>
             </div>
-            {nav.links.map((l) => (
+            {links.map((l) => (
               <a key={l.href} href={l.href} className={styles.link}>
                 {l.label}
               </a>
@@ -110,7 +112,7 @@ export function SiteHeader() {
             >
               <summary>{mobileOpen ? nav.close : nav.menu}</summary>
               <div className={styles.mobilePanel}>
-                {[{ label: nav.home, href: '/' }, ...nav.serviceLinks, ...nav.links].map((l) => (
+                {[{ label: nav.home, href: '/' }, ...nav.serviceLinks, ...links].map((l) => (
                   <a key={l.href} href={l.href}>
                     {l.label}
                   </a>

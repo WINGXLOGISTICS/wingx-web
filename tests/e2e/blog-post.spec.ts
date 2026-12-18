@@ -106,3 +106,13 @@ test('bài không có thì không có trang', async ({ page }) => {
   const res = await page.goto('/blog/no-such-post/');
   expect(res?.status()).toBe(404);
 });
+
+test('schema Article hợp lệ', async ({ page }) => {
+  const raw = await page.locator('script[type="application/ld+json"]').textContent();
+  const ld = JSON.parse(raw ?? '{}');
+  expect(ld['@type']).toBe('Article');
+  expect(ld.headline).toBe('Sample post for tests: preparing warehouse space before Tet');
+  expect(ld.datePublished).toBe('2026-12-18');
+  expect(ld.mainEntityOfPage).toMatch(/\/blog\/sample-post-for-tests\/$/);
+  expect(ld.image[0]).toMatch(/^https?:\/\//);
+});

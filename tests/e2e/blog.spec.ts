@@ -103,3 +103,31 @@ test.describe('/blog/topic/[slug]/', () => {
     expect(res?.status()).toBe(404);
   });
 });
+
+// SPEC R9: menu chính và chân trang có "Blog" (sau Tracking), sitemap có các trang blog.
+test.describe('link tới blog', () => {
+  test('menu và chân trang có Blog ngay sau Tracking', async ({ page, isMobile }) => {
+    await page.goto('/');
+    if (isMobile) await page.getByText('Menu', { exact: true }).click();
+    const header = page.locator('header');
+    const labels = await header.getByRole('link').allInnerTexts();
+    const visible = labels.map((l) => l.trim()).filter(Boolean);
+    expect(visible.indexOf('Blog')).toBe(visible.indexOf('Tracking') + 1);
+    await expect(header.getByRole('link', { name: 'Blog', exact: true })).toHaveAttribute(
+      'href',
+      '/blog/',
+    );
+    const footer = page.getByRole('navigation', { name: 'Footer' });
+    await expect(footer.getByRole('link', { name: 'Blog', exact: true })).toHaveAttribute(
+      'href',
+      '/blog/',
+    );
+  });
+
+  test('sitemap có /blog/, trang chủ đề và trang bài', async ({ request }) => {
+    const xml = await (await request.get('/sitemap.xml')).text();
+    for (const path of ['/blog/', '/blog/topic/costs-and-tips/', '/blog/sample-post-for-tests/']) {
+      expect(xml).toContain(`${path}</loc>`);
+    }
+  });
+});

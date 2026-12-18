@@ -49,6 +49,8 @@ test('chân trang có link điều hướng đúng', async ({ page }) => {
     ['Transport & Express', '/transport/'],
     ['All in one', '/all-in-one/'],
     ['Tracking', '/tracking/'],
+    // Fixture có 1 bài blog tiếng Anh nên có Blog (SPEC R9).
+    ['Blog', '/blog/'],
     ['About us', '/about/'],
     ['Get a quote', '/quote/'],
     // Fixture có bản nháp Privacy, dựng ở máy nên có link (web thật: chỉ khi đã duyệt).
