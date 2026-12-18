@@ -26,12 +26,13 @@ export const tracking = {
       a: `Email ${email}${hotline ? ` or call ${hotline}` : ''} with your order number. Your coordinator replies as soon as possible.`,
     },
   ],
-  cards: (count: number) => [
+  cards: (hasPrices: boolean) => [
     {
       title: 'Prices and quotes',
-      text: `Warehouse rates for all ${count} warehouses, and how transport is priced, in one place.`,
-      cta: 'View prices',
-      href: routes.warehouse,
+      // SPEC R8 Đợt 3, mục 6: không hứa bảng giá. Có bảng giá đã xác nhận thì mở máy tính giá.
+      text: 'Pick a warehouse to see a reference price for your space, or ask us for a full quote.',
+      cta: 'Estimate a price',
+      href: hasPrices ? '/#estimate' : routes.quote,
     },
     {
       title: 'Find a warehouse',

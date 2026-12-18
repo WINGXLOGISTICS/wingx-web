@@ -6,7 +6,6 @@ export interface Plan {
   name: string;
   text: string;
   points: readonly string[];
-  best?: boolean;
   /** Dịch vụ chọn sẵn trên form báo giá (SPEC R8 Đợt 2, mục 1). */
   service: 'warehouse' | 'all-in-one';
 }
@@ -37,8 +36,8 @@ export function Plans({
         </div>
         <div className="g3">
           {items.map((p) => (
-            <article key={p.name} className={`${styles.plan} ${p.best ? styles.best : ''}`}>
-              <span className={`tag ${p.best ? '' : 'muted'}`}>{p.tag}</span>
+            <article key={p.name} className={styles.plan}>
+              <span className="tag muted">{p.tag}</span>
               <h3 className={styles.h3}>{p.name}</h3>
               <p className="muted">{p.text}</p>
               <ul className={styles.points}>
@@ -61,10 +60,7 @@ export function Plans({
                   </li>
                 ))}
               </ul>
-              <a
-                className={`btn ${p.best ? '' : 'btn-o'}`}
-                href={quoteHref({ service: p.service })}
-              >
+              <a className="btn btn-o" href={quoteHref({ service: p.service })}>
                 {cta}
               </a>
             </article>
