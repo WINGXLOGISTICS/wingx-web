@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Favicon nền trong suốt (Nhi yêu cầu).
 - 3 gói ở /warehouse/ và /all-in-one/ cùng tên (Warehouse only, Warehouse + transport, All in one), bỏ nhãn "MOST CHOSEN".
 - Trang Tracking: thẻ "Prices and quotes" mở máy tính giá, không còn hứa bảng giá.
 - Trang kho ghi "reference price" như trang chủ. Diện tích trống hiện kèm ngày kiểm tra; quá 60 ngày thì tự ẩn.
