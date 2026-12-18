@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang Privacy policy (/privacy/), nội dung trong Sanity. Web thật chỉ hiện khi đã duyệt; staging hiện bản nháp. Link ở chân trang và dưới ô đồng ý của form báo giá.
+
 ## v1.3.1 (18/12/2026)
 
 - Trình duyệt tải lại favicon mới (nền trong suốt) thay vì dùng bản cũ đã lưu.

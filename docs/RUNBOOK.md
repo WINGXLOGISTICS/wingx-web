@@ -124,6 +124,18 @@ Tuyến LCL chưa chốt nên ô Coverage của LCL để trống; khi có thì 
 
 Không có file seed. Số trên trang (dải số ở Transport, About us) nhập tay trong Studio, mục "Số liệu", bắt buộc có nguồn và ngày. Trang chưa có số nào thì ẩn cả dải.
 
+## Trang Privacy policy: duyệt và sửa (SPEC R8 Đợt 3, mục 3)
+
+- Nội dung nằm trong Sanity Studio, mục "Chính sách dữ liệu". Bản đầu nhập từ `studio/seed/privacy.ndjson` (sinh bằng `node scripts/seed-privacy.mjs`):
+
+  ```bash
+  cd studio && npx sanity dataset import seed/privacy.ndjson --dataset production --missing
+  ```
+
+- Chưa có "Ngày duyệt": trang chỉ hiện trên staging (có dòng "Draft for review"), web thật không có trang, không có link.
+- Duyệt: điền "Người duyệt" và "Ngày duyệt", bấm Publish, rồi dựng lại web thật (tag mới hoặc chạy workflow `deploy` với target production). Trang, link ở chân trang, link ở form báo giá và dòng trong sitemap cùng hiện.
+- Sửa nội dung sau này: sửa trong Studio, đổi "Ngày cập nhật", dựng lại web.
+
 ## Database và file cấu hình (làm 1 lần cho mỗi môi trường)
 
 Actions → server-setup → Run workflow, chọn môi trường. Workflow:

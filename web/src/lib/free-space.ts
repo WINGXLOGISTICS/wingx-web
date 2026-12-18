@@ -12,9 +12,14 @@ function parse(asOf: string): number | null {
   return Number.isNaN(t) ? null : t;
 }
 
+/** "2026-12-18" thành "18 Dec 2026" (web tiếng Anh). */
+export function dayLabel(date: string): string {
+  const [y, m, d] = date.split('-').map(Number);
+  return `${d} ${MONTHS[(m ?? 1) - 1]} ${y}`;
+}
+
 export function checkedLabel(asOf: string): string {
-  const [y, m, d] = asOf.split('-').map(Number);
-  return `Checked ${d} ${MONTHS[(m ?? 1) - 1]} ${y}`;
+  return `Checked ${dayLabel(asOf)}`;
 }
 
 /** Con số diện tích nếu còn mới (tối đa 60 ngày), không thì null. */

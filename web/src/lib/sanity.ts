@@ -1,4 +1,5 @@
 import { createClient } from '@sanity/client';
+import type { PrivacyPolicy } from './privacy';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { site } from './site';
 
@@ -89,6 +90,7 @@ export interface SiteData {
   transportServices: TransportService[];
   stats: Stat[];
   settings: SiteSettings | null;
+  privacy: PrivacyPolicy | null;
 }
 
 const query = `{
@@ -114,6 +116,7 @@ const query = `{
   "stats": *[_type == "stat" && defined(source) && defined(asOf) && defined(value)] | order(order asc) {
     page, value, unit, label
   },
+  "privacy": *[_id == "privacyPolicy"][0]{ updatedAt, approvedAt, "sections": coalesce(sections[]{ heading, body }, []) },
   "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address, headOffice, transportLicence, linkedinUrl, facebookUrl }
 }`;
 
