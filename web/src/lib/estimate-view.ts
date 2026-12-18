@@ -55,8 +55,8 @@ export function estimateLines(
     return {
       rateLine: variant === 'home' ? `${warehouse.name}: ${rate}` : rate,
       total: `${fmt(result.monthlyTotal)} VND`,
-      perLine:
-        variant === 'home' ? 'per month, reference price, excl. VAT' : 'per month, excl. VAT',
+      // Giá tạm trong Sanity: mọi chỗ ghi "reference price" (SPEC R8 Đợt 3, mục 1).
+      perLine: 'per month, reference price, excl. VAT',
       hasPrice: true,
       ...ok,
     };

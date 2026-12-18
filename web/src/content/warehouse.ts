@@ -20,6 +20,7 @@ export const detail = {
     defaults: { area: 200, months: 6 },
     cta: 'Get a quote for this warehouse',
     reply: 'We reply as soon as possible.',
+    final: 'Your final price comes in your quote.',
   },
   facts: {
     title: 'Key facts',
@@ -44,9 +45,9 @@ export const landing = {
     eyebrow: 'Warehouse network',
     title: 'Space for your goods, sized to what you store.',
     // Số kho và diện tích trống lấy từ Sanity (quy tắc số liệu). Không có diện tích thì bỏ vế đó.
-    lead: (count: number, area?: number) =>
+    lead: (count: number, area?: number, checked?: string) =>
       (area
-        ? `${count} warehouses, each with about ${area.toLocaleString('en-US')} m² free now, or sized to your needs.`
+        ? `${count} warehouses, each with about ${area.toLocaleString('en-US')} m² free (${checked}), or sized to your needs.`
         : `${count} warehouses, sized to your needs.`) +
       ' Tell us what you store and we show the ones that can take it.',
   },

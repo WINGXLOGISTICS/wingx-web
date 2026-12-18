@@ -4,6 +4,7 @@ import { routes } from '@/content/home';
 import { detail, landing } from '@/content/warehouse';
 import { Plans } from '@/components/shared/Plans';
 import { Finder } from '@/components/warehouse/Finder';
+import { FreeSpaceLead } from '@/components/warehouse/FreeSpace';
 import styles from '@/components/warehouse/landing.module.css';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
@@ -14,11 +15,13 @@ export const metadata: Metadata = pageMeta({
   path: routes.warehouse,
 });
 
-/** Diện tích trống chung của mọi kho, nếu kho nào cũng có và bằng nhau. */
+/** Diện tích trống chung của mọi kho, nếu kho nào cũng có cùng số và cùng ngày kiểm tra. */
 function sharedArea(list: Warehouse[]) {
-  const areas = new Set(list.map((w) => w.availableArea));
-  const [only] = areas;
-  return areas.size === 1 && only != null ? only : undefined;
+  const keys = new Set(list.map((w) => `${w.availableArea}|${w.availableAreaAsOf}`));
+  const [w] = list;
+  return keys.size === 1 && w?.availableArea != null && w.availableAreaAsOf
+    ? { area: w.availableArea, asOf: w.availableAreaAsOf }
+    : { area: null, asOf: null };
 }
 
 export default async function WarehouseLanding() {
@@ -31,7 +34,7 @@ export default async function WarehouseLanding() {
         <div className={styles.heroText}>
           <p className="eb eb-live">{landing.hero.eyebrow}</p>
           <h1 className={styles.h1}>{landing.hero.title}</h1>
-          <p className="lead">{landing.hero.lead(count, sharedArea(warehouses))}</p>
+          <FreeSpaceLead count={count} {...sharedArea(warehouses)} />
         </div>
         {count > 0 && <Finder warehouses={warehouses} />}
       </section>

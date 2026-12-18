@@ -124,7 +124,7 @@ describe('estimateLines trên trang Chi tiết kho', () => {
     ).toEqual({
       rateLine: '18,000 VND/m²/month × 200 m²',
       total: '3,600,000 VND',
-      perLine: 'per month, excl. VAT',
+      perLine: 'per month, reference price, excl. VAT',
       hasPrice: true,
       areaError: null,
       monthsError: null,

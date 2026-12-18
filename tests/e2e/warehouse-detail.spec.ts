@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 // SPEC R3: trang Chi tiết kho. Dữ liệu từ tests/fixtures/home.json (WINGX_FIXTURE=home).
 
 test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
   await page.goto('/warehouse/song-than-3/');
   await page.waitForLoadState('networkidle');
 });

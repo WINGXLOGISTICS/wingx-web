@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { estimate } from '@/content/home';
+import { useFreshArea } from '@/components/warehouse/FreeSpace';
 import { estimateLines, fieldError } from '@/lib/estimate-view';
 import { quoteHref } from '@/lib/quote-link';
 import type { MapWarehouse } from '@/lib/sanity';
@@ -14,7 +15,10 @@ export function Estimate({
   warehouses,
 }: {
   table: WarehousePriceTable;
-  warehouses: (MapWarehouse & { availableArea?: number | null })[];
+  warehouses: (MapWarehouse & {
+    availableArea?: number | null;
+    availableAreaAsOf?: string | null;
+  })[];
 }) {
   const id = useId();
   const [code, setCode] = useState(
@@ -25,12 +29,13 @@ export function Estimate({
   const [area, setArea] = useState(String(estimate.defaults.area));
   const [months, setMonths] = useState(String(estimate.defaults.months));
   const wh = warehouses.find((w) => w.code === code) ?? warehouses[0];
+  const freshAvailable = useFreshArea(wh?.availableArea ?? null, wh?.availableAreaAsOf ?? null);
   const lines = estimateLines(
     table,
     {
       name: wh?.name ?? '',
       dangerousGoods: wh?.dangerousGoods ?? false,
-      availableArea: wh?.availableArea ?? null,
+      availableArea: freshAvailable,
     },
     { area: Number(area), months: Number(months) },
   );
