@@ -100,7 +100,7 @@ const query = `{
       "height": asset->metadata.dimensions.height
     }, [])
   },
-  "priceTable": *[_id == "warehousePriceTable" && defined(confirmedAt)][0]{ durationBands, "tiers": tiers[]{ minArea, rates } },
+  "priceTable": *[_id == "warehousePriceTable" && defined(confirmedAt)][0]{ durationBands, "tiers": tiers[]{ minArea, maxArea, rates } },
   "transportServices": *[_type == "transportService" && defined(icon)] | order(order asc) {
     name, code, "status": coalesce(status, "live"), summary, coverage, vehicle, pricing, bestFor, icon
   },
