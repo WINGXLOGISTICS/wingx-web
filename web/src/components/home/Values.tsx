@@ -17,7 +17,7 @@ export function Values() {
           </div>
           <p className="lead">{values.lead}</p>
         </div>
-        <div className="g4">
+        <div className={`g4 ${styles.grid}`}>
           {values.cards.map((c, i) => (
             <button
               key={c.word}
@@ -59,6 +59,10 @@ export function Values() {
             </button>
           ))}
         </div>
+        <p className={`muted ${styles.hint}`}>
+          <span className={styles.hintTouch}>{values.hintTouch}</span>
+          <span className={styles.hintPointer}>{values.hintPointer}</span>
+        </p>
       </div>
     </section>
   );

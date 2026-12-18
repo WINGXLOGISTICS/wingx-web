@@ -583,7 +583,7 @@ Hiện tiêu đề mờ (blur 12px) và nhạt dần theo thanh cuộn, nên lú
 ### 5. Thẻ giá trị: gợi ý lật, thấp hơn trên mobile (#18)
 
 - Dòng nhỏ dưới khối: "Tap a card to see the proof" (mobile) / "Click a card to see the proof" (desktop).
-- Mobile: thẻ thấp hơn (khoảng 1/3 màn hình thay vì gần 1/2), giữ nền chung một dải (v1.2.2).
+- Mobile: thẻ thấp hơn (khoảng 1/3 màn hình thay vì gần 1/2), giữ nền chung một dải (v1.2.2). Điện thoại (dưới 600px) xếp 1 cột, vì ở 2 cột mặt sau cần tới 448px mới đủ chữ; tablet giữ 2×2.
 
 ### 6. Phần đầu trang Transport có hình bên phải (#19)
 
@@ -618,7 +618,7 @@ Hiện tiêu đề mờ (blur 12px) và nhạt dần theo thanh cuộn, nên lú
 - [x] Playwright: tiêu đề không còn `filter: blur` ở trạng thái cuối; axe và Lighthouse không báo tương phản ở Warehouse, Transport, About.
 - [x] Playwright: đường dẫn sai trả 404, có 3 nút đúng; tiêu đề tab đúng.
 - [x] Playwright: nút mũi tên cuộn dải ảnh trên desktop; menu mobile đóng khi chạm ngoài và Esc, có Home, chữ đổi Close; "Our services" có aria-expanded đúng.
-- [ ] Playwright: thẻ giá trị có dòng gợi ý; ô chọn kho không có mã nội bộ; form căn hàng khi báo lỗi (ảnh chụp).
+- [x] Playwright: thẻ giá trị có dòng gợi ý; ô chọn kho không có mã nội bộ; form căn hàng khi báo lỗi (ảnh chụp).
 - [ ] Trang Transport có thẻ tóm tắt bên phải trên desktop; About không còn "the team behind" khi chưa có người.
 - [ ] Lighthouse mobile: trang kho LCP dưới 2.5 s; /quote/ và /warehouse/ Performance từ 90.
 

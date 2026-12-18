@@ -4,6 +4,9 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Thẻ giá trị: dòng gợi ý "Tap/Click a card to see the proof"; trên điện thoại xếp 1 cột, thẻ thấp hơn, nền vẫn một dải chung.
+- Ô chọn kho ghi tên và khu vực ngắn, ví dụ "Song Than 3 (Di An)", không còn mã nội bộ. Khu vực ngắn sửa trong Sanity ("Khu vực ngắn").
+- Form báo giá: các ô cùng hàng thẳng nhau khi có dòng báo lỗi.
 - Menu mobile: có Home, chữ đổi Close khi mở, chạm ra ngoài hoặc Esc thì đóng. Menu "Our services" mở bằng nút, báo trạng thái cho trình đọc màn hình, Esc đóng.
 - Dải ảnh "Walk through every warehouse" có nút mũi tên trên máy tính.
 - Tiêu đề và thẻ không còn mờ (blur) khi cuộn; hiệu ứng chạy một lần khi khối vào màn hình, không chạy ngược khi cuộn lên.

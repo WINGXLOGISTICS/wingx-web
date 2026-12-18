@@ -54,3 +54,40 @@ test('4 thẻ dùng chung một dải nền', async ({ page }) => {
   // Thẻ thứ i lấy phần thứ i của dải: vị trí 0%, 33.3%, 66.7%, 100%.
   expect(bg.map((b) => Math.round(parseFloat(b.x)))).toEqual([0, 33, 67, 100]);
 });
+
+// SPEC R8 Đợt 4, mục 5: gợi ý lật thẻ, thẻ thấp hơn trên mobile.
+test('có dòng gợi ý lật thẻ theo loại màn hình', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const hint = isMobile ? 'Tap a card to see the proof' : 'Click a card to see the proof';
+  const other = isMobile ? 'Click a card to see the proof' : 'Tap a card to see the proof';
+  await expect(page.getByText(hint, { exact: true })).toBeVisible();
+  await expect(page.getByText(other, { exact: true })).toBeHidden();
+});
+
+test('mobile: thẻ cao khoảng 1/3 màn hình, mặt sau không tràn chữ', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'chỉ mobile');
+  await page.goto('/');
+  const cards = page.getByRole('button', { name: /^(Fair|Accountable|Caring|Transparent):/ });
+  const vh = page.viewportSize()?.height ?? 844;
+  for (let i = 0; i < 4; i++) {
+    const box = await cards.nth(i).boundingBox();
+    expect(box?.height ?? 999).toBeLessThanOrEqual(vh * 0.36);
+    await cards.nth(i).click();
+  }
+  // Đo chiều cao tự nhiên của mặt sau (bản sao không giới hạn chiều cao) so với thẻ.
+  const fits = await page
+    .locator('[aria-pressed="true"] > div > div:last-child')
+    .evaluateAll((els) =>
+      els.map((e) => {
+        const box = e.getBoundingClientRect();
+        const c = e.cloneNode(true) as HTMLElement;
+        Object.assign(c.style, { position: 'static', height: 'auto', transform: 'none' });
+        c.style.width = `${box.width}px`;
+        document.body.appendChild(c);
+        const need = c.offsetHeight;
+        c.remove();
+        return need <= box.height + 0.5;
+      }),
+    );
+  expect(fits).toEqual([true, true, true, true]);
+});

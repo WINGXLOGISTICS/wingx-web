@@ -110,3 +110,13 @@ test('a11y: axe không có lỗi serious hoặc critical', async ({ page }) => {
     [],
   );
 });
+
+test('máy tính giá: ô chọn kho không có mã nội bộ', async ({ page }) => {
+  const options = await page
+    .locator('#estimate select')
+    .first()
+    .locator('option')
+    .evaluateAll((os) => os.map((o) => o.textContent ?? ''));
+  expect(options).toContain('Song Than 3 (Di An)');
+  for (const o of options) expect(o).not.toMatch(/^(AS|DG|HP|ST1|ST3|LD) /);
+});

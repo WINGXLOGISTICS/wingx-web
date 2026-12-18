@@ -17,6 +17,8 @@ export interface MapWarehouse {
   name: string;
   slug: string;
   region: string;
+  /** Khu vực ngắn cho ô chọn kho, ví dụ "Di An". */
+  locality: string | null;
   short: string | null;
   dangerousGoods: boolean;
 }
@@ -95,7 +97,7 @@ export interface SiteData {
 
 const query = `{
   "warehouses": *[_type == "warehouse" && defined(slug.current)] | order(order asc) {
-    code, name, "slug": slug.current, region, short,
+    code, name, "slug": slug.current, region, locality, short,
     "dangerousGoods": coalesce(dangerousGoods, false),
     area, mapUrl, fire, security, loading, cargo, systems, note,
     "cargoTypes": coalesce(cargoTypes, []),
