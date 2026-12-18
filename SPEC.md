@@ -466,3 +466,79 @@ Nhi yêu cầu: email, hotline, LinkedIn, Facebook ở chân trang có icon và 
 
 - [x] Playwright: chân trang có 4 nút liên hệ, mỗi nút có icon và tên đọc được; link đúng mailto, tel, LinkedIn, Facebook.
 - [x] Không lỗi axe serious hoặc critical; ảnh chụp 1440 và 375px.
+
+## R8: sửa sau audit, Đợt 3: nội dung và pháp lý (chờ Nhi duyệt)
+
+Nguồn: Claude Doc "Audit website WingX Logistics (18/12/2026)", các mục #2, #6, #7, #11, #12, #13. Mục tiêu: mọi con số trên web đúng và có ngày, khách biết dữ liệu của họ được dùng thế nào, chữ thống nhất giữa các trang.
+
+### 1. Giá kho: nói rõ là giá tham khảo (#2)
+
+Hiện bảng giá trong Sanity là bản tạm Nhi đưa (đã xác nhận để web hiện máy tính giá). Trang chủ ghi "reference price", 6 trang kho chỉ ghi "per month, excl. VAT".
+
+- 6 trang kho ghi giống trang chủ: "per month, reference price, excl. VAT". Đoạn dưới máy tính giá trang kho thêm câu "Your final price comes in your quote." như trang chủ.
+- Khi có giá thật: Nhi sửa bảng giá trong Sanity Studio, không cần sửa code. Muốn tạm ẩn máy tính giá: bỏ ngày xác nhận của bảng giá trong Sanity (web tự ẩn, chỉ còn nút báo giá), ghi cách làm vào RUNBOOK.
+
+### 2. Diện tích trống có ngày kiểm tra (#6)
+
+Hiện web hiện "1,000 m²" (chỉ khi Sanity có ngày kiểm tra) nhưng không in ngày ra. Trang chủ hứa "free space with the date we checked it".
+
+- Trang kho, ô "Space available": `1,000 m²` và dòng nhỏ "Checked 18 Dec 2026" (ngày lấy từ `availableAreaAsOf`), thay cho dòng "or sized to your needs" hiện nay; câu "or sized to your needs" chuyển xuống sau ngày.
+- Trang /warehouse/, đoạn đầu: "… each with about 1,000 m² free (checked 18 Dec 2026), or sized to your needs." Kho có ngày khác nhau thì bỏ vế diện tích như hiện nay.
+- Ngày hiện dạng "18 Dec 2026" (web tiếng Anh). Ngày cũ hơn 60 ngày thì ẩn con số và ngày, để không hiện số cũ; Nhi cập nhật trong Sanity.
+
+### 3. Trang Privacy policy (#7)
+
+Hiện form có ô đồng ý lưu thông tin nhưng không có trang nào giải thích. Nghị định 13/2023/NĐ-CP yêu cầu thông báo việc xử lý dữ liệu cá nhân.
+
+- Trang mới `/privacy/` (tiếng Anh, có trong sitemap), nội dung lấy từ Sanity (document "Privacy policy", có ngày cập nhật) để Nhi hoặc người tư vấn sửa không cần code. Bản đầu do Claude soạn theo đúng cách web đang chạy:
+  - Ai xử lý: pháp nhân trong "Thông tin chung" (tên công ty, mã số thuế, địa chỉ), email info@.
+  - Thu gì: thông tin trong form báo giá (tên, công ty, bộ phận, điện thoại, email, nhu cầu), thời điểm đồng ý, trình duyệt, địa chỉ IP dạng băm (chỉ để chặn gửi quá nhiều).
+  - Để làm gì: gửi báo giá và liên hệ về yêu cầu đó. Không bán, không dùng quảng cáo.
+  - Lưu ở đâu: máy chủ web của WingX, Google Sheet và hộp thư của WingX.
+  - Lưu bao lâu: xem mục "Nhi cần chốt".
+  - Quyền của khách: xem, sửa, xóa, rút lại đồng ý bằng email info@; WingX trả lời as soon as possible.
+  - Web không dùng cookie theo dõi, không có công cụ phân tích hay quảng cáo.
+- Ô đồng ý ở /quote/ thêm link "Privacy policy", mở tab mới để khách không mất phần đã nhập. Chân trang có link (mục 4).
+- Trang chỉ đưa lên web thật sau khi Nhi (hoặc người tư vấn Nhi chọn) đọc và duyệt nội dung trên staging.
+- Lưu bao lâu thì xóa thật: lệnh hằng ngày trên máy chủ xóa lead quá hạn trong MySQL (`leads`, `quote_sends`) và lượt gửi (`lead_attempts`) quá 1 ngày; Apps Script xóa dòng quá hạn trong sheet Leads hằng tuần. Có test và ghi vào RUNBOOK.
+
+### 4. Chân trang có link điều hướng (#11)
+
+- Thêm một hàng link: Warehouse, Transport, All in one, About, Tracking, Get a quote, Privacy policy. Link lấy từ `routes` (một nguồn với menu).
+- Trên điện thoại xếp 2 cột. Giữ nguyên khối pháp nhân và 4 nút liên hệ.
+
+### 5. Tên 3 gói thống nhất, bỏ "MOST CHOSEN" (#12)
+
+Hiện /warehouse/ ghi "Storage only / Storage + transport / One-stop", /all-in-one/ ghi "Warehouse only / Warehouse + transport / All in one". Nhãn "MOST CHOSEN" là khẳng định chưa có số liệu.
+
+- Cả hai trang dùng: "Warehouse only", "Warehouse + transport", "All in one" (trùng tên dịch vụ trong form báo giá). Khai báo gói một lần, hai trang dùng chung.
+- Bỏ "MOST CHOSEN": cả 3 thẻ ghi "PLAN", không thẻ nào nổi bật hơn.
+
+### 6. Trang Tracking không hứa bảng giá không có (#13)
+
+Hiện thẻ "Prices and quotes" ở trang Tracking ghi "Warehouse rates for all 6 warehouses … in one place" và trỏ về /warehouse/, nơi không có giá. Cả 6 kho dùng chung một bảng giá, nên ghi giá lên từng thẻ kho sẽ ra 6 con số giống nhau.
+
+- Sửa thẻ: tiêu đề "Prices and quotes", chữ "Pick a warehouse to see a reference price for your space, or ask us for a full quote.", nút "Estimate a price" trỏ tới máy tính giá trang chủ (`/#estimate`). Không có bảng giá đã xác nhận thì nút trỏ /quote/.
+
+### Cách làm
+
+- 5 PR: (a) giá tham khảo + ngày diện tích trống, (b) tên gói + thẻ Tracking, (c) chân trang có link, (d) trang Privacy (Sanity + trang + link ở form), (e) xóa dữ liệu quá hạn. Mỗi PR có test trước, cập nhật CHANGELOG.
+- (a), (b), (c) lên web thật ngay khi gộp (tag `v1.3.0`). (d), (e) lên staging trước, lên web thật khi Nhi duyệt nội dung Privacy (tag `v1.4.0`).
+
+### Xong khi (R8 Đợt 3)
+
+- [ ] Unit test: định dạng ngày "18 Dec 2026"; ẩn diện tích khi ngày quá 60 ngày.
+- [ ] Playwright: trang kho thấy "reference price" và "Checked …"; /warehouse/ và /all-in-one/ cùng 3 tên gói, không còn "MOST CHOSEN".
+- [ ] Playwright: chân trang có 7 link đúng; thẻ Tracking trỏ đúng chỗ.
+- [ ] Playwright: /privacy/ có đủ các mục; ô đồng ý ở /quote/ có link Privacy; /privacy/ trong sitemap.
+- [ ] Test xóa dữ liệu quá hạn (PHPUnit cho MySQL, unit cho Apps Script); chạy thử trên staging.
+- [ ] Nhi hoặc người tư vấn duyệt nội dung Privacy trên staging.
+
+### Nhi cần chốt
+
+- Giữ máy tính giá với giá tạm và ghi "reference price" (đề xuất), hay tạm ẩn cho tới khi có giá thật.
+- Ngày diện tích trống hiện tại trong Sanity có đúng không, và ai cập nhật mỗi tháng (đề xuất: ẩn tự động khi quá 60 ngày).
+- Lưu dữ liệu khách bao lâu rồi xóa (đề xuất: 24 tháng từ lần liên hệ cuối; khách đã ký hợp đồng thì theo hợp đồng, ngoài web).
+- Ai duyệt nội dung Privacy: Nhi tự duyệt, hay nhờ người tư vấn pháp lý.
+- Nhãn gói: bỏ "MOST CHOSEN", cả 3 ghi "PLAN" (đề xuất), hay đổi thành chữ khác.
+
