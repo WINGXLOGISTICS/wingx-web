@@ -385,7 +385,7 @@ Hiện trang mời "enter your number to see where your goods are" và có mục
 - Ảnh chia sẻ chung: logo trên nền Midnight như mục 1.
 - Chữ mới trang Tracking theo bảng mục 4.
 
-## R8: sửa sau audit, Đợt 2: tăng số lead (chờ Nhi duyệt)
+## R8: sửa sau audit, Đợt 2: tăng số lead (Nhi duyệt 18/12/2026)
 
 Nguồn: Claude Doc "Audit website WingX Logistics (18/12/2026)", các mục #1, #8, #15. Mục tiêu: khách đã chọn kho, diện tích, dịch vụ thì không phải nhập lại, và trên điện thoại luôn thấy nút báo giá.
 
@@ -446,7 +446,7 @@ Hiện ở 375px, 6 nút chọn kho chiếm khoảng 230px trước tên kho; m�
 - [ ] Không lỗi axe serious hoặc critical ở trang chủ, trang kho, /quote/.
 - [ ] Lighthouse mobile không thấp hơn ngày 18/12/2026 (trang chủ 88/96/100/100, Tracking 100).
 
-### Nhi cần chốt
+### Nhi đã chốt (18/12/2026)
 
-- Mức trần máy tính giá: theo diện tích trống của từng kho (đề xuất), hay một con số chung.
-- Thanh báo giá dính đáy: chỉ 6 trang kho (đề xuất), hay mọi trang.
+- Mức trần máy tính giá: theo diện tích trống của từng kho, như mục 2.
+- Thanh báo giá dính đáy: chỉ 6 trang kho, như mục 3.
