@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OUTLINES, TOPICS } from '@wingx/blog';
+import { OUTLINES, REQUIRED, TOPICS } from '@wingx/blog';
 import { post } from './post';
 
 // SPEC R9: loại "Bài viết" (post). Ô có dấu * là bắt buộc; thiếu thì Studio không cho Publish.
@@ -145,5 +145,18 @@ describe('post: giới hạn', () => {
     expect(block.styles.map((s) => s.value)).toEqual(['normal', 'h2', 'h3']);
     expect(block.lists.map((l) => l.value)).toEqual(['bullet', 'number']);
     for (const n of ['figure', 'pullQuote', 'callout']) expect(member(n)).toBeTruthy();
+  });
+});
+
+describe('post: cùng luật với lệnh post:check (SPEC R9b)', () => {
+  const required = (list: Field[]) =>
+    list.filter((f) => rules(f.validation).required).map((f) => f.name);
+  it('ô bắt buộc trong Studio khớp REQUIRED của @wingx/blog', () => {
+    expect(required(fields)).toEqual(REQUIRED.post);
+    expect(required(field('coverImage').fields ?? [])).toEqual(REQUIRED.coverImage);
+    expect(required(member('figure').fields ?? [])).toEqual(REQUIRED.figure);
+    expect(required(member('pullQuote').fields ?? [])).toEqual(REQUIRED.pullQuote);
+    expect(required(member('callout').fields ?? [])).toEqual(REQUIRED.callout);
+    expect(required(field('sources').of?.[0]?.fields ?? [])).toEqual(REQUIRED.source);
   });
 });
