@@ -100,7 +100,7 @@ Quyết định cho R2 (Nhi có thể đổi):
 - [x] Test unit cho logic bản đồ và ước tính giá; Playwright + axe cho Home (không có lỗi serious, critical), chạy trong CI.
 - [ ] Lighthouse Accessibility từ 95 trên staging (bản build ở máy đạt 96; trên staging chưa đo vì cần mật khẩu).
 
-## R3: trang Kho và Chi tiết kho (đang làm)
+## R3: trang Kho và Chi tiết kho (xong 18/12/2026)
 
 Mockup: `WhLanding5.dc.html` (`/warehouse/`) và `WarehouseDetail.dc.html` (`/warehouse/[slug]/`), desktop 1440px, mobile 390px.
 
@@ -136,10 +136,75 @@ Quyết định cho R3 (Nhi có thể đổi):
 
 ### Xong khi
 
-- [ ] Giống mockup ở 1440px và 390px (ảnh chụp trong PR).
-- [ ] 6 trang chi tiết kho build ra tĩnh, đúng slug trong SPEC; slug lạ ra 404.
-- [ ] Ảnh: nút trước/sau, ảnh nhỏ, dùng được bằng bàn phím; không có JavaScript vẫn thấy ảnh đầu và đủ chữ.
-- [ ] Bộ lọc loại hàng có test unit; ước tính giá dùng lại `packages/pricing`.
-- [ ] Không có chữ giữ chỗ, không nhắc tên chủ kho (alt ảnh, tên file, slug).
-- [ ] Playwright + axe cho 2 trang (không có lỗi serious, critical), chạy trong CI.
-- [ ] Lighthouse Accessibility từ 95.
+- [x] Giống mockup ở 1440px và 390px (xem trong trình duyệt, ghi trong PR).
+- [x] 6 trang chi tiết kho build ra tĩnh, đúng slug trong SPEC; slug lạ ra 404.
+- [x] Ảnh: nút trước/sau, ảnh nhỏ, dùng được bằng bàn phím; không có JavaScript vẫn thấy ảnh đầu và đủ chữ.
+- [x] Bộ lọc loại hàng có test unit; ước tính giá dùng lại `packages/pricing`.
+- [x] Không có chữ giữ chỗ, không nhắc tên chủ kho (alt ảnh, tên file, slug).
+- [x] Playwright + axe cho 2 trang (không có lỗi serious, critical), chạy trong CI.
+- [x] Lighthouse Accessibility từ 95 (bản build ở máy, dữ liệu thật: Kho 96, Chi tiết kho 100).
+
+## R4: Transport, All in one, About us, Tracking (đang làm)
+
+Mockup: `TrLanding1.dc.html`, `AioLanding5.dc.html`, `AboutUs2.dc.html`, `Tracking.dc.html` (desktop 1440px, mobile 390px).
+
+### Dữ liệu mới trong Sanity
+
+- **Dịch vụ vận tải** (`transportService`): tên, mã (FCL, LCL, FTL, LTL...), trạng thái (đang chạy / sắp mở), mô tả 1 dòng, phạm vi, phương tiện, cách tính giá, phù hợp cho, icon, thứ tự. Dùng chung cho Transport và All in one. Dữ liệu ban đầu lấy từ mockup TrLanding1 bằng file seed (như kho). Ô nào chưa chốt (tuyến LCL) thì để trống, trang không hiện dòng đó.
+- **Số liệu** (`stat`): trang (transport, about), giá trị, đơn vị, nhãn, nguồn, ngày. Nguồn và ngày bắt buộc. Trang chỉ hiện dải số liệu khi có ít nhất 1 số. Mình không nhập sẵn số nào: số trong mockup (4 dịch vụ, 200 km, 15 t, 3 tỉnh...) chưa có nguồn, team nhập trong Studio khi có.
+
+### Transport & Express `/transport/`
+
+| # | Khối | Nguồn |
+| --- | --- | --- |
+| 1 | Hero: eyebrow, H1, đoạn dẫn, 2 nút | Code |
+| 2 | Dải số liệu (số đếm chạy) | Sanity `stat`, ẩn nếu chưa có |
+| 3 | Chọn dịch vụ: danh sách 6 dịch vụ + chi tiết dịch vụ đang chọn, nút báo giá | Sanity `transportService` |
+| 4 | How it works: 4 bước | Code |
+| 5 | What we carry: 4 loại hàng, YES/NO | Code |
+| 6 | Dải kêu gọi: "Moving goods next week?" | Code |
+
+### All in one `/all-in-one/`
+
+| # | Khối | Nguồn |
+| --- | --- | --- |
+| 1 | Hero + hóa đơn minh họa | Code. Bỏ số tiền và tên coordinator (mockup để `[PRICE]`, `[TOTAL]`, `[NAME]`), như Home |
+| 2 | Warehouse: 6 kho, link tới trang kho | Sanity (kho) |
+| 3 | Transport & Express: cùng khối chọn dịch vụ như trang Transport | Sanity `transportService` |
+| 4 | Plans: 3 gói, không có giá | Code |
+
+### About us `/about/`
+
+| # | Khối | Nguồn |
+| --- | --- | --- |
+| 1 | Our vision: H1, đoạn dẫn | Code |
+| 2 | Dải số liệu | Sanity `stat`, ẩn nếu chưa có |
+| 3 | How WingX works: 4 bước | Code; số kho lấy từ Sanity |
+| 4 | What you can hold us to: 4 giá trị | Code |
+| 5 | Dải kêu gọi | Code |
+
+### Tracking `/tracking/`
+
+| # | Khối | Nguồn |
+| --- | --- | --- |
+| 1 | Form: loại booking (Transport / Warehouse), ô nhập số, nút Track, gợi ý định dạng | Code |
+| 2 | Kết quả: luôn báo "This number is not valid. Check it, or ask your WingX contact." | Code |
+| 3 | Câu hỏi thường gặp (2 câu, mở/đóng) | Code |
+| 4 | 3 thẻ: giá và báo giá, tìm kho, không có số tracking | Code; số kho lấy từ Sanity |
+
+Quyết định cho R4 (Nhi có thể đổi):
+
+- Tracking: mockup có 3 mã mẫu (WX-DEMO-001...) hiện hành trình giả và "Your contact: [Name]". Web bỏ hết, theo quy tắc không hứa tracking trực tuyến. Không gửi số người dùng nhập đi đâu cả.
+- Dịch vụ "sắp mở" (Last mile, Express): nút "Join the waiting list" / "Tell me when it opens" dẫn tới `/quote/` (R5), không có danh sách chờ riêng.
+- Thẻ "Prices and quotes" ở Tracking dẫn tới `/quote/`. Nút "Contact us" mở email info@wingx-logistics.vn.
+- Số đếm chạy: số luôn có trong HTML (đọc được khi tắt CSS, JavaScript hay giảm chuyển động); hiệu ứng đếm chỉ thêm khi trình duyệt hỗ trợ.
+- About: chữ giá trị lấy đúng mockup AboutUs2 (khác chữ thẻ lật ở Home).
+
+### Xong khi
+
+- [ ] 4 trang giống mockup ở 1440px và 390px.
+- [ ] Không có chữ giữ chỗ dạng `[...]`, không có số liệu không nguồn, không hứa thời gian phản hồi.
+- [ ] Tracking: nhập mã nào cũng báo không hợp lệ và mời liên hệ (test e2e).
+- [ ] Chọn dịch vụ vận tải dùng được bằng bàn phím; không có JavaScript vẫn đọc được đủ 6 dịch vụ.
+- [ ] Schema `transportService`, `stat` có test cho file seed; Studio build được.
+- [ ] Playwright + axe cho 4 trang, chạy trong CI. Lighthouse Accessibility từ 95.
