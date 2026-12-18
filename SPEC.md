@@ -538,9 +538,9 @@ Hiện thẻ "Prices and quotes" ở trang Tracking ghi "Warehouse rates for all
 
 ### Xong khi (R8 Đợt 3)
 
-- [ ] Unit test: định dạng ngày "18 Dec 2026"; ẩn diện tích khi ngày quá 60 ngày.
-- [ ] Playwright: trang kho thấy "reference price" và "Checked …"; /warehouse/ và /all-in-one/ cùng 3 tên gói, không còn "MOST CHOSEN".
-- [ ] Playwright: chân trang có 7 link đúng; thẻ Tracking trỏ đúng chỗ.
+- [x] Unit test: định dạng ngày "18 Dec 2026"; ẩn diện tích khi ngày quá 60 ngày.
+- [x] Playwright: trang kho thấy "reference price" và "Checked …"; /warehouse/ và /all-in-one/ cùng 3 tên gói, không còn "MOST CHOSEN".
+- [x] Playwright: chân trang có 6 link đúng (Privacy thêm cùng trang Privacy); thẻ Tracking trỏ đúng chỗ.
 - [ ] Playwright: /privacy/ có đủ các mục; ô đồng ý ở /quote/ có link Privacy; /privacy/ trong sitemap.
 - [ ] Test xóa dữ liệu quá hạn (PHPUnit cho MySQL, unit cho Apps Script); chạy thử trên staging.
 - [ ] Nhi hoặc người tư vấn duyệt nội dung Privacy trên staging.

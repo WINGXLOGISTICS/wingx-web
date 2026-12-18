@@ -4,11 +4,14 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.3.0 (18/12/2026)
+
 - Chân trang có hàng link: Warehouse, Transport & Express, All in one, Tracking, About us, Get a quote.
 - Favicon nền trong suốt (Nhi yêu cầu).
 - 3 gói ở /warehouse/ và /all-in-one/ cùng tên (Warehouse only, Warehouse + transport, All in one), bỏ nhãn "MOST CHOSEN".
 - Trang Tracking: thẻ "Prices and quotes" mở máy tính giá, không còn hứa bảng giá.
 - Trang kho ghi "reference price" như trang chủ. Diện tích trống hiện kèm ngày kiểm tra; quá 60 ngày thì tự ẩn.
+
 ## v1.2.2 (18/12/2026)
 
 - Thẻ giá trị trang chủ: 4 thẻ chung một dải nền liền mạch.
