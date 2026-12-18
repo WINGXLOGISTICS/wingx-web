@@ -1,6 +1,7 @@
 name: deploy
 
-# Gộp vào main → tải lên staging. Tag v* → tải lên web thật (bật từ R7).
+# Gộp vào main → tải lên staging. Tag v* → tải lên web thật.
+# Web thật mở index khi variable SITE_INDEXABLE (environment production) = true (SPEC R7).
 # Quay về bản cũ: Run workflow, nhập commit hoặc tag cũ vào "ref".
 on:
   push:
@@ -49,6 +50,7 @@ jobs:
           SANITY_TELEMETRY_DISABLED: 1
           SITE_ENV: ${{ env.TARGET }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
       - name: Upload over SSH
         run: scripts/deploy.sh "$TARGET"
         env:
@@ -58,8 +60,12 @@ jobs:
           SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
       - name: Smoke test
+        env:
+          BASIC_AUTH: ${{ secrets.BASIC_AUTH }}
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' -u "${{ secrets.BASIC_AUTH }}" "${{ vars.SITE_URL }}/version.txt")
-          body=$(curl -s -u "${{ secrets.BASIC_AUTH }}" "${{ vars.SITE_URL }}/version.txt")
+          # Chỉ gửi mật khẩu khi có (web thật sau ra mắt không còn mật khẩu).
+          auth=(); if [ -n "$BASIC_AUTH" ]; then auth=(-u "$BASIC_AUTH"); fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' "${auth[@]}" "${{ vars.SITE_URL }}/version.txt")
+          body=$(curl -s "${auth[@]}" "${{ vars.SITE_URL }}/version.txt")
           echo "HTTP $code, version $body"
           test "$code" = 200 && test "$body" = "$(git rev-parse HEAD)"
