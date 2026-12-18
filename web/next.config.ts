@@ -5,7 +5,7 @@ const config: NextConfig = {
   output: 'export',
   trailingSlash: true,
   images: { unoptimized: true },
-  transpilePackages: ['@wingx/pricing', '@wingx/ui'],
+  transpilePackages: ['@wingx/pricing', '@wingx/quote', '@wingx/ui'],
 };
 
 export default config;

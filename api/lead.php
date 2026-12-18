@@ -37,4 +37,4 @@ if ($wantsJson) {
 
 // Không có JavaScript: chuyển sang trang tĩnh tương ứng.
 $ok = $result['body']['ok'] ?? false;
-header('Location: ' . ($ok ? '/quote/sent/' : '/quote/?error=' . rawurlencode((string) ($result['body']['error'] ?? 'server'))), true, 303);
+header('Location: ' . ($ok ? '/quote/sent/' : '/quote/error/'), true, 303);

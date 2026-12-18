@@ -185,4 +185,33 @@ final class LeadHandlerTest extends TestCase
         // IP không lưu dạng thô.
         self::assertNotContains('1.2.3.4', array_column($this->store->attempts, 0));
     }
+
+    public function testKeepsOnlyFieldsOfChosenService(): void
+    {
+        // Form tắt JavaScript gửi cả ô vận tải bị ẩn.
+        $post = $this->post([
+            'tr' => ['FCL'], 'fcl_from' => 'Hanoi', 'lcl_vol' => '6', 'need' => 'hidden text', 'cargo' => ['Other'],
+        ]);
+        $this->handler()->handle($post, $this->server(), $this->now);
+        $lead = $this->store->leads['WX-2026-0001'];
+        foreach (['tr', 'fcl_from', 'lcl_vol', 'need', 'cargo'] as $k) {
+            self::assertArrayNotHasKey($k, $lead);
+        }
+        self::assertSame('200', $lead['wh_qty']);
+
+        $both = $this->post([
+            'service' => 'all-in-one', 'tr' => ['FCL'], 'fcl_from' => 'Ho Chi Minh City', 'fcl_to' => 'Hanoi',
+            'fcl_size' => '40ft', 'fcl_qty' => '', 'lcl_vol' => '6', 'tr_start' => 'This month',
+            'tr_volume' => 'Not sure yet', 'need' => 'Electronics every week', 'cargo' => ['Dry food or F&B'],
+            'cargo_other' => 'x', 'special' => [],
+        ]);
+        $r = $this->handler()->handle($both, $this->server(['REMOTE_ADDR' => '9.9.9.9']), $this->now);
+        self::assertSame(200, $r['status'], json_encode($r['body']));
+        $lead = $this->store->leads['WX-2026-0002'];
+        self::assertSame('Hanoi', $lead['fcl_to']);
+        self::assertArrayNotHasKey('lcl_vol', $lead);
+        self::assertArrayNotHasKey('wh_cargo', $lead);
+        self::assertArrayNotHasKey('cargo_other', $lead);
+        self::assertSame('200', $lead['wh_qty']);
+    }
 }
