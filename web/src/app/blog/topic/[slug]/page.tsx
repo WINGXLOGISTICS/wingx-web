@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { TOPICS, topicBySlug } from '@wingx/blog';
 import { blog } from '@/content/blog';
 import { BlogPage } from '@/components/blog/BlogPage';
-import { postsInTopic, sortPosts, topicCounts, topicPath } from '@/lib/blog';
+import { blogRecommended, postsInTopic, sortPosts, topicCounts, topicPath } from '@/lib/blog';
 import { getSiteData } from '@/lib/sanity';
 import { pageMeta } from '@/lib/seo';
 
@@ -44,6 +44,7 @@ export default async function TopicPage({ params }: Props) {
       topics={topicCounts(all)}
       current={slug}
       total={all.length}
+      recommended={blogRecommended(all)}
     />
   );
 }

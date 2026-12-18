@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Blog: cột phải có mục "Recommended", lấy theo bài mới nhất.
 - Trang /blog/ và trang chủ đề /blog/topic/[slug]/ (mẫu B2): bài mới nhất làm thẻ lớn, ô tìm kiếm lọc ngay trên trang, cột phải có chủ đề và khung báo giá. Chưa có bài tiếng Anh thì chưa có trang.
 - Studio: loại nội dung "Bài viết" cho blog, thiếu ô bắt buộc thì không Publish được.
 - Web tự dựng lại khi Publish bài blog tiếng Anh trong Sanity (cần cài webhook, xem RUNBOOK), và mỗi ngày 6:00.

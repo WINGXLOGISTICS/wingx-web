@@ -39,6 +39,8 @@ test.describe('/blog/', () => {
     await expect(
       page.getByRole('heading', { name: 'Need a warehouse or truck for your next shipment?' }),
     ).toBeVisible();
+    // Bài mẫu không chọn bài gợi ý nào: không có khối Recommended.
+    await expect(page.getByRole('heading', { name: 'Recommended' })).toHaveCount(0);
     await expect(page.locator('aside').getByRole('link', { name: 'Get a quote' })).toHaveAttribute(
       'href',
       '/quote/',

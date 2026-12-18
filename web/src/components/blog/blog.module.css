@@ -289,3 +289,34 @@
     display: none;
   }
 }
+
+/* Recommended: số thứ tự cam, như mẫu B2 */
+.picks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picks li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--wx-space-8);
+  padding: var(--wx-space-12) 0;
+  border-top: 1px solid var(--wx-line);
+}
+
+.picks :global(.tag) {
+  color: var(--wx-cta);
+  line-height: 1.5;
+}
+
+.picks a {
+  color: var(--wx-text);
+  font-size: 14px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.picks a:hover {
+  color: var(--wx-cta);
+}

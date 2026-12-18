@@ -1,6 +1,6 @@
 import { blog } from '@/content/blog';
 import { routes } from '@/content/home';
-import { topicPath, type TopicCount } from '@/lib/blog';
+import { postPath, topicPath, type TopicCount } from '@/lib/blog';
 import styles from './blog.module.css';
 
 interface Props {
@@ -8,9 +8,11 @@ interface Props {
   /** Slug chủ đề đang xem; không có ở /blog/. */
   current?: string;
   total: number;
+  /** Bài gợi ý của bài mới nhất, tối đa 3. */
+  recommended: { slug: string; title: string }[];
 }
 
-export function BlogSidebar({ topics, current, total }: Props) {
+export function BlogSidebar({ topics, current, total, recommended }: Props) {
   return (
     <>
       <nav className={styles.box} aria-labelledby="blog-topics">
@@ -43,6 +45,23 @@ export function BlogSidebar({ topics, current, total }: Props) {
           {blog.cta.button}
         </a>
       </div>
+      {recommended.length > 0 && (
+        <nav className={styles.box} aria-labelledby="blog-recommended">
+          <h2 id="blog-recommended" className={styles.boxTitle}>
+            {blog.recommended}
+          </h2>
+          <ol className={styles.picks}>
+            {recommended.map((p, i) => (
+              <li key={p.slug}>
+                <span className="tag" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <a href={postPath(p.slug)}>{p.title}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
     </>
   );
 }
