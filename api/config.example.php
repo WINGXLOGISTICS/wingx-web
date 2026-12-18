@@ -9,8 +9,8 @@
 return [
     'env' => 'staging', // local | staging | production
     'origin' => 'https://staging.wingx-logistics.vn', // form chỉ nhận từ đúng tên miền này
-    'db_dsn' => 'mysql:host=localhost;dbname=khvobsfh_wingx_staging;charset=utf8mb4',
-    'db_user' => 'khvobsfh_wingx_staging',
+    'db_dsn' => 'mysql:host=localhost;dbname=khvobsfh_wxstg;charset=utf8mb4',
+    'db_user' => 'khvobsfh_wxstg',
     'db_pass' => '',
     'ip_salt' => '', // chuỗi ngẫu nhiên dài, để băm IP
     'apps_script_url' => '', // URL web app Apps Script (staging dùng sheet thử)

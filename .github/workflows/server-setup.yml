@@ -1,0 +1,45 @@
+name: server-setup
+
+# Chạy tay 1 lần cho mỗi môi trường: tạo database, user MySQL và wingx-config.php, chạy migration,
+# rồi gửi 1 lead thử. Đã có file cấu hình thì chỉ gửi lead thử. Xem docs/RUNBOOK.md.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: staging hoặc production
+        required: true
+        default: staging
+        type: choice
+        options: [staging, production]
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ github.event.inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tạo database và file cấu hình
+        run: scripts/server-setup.sh "${{ github.event.inputs.target }}"
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      - name: Gửi lead thử
+        if: github.event.inputs.target == 'staging'
+        run: |
+          url="${{ vars.SITE_URL }}"
+          body=$(curl -s -u "${{ secrets.BASIC_AUTH }}" -H "Origin: $url" -H 'Accept: application/json' \
+            --data-urlencode service=warehouse --data-urlencode wh_unit=m2 --data-urlencode wh_qty=200 \
+            --data-urlencode wh_months=6 --data-urlencode 'wh_cargo=General cargo' \
+            --data-urlencode 'wh_services=Storage only' --data-urlencode 'name=Lead thử (server-setup)' \
+            --data-urlencode 'company=WingX test' --data-urlencode phone=0901234567 \
+            --data-urlencode email=info@wingx-logistics.vn --data-urlencode channel=Email \
+            --data-urlencode consent=yes "$url/api/lead.php")
+          echo "$body"
+          echo "$body" | grep -q '"ok":true'
