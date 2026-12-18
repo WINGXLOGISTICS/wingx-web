@@ -29,7 +29,14 @@ export function Values() {
               onClick={() => setFlipped((f) => f.map((v, k) => (k === i ? !v : v)))}
             >
               <div className={styles.in}>
-                <div className={styles.fa} style={{ ['--glow' as string]: c.glow }}>
+                <div
+                  className={styles.fa}
+                  style={{
+                    ['--i' as string]: i,
+                    ['--col' as string]: i % 2,
+                    ['--row' as string]: Math.floor(i / 2),
+                  }}
+                >
                   <div className={styles.faTop}>
                     <img
                       className={styles.ic}
