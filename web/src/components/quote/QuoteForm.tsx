@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { quoteOptions as opt, validateQuote, type QuoteField, type QuoteInput } from '@wingx/quote';
 import { routes } from '@/content/home';
 import { fieldErrors, quote } from '@/content/quote';
+import { readQuoteLink } from '@/lib/quote-link';
 import styles from './quote.module.css';
 
 export interface WarehouseOption {
@@ -56,19 +57,29 @@ export function QuoteForm({
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState<Sent | null>(null);
 
-  // Chọn sẵn dịch vụ và kho theo link (?service=...&warehouse=...), ghi thời điểm mở form.
+  // Điền sẵn lựa chọn từ link (SPEC R8 Đợt 2, mục 1; lib/quote-link.ts), ghi thời điểm mở form.
   useEffect(() => {
     const el = form.current;
     if (!el) return;
-    const q = new URLSearchParams(window.location.search);
-    const service = q.get('service');
-    const radio = el.querySelector<HTMLInputElement>(
-      `input[name="service"][value="${CSS.escape(service ?? '')}"]`,
+    const pre = readQuoteLink(
+      window.location.search,
+      warehouses.map((w) => w.slug),
     );
+    const pick = (sel: string) => el.querySelector<HTMLInputElement>(sel);
+    const radio = pick(`input[name="service"][value="${CSS.escape(pre.service ?? '')}"]`);
     if (radio) radio.checked = true;
-    const wh = q.get('warehouse');
-    const select = el.querySelector<HTMLSelectElement>('select[name="wh_warehouse"]');
-    if (wh && select && [...select.options].some((o) => o.value === wh)) select.value = wh;
+    const set = (name: string, value: string | undefined) => {
+      const f = el.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`);
+      if (f && value !== undefined) f.value = value;
+    };
+    set('wh_warehouse', pre.warehouse);
+    set('wh_unit', pre.unit);
+    set('wh_qty', pre.qty);
+    set('wh_months', pre.months);
+    for (const code of pre.tr) {
+      const box = pick(`input[name="tr"][value="${CSS.escape(code)}"]`);
+      if (box) box.checked = true;
+    }
     const started = el.querySelector<HTMLInputElement>('input[name="started_at"]');
     if (started) started.value = String(Date.now());
     el.noValidate = true;

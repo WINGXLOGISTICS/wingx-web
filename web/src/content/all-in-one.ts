@@ -39,6 +39,7 @@ export const allInOne = {
       {
         tag: 'PLAN',
         name: 'Warehouse only',
+        service: 'warehouse' as const,
         text: 'Space by m² or pallet, from 1 month.',
         points: [
           `Storage in 1 of ${count} warehouses`,
@@ -49,6 +50,7 @@ export const allInOne = {
       {
         tag: 'MOST CHOSEN',
         name: 'Warehouse + transport',
+        service: 'all-in-one' as const,
         text: 'Your storage and your trucks, planned together.',
         points: ['Everything in Warehouse', 'FCL, LCL, FTL or LTL', 'One invoice for both'],
         best: true,
@@ -56,6 +58,7 @@ export const allInOne = {
       {
         tag: 'PLAN',
         name: 'All in one',
+        service: 'all-in-one' as const,
         text: "From inbound to your customer's door.",
         points: [
           'Everything in Warehouse + transport',

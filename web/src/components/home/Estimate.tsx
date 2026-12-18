@@ -2,8 +2,9 @@
 
 import { useId, useState } from 'react';
 import type { WarehousePriceTable } from '@wingx/pricing';
-import { estimate, routes } from '@/content/home';
+import { estimate } from '@/content/home';
 import { estimateLines, fieldError } from '@/lib/estimate-view';
+import { quoteHref } from '@/lib/quote-link';
 import type { MapWarehouse } from '@/lib/sanity';
 import styles from './Estimate.module.css';
 
@@ -109,7 +110,15 @@ export function Estimate({
             <span className={`mono mono-scan ${styles.total}`}>{lines.total}</span>
             <span className={`muted ${styles.per}`}>{lines.perLine}</span>
           </output>
-          <a className="btn" href={routes.quote}>
+          <a
+            className="btn"
+            href={quoteHref({
+              service: 'warehouse',
+              warehouse: wh?.slug,
+              area: Number(area),
+              months: Number(months),
+            })}
+          >
             {estimate.cta}
           </a>
         </form>

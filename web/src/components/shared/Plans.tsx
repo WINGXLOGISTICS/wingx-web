@@ -1,4 +1,4 @@
-import { routes } from '@/content/home';
+import { quoteHref } from '@/lib/quote-link';
 import styles from './plans.module.css';
 
 export interface Plan {
@@ -7,6 +7,8 @@ export interface Plan {
   text: string;
   points: readonly string[];
   best?: boolean;
+  /** Dịch vụ chọn sẵn trên form báo giá (SPEC R8 Đợt 2, mục 1). */
+  service: 'warehouse' | 'all-in-one';
 }
 
 /** 3 gói dịch vụ, không có giá (mockup để [PRICE]). Trang Kho và All in one. */
@@ -59,7 +61,10 @@ export function Plans({
                   </li>
                 ))}
               </ul>
-              <a className={`btn ${p.best ? '' : 'btn-o'}`} href={routes.quote}>
+              <a
+                className={`btn ${p.best ? '' : 'btn-o'}`}
+                href={quoteHref({ service: p.service })}
+              >
                 {cta}
               </a>
             </article>

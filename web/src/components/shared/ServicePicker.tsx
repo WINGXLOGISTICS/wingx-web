@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
-import { routes } from '@/content/home';
+import { quoteHref } from '@/lib/quote-link';
 import type { TransportService } from '@/lib/sanity';
 import { serviceCta, serviceRows, serviceTitle } from '@/lib/transport-view';
 import styles from './picker.module.css';
@@ -103,7 +103,13 @@ export function ServicePicker({
             ))}
           </dl>
           <div className={styles.panelCta}>
-            <a className="btn" href={routes.quote}>
+            <a
+              className="btn"
+              href={quoteHref({
+                service: page,
+                tr: s.status === 'live' ? s.code : undefined,
+              })}
+            >
               {serviceCta(s, page)}
             </a>
             {reply && <span className="muted">{reply}</span>}
