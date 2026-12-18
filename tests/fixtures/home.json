@@ -342,5 +342,93 @@
     "legalName": null,
     "taxCode": null,
     "address": null
-  }
+  },
+  "transportServices": [
+    {
+      "name": "Full container",
+      "code": "FCL",
+      "status": "live",
+      "summary": "A whole 20ft or 40ft container for your goods.",
+      "coverage": "Ho Chi Minh City, Hanoi and Hai Phong, both ways",
+      "vehicle": "20ft or 40ft container",
+      "pricing": "Per container",
+      "bestFor": "Importers moving full containers between port cities",
+      "icon": "container"
+    },
+    {
+      "name": "Less than container",
+      "code": "LCL",
+      "status": "live",
+      "summary": "Share a container and pay only for the space you use.",
+      "coverage": null,
+      "vehicle": "Shared 20ft or 40ft container",
+      "pricing": "Per m³ (CBM)",
+      "bestFor": "Loads too small to fill a container",
+      "icon": "container"
+    },
+    {
+      "name": "Full truckload",
+      "code": "FTL",
+      "status": "live",
+      "summary": "A whole truck for your goods, door to door.",
+      "coverage": "From Ho Chi Minh City to Binh Duong, Dong Nai, Vung Tau, up to 200 km",
+      "vehicle": "2, 5, 8 or 15 tonne trucks",
+      "pricing": "Per trip",
+      "bestFor": "Regular runs from port or warehouse to your plant or DC",
+      "icon": "trucking"
+    },
+    {
+      "name": "Shared truckload",
+      "code": "LTL",
+      "status": "live",
+      "summary": "Pay only for the space you use on a shared truck.",
+      "coverage": "Ho Chi Minh City and Can Tho, both ways",
+      "vehicle": "Shared truck, by kg or m³",
+      "pricing": "Per kg or m³",
+      "bestFor": "Small, frequent loads that do not fill a truck",
+      "icon": "pallet"
+    },
+    {
+      "name": "Last mile",
+      "code": "LAST MILE",
+      "status": "soon",
+      "summary": "Door delivery from our warehouses to your customers.",
+      "coverage": "To be announced",
+      "vehicle": "To be announced",
+      "pricing": "Per order",
+      "bestFor": "Brands selling to stores and end users",
+      "icon": "last-mile"
+    },
+    {
+      "name": "Express",
+      "code": "EXPRESS",
+      "status": "soon",
+      "summary": "Fast parcel delivery nationwide.",
+      "coverage": "Nationwide, with a partner network",
+      "vehicle": "Parcel network",
+      "pricing": "Per parcel",
+      "bestFor": "Documents and parcels that need speed",
+      "icon": "route"
+    }
+  ],
+  "stats": [
+    {
+      "page": "transport",
+      "value": 4,
+      "unit": null,
+      "label": "services live today (sample data)"
+    },
+    {
+      "page": "transport",
+      "value": 15,
+      "unit": "t",
+      "label": "largest truck (sample data)"
+    },
+    {
+      "page": "about",
+      "value": 6,
+      "unit": null,
+      "label": "partner warehouses (sample data)"
+    }
+  ]
 }

@@ -1,6 +1,8 @@
 import { siteSettings } from './siteSettings';
+import { stat } from './stat';
+import { transportService } from './transportService';
 import { warehouse } from './warehouse';
 import { warehousePriceTable } from './warehousePriceTable';
 
-export const schemaTypes = [siteSettings, warehouse, warehousePriceTable];
+export const schemaTypes = [siteSettings, warehouse, warehousePriceTable, transportService, stat];
 export const singletonTypes = new Set(['siteSettings', 'warehousePriceTable']);

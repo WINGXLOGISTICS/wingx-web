@@ -49,6 +49,26 @@ export interface Warehouse extends MapWarehouse {
   note: string | null;
 }
 
+export interface TransportService {
+  name: string;
+  code: string;
+  status: 'live' | 'soon';
+  summary: string | null;
+  coverage: string | null;
+  vehicle: string | null;
+  pricing: string | null;
+  bestFor: string | null;
+  icon: string;
+}
+
+/** Số liệu có nguồn và ngày trong Sanity (nguồn, ngày không hiện trên trang). */
+export interface Stat {
+  page: string;
+  value: number;
+  unit: string | null;
+  label: string;
+}
+
 export interface SiteSettings {
   email: string;
   hotline: string | null;
@@ -60,6 +80,8 @@ export interface SiteSettings {
 export interface SiteData {
   warehouses: Warehouse[];
   priceTable: WarehousePriceTable | null;
+  transportServices: TransportService[];
+  stats: Stat[];
   settings: SiteSettings | null;
 }
 
@@ -79,6 +101,12 @@ const query = `{
     }, [])
   },
   "priceTable": *[_id == "warehousePriceTable" && defined(confirmedAt)][0]{ durationBands, "tiers": tiers[]{ minArea, rates } },
+  "transportServices": *[_type == "transportService" && defined(icon)] | order(order asc) {
+    name, code, "status": coalesce(status, "live"), summary, coverage, vehicle, pricing, bestFor, icon
+  },
+  "stats": *[_type == "stat" && defined(source) && defined(asOf) && defined(value)] | order(order asc) {
+    page, value, unit, label
+  },
   "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address }
 }`;
 
