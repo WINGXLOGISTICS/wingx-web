@@ -3,10 +3,8 @@
 import { useState } from 'react';
 import { detail } from '@/content/warehouse';
 import type { WarehousePhoto } from '@/lib/sanity';
-import { photoSrc, photoSrcSet, stepPhoto } from '@/lib/warehouse-view';
+import { STAGE_MOBILE_MEDIA, photoSrc, stageSources, stepPhoto } from '@/lib/warehouse-view';
 import styles from './warehouse.module.css';
-
-const STAGE = [640, 960, 1280, 1600];
 
 /** Ảnh lớn + ảnh nhỏ. Không có JavaScript vẫn thấy ảnh đầu. */
 export function Gallery({
@@ -21,6 +19,7 @@ export function Gallery({
   const [index, setIndex] = useState(0);
   const photo = photos[index];
   const total = photos.length;
+  const stage = photo ? stageSources(photo.url) : null;
 
   return (
     <div
@@ -30,15 +29,18 @@ export function Gallery({
     >
       <div className={styles.stage}>
         {photo && (
-          <img
-            src={photoSrc(photo.url, 1280)}
-            srcSet={photoSrcSet(photo.url, STAGE)}
-            sizes="(max-width: 900px) 100vw, 66vw"
-            width={photo.width}
-            height={photo.height}
-            alt={photo.alt}
-            fetchPriority="high"
-          />
+          <picture>
+            {stage?.mobile && <source media={STAGE_MOBILE_MEDIA} srcSet={stage.mobile} />}
+            <img
+              src={photoSrc(photo.url, 1280)}
+              srcSet={stage?.desktopSrcSet}
+              sizes="66vw"
+              width={photo.width}
+              height={photo.height}
+              alt={photo.alt}
+              fetchPriority="high"
+            />
+          </picture>
         )}
         {total > 1 && (
           <>

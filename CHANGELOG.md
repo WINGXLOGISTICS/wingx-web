@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang chi tiết kho tải ảnh đầu trang nhẹ hơn trên điện thoại (bản 640px), mở kết nối sớm tới CDN ảnh.
 - Trang Transport: thẻ tóm tắt FCL, LCL, FTL, LTL ở đầu trang, câu mô tả lấy từ Sanity.
 - Trang About: khối cuối đổi tiêu đề thành "Talk to us directly." cho tới khi có người thật.
 - Thẻ giá trị: dòng gợi ý "Tap/Click a card to see the proof"; trên điện thoại xếp 1 cột, thẻ thấp hơn, nền vẫn một dải chung.

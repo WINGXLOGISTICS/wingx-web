@@ -13,6 +13,20 @@ export function photoSrcSet(url: string, widths: number[]): string | undefined {
   return widths.map((w) => `${photoSrc(url, w)} ${w}w`).join(', ');
 }
 
+/**
+ * Ảnh lớn trang chi tiết kho. Điện thoại (đến 900px) tải một bản 640px, kể cả màn mật độ cao,
+ * để LCP dưới 2.5 s (SPEC R8 Đợt 4, mục 9). Máy tính chọn theo bề rộng như trước.
+ */
+export const STAGE_MOBILE_MEDIA = '(max-width: 900px)';
+
+export function stageSources(url: string): {
+  mobile: string | null;
+  desktopSrcSet: string | undefined;
+} {
+  if (!url.startsWith(SANITY_CDN)) return { mobile: null, desktopSrcSet: undefined };
+  return { mobile: photoSrc(url, 640), desktopSrcSet: photoSrcSet(url, [960, 1280, 1600]) };
+}
+
 /** Nút trước/sau của ảnh: quay vòng. */
 export const stepPhoto = (index: number, count: number, delta: number) =>
   (index + delta + count) % count;

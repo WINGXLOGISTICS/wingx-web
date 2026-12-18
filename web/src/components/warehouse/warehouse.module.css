@@ -83,7 +83,11 @@
   background: var(--wx-midnight-5);
 }
 
-.stage > img {
+.stage > picture {
+  display: contents;
+}
+
+.stage > picture > img {
   display: block;
   width: 100%;
   height: 100%;
