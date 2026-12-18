@@ -83,3 +83,47 @@
   margin: 0;
   line-height: 1.6;
 }
+
+/* Hàng link điều hướng (SPEC R8 Đợt 3, mục 4). Điện thoại: 2 cột. */
+.nav {
+  flex: 1 1 100%;
+  order: 3;
+  padding-top: var(--wx-space-24);
+  border-top: 1px solid var(--wx-line);
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-8) var(--wx-space-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--wx-text-secondary);
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--wx-text);
+  text-decoration: underline;
+}
+
+.nav a:focus-visible {
+  outline: 2px solid var(--wx-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--wx-space-16);
+  }
+}

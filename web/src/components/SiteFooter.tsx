@@ -1,5 +1,6 @@
 import type { SiteSettings } from '@/lib/sanity';
 import { footerLines, socialLinks } from '@/lib/footer';
+import { nav, routes } from '@/content/home';
 import { site } from '@/lib/site';
 import styles from './SiteFooter.module.css';
 
@@ -27,6 +28,9 @@ export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
     })),
   ];
 
+  // Link điều hướng lấy từ menu (một nguồn), thêm nút báo giá (SPEC R8 Đợt 3, mục 4).
+  const navLinks = [...nav.serviceLinks, ...nav.links, { label: nav.cta, href: routes.quote }];
+
   return (
     <footer className={styles.footer} data-theme="dark">
       <img src="/ghost-x.svg" alt="" aria-hidden="true" className={styles.ghost} />
@@ -39,6 +43,15 @@ export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
             ))}
           </div>
         )}
+        <nav className={styles.nav} aria-label="Footer">
+          <ul>
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <ul className={styles.contact} aria-label="Contact">
           {contacts.map((c) => (
             <li key={c.href}>

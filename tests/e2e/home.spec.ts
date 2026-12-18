@@ -98,7 +98,7 @@ test('thẻ giá trị lật được bằng bàn phím', async ({ page }) => {
 test('menu trên mobile mở được', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'chỉ mobile');
   await page.getByText('Menu', { exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Tracking' })).toBeVisible();
+  await expect(page.locator('header').getByRole('link', { name: 'Tracking' })).toBeVisible();
 });
 
 test('a11y: axe không có lỗi serious hoặc critical', async ({ page }) => {
