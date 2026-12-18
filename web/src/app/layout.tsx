@@ -32,6 +32,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     // suppressHydrationWarning: lớp "js" do đoạn script dưới gắn trước khi React chạy.
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Ảnh kho nằm trên CDN của Sanity: mở kết nối sớm để ảnh đầu trang tải nhanh (LCP). */}
+        <link rel="preconnect" href="https://cdn.sanity.io" />
         {/* Đánh dấu có JavaScript trước khi vẽ trang, để khối chỉ ẩn nội dung khi có JS. */}
         <script
           dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}

@@ -621,6 +621,7 @@ Hiện tiêu đề mờ (blur 12px) và nhạt dần theo thanh cuộn, nên lú
 - [x] Playwright: thẻ giá trị có dòng gợi ý; ô chọn kho không có mã nội bộ; form căn hàng khi báo lỗi (ảnh chụp).
 - [x] Trang Transport có thẻ tóm tắt bên phải trên desktop; About không còn "the team behind" khi chưa có người.
 - [ ] Lighthouse mobile: trang kho LCP dưới 2.5 s; /quote/ và /warehouse/ Performance từ 90.
+  - 18/12/2026: /quote/ và /warehouse/ đạt 100 (TBT 0 ms) trên web thật, không cần tách JS. Trang kho: ảnh 640px + preconnect, Performance 96–97, LCP còn khoảng 2.7 s (Lighthouse giả lập mạng chậm; ảnh tải chung băng thông với khoảng 174 KB JS của React/Next). Xuống dưới 2.5 s cần bớt JS trang kho, để thành việc riêng nếu Nhi muốn.
 
 ### Nhi đã chốt (18/12/2026)
 
