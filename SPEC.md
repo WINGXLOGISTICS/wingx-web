@@ -722,3 +722,91 @@ Bài đầu tiên: "HCMC warehouses are 99.1% full: how to make sure you have sp
 - [x] Sitemap có các bài, có test.
 - [ ] Publish trong Studio thì trong vòng 5 phút bài lên web thật.
 - [ ] Bài đầu tiên đã lên web (bản Anh), bản Việt đã lưu trong Studio.
+
+## R9b: đăng bài tự động sau khi Nhi duyệt (Nhi duyệt 18/12/2026)
+
+### Mục tiêu
+
+Nhi duyệt bài ngay trong phiên nội dung (Claude Code, thư mục WINGX). Phiên đó chạy một lệnh, bài lên web thật trong vòng 5 phút. Nhi không phải mở Studio để chép bài. Studio vẫn là nơi sửa bài sau khi đã đăng.
+
+### Luồng
+
+1. Phiên nội dung soạn bài vào một thư mục riêng cho mỗi bài, **nằm ngoài repo** (repo công khai, chỉ chứa code và 1 bài mẫu cho test). Thư mục đề xuất: `WINGX/blog/<slug>/`.
+2. Phiên nội dung chạy `npm run post:check -- <thư mục>`. Lệnh chỉ kiểm tra, không ghi gì lên Sanity. Có lỗi thì sửa bài rồi chạy lại.
+3. Phiên nội dung cho Nhi xem bài và kết quả kiểm tra. Nhi trả lời "Duyệt" trong chat.
+4. Chỉ sau câu "Duyệt" đó, phiên nội dung chạy `npm run post:publish -- <thư mục>`:
+   - Kiểm tra lại toàn bộ như bước 2. Có lỗi thì dừng, không ghi gì.
+   - Tải ảnh lên Sanity.
+   - Ghi cả bài tiếng Anh và bài tiếng Việt ở trạng thái đã Publish, hai bài liên kết bản dịch với nhau.
+   - Webhook Sanity đã cài tự dựng lại web thật và staging.
+5. Lệnh in ra link bài trên web thật. Khoảng 2 phút sau, phiên nội dung mở link kiểm tra bài đã lên rồi báo Nhi.
+
+### Thư mục một bài
+
+- `post.md`: phần đầu (front matter) chứa các ô của bài, phần thân là nội dung bài tiếng Anh.
+- `post.vi.md`: tương tự cho bản tiếng Việt. Slug, chủ đề, sườn bài và ngày đăng lấy từ bản Anh.
+- Ảnh: file .jpg, .png hoặc .webp nằm trong cùng thư mục, gọi bằng tên file.
+
+Phần đầu dùng đúng tên ô trong schema post: `title`, `slug`, `description`, `publishedAt`, `topic`, `outline`, `coverImage` (file, `alt`, `credit`), `sources` (mỗi mục `title`, `publisher`, `date`, `url`), `recommended` (danh sách slug bài đã đăng).
+
+Phần thân là Markdown giới hạn: đoạn văn, `##` (H2), `###` (H3), danh sách gạch đầu dòng hoặc đánh số, **đậm**, *nghiêng*, link. Ba khối riêng viết theo cú pháp `:::`:
+
+```text
+::: figure file=chart.png
+alt: ...
+caption: ...
+credit: ...
+:::
+
+::: quote
+text: ...
+attribution: ...
+:::
+
+::: callout
+title: ... (không bắt buộc)
+text: ...
+:::
+```
+
+Cú pháp nào ngoài danh sách trên (bảng, ảnh Markdown, HTML, H1, H4) thì lệnh báo lỗi, không tự bỏ qua.
+
+### Lệnh kiểm tra những gì
+
+Mọi luật trong schema post (Studio chỉ kiểm tra khi bấm Publish trong Studio, còn ghi qua API thì Sanity nhận cả bài thiếu ô). Luật lấy từ một chỗ duy nhất trong `packages/blog`, Studio và lệnh dùng chung:
+
+- Đủ ô bắt buộc ở cả hai bản. Mô tả tối đa 160 ký tự. 3 đến 5 nguồn, mỗi nguồn có tên bài và đơn vị đăng.
+- Chủ đề và sườn bài nằm trong danh sách đã chốt. Slug đúng dạng chữ thường và gạch nối.
+- Ảnh bìa và mọi hình có alt, nguồn ảnh. Hình có chú thích. File ảnh tồn tại, tối đa 5 MB; ảnh bìa rộng ít nhất 1200 px.
+- Bài nên đọc: tối đa 3, là slug bài tiếng Anh đã có trên Sanity, không trỏ về chính bài.
+- Quy tắc nội dung tự kiểm tra được: không có "cheapest"/"rẻ nhất"; không có tên chủ kho (danh sách đọc từ `WINGX/.blog-banned-names.txt`, ngoài repo).
+- Slug chưa dùng cho bài khác. Nếu slug đã có thì chỉ ghi đè khi chạy kèm `--update` (sửa bài đã đăng).
+
+Luật không tự kiểm tra được (số liệu có nguồn, giọng văn, ảnh không phải người do AI tạo) vẫn do phiên nội dung tự rà và Nhi duyệt.
+
+### Cách ghi lên Sanity
+
+- Theo cách nhập dữ liệu đang dùng trong RUNBOOK: lệnh tạo file NDJSON tạm rồi chạy `sanity dataset import`, dùng phiên đăng nhập Sanity CLI sẵn có trên máy. Không tạo khóa API mới, không lưu khóa vào repo hay vào thư mục bài.
+- `_id` cố định theo slug (`post-<slug>-en`, `post-<slug>-vi`), nên chạy lại không tạo bài trùng.
+- Lệnh không xóa bài và không gỡ bài. Việc đó làm trong Studio.
+
+### Test (viết trước)
+
+- Đọc Markdown giới hạn thành khối Portable Text: từng loại khối, đậm/nghiêng/link, khối `:::`, báo lỗi cú pháp không hỗ trợ.
+- Kiểm tra bài: mỗi luật ở trên có ít nhất một ca đạt và một ca lỗi.
+- Tạo NDJSON: `_id`, liên kết bản dịch, ảnh, trạng thái bản Anh và bản Việt.
+- Bài mẫu trong `tests/fixtures/` đi qua lệnh `post:check` không lỗi.
+- Studio schema dùng chung luật vẫn qua các test hiện có (21 test).
+
+### Nhi đã chốt (18/12/2026)
+
+1. Bản tiếng Việt Publish luôn cùng bản Anh. Web chưa đọc bài tiếng Việt và webhook chỉ chạy với bài tiếng Anh, nên chưa ai thấy bản Việt.
+2. Thư mục bài: `WINGX/blog/<slug>/`, cạnh repo, không đưa lên GitHub. Bản chính thức nằm trong Sanity sau khi đăng.
+3. Tên chủ kho: Nhi chép danh sách từ Bitwarden vào `WINGX/.blog-banned-names.txt` (ngoài repo, mỗi dòng một tên). Không có file thì lệnh bỏ qua bước này và in cảnh báo.
+
+### Xong khi (R9b)
+
+- [ ] `post:check` và `post:publish` có test unit cho phần đọc bài, kiểm tra luật và tạo NDJSON.
+- [ ] Studio và lệnh dùng chung một bộ luật trong `packages/blog`.
+- [ ] RUNBOOK có mục "Đăng bài blog" cho phiên nội dung.
+- [ ] Bài đầu tiên đăng bằng `post:publish` lên web thật trong vòng 5 phút (đồng thời đánh dấu 2 mục còn lại của R9).
