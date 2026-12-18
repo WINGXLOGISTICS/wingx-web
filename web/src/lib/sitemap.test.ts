@@ -15,6 +15,15 @@ describe('sitemapUrls', () => {
     ]);
   });
 
+  it('có trang Privacy đã duyệt thì thêm /privacy/', () => {
+    expect(sitemapUrls('https://wingx-logistics.vn', [], true)).toContain(
+      'https://wingx-logistics.vn/privacy/',
+    );
+    expect(sitemapUrls('https://wingx-logistics.vn', [])).not.toContain(
+      'https://wingx-logistics.vn/privacy/',
+    );
+  });
+
   it('bỏ dấu / thừa ở cuối địa chỉ gốc', () => {
     expect(sitemapUrls('https://wingx-logistics.vn/', [])[0]).toBe('https://wingx-logistics.vn/');
   });

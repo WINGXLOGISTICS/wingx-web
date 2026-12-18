@@ -13,6 +13,10 @@ export const structure: StructureResolver = (S) =>
         .title('Bảng giá thuê kho')
         .id('warehousePriceTable')
         .child(S.document().schemaType('warehousePriceTable').documentId('warehousePriceTable')),
+      S.listItem()
+        .title('Chính sách dữ liệu')
+        .id('privacyPolicy')
+        .child(S.document().schemaType('privacyPolicy').documentId('privacyPolicy')),
       S.divider(),
       ...S.documentTypeListItems().filter((item) => !singletonTypes.has(item.getId() ?? '')),
     ]);

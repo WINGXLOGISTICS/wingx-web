@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { privacyState } from '@/lib/privacy';
 import { getSiteData } from '@/lib/sanity';
 import { OG_IMAGE, SITE_NAME, siteDescription } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const { settings } = await getSiteData();
+  const { settings, privacy } = await getSiteData();
+  const showPrivacy = privacyState(privacy, site.env) !== 'hidden';
   return (
     // suppressHydrationWarning: lớp "js" do đoạn script dưới gắn trước khi React chạy.
     <html lang="en" suppressHydrationWarning>
@@ -40,7 +42,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </a>
         <SiteHeader />
         <main id="main">{children}</main>
-        <SiteFooter settings={settings} />
+        <SiteFooter settings={settings} showPrivacy={showPrivacy} />
       </body>
     </html>
   );

@@ -9,6 +9,7 @@ export const routes = {
   tracking: '/tracking/',
   about: '/about/',
   quote: '/quote/',
+  privacy: '/privacy/',
 } as const;
 
 export const nav = {

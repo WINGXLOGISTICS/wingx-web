@@ -1,11 +1,19 @@
 import type { SiteSettings } from '@/lib/sanity';
 import { footerLines, socialLinks } from '@/lib/footer';
 import { nav, routes } from '@/content/home';
+import { privacy } from '@/content/privacy';
 import { site } from '@/lib/site';
 import styles from './SiteFooter.module.css';
 
 /** Chân trang. Thông tin pháp nhân lấy từ Sanity; mục nào trống thì không hiện. */
-export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
+export function SiteFooter({
+  settings,
+  showPrivacy = false,
+}: {
+  settings: SiteSettings | null;
+  /** Trang Privacy có trên bản dựng này (SPEC R8 Đợt 3, mục 3). */
+  showPrivacy?: boolean;
+}) {
   const company = footerLines(settings);
   const email = settings?.email || site.email;
   // Icon: SPEC R8, chân trang. Hotline từ bộ thương hiệu; email vẽ theo kiểu utility; logo hãng.
@@ -29,7 +37,12 @@ export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
   ];
 
   // Link điều hướng lấy từ menu (một nguồn), thêm nút báo giá (SPEC R8 Đợt 3, mục 4).
-  const navLinks = [...nav.serviceLinks, ...nav.links, { label: nav.cta, href: routes.quote }];
+  const navLinks = [
+    ...nav.serviceLinks,
+    ...nav.links,
+    { label: nav.cta, href: routes.quote },
+    ...(showPrivacy ? [{ label: privacy.link, href: routes.privacy }] : []),
+  ];
 
   return (
     <footer className={styles.footer} data-theme="dark">

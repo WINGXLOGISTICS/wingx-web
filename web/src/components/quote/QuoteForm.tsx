@@ -46,9 +46,12 @@ function toInput(form: HTMLFormElement): QuoteInput {
 export function QuoteForm({
   warehouses,
   hotline,
+  privacyHref = null,
 }: {
   warehouses: WarehouseOption[];
   hotline: string | null;
+  /** Link trang Privacy, khi trang có trên bản dựng này (SPEC R8 Đợt 3, mục 3). */
+  privacyHref?: string | null;
 }) {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<QuoteField[]>([]);
@@ -609,6 +612,14 @@ export function QuoteForm({
             {quote.contact.consent} <Req />
           </span>
         </label>
+        {privacyHref && (
+          <p className={styles.privacyLink}>
+            {/* Tab mới để khách không mất phần đã nhập. */}
+            <a href={privacyHref} target="_blank" rel="noopener">
+              {quote.contact.privacy}
+            </a>
+          </p>
+        )}
         {err('consent')}
       </Step>
 

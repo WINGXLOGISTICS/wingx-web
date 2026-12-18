@@ -51,6 +51,8 @@ test('chân trang có link điều hướng đúng', async ({ page }) => {
     ['Tracking', '/tracking/'],
     ['About us', '/about/'],
     ['Get a quote', '/quote/'],
+    // Fixture có bản nháp Privacy, dựng ở máy nên có link (web thật: chỉ khi đã duyệt).
+    ['Privacy policy', '/privacy/'],
   ];
   const links = nav.getByRole('link');
   await expect(links).toHaveText(expected.map(([name]) => name!));

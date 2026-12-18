@@ -440,5 +440,43 @@
       "unit": null,
       "label": "partner warehouses (sample data)"
     }
-  ]
+  ],
+  "privacy": {
+    "updatedAt": "2026-12-18",
+    "approvedAt": null,
+    "sections": [
+      {
+        "heading": "What this policy covers",
+        "body": "This policy explains what personal data WingX Logistics collects through this website, why, where it is kept, for how long, and how you can ask us to change or delete it. It applies to the quote form and to emails you send us from this site."
+      },
+      {
+        "heading": "What we collect",
+        "body": "When you send the quote form, we collect your name, company, department (if you give one), phone number and email address, and the details of what you want us to store or move.\n\nWith each request we also keep the time you agreed to this policy, the type of browser you used, and a scrambled (hashed) form of your IP address. We cannot read your IP address back from it. We use it only to stop the form being sent too many times from one place.\n\nIf you email us, we keep the email and your address."
+      },
+      {
+        "heading": "Why we use it",
+        "body": "We use your data to prepare your quote and to contact you about that request. We do not sell your data, share it for advertising, or add you to a mailing list."
+      },
+      {
+        "heading": "Where it is kept",
+        "body": "Your request is stored on the server that runs this website, in a Google Sheet our team uses to track quote requests, and in the WingX Logistics mailbox. Only WingX staff who handle quotes can open them. Google may store the Sheet on servers outside Vietnam."
+      },
+      {
+        "heading": "How long we keep it",
+        "body": "We keep your request for 24 months from our last contact about it, then delete it. If you become a customer, your contract sets how long we keep the records it needs.\n\nThe scrambled IP records used to limit how often the form can be sent are deleted after one day."
+      },
+      {
+        "heading": "Your choices",
+        "body": "You can ask to see the data we hold about you, correct it, delete it, or withdraw your consent. Email info@wingx-logistics.vn from the address you used, and we will reply as soon as possible. Withdrawing consent does not affect what we did before you asked."
+      },
+      {
+        "heading": "Cookies",
+        "body": "This website does not use tracking cookies, analytics or advertising tools."
+      },
+      {
+        "heading": "Changes",
+        "body": "When we change this policy, we update the date at the top of this page."
+      }
+    ]
+  }
 }

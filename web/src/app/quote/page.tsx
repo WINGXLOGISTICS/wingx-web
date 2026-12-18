@@ -4,7 +4,9 @@ import { routes } from '@/content/home';
 import { quote } from '@/content/quote';
 import { QuoteForm } from '@/components/quote/QuoteForm';
 import styles from '@/components/quote/page.module.css';
+import { privacyState } from '@/lib/privacy';
 import { getSiteData } from '@/lib/sanity';
+import { site } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
   title: 'Get a quote',
@@ -13,7 +15,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function QuotePage() {
-  const { warehouses, settings } = await getSiteData();
+  const { warehouses, settings, privacy } = await getSiteData();
   return (
     <div className={`wrap ${styles.page}`}>
       <div className={styles.head}>
@@ -26,6 +28,7 @@ export default async function QuotePage() {
           label: `${w.code} ${w.name}, ${w.region}`,
         }))}
         hotline={settings?.hotline ?? null}
+        privacyHref={privacyState(privacy, site.env) === 'hidden' ? null : routes.privacy}
       />
     </div>
   );

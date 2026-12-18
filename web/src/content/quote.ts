@@ -89,6 +89,7 @@ export const quote = {
     lead: 'Used only to send your quote and follow up.',
     consent:
       'I agree that WingX Logistics stores this information to send me a quote and contact me about it.',
+    privacy: 'Read how we handle your data (opens in a new tab)',
   },
   submit: {
     warehouse: 'Send request',

@@ -355,6 +355,19 @@
   cursor: pointer;
 }
 
+/* Link trang Privacy dưới ô đồng ý (SPEC R8 Đợt 3, mục 3). */
+.privacyLink {
+  margin: var(--wx-space-8) 0 0 30px;
+  font-size: 14px;
+}
+
+.privacyLink a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--wx-cta);
+}
+
 .consent input {
   flex: none;
   width: 20px;
