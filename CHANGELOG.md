@@ -4,6 +4,10 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang Privacy policy (/privacy/), nội dung trong Sanity. Web thật chỉ hiện khi đã duyệt; staging hiện bản nháp. Link ở chân trang và dưới ô đồng ý của form báo giá.
+
+## v1.5.0 (18/12/2026)
+
 - Trang chi tiết kho tải ảnh đầu trang nhẹ hơn trên điện thoại (bản 640px), mở kết nối sớm tới CDN ảnh.
 - Trang Transport: thẻ tóm tắt FCL, LCL, FTL, LTL ở đầu trang, câu mô tả lấy từ Sanity.
 - Trang About: khối cuối đổi tiêu đề thành "Talk to us directly." cho tới khi có người thật.
@@ -15,7 +19,6 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Tiêu đề và thẻ không còn mờ (blur) khi cuộn; hiệu ứng chạy một lần khi khối vào màn hình, không chạy ngược khi cuộn lên.
 - Trang 404 theo giao diện web: 3 nút Home, View warehouses, Get a quote.
 - Tự xóa dữ liệu quá hạn: lead sau 24 tháng từ lần liên hệ cuối (MySQL hằng ngày, sheet Leads hằng tuần), lượt gửi form sau 1 ngày.
-- Trang Privacy policy (/privacy/), nội dung trong Sanity. Web thật chỉ hiện khi đã duyệt; staging hiện bản nháp. Link ở chân trang và dưới ô đồng ý của form báo giá.
 
 ## v1.3.1 (18/12/2026)
 
