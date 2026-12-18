@@ -147,6 +147,29 @@ Không có file seed. Số trên trang (dải số ở Transport, About us) nh�
   3. Muốn chạy thử: chọn hàm `purgeOld` trong trình sửa rồi bấm Run (chỉ xóa dòng đã quá 24 tháng).
 - Logic sheet: `apps-script/src/retention.ts`. Đổi thời hạn thì sửa cả hai chỗ và trang Privacy trong Sanity.
 
+## Blog: tự dựng lại khi Publish (SPEC R9, làm 1 lần)
+
+Publish bài tiếng Anh trong Studio thì Sanity gọi GitHub, workflow `content-rebuild` dựng lại web thật (tag phát hành mới nhất) và staging với nội dung mới. Ngoài ra workflow tự chạy mỗi ngày 6:00. Một lần dựng mất khoảng 2 phút.
+
+Nhi làm (Claude không tạo token và không xem giá trị token):
+
+1. GitHub → ảnh đại diện → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
+   - Resource owner: WINGXLOGISTICS. Repository access: Only select repositories → `wingx-web`.
+   - Permissions → Repository permissions → Contents: Read and write. Không chọn quyền nào khác.
+   - Expiration: tối đa cho phép; ghi ngày hết hạn vào lịch để tạo lại.
+2. sanity.io/manage → project WingX → API → Webhooks → Create webhook:
+   - Name: `GitHub rebuild (blog)`
+   - URL: `https://api.github.com/repos/WINGXLOGISTICS/wingx-web/dispatches`
+   - Dataset: `production`. Trigger on: Create, Update, Delete.
+   - Filter: `_type == "post" && language == "en"`
+   - Projection: `{"event_type": "sanity-publish"}`
+   - HTTP method: POST. HTTP headers: `Authorization` = `Bearer ` + token ở bước 1; `Accept` = `application/vnd.github+json`.
+   - Bỏ chọn "Trigger webhook when drafts are modified".
+3. Thử: Publish một thay đổi nhỏ ở bài tiếng Anh, mở GitHub → Actions: thấy `content-rebuild` rồi 2 lần `deploy` (production, staging).
+
+Dựng lại bằng tay: GitHub → Actions → content-rebuild → Run workflow.
+Token hết hạn thì webhook báo lỗi 401 trong Sanity (mục Webhooks → Attempts): tạo token mới, dán lại ở bước 2. Lần chạy 6:00 vẫn chạy vì không cần token.
+
 ## Database và file cấu hình (làm 1 lần cho mỗi môi trường)
 
 Actions → server-setup → Run workflow, chọn môi trường. Workflow:
