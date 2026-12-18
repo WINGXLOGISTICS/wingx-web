@@ -723,7 +723,7 @@ Bài đầu tiên: "HCMC warehouses are 99.1% full: how to make sure you have sp
 - [ ] Publish trong Studio thì trong vòng 5 phút bài lên web thật.
 - [ ] Bài đầu tiên đã lên web (bản Anh), bản Việt đã lưu trong Studio.
 
-## R9b: đăng bài tự động sau khi Nhi duyệt (bản nháp, chờ Nhi duyệt)
+## R9b: đăng bài tự động sau khi Nhi duyệt (Nhi duyệt 18/12/2026)
 
 ### Mục tiêu
 
@@ -737,7 +737,7 @@ Nhi duyệt bài ngay trong phiên nội dung (Claude Code, thư mục WINGX). P
 4. Chỉ sau câu "Duyệt" đó, phiên nội dung chạy `npm run post:publish -- <thư mục>`:
    - Kiểm tra lại toàn bộ như bước 2. Có lỗi thì dừng, không ghi gì.
    - Tải ảnh lên Sanity.
-   - Ghi bài tiếng Anh ở trạng thái đã Publish và bài tiếng Việt (xem câu hỏi 1), hai bài liên kết bản dịch với nhau.
+   - Ghi cả bài tiếng Anh và bài tiếng Việt ở trạng thái đã Publish, hai bài liên kết bản dịch với nhau.
    - Webhook Sanity đã cài tự dựng lại web thật và staging.
 5. Lệnh in ra link bài trên web thật. Khoảng 2 phút sau, phiên nội dung mở link kiểm tra bài đã lên rồi báo Nhi.
 
@@ -779,7 +779,7 @@ Mọi luật trong schema post (Studio chỉ kiểm tra khi bấm Publish trong 
 - Chủ đề và sườn bài nằm trong danh sách đã chốt. Slug đúng dạng chữ thường và gạch nối.
 - Ảnh bìa và mọi hình có alt, nguồn ảnh. Hình có chú thích. File ảnh tồn tại, tối đa 5 MB; ảnh bìa rộng ít nhất 1200 px.
 - Bài nên đọc: tối đa 3, là slug bài tiếng Anh đã có trên Sanity, không trỏ về chính bài.
-- Quy tắc nội dung tự kiểm tra được: không có "cheapest"/"rẻ nhất"; không có tên chủ kho (danh sách đọc từ một file ngoài repo, xem câu hỏi 3).
+- Quy tắc nội dung tự kiểm tra được: không có "cheapest"/"rẻ nhất"; không có tên chủ kho (danh sách đọc từ `WINGX/.blog-banned-names.txt`, ngoài repo).
 - Slug chưa dùng cho bài khác. Nếu slug đã có thì chỉ ghi đè khi chạy kèm `--update` (sửa bài đã đăng).
 
 Luật không tự kiểm tra được (số liệu có nguồn, giọng văn, ảnh không phải người do AI tạo) vẫn do phiên nội dung tự rà và Nhi duyệt.
@@ -798,11 +798,11 @@ Luật không tự kiểm tra được (số liệu có nguồn, giọng văn, �
 - Bài mẫu trong `tests/fixtures/` đi qua lệnh `post:check` không lỗi.
 - Studio schema dùng chung luật vẫn qua các test hiện có (21 test).
 
-### Câu hỏi cho Nhi
+### Nhi đã chốt (18/12/2026)
 
-1. **Bản tiếng Việt:** (a) Publish luôn: web chưa hiện bản Việt nên không ai thấy, và bài sẵn sàng khi có web tiếng Việt. (b) Để bản nháp: Nhi tự bấm Publish trong Studio sau. Claude đề xuất (a), vì webhook chỉ chạy với bài tiếng Anh và trang web chỉ đọc bài tiếng Anh.
-2. **Thư mục bài:** đề xuất `WINGX/blog/<slug>/` (cạnh repo, không đưa lên GitHub). Thư mục này không có bản sao lưu tự động; bản chính thức nằm trong Sanity sau khi đăng. Nhi có muốn để trong Google Drive cho có bản sao không?
-3. **Tên chủ kho:** danh sách đang nằm trong Bitwarden. Để lệnh tự chặn, Nhi chép danh sách vào một file ngoài repo (ví dụ `WINGX/.blog-banned-names.txt`, mỗi dòng một tên). Nếu không có file này, lệnh bỏ qua bước đó và in cảnh báo.
+1. Bản tiếng Việt Publish luôn cùng bản Anh. Web chưa đọc bài tiếng Việt và webhook chỉ chạy với bài tiếng Anh, nên chưa ai thấy bản Việt.
+2. Thư mục bài: `WINGX/blog/<slug>/`, cạnh repo, không đưa lên GitHub. Bản chính thức nằm trong Sanity sau khi đăng.
+3. Tên chủ kho: Nhi chép danh sách từ Bitwarden vào `WINGX/.blog-banned-names.txt` (ngoài repo, mỗi dòng một tên). Không có file thì lệnh bỏ qua bước này và in cảnh báo.
 
 ### Xong khi (R9b)
 
