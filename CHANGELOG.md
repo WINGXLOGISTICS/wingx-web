@@ -4,6 +4,12 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang chủ có canonical.
+
+## v1.0.0 (18/12/2026)
+
+Ra mắt wingx-logistics.vn.
+
 - Có sitemap.xml. Web thật mở index bằng variable SITE_INDEXABLE (ngày ra mắt).
 - Web thật có mật khẩu đến ngày ra mắt.
 - Chân trang có link LinkedIn và Facebook.

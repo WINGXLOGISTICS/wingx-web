@@ -1,9 +1,14 @@
+import type { Metadata } from 'next';
 import { Estimate } from '@/components/home/Estimate';
 import { Network } from '@/components/home/Network';
 import { Hero, HowItWorks, Services, WhyOnePartner } from '@/components/home/StaticSections';
 import { Values } from '@/components/home/Values';
 import { lowestRate } from '@/lib/estimate-view';
 import { getSiteData } from '@/lib/sanity';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export default async function Home() {
   const { warehouses, priceTable } = await getSiteData();
