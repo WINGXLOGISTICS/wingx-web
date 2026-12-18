@@ -707,13 +707,14 @@ Bài đầu tiên: "HCMC warehouses are 99.1% full: how to make sure you have sp
 
 - 5 sườn bài (Claude Doc "WingX Blog: 5 sườn bài viết"): 1. Tin nhanh (kim tự tháp ngược), 2. Câu chuyện mở đầu (công thức Wall Street Journal), 3. Giải thích (hỏi gì đáp nấy), 4. Bài số liệu (một con số dẫn dắt), 5. Hướng dẫn (vấn đề, các bước, việc cần làm).
 - Đăng bài lên web thật: workflow `content-rebuild` nhận webhook Sanity (`repository_dispatch`) và lịch 6:00 giờ Việt Nam, rồi gọi workflow deploy cho tag phát hành mới nhất (nội dung Sanity mới, code không đổi) và cho staging. Không đổi cài đặt bảo mật của environment production. Token GitHub cho webhook do Nhi tạo (chỉ repo wingx-web, Contents đọc và ghi) và dán vào Sanity.
+- Nguồn: tên bài và đơn vị đăng bắt buộc; ngày đăng và link điền nếu có (một số nguồn như trang hướng dẫn không ghi ngày).
 - Menu chính: "Blog" đặt sau Tracking, trước About us.
 - Phần đầu /blog/: tiêu đề "Real numbers and hands-on tips on warehousing and transport.", ô tìm kiếm "Search posts, e.g. container storage fees".
 - Mặc định Claude đề xuất, Nhi không đổi: slug chủ đề market-news, our-warehouses, why-wingx, glossary, by-industry, costs-and-tips; tên tiếng Việt theo mẫu B2; thời gian đọc 200 chữ/phút; chủ đề chưa có bài thì ẩn; mục Blog chỉ hiện khi có ít nhất 1 bài tiếng Anh.
 
 ### Xong khi (R9)
 
-- [ ] Loại post có kiểm tra ô bắt buộc trong Studio, có test.
+- [x] Loại post có kiểm tra ô bắt buộc trong Studio, có test.
 - [ ] /blog/, trang chủ đề và trang bài khớp mẫu ở cả 1440px và 390px.
 - [ ] Hàm tính mục lục, thời gian đọc và bài liên quan có test unit.
 - [ ] Playwright + axe cho trang danh sách và trang bài, không có lỗi mức serious.
