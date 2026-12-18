@@ -343,7 +343,9 @@
     "taxCode": null,
     "address": null,
     "headOffice": null,
-    "transportLicence": null
+    "transportLicence": null,
+    "linkedinUrl": null,
+    "facebookUrl": null
   },
   "transportServices": [
     {

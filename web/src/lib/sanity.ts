@@ -77,6 +77,8 @@ export interface SiteSettings {
   address: string | null;
   headOffice: string | null;
   transportLicence: string | null;
+  linkedinUrl: string | null;
+  facebookUrl: string | null;
 }
 
 export interface SiteData {
@@ -109,7 +111,7 @@ const query = `{
   "stats": *[_type == "stat" && defined(source) && defined(asOf) && defined(value)] | order(order asc) {
     page, value, unit, label
   },
-  "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address, headOffice, transportLicence }
+  "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address, headOffice, transportLicence, linkedinUrl, facebookUrl }
 }`;
 
 /** Mọi dữ liệu Sanity của web, đọc một lần mỗi trang lúc build. */

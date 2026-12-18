@@ -14,3 +14,24 @@ export function footerLines(s: SiteSettings | null): string[] {
     one(s.transportLicence) && `Road freight transport licence ${one(s.transportLicence)}`,
   ].filter((x): x is string => Boolean(x));
 }
+
+const SOCIAL = [
+  { key: 'linkedinUrl', label: 'LinkedIn', host: 'linkedin.com' },
+  { key: 'facebookUrl', label: 'Facebook', host: 'facebook.com' },
+] as const;
+
+/** Link mạng xã hội ở chân trang: chỉ nhận https và đúng tên miền của mạng đó. */
+export function socialLinks(s: SiteSettings | null): { label: string; href: string }[] {
+  return SOCIAL.flatMap(({ key, label, host }) => {
+    const raw = s?.[key]?.trim();
+    if (!raw) return [];
+    try {
+      const u = new URL(raw);
+      const ok =
+        u.protocol === 'https:' && (u.hostname === host || u.hostname.endsWith(`.${host}`));
+      return ok ? [{ label, href: u.href }] : [];
+    } catch {
+      return [];
+    }
+  });
+}
