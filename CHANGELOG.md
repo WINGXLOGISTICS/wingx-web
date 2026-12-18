@@ -4,6 +4,10 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.2.2 (18/12/2026)
+
+- Thẻ giá trị trang chủ: 4 thẻ chung một dải nền liền mạch.
+
 ## v1.2.1 (18/12/2026)
 
 - Chân trang: email, hotline, LinkedIn, Facebook thành nút có icon.

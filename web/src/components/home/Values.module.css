@@ -70,14 +70,26 @@
 
 .fa {
   justify-content: space-between;
-  background: radial-gradient(
-    circle at var(--glow),
-    var(--wx-orange-100) 0%,
-    var(--wx-orange-70) 12%,
-    var(--wx-peach-100) 30%,
-    var(--wx-periwinkle-100) 58%,
-    var(--wx-surface-tint) 85%
-  );
+  /* Một dải nền chung cho 4 thẻ: mỗi thẻ là một khung nhìn vào đúng phần của nó
+     (Nhi yêu cầu 18/12/2026). Nền rộng bằng 4 thẻ + 3 khe; thẻ thứ i lệch i/3 của phần dư. */
+  --gap: var(--wx-space-12);
+  /* Kích thước vệt cam theo khung nền chung: dải ngang 4 thẻ thì vệt hẹp, cao. */
+  --ew: 30%;
+  --eh: 120%;
+  --glow-stops:
+    var(--wx-orange-100) 0%, var(--wx-orange-100) 10%, var(--wx-orange-70) 24%,
+    var(--wx-peach-100) 46%, transparent 80%;
+  background:
+    radial-gradient(ellipse var(--ew) var(--eh) at 20% 0%, var(--glow-stops)),
+    radial-gradient(ellipse var(--ew) var(--eh) at 80% 100%, var(--glow-stops)),
+    linear-gradient(
+      180deg,
+      var(--wx-periwinkle-100) 0%,
+      var(--wx-surface-tint) 55%,
+      var(--wx-periwinkle-100) 100%
+    );
+  background-size: calc(400% + 3 * var(--gap)) 100%;
+  background-position: calc(var(--i) * 100% / 3) 0;
   box-shadow: var(--wx-shadow-e1);
   /* Cỡ chữ .word tính theo bề rộng thẻ (SPEC R8 Đợt 1, mục 3). */
   container-type: inline-size;
@@ -146,9 +158,13 @@
     padding: 20px;
   }
 
-  /* Thẻ hẹp nhất (375px, 2 cột) cần thêm chỗ cho chữ 20px. */
+  /* Thẻ hẹp nhất (375px, 2 cột) cần thêm chỗ cho chữ 20px. Lưới 2×2: nền chung 2×2. */
   .fa {
     padding-inline: 16px;
+    --ew: 60%;
+    --eh: 60%;
+    background-size: calc(200% + var(--gap)) calc(200% + var(--gap));
+    background-position: calc(var(--col) * 100%) calc(var(--row) * 100%);
   }
 
   .word {

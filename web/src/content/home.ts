@@ -147,7 +147,6 @@ export const values = {
       text: 'Rates are on this site from day one and match the service you actually use. No surprise lines on the invoice.',
       tag: 'PRICE SHOWN FIRST',
       icon: 'wingx-instant-quote-light.svg',
-      glow: '90% 10%',
     },
     {
       word: 'Accountable',
@@ -155,7 +154,6 @@ export const values = {
       text: 'One coordinator owns your order from intake to delivery.',
       tag: 'ONE NAMED CONTACT',
       icon: 'wingx-coordinator-light.svg',
-      glow: '10% 10%',
     },
     {
       word: 'Caring',
@@ -163,7 +161,6 @@ export const values = {
       text: 'Every customer gets the same team, the same process and the same reply time. Your size never decides how you are treated.',
       tag: 'SAME TEAM, ANY SIZE',
       icon: 'wingx-2h-reply-light.svg',
-      glow: '90% 90%',
     },
     {
       word: 'Transparent',
@@ -171,7 +168,6 @@ export const values = {
       text: 'Real warehouse photos, free space with the date we checked it, and a clear list of what we cannot do yet.',
       tag: 'REAL PHOTOS, REAL SPACE',
       icon: 'wingx-location-light.svg',
-      glow: '10% 90%',
     },
   ],
 };
