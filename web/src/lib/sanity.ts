@@ -1,5 +1,6 @@
 import { createClient } from '@sanity/client';
 import type { PostSummary } from './blog';
+import type { BodyBlock } from './post-body';
 import type { PrivacyPolicy } from './privacy';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { site } from './site';
@@ -98,6 +99,18 @@ export interface SiteData {
   posts: PostSummary[];
 }
 
+// Bài blog tiếng Anh đã Publish (SPEC R9). Bài tiếng Việt lưu trong Studio, chưa lên web.
+const POST_FILTER =
+  '_type == "post" && language == "en" && defined(slug.current) && defined(publishedAt)';
+const POST_SUMMARY = `title, "slug": slug.current, description, publishedAt, topic,
+    "cover": select(defined(coverImage.asset) => {
+      "url": coverImage.asset->url, "alt": coverImage.alt, "credit": coverImage.credit,
+      "width": coverImage.asset->metadata.dimensions.width,
+      "height": coverImage.asset->metadata.dimensions.height
+    }, null),
+    "text": coalesce(pt::text(body), ""),
+    "recommended": coalesce(recommended[]->slug.current, [])`;
+
 const query = `{
   "warehouses": *[_type == "warehouse" && defined(slug.current)] | order(order asc) {
     code, name, "slug": slug.current, region, locality, short,
@@ -122,15 +135,8 @@ const query = `{
     page, value, unit, label
   },
   "privacy": *[_id == "privacyPolicy"][0]{ updatedAt, approvedAt, "sections": coalesce(sections[]{ heading, body }, []) },
-  "posts": *[_type == "post" && language == "en" && defined(slug.current) && defined(publishedAt)] | order(publishedAt desc) {
-    title, "slug": slug.current, description, publishedAt, topic,
-    "cover": select(defined(coverImage.asset) => {
-      "url": coverImage.asset->url, "alt": coverImage.alt, "credit": coverImage.credit,
-      "width": coverImage.asset->metadata.dimensions.width,
-      "height": coverImage.asset->metadata.dimensions.height
-    }, null),
-    "text": coalesce(pt::text(body), ""),
-    "recommended": coalesce(recommended[]->slug.current, [])
+  "posts": *[${POST_FILTER}] | order(publishedAt desc) {
+    ${POST_SUMMARY}
   },
   "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address, headOffice, transportLicence, linkedinUrl, facebookUrl }
 }`;
@@ -144,4 +150,40 @@ export async function getSiteData(): Promise<SiteData> {
     return fixture.default as SiteData;
   }
   return client.fetch<SiteData>(query);
+}
+
+export interface PostSource {
+  title: string;
+  publisher: string;
+  date: string | null;
+  url: string | null;
+}
+
+export interface Post extends PostSummary {
+  body: BodyBlock[];
+  sources: PostSource[];
+}
+
+const postQuery = `*[${POST_FILTER} && slug.current == $slug][0]{
+  ${POST_SUMMARY},
+  "body": coalesce(body[]{
+    ...,
+    _type == "figure" => {
+      "image": select(defined(image.asset) => {
+        "url": image.asset->url,
+        "width": image.asset->metadata.dimensions.width,
+        "height": image.asset->metadata.dimensions.height
+      }, null)
+    }
+  }, []),
+  "sources": coalesce(sources[]{ title, publisher, date, url }, [])
+}`;
+
+/** Một bài đủ nội dung, cho trang /blog/[slug]/. Không có thì null. */
+export async function getPost(slug: string): Promise<Post | null> {
+  if (process.env.WINGX_FIXTURE === 'home') {
+    const { posts } = await getSiteData();
+    return ((posts as Post[]).find((p) => p.slug === slug) ?? null) as Post | null;
+  }
+  return client.fetch<Post | null>(postQuery, { slug });
 }

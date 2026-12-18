@@ -717,8 +717,8 @@ Bài đầu tiên: "HCMC warehouses are 99.1% full: how to make sure you have sp
 
 - [x] Loại post có kiểm tra ô bắt buộc trong Studio, có test.
 - [ ] /blog/, trang chủ đề và trang bài khớp mẫu ở cả 1440px và 390px.
-- [ ] Hàm tính mục lục, thời gian đọc và bài liên quan có test unit.
-- [ ] Playwright + axe cho trang danh sách và trang bài, không có lỗi mức serious.
+- [x] Hàm tính mục lục, thời gian đọc và bài liên quan có test unit.
+- [x] Playwright + axe cho trang danh sách và trang bài, không có lỗi mức serious.
 - [ ] Sitemap có các bài, có test.
 - [ ] Publish trong Studio thì trong vòng 5 phút bài lên web thật.
 - [ ] Bài đầu tiên đã lên web (bản Anh), bản Việt đã lưu trong Studio.

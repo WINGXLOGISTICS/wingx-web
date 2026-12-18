@@ -21,6 +21,12 @@ export const blog = {
     body: 'Tell WingX your cargo type, volume and delivery point.',
     button: 'Get a quote',
   },
+  // Trang bài (mẫu T2-v6).
+  breadcrumb: 'Breadcrumb',
+  contents: 'Contents',
+  sources: 'Sources',
+  related: 'Related posts',
+  byline: 'WingX Logistics',
   topicDescription: (topic: string) =>
     `WingX blog posts on ${topic.toLowerCase()}: real numbers and hands-on tips on warehousing and transport.`,
 };
