@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Workflow server-setup nhận thêm địa chỉ web app Apps Script và tự ghi vào file cấu hình trên hosting.
 - Lead báo giá được ghi vào sheet "Leads" qua Apps Script: lead Kho trong bảng giá có sẵn email nháp, ngoài bảng giá gắn "Cần xem lại", lead có vận tải gắn "Chờ báo giá".
 - Trang Get a quote `/quote/`: chọn Kho, Vận tải hoặc All in one, form hiện đúng phần theo lựa chọn (tắt JavaScript vẫn gửi được), báo lỗi ngay ô sai, gửi xong hiện mã yêu cầu. Thêm trang `/quote/sent/` và `/quote/error/` cho trường hợp tắt JavaScript.
 - Bảng giá kho có thêm cột "Đến m²": diện tích nằm giữa hai bậc chưa có giá thì web mời báo giá qua email.

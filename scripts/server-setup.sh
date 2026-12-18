@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
 # Tạo database MySQL, user và file wingx-config.php trên hosting cho 1 môi trường, rồi chạy migration.
 # Chỉ chạy trong GitHub Actions (workflow server-setup). Mật khẩu và mã bí mật sinh ngay trên server,
-# ghi thẳng vào file cấu hình (quyền 600), không in ra log. Đã có file cấu hình thì không làm gì.
+# ghi thẳng vào file cấu hình (quyền 600), không in ra log. Đã có file cấu hình thì không tạo lại.
+# Tham số 2 (không bắt buộc): địa chỉ web app Apps Script, ghi vào apps_script_url của file cấu hình.
 set -euo pipefail
 target="${1:?staging hoặc production}"
+apps_url="${2:-}"
+if [ -n "$apps_url" ] && ! [[ "$apps_url" =~ ^https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec$ ]]; then
+  echo "Địa chỉ Apps Script phải có dạng https://script.google.com/macros/s/<id>/exec" >&2
+  exit 1
+fi
 case "$target" in
   staging) domain=staging.wingx-logistics.vn; suffix=wxstg ;;
   production) domain=wingx-logistics.vn; suffix=wxprod ;;
@@ -13,13 +19,24 @@ esac
 # shellcheck source=scripts/ssh-setup.sh
 source "$(dirname "$0")/ssh-setup.sh"
 
-"${ssh_cmd[@]}" "$SSH_USER@$SSH_HOST" bash -s -- "$SSH_USER" "$domain" "$target" "$suffix" <<'REMOTE'
+"${ssh_cmd[@]}" "$SSH_USER@$SSH_HOST" bash -s -- "$SSH_USER" "$domain" "$target" "$suffix" "$apps_url" <<'REMOTE'
 set -euo pipefail
-user="$1"; domain="$2"; env="$3"; db="${1}_$4"
+user="$1"; domain="$2"; env="$3"; db="${1}_$4"; apps_url="$5"
 base="/home/$user/$domain"
 cfg="$base/wingx-config.php"
 if [ -f "$cfg" ]; then
-  echo "Đã có $cfg: không đổi gì."
+  if [ -n "$apps_url" ]; then
+    # Chỉ thay dòng apps_script_url, giữ nguyên mọi giá trị khác (không in ra).
+    if [ "$(grep -c "^ *'apps_script_url' => '[^']*',\$" "$cfg")" != 1 ]; then
+      echo "Không tìm thấy đúng 1 dòng apps_script_url trong $cfg" >&2
+      exit 1
+    fi
+    sed -i "s|^\( *'apps_script_url' => \)'[^']*',\$|\1'$apps_url',|" "$cfg"
+    php -l "$cfg" >/dev/null
+    echo "Đã ghi apps_script_url vào $cfg"
+  else
+    echo "Đã có $cfg: không đổi gì."
+  fi
   exit 0
 fi
 command -v uapi >/dev/null || { echo "Hosting không có lệnh uapi." >&2; exit 1; }
@@ -56,7 +73,7 @@ return [
     'db_user' => '$db',
     'db_pass' => '$pass',
     'ip_salt' => '$salt',
-    'apps_script_url' => '',
+    'apps_script_url' => '$apps_url',
     'apps_script_secret' => '$secret',
 ];
 PHP

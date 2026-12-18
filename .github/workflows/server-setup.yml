@@ -11,6 +11,10 @@ on:
         default: staging
         type: choice
         options: [staging, production]
+      apps_script_url:
+        description: Địa chỉ web app Apps Script (đuôi /exec), để trống nếu không đổi
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -23,8 +27,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Tạo database và file cấu hình
-        run: scripts/server-setup.sh "${{ github.event.inputs.target }}"
+        run: scripts/server-setup.sh "$TARGET" "$APPS_SCRIPT_URL"
         env:
+          TARGET: ${{ github.event.inputs.target }}
+          APPS_SCRIPT_URL: ${{ github.event.inputs.apps_script_url }}
           SSH_HOST: ${{ vars.SSH_HOST }}
           SSH_PORT: ${{ vars.SSH_PORT }}
           SSH_USER: ${{ vars.SSH_USER }}
