@@ -6,6 +6,7 @@
  *   SANITY_URL  https://zr3zhc01.apicdn.sanity.io/v2024-01-01/data/query/production
  */
 import { HEADERS, leadRow, type Lead } from './lead';
+import { expiredRows } from './retention';
 import { sanityData } from './sanity';
 
 function json(body: object) {
@@ -44,4 +45,20 @@ export function doPost(e: { postData?: { contents?: string } }) {
     lock.releaseLock();
   }
   return json({ ok: true });
+}
+
+/** Chạy hằng tuần bằng trigger Nhi tạo trong giao diện Apps Script (RUNBOOK): xóa lead quá 24 tháng từ lần liên hệ cuối (trang Privacy, SPEC R8 Đợt 3, mục 3). */
+export function purgeOld() {
+  const props = PropertiesService.getScriptProperties();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sheet = SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getSheetByName('Leads');
+    if (!sheet || sheet.getLastRow() < 2) return 0;
+    const rows = expiredRows(sheet.getDataRange().getDisplayValues(), new Date());
+    rows.forEach((r) => sheet.deleteRow(r));
+    return rows.length;
+  } finally {
+    lock.releaseLock();
+  }
 }

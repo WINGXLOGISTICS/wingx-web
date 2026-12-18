@@ -33,6 +33,17 @@ else
   echo "Chưa có $base/wingx-config.php: bỏ qua migration, form báo giá chưa chạy."
 fi
 ln -sfn "releases/$release" current.new && mv -Tf current.new current
+# Xóa dữ liệu quá hạn mỗi ngày 03:00 (SPEC R8 Đợt 3, mục 3). Ghi lại dòng cron của môi trường này,
+# không đụng dòng khác. Không có file cấu hình thì chưa có dữ liệu để xóa.
+if [ -f "$base/wingx-config.php" ]; then
+  tag="# wingx-purge $base"
+  line="0 3 * * * WINGX_CONFIG=$base/wingx-config.php $(command -v php) $base/current/api/purge.php >> $base/purge.log 2>&1 $tag"
+  if { crontab -l 2>/dev/null | grep -vF "$tag"; echo "$line"; } | crontab -; then
+    echo "Cron xóa dữ liệu quá hạn: $(crontab -l | grep -cF "$tag") dòng"
+  else
+    echo "::warning::Không ghi được crontab: xóa dữ liệu quá hạn chưa chạy tự động"
+  fi
+fi
 ls -1dt releases/*/ | tail -n +$((keep + 1)) | xargs -r rm -rf
 echo "current -> $(readlink current)"
 REMOTE

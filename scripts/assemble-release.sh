@@ -18,7 +18,7 @@ cp -R studio/dist/. "$out/studio/"
 node scripts/release-files.mjs "$target" "$out"
 # PHP nhận form: chỉ file cần chạy, kèm danh sách lựa chọn dùng chung và migration.
 mkdir -p "$out/api/src" "$out/api/migrations"
-cp api/lead.php api/send-quote.php api/migrate.php api/bootstrap.php api/.htaccess "$out/api/"
+cp api/lead.php api/send-quote.php api/migrate.php api/purge.php api/bootstrap.php api/.htaccess "$out/api/"
 cp api/src/*.php "$out/api/src/"
 cp packages/quote/options.json "$out/api/options.json"
 cp db/migrations/*.sql "$out/api/migrations/"
