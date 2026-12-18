@@ -10,6 +10,7 @@ export const routes = {
   about: '/about/',
   quote: '/quote/',
   privacy: '/privacy/',
+  blog: '/blog/',
 } as const;
 
 export const nav = {
