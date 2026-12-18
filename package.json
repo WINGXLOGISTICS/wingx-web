@@ -22,7 +22,8 @@
     "sync:design": "node scripts/sync-design.mjs",
     "e2e": "playwright test",
     "build:fixture": "WINGX_FIXTURE=home npm run build -w web",
-    "seed:warehouses": "node scripts/seed-warehouses.mjs"
+    "seed:warehouses": "node scripts/seed-warehouses.mjs",
+    "seed:transport": "node scripts/seed-transport.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

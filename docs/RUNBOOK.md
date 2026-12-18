@@ -82,3 +82,18 @@ npx sanity dataset import seed/warehouses.ndjson --dataset production --replace
 - `sanity login` mở trình duyệt để đăng nhập tài khoản Sanity của chính người chạy lệnh. Không cần tạo token.
 - `--replace`: `_id` cố định theo mã kho (`warehouse-as`…), nên nhập lại sẽ ghi đè 6 kho này, không tạo bản trùng. Sửa trong Studio sau khi nhập sẽ bị ghi đè nếu nhập lại. Ảnh trùng nội dung không bị tải lên 2 lần.
 - Sau khi nhập, chạy lại workflow `deploy` (staging) để trang dựng lại với dữ liệu mới, vì web là trang tĩnh, đọc Sanity lúc build.
+
+### Dịch vụ vận tải
+
+File `studio/seed/transport-services.ndjson` sinh từ mockup `TrLanding1.dc.html` bằng `npm run seed:transport` (6 dịch vụ, `_id` cố định `transport-fcl`...). Nhập giống kho:
+
+```bash
+cd studio
+npx sanity dataset import seed/transport-services.ndjson --dataset production --replace
+```
+
+Tuyến LCL chưa chốt nên ô Coverage của LCL để trống; khi có thì sửa trong Studio, không nhập lại file.
+
+### Số liệu
+
+Không có file seed. Số trên trang (dải số ở Transport, About us) nhập tay trong Studio, mục "Số liệu", bắt buộc có nguồn và ngày. Trang chưa có số nào thì ẩn cả dải.
