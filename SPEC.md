@@ -303,7 +303,7 @@ Ra mắt sớm nhất có thể. Web cũ wing-xpress.vn chưa từng ra mắt n�
 1. GitHub → environment production: variable `SITE_INDEXABLE` = `true`; tạo tag `v1.0.0` → web thật mở.
 2. Kiểm tra: không hỏi mật khẩu, không `noindex`, `robots.txt` và `sitemap.xml` đúng, gửi 1 lead thử.
 3. Tắt Directory Privacy của `wingx-logistics.vn` trong cPanel, xóa secret `BASIC_AUTH` production.
-4. Nhi: Search Console thêm wingx-logistics.vn và gửi sitemap; đặt link web trên Google Business, Facebook, LinkedIn, Zalo OA, chữ ký email.
+4. Search Console (tài khoản info@): property `https://wingx-logistics.vn/`, xác minh bằng file `web/public/google….html` (không xóa file này), gửi sitemap; đặt link web trên Google Business, Facebook, LinkedIn, Zalo OA, chữ ký email.
 5. Có sự cố: xóa `SITE_INDEXABLE`, chạy lại workflow deploy với tag cũ → web có mật khẩu lại.
 
 ### Xong khi (R7)

@@ -10,3 +10,6 @@ release/
 web/next-env.d.ts
 apps-script/dist/
 apps-script/dist-dashboard/
+
+# File xác minh Google Search Console: giữ nguyên nội dung Google cấp.
+web/public/google*.html
