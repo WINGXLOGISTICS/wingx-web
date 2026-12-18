@@ -21,18 +21,7 @@ Website giới thiệu dịch vụ kho và vận tải, nhận yêu cầu báo g
 | Tracking | `/tracking` | Tracking.dc.html | R4 |
 
 Slug kho: `an-suong`, `dangerous-goods`, `hiep-phuoc`, `song-than-1`, `song-than-3`, `long-duc`.
-Ngôn ngữ: chờ anh Thương chốt chỉ tiếng Anh hay đủ 2 ngôn ngữ (cần trước R6).
-
-## Chuyển hướng từ wing-xpress.vn (sau ra mắt)
-
-| Link cũ | Link mới |
-| --- | --- |
-| `/kho/le-minh-xuan-3-vkt` | `/warehouse/dangerous-goods` |
-| `/kho/z11-viettel` | `/warehouse/an-suong` |
-| `/kho/nha-be-vpl` | `/warehouse/hiep-phuoc` |
-| Các trang còn lại | Trang tương ứng hoặc `/` |
-
-Bảng đầy đủ nằm trong `hosting/redirects.htaccess` (R7).
+Ngôn ngữ: ra mắt bằng tiếng Anh, tiếng Việt làm sau (Nhi chốt 18/12/2026).
 
 ## Yêu cầu chung
 
@@ -295,3 +284,36 @@ Quyết định:
 - [x] Lead thử trên staging vào MySQL và sheet Leads; lead Kho có email nháp đúng giá.
 - [ ] Bot (ô ẩn, gửi quá nhanh, quá 5 lần/giờ) bị chặn, có test.
 - [ ] Playwright + axe cho `/quote/`.
+
+## R7: ra mắt (Nhi duyệt 18/12/2026)
+
+Ra mắt sớm nhất có thể. Web cũ wing-xpress.vn chưa từng ra mắt nên không chuyển hướng, không đụng tới. Giá kho thật và tiếng Việt cập nhật sau ra mắt; dashboard tạm chỉ cho info@ (chưa có sales).
+
+### Bật ra mắt bằng 1 biến
+
+- Variable `SITE_INDEXABLE` của environment production quyết định trạng thái web thật:
+  - Trống: có mật khẩu, `noindex`, `robots.txt` chặn hết (như hiện nay).
+  - `true`: không mật khẩu, cho index, `robots.txt` trỏ tới sitemap, chặn `/studio/` và `/api/`.
+- Khối mật khẩu và `noindex` tách ra `hosting/prelaunch.htaccess`. `.htaccess` và `robots.txt` do `scripts/release-files.mjs` ghép theo môi trường và biến trên; không sửa tay ngày ra mắt.
+- `sitemap.xml` sinh lúc build: 7 trang (không có Tracking) + các trang kho có trong Sanity.
+- Bước kiểm tra sau tải lên chỉ gửi mật khẩu khi có secret `BASIC_AUTH`.
+
+### Ngày ra mắt
+
+1. GitHub → environment production: variable `SITE_INDEXABLE` = `true`; tạo tag `v1.0.0` → web thật mở.
+2. Kiểm tra: không hỏi mật khẩu, không `noindex`, `robots.txt` và `sitemap.xml` đúng, gửi 1 lead thử.
+3. Tắt Directory Privacy của `wingx-logistics.vn` trong cPanel, xóa secret `BASIC_AUTH` production.
+4. Nhi: Search Console thêm wingx-logistics.vn và gửi sitemap; đặt link web trên Google Business, Facebook, LinkedIn, Zalo OA, chữ ký email.
+5. Có sự cố: xóa `SITE_INDEXABLE`, chạy lại workflow deploy với tag cũ → web có mật khẩu lại.
+
+### Xong khi (R7)
+
+- [ ] `release-files`: production chưa ra mắt có mật khẩu, `noindex`, `robots.txt` chặn hết; đã ra mắt thì không có hai thứ đó và `robots.txt` trỏ sitemap; staging không đổi. Có test.
+- [ ] `sitemap.xml` đúng danh sách trang, có test.
+- [ ] RUNBOOK có mục "Ngày ra mắt".
+- [ ] Web thật mở, Lighthouse SEO từ 90 trên trang chủ.
+
+### Cần Nhi sau ra mắt
+
+- Giá kho thật trong Sanity; nội dung tiếng Việt; email Google của sales khi có.
+- Search Console và link trên các kênh (bước 4).
