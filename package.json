@@ -8,7 +8,8 @@
   "workspaces": [
     "packages/*",
     "web",
-    "studio"
+    "studio",
+    "apps-script"
   ],
   "scripts": {
     "dev": "npm run dev -w web",

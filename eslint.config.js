@@ -9,6 +9,7 @@ export default tseslint.config(
       '**/node_modules/**',
       'design/**',
       'release/**',
+      'apps-script/dist/**',
       'web/.next/**',
       'web/out/**',
       'web/next-env.d.ts',

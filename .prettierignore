@@ -8,3 +8,4 @@ package-lock.json
 *.md
 release/
 web/next-env.d.ts
+apps-script/dist/
