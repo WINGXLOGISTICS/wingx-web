@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { eyebrow, otherWarehouses, photoSrc, photoSrcSet, stepPhoto } from './warehouse-view';
+import {
+  eyebrow,
+  matchLine,
+  matchWarehouses,
+  otherWarehouses,
+  photoSrc,
+  photoSrcSet,
+  stepPhoto,
+} from './warehouse-view';
 
 const cdn = 'https://cdn.sanity.io/images/zr3zhc01/production/abc-1200x1600.jpg';
 
@@ -37,5 +45,24 @@ describe('kho', () => {
     expect(eyebrow({ code: 'ST3', region: 'Ho Chi Minh City (former Binh Duong)' })).toBe(
       'ST3 · HO CHI MINH CITY (FORMER BINH DUONG)',
     );
+  });
+});
+
+describe('bộ lọc "What do you store?"', () => {
+  const list = [
+    { code: 'AS', cargoTypes: ['general'] },
+    { code: 'DG', cargoTypes: ['chemicals'] },
+    { code: 'LD', cargoTypes: ['general', 'bonded'] },
+  ];
+
+  it('lọc theo loại hàng nhận trong Sanity', () => {
+    expect(matchWarehouses(list, 'general').map((w) => w.code)).toEqual(['AS', 'LD']);
+    expect(matchWarehouses(list, 'chemicals').map((w) => w.code)).toEqual(['DG']);
+    expect(matchWarehouses(list, 'bonded').map((w) => w.code)).toEqual(['LD']);
+  });
+
+  it('dòng đếm theo mockup, số ít và số nhiều', () => {
+    expect(matchLine(1)).toBe('1 WAREHOUSE FITS');
+    expect(matchLine(5)).toBe('5 WAREHOUSES FIT');
   });
 });

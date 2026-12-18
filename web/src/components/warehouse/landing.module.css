@@ -1,0 +1,272 @@
+/* Trang Kho, chuyển từ WhLanding5.dc.html. Chỉ dùng token --wx-*. */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--wx-space-48);
+  align-items: center;
+  padding-top: 56px;
+  padding-bottom: var(--wx-space-96);
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heroText :global(.lead) {
+  color: var(--wx-text);
+}
+
+.h1 {
+  margin: 0;
+  font-size: 49px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.h3 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.finder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-16);
+  padding: var(--wx-space-32);
+  border-radius: var(--wx-radius-block);
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e3);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-8);
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 var(--wx-space-16);
+  border: 1px solid var(--wx-field-border);
+  border-radius: var(--wx-radius-small);
+  background: var(--wx-surface-raised);
+  color: var(--wx-text);
+  font: 500 14px var(--font-sans);
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  border: 2px solid var(--wx-cta);
+  background: var(--wx-orange-5);
+}
+
+.count {
+  margin: 0;
+}
+
+.matches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.matches a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--wx-midnight-5);
+  color: var(--wx-text);
+  text-decoration: none;
+}
+
+.matches img {
+  width: 56px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: var(--wx-radius-small);
+}
+
+.matchName {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.matchName b {
+  font-weight: 600;
+}
+
+.matchName .muted {
+  font-size: 13px;
+}
+
+.code {
+  margin: 0;
+  color: var(--wx-cta);
+}
+
+/* Thẻ kho kéo ngang */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-32);
+}
+
+.walkHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--wx-space-16);
+}
+
+.car {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(300px, 380px);
+  gap: var(--wx-space-12);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--wx-space-12);
+}
+
+.car > * {
+  scroll-snap-align: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--wx-radius-block);
+  overflow: hidden;
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e1);
+}
+
+.cardPhotos {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--wx-space-4);
+  height: 220px;
+}
+
+.cardPhotos img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-8);
+  padding: var(--wx-space-24);
+}
+
+.cardBody p {
+  margin: 0;
+}
+
+.cardBody .muted {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.cardBody :global(.lk) {
+  margin-top: var(--wx-space-8);
+}
+
+/* Gói All in one */
+.plans {
+  background: var(--wx-surface-tint);
+}
+
+.stack48 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-48);
+}
+
+.stack12 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-12);
+}
+
+.plansHead {
+  align-items: end;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-16);
+  padding: var(--wx-space-32);
+  border-radius: var(--wx-radius-block);
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e1);
+}
+
+.plan p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.plan :global(.btn) {
+  margin-top: auto;
+}
+
+.best {
+  box-shadow: var(--wx-shadow-e3);
+  outline: 2px solid var(--wx-cta);
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 var(--wx-space-16);
+  padding: var(--wx-space-16) 0 0;
+  border-top: 1px solid var(--wx-midnight-5);
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.points svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--wx-cta);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--wx-space-32);
+    padding-bottom: var(--wx-space-64);
+  }
+
+  .h1 {
+    font-size: 31px;
+  }
+
+  .finder {
+    padding: var(--wx-space-24);
+  }
+
+  .car {
+    grid-auto-columns: minmax(280px, 85%);
+  }
+}

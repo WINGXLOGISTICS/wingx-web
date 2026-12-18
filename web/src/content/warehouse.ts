@@ -37,3 +37,64 @@ export const detail = {
 } as const;
 
 export const month = (n: number) => `${n} month${n === 1 ? '' : 's'}`;
+
+export const landing = {
+  hero: {
+    eyebrow: 'Warehouse network',
+    title: 'Space for your goods, sized to what you store.',
+    // Số kho và diện tích trống lấy từ Sanity (quy tắc số liệu). Không có diện tích thì bỏ vế đó.
+    lead: (count: number, area?: number) =>
+      (area
+        ? `${count} warehouses, each with about ${area.toLocaleString('en-US')} m² free now, or sized to your needs.`
+        : `${count} warehouses, sized to your needs.`) +
+      ' Tell us what you store and we show the ones that can take it.',
+  },
+  finder: {
+    title: 'What do you store?',
+    kinds: [
+      { label: 'General cargo', type: 'general' },
+      { label: 'Chemicals', type: 'chemicals' },
+      { label: 'Bonded or cross-border', type: 'bonded' },
+    ],
+  },
+  walk: {
+    title: 'Walk through every warehouse',
+    hint: (n: number) => `SCROLL SIDEWAYS · ${n} WAREHOUSES`,
+    label: 'All warehouses',
+  },
+  plans: {
+    eyebrow: 'All in one service',
+    title: 'Start with storage. Add the rest when you need it.',
+    lead: 'Every plan has the same named coordinator. You only pay for what you use.',
+    cta: 'Get a quote',
+    items: [
+      {
+        tag: 'PLAN',
+        name: 'Storage only',
+        text: 'Space by m² or pallet, from 1 month.',
+        points: (n: number) => [
+          `Storage in 1 of ${n} warehouses`,
+          'Inbound and outbound handling',
+          'Stock report',
+        ],
+      },
+      {
+        tag: 'MOST CHOSEN',
+        best: true,
+        name: 'Storage + transport',
+        text: 'Your warehouse and your trucks, planned together.',
+        points: () => ['Everything in Storage', 'FCL, LCL, FTL or LTL', 'One invoice for both'],
+      },
+      {
+        tag: 'PLAN',
+        name: 'One-stop',
+        text: 'From the port to your customer.',
+        points: () => [
+          'Everything in Storage + transport',
+          'Customs clearance for imports',
+          'One coordinator end to end',
+        ],
+      },
+    ],
+  },
+} as const;
