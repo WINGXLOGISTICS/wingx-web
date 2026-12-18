@@ -97,3 +97,31 @@ Tuyến LCL chưa chốt nên ô Coverage của LCL để trống; khi có thì 
 ### Số liệu
 
 Không có file seed. Số trên trang (dải số ở Transport, About us) nhập tay trong Studio, mục "Số liệu", bắt buộc có nguồn và ngày. Trang chưa có số nào thì ẩn cả dải.
+
+## Apps Script: sheet Leads (làm 1 lần cho mỗi môi trường)
+
+Lead từ form đi: `api/lead.php` → MySQL → Apps Script → sheet "Leads". Staging dùng sheet thử, không gửi email cho khách.
+Mật khẩu, mã bí mật và nội dung `.clasprc.json` chỉ Nhi dán, không ai gửi qua chat hay ghi vào repo.
+
+1. Bằng tài khoản Google của WingX: tạo Google Sheet "WingX Leads (staging)". Id sheet là đoạn giữa `/d/` và `/edit` trong địa chỉ.
+2. Vào https://script.google.com/home/usersettings, bật "Google Apps Script API".
+3. Tạo project mới "wingx-leads-staging". Project Settings: chép Script ID. Thêm Script properties:
+   - `SECRET`: một chuỗi ngẫu nhiên dài (lưu Bitwarden), trùng `apps_script_secret` trong `wingx-config.php`.
+   - `SHEET_ID`: id sheet ở bước 1.
+   - `SANITY_URL`: `https://zr3zhc01.apicdn.sanity.io/v2024-01-01/data/query/production`
+4. Trên Mac: `npx @google/clasp@2.4.2 login`, đăng nhập đúng tài khoản ở bước 1.
+5. GitHub → Settings → Environments → staging, thêm secret:
+   - `CLASPRC_JSON`: toàn bộ nội dung file `~/.clasprc.json`.
+   - `APPS_SCRIPT_ID`: Script ID ở bước 3.
+6. Actions → apps-script → Run workflow (staging). Code được đẩy lên project.
+7. Trong trình sửa Apps Script: Deploy → New deployment → Web app, Execute as "Me", Who has access "Anyone". Cấp quyền khi được hỏi.
+   - Chép Deployment ID vào secret `APPS_SCRIPT_DEPLOYMENT_ID` (lần sau workflow cập nhật đúng bản này, địa chỉ giữ nguyên).
+   - Chép địa chỉ Web app (đuôi `/exec`) vào `apps_script_url` trong `wingx-config.php`.
+8. Gửi 1 lead thử trên staging, kiểm tra sheet có dòng mới.
+
+Lead nào Apps Script lỗi vẫn nằm trong bảng `leads` (cột `forwarded_at` trống).
+
+Cột "Trạng thái" trong sheet:
+- "Có nháp": kho trong bảng giá, có email nháp (mẫu tạm, chờ mẫu chính thức).
+- "Cần xem lại": thuê pallet, hàng nguy hiểm, diện tích ngoài bảng giá.
+- "Chờ báo giá": có vận tải.

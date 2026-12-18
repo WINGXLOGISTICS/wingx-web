@@ -1,0 +1,63 @@
+name: apps-script
+
+# Đẩy apps-script/ lên Apps Script bằng clasp. Gộp vào main → bản staging (sheet thử).
+# Cần trong GitHub environment (Nhi tự dán, xem docs/RUNBOOK.md "Apps Script"):
+#   CLASPRC_JSON                nội dung ~/.clasprc.json sau khi đăng nhập clasp
+#   APPS_SCRIPT_ID              id project Apps Script của môi trường đó
+#   APPS_SCRIPT_DEPLOYMENT_ID   id bản web app (giữ nguyên địa chỉ khi cập nhật)
+on:
+  push:
+    branches: [main]
+    paths: ['apps-script/**', 'packages/pricing/**', '.github/workflows/apps-script.yml']
+  workflow_dispatch:
+    inputs:
+      target:
+        description: staging hoặc production
+        required: true
+        default: staging
+        type: choice
+        options: [staging, production]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apps-script-${{ github.event.inputs.target || 'staging' }}
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ github.event.inputs.target || 'staging' }}
+    env:
+      CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+      APPS_SCRIPT_ID: ${{ secrets.APPS_SCRIPT_ID }}
+      APPS_SCRIPT_DEPLOYMENT_ID: ${{ secrets.APPS_SCRIPT_DEPLOYMENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w apps-script
+      - name: Đẩy lên Apps Script
+        run: |
+          if [ -z "$CLASPRC_JSON" ] || [ -z "$APPS_SCRIPT_ID" ]; then
+            echo "Chưa có CLASPRC_JSON hoặc APPS_SCRIPT_ID: bỏ qua, Apps Script chưa cấu hình."
+            exit 0
+          fi
+          umask 077
+          printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json
+          printf '{"scriptId":"%s","rootDir":"dist"}' "$APPS_SCRIPT_ID" > apps-script/.clasp.json
+          cd apps-script
+          npx -y @google/clasp@2.4.2 push --force
+          if [ -n "$APPS_SCRIPT_DEPLOYMENT_ID" ]; then
+            npx -y @google/clasp@2.4.2 deploy -i "$APPS_SCRIPT_DEPLOYMENT_ID" -d "${GITHUB_SHA::7}"
+          else
+            echo "Chưa có APPS_SCRIPT_DEPLOYMENT_ID: đã đẩy code, chưa cập nhật bản web app."
+          fi
+      - name: Xóa thông tin đăng nhập
+        if: always()
+        run: rm -f ~/.clasprc.json
