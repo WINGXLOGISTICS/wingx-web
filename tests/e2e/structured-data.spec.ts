@@ -73,3 +73,33 @@ test('Service ở 3 trang dịch vụ, trỏ về Organization; /warehouse/ có 
     }
   }
 });
+
+// SPEC R13 mục 4–6: câu đầu trang và mô tả trang có số.
+const desc = (page: Page) => page.locator('meta[name="description"]').getAttribute('content');
+
+test('trang kho: câu đầu trang có số, mô tả trang trùng câu đó', async ({ page }) => {
+  await page.goto('/warehouse/an-suong/');
+  const lead = page.locator('h1 + p');
+  await expect(lead).toContainText(/m² free as of \d{1,2} \w{3} \d{4}\./);
+  await expect(lead).toContainText(/From [\d,]+ VND\/m² a month\./);
+  await expect(lead).toContainText('25 km to Cat Lai port.');
+  expect(await desc(page)).toMatch(/^[\d,]+ m² free as of .+ From [\d,]+ VND\/m² a month\./);
+});
+
+test('/warehouse/: mô tả trang có số kho và giá từ', async ({ page }) => {
+  await page.goto('/warehouse/');
+  expect(await desc(page)).toMatch(
+    /^6 warehouses in Ho Chi Minh City and Dong Nai\. From [\d,]+ VND\/m² a month/,
+  );
+  await expect(page.locator('h1 + p')).toContainText(/From [\d,]+ VND\/m² a month\./);
+});
+
+for (const path of ['/about/', '/transport/', '/all-in-one/']) {
+  test(`${path}: mô tả trang 70–160 ký tự, khác tiêu đề lớn`, async ({ page }) => {
+    await page.goto(path);
+    const d = (await desc(page)) ?? '';
+    expect(d.length).toBeGreaterThanOrEqual(70);
+    expect(d.length).toBeLessThanOrEqual(160);
+    expect(d).not.toBe(await page.locator('h1').innerText());
+  });
+}

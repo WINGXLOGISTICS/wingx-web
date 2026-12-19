@@ -1,6 +1,11 @@
 // Chữ trang About us (AboutUs2.dc.html). Số liệu nằm trong Sanity (stat, page "about").
 
 export const about = {
+  // Mô tả trang (meta description), Nhi duyệt 19/12/2026 (SPEC R13 mục 6).
+  meta: {
+    description:
+      'WingX Logistics gives SMEs in Ho Chi Minh City and Dong Nai one contact for warehousing, transport and customs, with prices shown before you book.',
+  },
   hero: {
     eyebrow: 'Our vision',
     title: 'Every SME sees the price before it ships, and knows who is handling the order.',

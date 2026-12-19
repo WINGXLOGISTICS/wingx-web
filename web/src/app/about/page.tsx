@@ -13,7 +13,7 @@ import { BreadcrumbLd } from '@/components/shared/JsonLd';
 
 export const metadata: Metadata = pageMeta({
   title: 'About us',
-  description: about.hero.title,
+  description: about.meta.description,
   path: routes.about,
 });
 

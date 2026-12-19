@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { quoteHref } from '@/lib/quote-link';
-import { pageMeta, warehouseOgImage } from '@/lib/seo';
+import type { WarehousePriceTable } from '@wingx/pricing';
+import { warehouseLead, type LeadInput } from '@/lib/page-lead';
+import { lowestRate, pageMeta, warehouseOgImage } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { pageNames, routes } from '@/content/home';
 import { detail, month } from '@/content/warehouse';
-import { FreeSpaceFact } from '@/components/warehouse/FreeSpace';
+import { FreeSpaceFact, WarehouseLeadLine } from '@/components/warehouse/FreeSpace';
 import { Gallery } from '@/components/warehouse/Gallery';
 import { PickScroll, QuoteBar } from '@/components/warehouse/QuoteBar';
 import { WarehouseEstimate } from '@/components/warehouse/WarehouseEstimate';
@@ -31,11 +33,21 @@ async function find(params: Props['params']) {
   return { ...data, warehouse };
 }
 
+const leadInput = (w: Warehouse, table: WarehousePriceTable | null): LeadInput => ({
+  area: w.availableArea,
+  asOf: w.availableAreaAsOf,
+  priceFrom: lowestRate(table),
+  place: w.area,
+  distances: w.distances,
+});
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { warehouse: w } = await find(params);
+  const { warehouse: w, priceTable } = await find(params);
+  // SPEC R13 mục 6: câu có số; chưa có số nào thì giữ mô tả cũ.
+  const lead = warehouseLead(leadInput(w, priceTable), new Date());
   return pageMeta({
     title: `${w.name} ${detail.titleSuffix}`,
-    description: [w.short, w.area].filter(Boolean).join('. ') + '.',
+    description: lead || [w.short, w.area].filter(Boolean).join('. ') + '.',
     path: `${routes.warehouse}${w.slug}/`,
     image: warehouseOgImage(w.photos, w.name),
   });
@@ -73,7 +85,7 @@ export default async function WarehouseDetail({ params }: Props) {
           <h1 className={styles.h1}>
             {w.name} {detail.titleSuffix}
           </h1>
-          {w.area && <p className="muted">{w.area}</p>}
+          <WarehouseLeadLine className="muted" input={leadInput(w, priceTable)} />
         </div>
 
         <div className={`wrap ${styles.top}`}>

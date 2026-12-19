@@ -1,6 +1,11 @@
 // Chữ trang All in one (AioLanding5.dc.html). Kho và dịch vụ vận tải nằm trong Sanity.
 
 export const allInOne = {
+  // Mô tả trang (meta description), Nhi duyệt 19/12/2026 (SPEC R13 mục 6).
+  meta: {
+    description:
+      'Storage, transport and customs clearance from one team, on one monthly invoice, for SMEs in southern Vietnam.',
+  },
   hero: {
     eyebrow: 'All in one',
     title: 'Three services. One invoice at the end of the month.',

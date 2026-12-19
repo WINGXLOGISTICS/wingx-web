@@ -15,7 +15,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
   title: 'All in one',
-  description: allInOne.hero.title,
+  description: allInOne.meta.description,
   path: routes.allInOne,
 });
 
@@ -32,7 +32,7 @@ export default async function AllInOnePage() {
             name: 'All in one logistics',
             serviceType: 'Warehousing, transport and customs clearance',
             path: routes.allInOne,
-            description: allInOne.hero.lead,
+            description: allInOne.meta.description,
           },
           site.url,
         )}

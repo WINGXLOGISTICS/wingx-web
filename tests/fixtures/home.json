@@ -52,7 +52,8 @@
           "height": 400
         }
       ],
-      "availableAreaAsOf": "2026-12-18"
+      "availableAreaAsOf": "2026-12-18",
+      "distances": ["25 km to Cat Lai port"]
     },
     {
       "code": "DG",
@@ -106,7 +107,8 @@
           "height": 400
         }
       ],
-      "availableAreaAsOf": "2026-12-18"
+      "availableAreaAsOf": "2026-12-18",
+      "distances": null
     },
     {
       "code": "HP",
@@ -160,7 +162,8 @@
           "height": 400
         }
       ],
-      "availableAreaAsOf": "2026-12-18"
+      "availableAreaAsOf": "2026-12-18",
+      "distances": null
     },
     {
       "code": "ST1",
@@ -210,7 +213,8 @@
           "height": 400
         }
       ],
-      "availableAreaAsOf": "2026-12-18"
+      "availableAreaAsOf": "2026-12-18",
+      "distances": null
     },
     {
       "code": "ST3",
@@ -258,7 +262,8 @@
           "height": 400
         }
       ],
-      "availableAreaAsOf": "2026-12-18"
+      "availableAreaAsOf": "2026-12-18",
+      "distances": null
     },
     {
       "code": "LD",
@@ -320,7 +325,8 @@
           "height": 400
         }
       ],
-      "availableAreaAsOf": "2026-12-18"
+      "availableAreaAsOf": "2026-12-18",
+      "distances": null
     }
   ],
   "priceTable": {
