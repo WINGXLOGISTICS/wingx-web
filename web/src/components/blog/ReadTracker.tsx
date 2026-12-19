@@ -17,6 +17,8 @@ export function ReadTracker({ slug }: { slug: string }) {
       }
     };
     window.addEventListener('scroll', check, { passive: true });
+    // Khách có thể đã cuộn trước khi trang chạy JavaScript.
+    check();
     return () => window.removeEventListener('scroll', check);
   }, [slug]);
   return null;

@@ -99,12 +99,14 @@ test('form báo giá: quote_start, form_error, lead_submitted, không dữ liệ
 test('đọc tới cuối bài blog: blog_read một lần', async ({ page }) => {
   await fakeUmami(page);
   await page.goto(URL);
+  await page.waitForLoadState('networkidle');
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect
     .poll(async () => (await calls(page)).filter(([n]) => n === 'blog_read'))
     .toHaveLength(1);
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
   const read = (await calls(page)).filter(([n]) => n === 'blog_read');
   expect(read).toHaveLength(1);
   expect(read[0]![1]!.slug).toBeTruthy();
