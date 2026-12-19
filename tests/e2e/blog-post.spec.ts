@@ -121,3 +121,17 @@ test('schema Article hợp lệ, trỏ về Organization (SPEC R11)', async ({ p
   expect(ld.mainEntityOfPage).toMatch(/\/blog\/sample-post-for-tests\/$/);
   expect(ld.image[0]).toMatch(/^https?:\/\//);
 });
+
+test('tiêu đề chia dòng đều, đoạn văn không để một chữ lẻ ở dòng cuối (Nhi, 19/12/2026)', async ({
+  page,
+}) => {
+  await page.goto('/blog/sample-post-for-tests/');
+  const wrap = (sel: string) =>
+    page
+      .locator(sel)
+      .first()
+      .evaluate((el) => getComputedStyle(el).textWrap);
+  expect(await wrap('h1')).toBe('balance');
+  expect(await wrap('article h2')).toBe('balance');
+  expect(await wrap('article p')).toBe('pretty');
+});

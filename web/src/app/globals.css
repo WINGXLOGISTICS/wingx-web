@@ -108,6 +108,23 @@ img {
   color: var(--wx-text-secondary);
 }
 
+/* Không để một chữ lẻ ở dòng cuối, không đẩy cả vế câu xuống dòng (Nhi, 19/12/2026).
+   Trình duyệt chưa hỗ trợ thì chia dòng như cũ. */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption,
+blockquote {
+  text-wrap: pretty;
+}
+
 .mono {
   font-family: var(--font-mono);
   font-weight: 500;
