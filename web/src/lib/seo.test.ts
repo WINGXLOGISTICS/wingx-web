@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   articleJsonLd,
+  breadcrumbJsonLd,
+  lowestRate,
+  serviceJsonLd,
   jsonLdScript,
   OG_IMAGE,
   organizationJsonLd,
@@ -172,11 +175,12 @@ describe('organizationJsonLd', () => {
   it('đủ ô, địa chỉ tuyệt đối, một @id dùng chung', () => {
     expect(organizationJsonLd(full, 'https://wingx-logistics.vn/')).toEqual({
       '@context': 'https://schema.org',
-      '@type': 'Organization',
+      '@type': ['Organization', 'LocalBusiness'],
       '@id': 'https://wingx-logistics.vn/#organization',
       name: 'WingX Logistics',
       url: 'https://wingx-logistics.vn/',
       logo: 'https://wingx-logistics.vn/logo.svg',
+      image: 'https://wingx-logistics.vn/og.png',
       email: 'info@wingx-logistics.vn',
       telephone: '0389001004',
       legalName: 'WINGX INVESTMENT JOINT STOCK COMPANY',
@@ -217,11 +221,12 @@ describe('organizationJsonLd', () => {
   it('chưa có siteSettings thì vẫn có tên, web, logo', () => {
     expect(organizationJsonLd(null, 'https://wingx-logistics.vn')).toEqual({
       '@context': 'https://schema.org',
-      '@type': 'Organization',
+      '@type': ['Organization', 'LocalBusiness'],
       '@id': 'https://wingx-logistics.vn/#organization',
       name: 'WingX Logistics',
       url: 'https://wingx-logistics.vn/',
       logo: 'https://wingx-logistics.vn/logo.svg',
+      image: 'https://wingx-logistics.vn/og.png',
     });
   });
 
@@ -239,5 +244,99 @@ describe('organizationJsonLd', () => {
       ),
     );
     expect(html).not.toContain('</script>');
+  });
+});
+
+describe('breadcrumbJsonLd (SPEC R13)', () => {
+  it('bắt đầu từ Home, địa chỉ tuyệt đối, đánh số từ 1', () => {
+    expect(
+      breadcrumbJsonLd(
+        [
+          { name: 'Warehouses', path: '/warehouse/' },
+          { name: 'Song Than 3', path: '/warehouse/song-than-3/' },
+        ],
+        'https://wingx-logistics.vn/',
+      ),
+    ).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wingx-logistics.vn/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Warehouses',
+          item: 'https://wingx-logistics.vn/warehouse/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Song Than 3',
+          item: 'https://wingx-logistics.vn/warehouse/song-than-3/',
+        },
+      ],
+    });
+  });
+});
+
+describe('lowestRate', () => {
+  it('giá thấp nhất trong mọi bậc', () => {
+    expect(
+      lowestRate({
+        durationBands: [1, 12],
+        tiers: [
+          { minArea: 50, rates: [191000, 175000] },
+          { minArea: 1050, rates: [163000, 150000] },
+        ],
+      }),
+    ).toBe(150000);
+  });
+
+  it('chưa có bảng giá thì null', () => {
+    expect(lowestRate(null)).toBeNull();
+    expect(lowestRate({ durationBands: [], tiers: [] })).toBeNull();
+  });
+});
+
+describe('serviceJsonLd (SPEC R13)', () => {
+  const base = {
+    name: 'Warehousing',
+    serviceType: 'Warehousing',
+    path: '/warehouse/',
+    description: 'Warehouses in Ho Chi Minh City and Dong Nai.',
+  };
+
+  it('trỏ về Organization, khu vực phục vụ, giá từ', () => {
+    expect(serviceJsonLd({ ...base, priceFrom: 150000 }, 'https://wingx-logistics.vn')).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Warehousing',
+      serviceType: 'Warehousing',
+      url: 'https://wingx-logistics.vn/warehouse/',
+      description: 'Warehouses in Ho Chi Minh City and Dong Nai.',
+      provider: { '@id': 'https://wingx-logistics.vn/#organization' },
+      areaServed: [
+        { '@type': 'City', name: 'Ho Chi Minh City' },
+        { '@type': 'AdministrativeArea', name: 'Dong Nai' },
+      ],
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'VND',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          minPrice: 150000,
+          priceCurrency: 'VND',
+          unitText: 'm² per month',
+          valueAddedTaxIncluded: false,
+        },
+      },
+    });
+  });
+
+  it('không có giá thì bỏ offers', () => {
+    expect(serviceJsonLd(base, 'https://wingx-logistics.vn')).not.toHaveProperty('offers');
+    expect(
+      serviceJsonLd({ ...base, priceFrom: null }, 'https://wingx-logistics.vn'),
+    ).not.toHaveProperty('offers');
   });
 });

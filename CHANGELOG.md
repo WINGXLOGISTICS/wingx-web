@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Dữ liệu có cấu trúc: BreadcrumbList trên mọi trang trừ trang chủ, Service cho Warehouse, Transport, All in one (kho có giá từ), trang chủ khai báo LocalBusiness (SPEC R13).
+
 ## v1.10.0 (19/12/2026)
 
 - Web thật đếm lượt xem và 6 sự kiện bằng Umami Cloud (không cookie, không lưu IP, không gửi dữ liệu khách nhập). Bản nháp Privacy nêu Umami (SPEC R12 Đợt 2).

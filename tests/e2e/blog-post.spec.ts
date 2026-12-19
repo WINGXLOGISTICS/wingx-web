@@ -111,7 +111,8 @@ test('schema Article hợp lệ, trỏ về Organization (SPEC R11)', async ({ p
   const raws = await page.locator('script[type="application/ld+json"]').allTextContents();
   const all = raws.map((r) => JSON.parse(r));
   const ld = all.find((x) => x['@type'] === 'Article');
-  const org = all.find((x) => x['@type'] === 'Organization');
+  // SPEC R13: Organization kiêm LocalBusiness nên @type là mảng.
+  const org = all.find((x) => [x['@type']].flat().includes('Organization'));
   expect(org?.name).toBe('WingX Logistics');
   expect(ld.author['@id']).toBe(org['@id']);
   expect(ld.publisher['@id']).toBe(org['@id']);

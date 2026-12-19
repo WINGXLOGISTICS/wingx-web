@@ -6,6 +6,8 @@ import { BlogPage } from '@/components/blog/BlogPage';
 import { blogRecommended, postsInTopic, sortPosts, topicCounts, topicPath } from '@/lib/blog';
 import { getSiteData } from '@/lib/sanity';
 import { pageMeta } from '@/lib/seo';
+import { BreadcrumbLd } from '@/components/shared/JsonLd';
+import { pageNames, routes } from '@/content/home';
 
 // SPEC R9: trang chủ đề, mẫu B2 lọc theo chủ đề. Chỉ dựng chủ đề đã có bài.
 interface Props {
@@ -38,13 +40,21 @@ export default async function TopicPage({ params }: Props) {
   const posts = postsInTopic(all, slug);
   if (!topic || posts.length === 0) notFound();
   return (
-    <BlogPage
-      title={topic.en}
-      posts={posts}
-      topics={topicCounts(all)}
-      current={slug}
-      total={all.length}
-      recommended={blogRecommended(all)}
-    />
+    <>
+      <BreadcrumbLd
+        trail={[
+          { name: pageNames.blog, path: routes.blog },
+          { name: topic.en, path: topicPath(topic.slug) },
+        ]}
+      />
+      <BlogPage
+        title={topic.en}
+        posts={posts}
+        topics={topicCounts(all)}
+        current={slug}
+        total={all.length}
+        recommended={blogRecommended(all)}
+      />
+    </>
   );
 }
