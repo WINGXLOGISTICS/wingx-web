@@ -14,7 +14,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
   title: 'Transport & Express',
-  description: transport.hero.title,
+  description: transport.meta.description,
   path: routes.transport,
 });
 
@@ -35,7 +35,7 @@ export default async function TransportPage() {
             name: 'Transport',
             serviceType: 'Freight transport',
             path: routes.transport,
-            description: transport.hero.lead,
+            description: transport.meta.description,
           },
           site.url,
         )}

@@ -38,6 +38,15 @@ export const warehouse = defineType({
     }),
     defineField({ name: 'mapUrl', title: 'Link Google Maps', type: 'url' }),
     defineField({
+      name: 'distances',
+      title: 'Khoảng cách',
+      description:
+        'Không bắt buộc. Mỗi dòng một khoảng cách thật, tiếng Anh, ví dụ "25 km to Cat Lai port". Hiện ở câu đầu trang kho và mô tả trang (SPEC R13).',
+      type: 'array',
+      of: [defineArrayMember({ type: 'string', validation: (r) => r.max(40) })],
+      validation: (r) => r.max(3),
+    }),
+    defineField({
       name: 'short',
       title: 'Mô tả ngắn',
       description: 'Một dòng, ví dụ "Fulfillment and distribution". Hiện trên bản đồ Home.',

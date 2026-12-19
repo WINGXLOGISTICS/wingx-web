@@ -20,7 +20,8 @@ test('đủ khối, không có chữ giữ chỗ', async ({ page }) => {
   for (const h of ['Key facts', 'What this warehouse does', 'Other warehouses in our network']) {
     await expect(page.getByRole('heading', { name: h })).toBeVisible();
   }
-  await expect(page.getByText('1,000 m²')).toBeVisible();
+  // Ô Key facts (câu đầu trang cũng có số này, SPEC R13).
+  await expect(page.getByText('1,000 m²', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: /View warehouse/ })).toHaveCount(5);
 });
 

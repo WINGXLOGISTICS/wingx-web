@@ -11,14 +11,27 @@ import { WalkStrip } from '@/components/warehouse/WalkStrip';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
 import { BreadcrumbLd, JsonLd } from '@/components/shared/JsonLd';
+import { latestCheck, warehousesDescription } from '@/lib/page-lead';
 import { lowestRate, serviceJsonLd } from '@/lib/seo';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = pageMeta({
-  title: 'Warehouses',
-  description: landing.hero.title,
-  path: routes.warehouse,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const { warehouses, priceTable } = await getSiteData();
+  return pageMeta({
+    title: 'Warehouses',
+    description: describe(warehouses, priceTable),
+    path: routes.warehouse,
+  });
+}
+
+/** Mô tả trang có số (SPEC R13 mục 6). */
+function describe(list: Warehouse[], table: Parameters<typeof lowestRate>[0]) {
+  return warehousesDescription(
+    list.length,
+    lowestRate(table),
+    latestCheck(list.map((w) => w.availableAreaAsOf)),
+  );
+}
 
 /** Diện tích trống chung của mọi kho, nếu kho nào cũng có cùng số và cùng ngày kiểm tra. */
 function sharedArea(list: Warehouse[]) {
@@ -53,7 +66,11 @@ export default async function WarehouseLanding() {
           <div className={styles.heroText}>
             <p className="eb eb-live">{landing.hero.eyebrow}</p>
             <h1 className={styles.h1}>{landing.hero.title}</h1>
-            <FreeSpaceLead count={count} {...sharedArea(warehouses)} />
+            <FreeSpaceLead
+              count={count}
+              priceFrom={lowestRate(priceTable)}
+              {...sharedArea(warehouses)}
+            />
           </div>
           {count > 0 && <Finder warehouses={warehouses} />}
         </section>

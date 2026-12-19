@@ -52,6 +52,8 @@ export interface Warehouse extends MapWarehouse {
   availableArea: number | null;
   /** Ngày kiểm tra diện tích trống, dạng 2026-12-18. */
   availableAreaAsOf: string | null;
+  /** Ô "Khoảng cách" (SPEC R13 mục 5), ví dụ "25 km to Cat Lai port". */
+  distances: string[] | null;
   services: WarehouseService[];
   note: string | null;
 }
@@ -121,6 +123,7 @@ const query = `{
     "cargoTypes": coalesce(cargoTypes, []),
     "availableArea": select(defined(availableAreaAsOf) => availableArea, null),
     "availableAreaAsOf": select(defined(availableArea) => availableAreaAsOf, null),
+    "distances": distances[defined(@)],
     "services": coalesce(services[]{ name, code }, []),
     "photos": coalesce(photos[defined(asset)]{
       alt,

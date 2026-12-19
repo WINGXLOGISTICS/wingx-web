@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { landing } from '@/content/warehouse';
 import { checkedLabel, freshArea } from '@/lib/free-space';
+import { warehouseLead, type LeadInput } from '@/lib/page-lead';
 
 /**
  * Giờ trên trình duyệt khách, sau khi trang đã hiện. Lúc dựng trang (và lần vẽ đầu) là null:
@@ -53,17 +54,33 @@ export function FreeSpaceLead({
   count,
   area,
   asOf,
+  priceFrom = null,
 }: {
   count: number;
   area: number | null;
   asOf: string | null;
+  priceFrom?: number | null;
 }) {
   const shown = useFreshArea(area, asOf);
   return (
     <p className="lead">
       {shown != null && asOf
-        ? landing.hero.lead(count, shown, checkedLabel(asOf).replace('Checked', 'checked'))
-        : landing.hero.lead(count)}
+        ? landing.hero.lead(
+            count,
+            priceFrom,
+            shown,
+            checkedLabel(asOf).replace('Checked', 'checked'),
+          )
+        : landing.hero.lead(count, priceFrom)}
     </p>
   );
+}
+
+/** Câu có số ngay dưới tên kho (SPEC R13 mục 4). Diện tích quá cũ thì ẩn, như ô Key facts. */
+export function WarehouseLeadLine({ input, className }: { input: LeadInput; className?: string }) {
+  const now = useNow();
+  // Lần vẽ đầu chưa có giờ trình duyệt: coi số liệu còn mới, như bản HTML tĩnh.
+  const at = now ?? new Date(`${input.asOf ?? '2000-01-01'}T12:00:00+07:00`);
+  const text = warehouseLead(input, at);
+  return text ? <p className={className}>{text}</p> : null;
 }

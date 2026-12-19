@@ -45,10 +45,12 @@ export const landing = {
     eyebrow: 'Warehouse network',
     title: 'Space for your goods, sized to what you store.',
     // Số kho và diện tích trống lấy từ Sanity (quy tắc số liệu). Không có diện tích thì bỏ vế đó.
-    lead: (count: number, area?: number, checked?: string) =>
+    lead: (count: number, priceFrom?: number | null, area?: number, checked?: string) =>
       (area
         ? `${count} warehouses, each with about ${area.toLocaleString('en-US')} m² free (${checked}), or sized to your needs.`
         : `${count} warehouses, sized to your needs.`) +
+      // SPEC R13 mục 4: giá từ, lấy từ bảng giá.
+      (priceFrom ? ` From ${priceFrom.toLocaleString('en-US')} VND/m² a month.` : '') +
       ' Tell us what you store and we show the ones that can take it.',
   },
   finder: {
