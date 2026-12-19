@@ -1,0 +1,23 @@
+name: bot-check
+
+# Bot tìm kiếm và bot AI có vào được web thật không (SPEC R10, mục 1).
+# Thứ Hai 7:00 giờ Việt Nam (0:00 UTC). Bot nào bị chặn thì workflow lỗi và GitHub gửi email báo.
+# Cách xử lý: docs/RUNBOOK.md, mục "SEO và AI Search".
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/check-bots.mjs https://wingx-logistics.vn
