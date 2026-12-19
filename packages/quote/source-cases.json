@@ -1,0 +1,101 @@
+{
+  "_note": "Bộ ca chung cho ô nguồn của lead (SPEC R12 Đợt 1): packages/quote (Vitest) và api/tests (PHPUnit) cùng chạy. Ô không ghi trong 'out' phải là chuỗi rỗng. LONG<n> thay bằng chuỗi n ký tự x; /LONG<n> là '/' và n ký tự x.",
+  "cases": [
+    {
+      "name": "đủ 5 ô hợp lệ",
+      "in": {
+        "utm_source": "linkedin",
+        "utm_medium": "social",
+        "utm_campaign": "tet-2027",
+        "landing_page": "/warehouse/song-than-3/",
+        "referrer_host": "chatgpt.com"
+      },
+      "out": {
+        "utm_source": "linkedin",
+        "utm_medium": "social",
+        "utm_campaign": "tet-2027",
+        "landing_page": "/warehouse/song-than-3/",
+        "referrer_host": "chatgpt.com"
+      }
+    },
+    { "name": "không có ô nào", "in": {}, "out": {} },
+    {
+      "name": "bỏ khoảng trắng hai đầu",
+      "in": { "utm_source": "  LinkedIn " },
+      "out": { "utm_source": "LinkedIn" }
+    },
+    {
+      "name": "utm có dấu chấm và gạch dưới",
+      "in": { "utm_campaign": "q1_2027.v2" },
+      "out": { "utm_campaign": "q1_2027.v2" }
+    },
+    { "name": "utm có ký tự lạ thì lưu rỗng", "in": { "utm_source": "<script>" }, "out": {} },
+    {
+      "name": "utm có khoảng trắng giữa thì lưu rỗng",
+      "in": { "utm_campaign": "tet 2027" },
+      "out": {}
+    },
+    { "name": "utm tiếng Việt có dấu thì lưu rỗng", "in": { "utm_campaign": "tết" }, "out": {} },
+    {
+      "name": "utm dài hơn 100 ký tự bị cắt còn 100",
+      "in": { "utm_campaign": "LONG150" },
+      "out": { "utm_campaign": "LONG100" }
+    },
+    {
+      "name": "giá trị không phải chuỗi thì lưu rỗng",
+      "in": { "utm_source": ["linkedin"], "utm_medium": 5 },
+      "out": {}
+    },
+    {
+      "name": "landing_page là trang chủ",
+      "in": { "landing_page": "/" },
+      "out": { "landing_page": "/" }
+    },
+    {
+      "name": "landing_page bỏ phần sau ? và #",
+      "in": { "landing_page": "/quote/?service=warehouse#form" },
+      "out": { "landing_page": "/quote/" }
+    },
+    {
+      "name": "landing_page là địa chỉ đầy đủ thì lưu rỗng",
+      "in": { "landing_page": "https://evil.example/" },
+      "out": {}
+    },
+    {
+      "name": "landing_page bắt đầu bằng // thì lưu rỗng",
+      "in": { "landing_page": "//evil.example/a" },
+      "out": {}
+    },
+    {
+      "name": "landing_page có ký tự lạ thì lưu rỗng",
+      "in": { "landing_page": "/a b<c>" },
+      "out": {}
+    },
+    {
+      "name": "landing_page dài hơn 100 ký tự bị cắt còn 100",
+      "in": { "landing_page": "/LONG150" },
+      "out": { "landing_page": "/LONG99" }
+    },
+    {
+      "name": "referrer_host đổi thành chữ thường",
+      "in": { "referrer_host": "WWW.Google.COM" },
+      "out": { "referrer_host": "www.google.com" }
+    },
+    {
+      "name": "referrer_host có đường dẫn thì lưu rỗng",
+      "in": { "referrer_host": "https://chatgpt.com/c/1" },
+      "out": {}
+    },
+    {
+      "name": "referrer_host không có dấu chấm thì lưu rỗng",
+      "in": { "referrer_host": "localhost" },
+      "out": {}
+    },
+    {
+      "name": "referrer_host có khoảng trắng thì lưu rỗng",
+      "in": { "referrer_host": "not a host" },
+      "out": {}
+    },
+    { "name": "ô khác bị bỏ", "in": { "utm_term": "kho", "email": "a@b.vn" }, "out": {} }
+  ]
+}

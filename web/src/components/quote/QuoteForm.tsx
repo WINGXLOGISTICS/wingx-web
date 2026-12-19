@@ -1,9 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { quoteOptions as opt, validateQuote, type QuoteField, type QuoteInput } from '@wingx/quote';
+import {
+  SOURCE_FIELDS,
+  quoteOptions as opt,
+  validateQuote,
+  type QuoteField,
+  type QuoteInput,
+} from '@wingx/quote';
 import { routes } from '@/content/home';
 import { fieldErrors, quote } from '@/content/quote';
+import { readSource, rememberSource } from '@/lib/lead-source';
 import { readQuoteLink } from '@/lib/quote-link';
 import styles from './quote.module.css';
 
@@ -85,6 +92,10 @@ export function QuoteForm({
     }
     const started = el.querySelector<HTMLInputElement>('input[name="started_at"]');
     if (started) started.value = String(Date.now());
+    // Nguồn của khách (SPEC R12 Đợt 1). Ghi trước khi đọc: khách có thể vào thẳng trang này.
+    rememberSource(window.sessionStorage, window.location.href, document.referrer);
+    const source = readSource(window.sessionStorage);
+    for (const f of SOURCE_FIELDS) set(f, source[f]);
     el.noValidate = true;
   }, [sent]);
 
@@ -185,6 +196,9 @@ export function QuoteForm({
         </label>
       </div>
       <input type="hidden" name="started_at" defaultValue="" />
+      {SOURCE_FIELDS.map((f) => (
+        <input key={f} type="hidden" name={f} defaultValue="" />
+      ))}
 
       <fieldset className={styles.pick}>
         <legend className={styles.pickTitle}>{quote.pick.title}</legend>

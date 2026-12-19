@@ -51,5 +51,6 @@
     "Zalo",
     "Someone recommended us",
     "Other"
-  ]
+  ],
+  "source_fields": ["utm_source", "utm_medium", "utm_campaign", "landing_page", "referrer_host"]
 }
