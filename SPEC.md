@@ -1027,3 +1027,57 @@ Mục tiêu: biết mỗi lead đến từ đâu và khách làm gì trước kh
 - [ ] Cột "Kết quả" có danh sách chọn; dashboard đếm lead theo nguồn và theo kết quả.
 - [ ] Umami trên web thật ghi lượt xem và 6 sự kiện; staging không gửi gì; Lighthouse không giảm quá 2 điểm.
 - [ ] Privacy bản nháp mô tả đúng Umami và các ô nguồn.
+
+## R13: SEO trên trang: dữ liệu có cấu trúc và đầu trang có số (bản nháp, chờ Nhi duyệt)
+
+Đây là Đợt 3 trong kế hoạch đo lường (`WINGX/seo/ke-hoach-do-luong-2026-12.md`), lấy từ mục "Ngoài R10" và tiếp R11.
+
+Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu, giá từ bao nhiêu, kho nào còn chỗ. Mọi con số lấy từ Sanity, một chỗ, không viết cứng.
+
+### Phạm vi
+
+1. **BreadcrumbList JSON-LD** trên mọi trang trừ trang chủ. Mỗi trang có đường dẫn khớp với vị trí trên web:
+   - `/warehouse/song-than-3/`: Home → Warehouses → Song Than 3.
+   - `/blog/<bài>/`: Home → Blog → chủ đề → bài.
+   Tên các bậc lấy từ một chỗ (`content/home.ts` routes và nhãn menu).
+   Breadcrumb đang hiện trên trang kho giữ nguyên.
+2. **Service JSON-LD** cho `/warehouse/`, `/transport/`, `/all-in-one/`:
+   - `serviceType`;
+   - `provider` trỏ `@id` Organization (R11);
+   - `areaServed`: Ho Chi Minh City, Binh Duong, Dong Nai;
+   - với `/warehouse/`: thêm `offers` có giá thấp nhất trong bảng giá (VND/m²/tháng, chưa VAT), lấy từ `priceTable`.
+3. **Trang chủ: Organization thêm kiểu LocalBusiness** (`"@type": ["Organization", "LocalBusiness"]`), cùng `@id`, địa chỉ, hotline. Không thêm giờ mở cửa khi Nhi chưa cấp.
+4. **Đầu trang có số**: 1 câu ngay dưới tiêu đề, dựng từ dữ liệu.
+   - **Trang kho:** diện tích trống, ngày kiểm tra, giá từ, khu vực. Ví dụ: "1,000 m² free as of 17 Dec 2026. From 150,000 VND/m² a month. Song Than 3 Industrial Park, Di An."
+   - **`/warehouse/`:** số kho, khu vực, giá từ, tổng diện tích trống, ngày kiểm tra mới nhất.
+   - Kho chưa có diện tích trống, hoặc ngày kiểm tra quá 30 ngày, thì bỏ phần đó (theo luật đang dùng ở `free-space.ts`).
+5. **Ô "Khoảng cách" cho kho trong Studio** (mới, không bắt buộc): danh sách câu ngắn, ví dụ "25 km to Cat Lai port". Có thì thêm vào câu đầu trang và mô tả trang kho; trống thì bỏ qua. Nhi hoặc team điền số thật.
+6. **Mô tả trang (meta description) có số:**
+   - **`/warehouse/`** dựng từ dữ liệu: "6 warehouses in Ho Chi Minh City, Binh Duong and Dong Nai. From 150,000 VND/m² a month, free space checked 17 Dec 2026."
+   - **Trang kho:** câu ở mục 4.
+   - **`/about/`, `/transport/`, `/all-in-one/`:** câu viết tay, Nhi duyệt:
+     - about: "WingX Logistics gives SMEs in Ho Chi Minh City and Dong Nai one contact for warehousing, transport and customs, with prices shown before you book."
+     - transport: "FCL, LCL, FTL and LTL transport across southern Vietnam and the north to south corridor. Send your route and get a price by email."
+     - all-in-one: "Storage, transport and customs clearance from one team, on one monthly invoice, for SMEs in southern Vietnam."
+   - Mô tả dài 70 đến 160 ký tự (có test).
+7. **Chưa làm trong R13: mục hỏi đáp (FAQ).** Làm khi sheet Leads có ít nhất 10 lead thật có ghi chú, để lấy câu hỏi thật. Không bịa câu hỏi.
+
+### Cách làm
+
+- 2 PR, test viết trước:
+  - **(a)** JSON-LD: Breadcrumb, Service, LocalBusiness. Unit test cho `lib/seo.ts`; Playwright đọc mọi khối ld+json trên từng trang.
+  - **(b)** Câu đầu trang, mô tả trang, ô Khoảng cách trong Studio. Unit test hàm dựng câu từ dữ liệu: đủ số, thiếu số, ngày cũ.
+- Sau khi lên web thật: kiểm tra trang chủ, `/warehouse/`, một trang kho, một bài blog bằng validator.schema.org và Rich Results Test, không có lỗi.
+- CHANGELOG, tag phát hành sau mỗi PR hoặc gộp một lần.
+
+### Việc Nhi làm
+
+- Duyệt 3 câu mô tả viết tay ở mục 6.
+- Điền ô "Khoảng cách" cho từng kho khi có số thật (không bắt buộc để phát hành).
+- Kiểm tra lại "diện tích trống" và "ngày kiểm tra" của 6 kho. Hiện kho nào cũng ghi 1,000 m², ngày 17/12/2026. Con số này sẽ hiện ngay đầu trang.
+
+### Xong khi (R13)
+
+- [ ] Trang chủ, `/warehouse/`, trang kho, bài blog qua validator.schema.org không lỗi; Rich Results Test nhận Breadcrumb.
+- [ ] Trang kho và `/warehouse/` có câu đầu trang và mô tả trang có số, lấy từ Sanity.
+- [ ] `/about/`, `/transport/`, `/all-in-one/` có mô tả mới, dài 70 đến 160 ký tự.
