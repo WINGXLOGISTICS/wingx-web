@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Blog: ô bài nổi bật hiện nguyên ảnh bìa (1200×630). Ảnh nhỏ ở danh sách và Related posts không còn bị cắt hai lần, logo và dòng nguồn trên ảnh bìa không mất.
+
 ## v1.8.0 (19/12/2026)
 
 - Trang chủ và trang bài khai báo WingX là ai cho Google và công cụ AI: tên pháp nhân, mã số thuế, địa chỉ, LinkedIn, Facebook (SPEC R11). Studio có thêm ô "Google Business Profile link" trong Thông tin chung.

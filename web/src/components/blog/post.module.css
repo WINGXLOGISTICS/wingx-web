@@ -262,7 +262,8 @@
 .relatedCard img {
   display: block;
   width: 100%;
-  aspect-ratio: 2 / 1;
+  /* = THUMB trong lib/blog.ts, để ảnh không bị cắt hai lần. */
+  aspect-ratio: 14 / 9;
   object-fit: cover;
   border-radius: var(--wx-radius-small);
   margin-bottom: var(--wx-space-8);
