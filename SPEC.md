@@ -813,7 +813,7 @@ Luật không tự kiểm tra được (số liệu có nguồn, giọng văn, �
 - [x] Bài đầu tiên đăng bằng `post:publish` lên web thật trong vòng 5 phút (đồng thời đánh dấu 2 mục còn lại của R9).
   - 19/12/2026: hcmc-warehouses-99-1-percent-full-tet-2027, bản Anh và bản Việt. Chưa rà tên chủ kho bằng lệnh vì chưa có `WINGX/.blog-banned-names.txt`; phiên nội dung đã rà bằng mắt.
 
-## R10: SEO và AI Search, 30 ngày đầu (chờ Nhi duyệt)
+## R10: SEO và AI Search, 30 ngày đầu (Nhi duyệt 19/12/2026)
 
 Nguồn: Claude Doc "Workshop Google x SEONGON: Search và AI 2027", mục 5.2 đến 5.6 (làm SEO làm nền trước, đo mốc rồi mới đặt KPI, gỡ chặn bot trước tiên). Hiện trạng kiểm tra trên web thật ngày 19/12/2026. R10 chỉ gồm việc ít công sức, tác động cao. Việc của ngày 31 đến 90 ghi ở cuối mục, viết SPEC riêng sau khi có mốc đo.
 
@@ -827,8 +827,8 @@ Nguồn: Claude Doc "Workshop Google x SEONGON: Search và AI 2027", mục 5.2 �
 
 ### 1. Cho bot tìm kiếm và bot AI vào web
 
-- Claude soạn yêu cầu gửi Mắt Bão (ghi vào RUNBOOK): cho phép PerplexityBot và Applebot (Apple dùng cho Siri, Spotlight và Apple Intelligence), kèm dòng User-Agent đầy đủ, URL bị chặn và mã 406. Nhi gửi qua kênh hỗ trợ của hosting.
-- CCBot và Bytespider: giữ nguyên bị chặn, trừ khi Nhi muốn mở (xem mục "Nhi cần chốt").
+- Claude soạn yêu cầu gửi Mắt Bão (ghi vào RUNBOOK): cho phép PerplexityBot, Applebot (Apple dùng cho Siri, Spotlight và Apple Intelligence), kèm dòng User-Agent đầy đủ, URL bị chặn và mã 406. Nhi gửi qua kênh hỗ trợ của hosting.
+- Yêu cầu gửi Mắt Bão mở thêm CCBot (Common Crawl). Bytespider giữ bị chặn.
 - Lệnh kiểm tra `scripts/check-bots.sh`: gửi yêu cầu tới trang chủ và 1 trang kho với User-Agent của từng bot trong danh sách, in mã trả về; mã khác 200 thì thoát lỗi. Danh sách bot ở một chỗ trong script. Chạy tay, và chạy hằng tuần trong workflow mới `bot-check.yml` (thứ Hai 7:00 giờ Việt Nam) để biết khi hosting đổi luật; lỗi thì GitHub gửi email báo như các workflow khác. Không chạy trong CI của PR (không phụ thuộc web thật).
 - Không thêm `llms.txt` ở đợt này (các công cụ AI chưa dùng thống nhất).
 
@@ -851,7 +851,7 @@ Nguồn: Claude Doc "Workshop Google x SEONGON: Search và AI 2027", mục 5.2 �
 
 - Một hồ sơ cho WingX Logistics, không tạo hồ sơ cho kho đối tác. Danh mục chính "Logistics service", phụ "Warehouse".
 - Tên, địa chỉ, hotline, email, web khớp đúng chữ với "Thông tin chung" trong Sanity và chân trang. Mô tả 2 đến 3 câu có số: số kho, khu vực, dịch vụ.
-- Địa chỉ văn phòng có người làm việc thì hiện địa chỉ; không thì chọn kiểu doanh nghiệp có vùng phục vụ (ẩn địa chỉ, ghi TP.HCM, Bình Dương, Đồng Nai, Long An). Xem mục "Nhi cần chốt".
+- Địa chỉ văn phòng có người làm việc thì hiện địa chỉ; không thì chọn kiểu doanh nghiệp có vùng phục vụ (ẩn địa chỉ, ghi TP.HCM, Bình Dương, Đồng Nai, Long An). Nhi xác nhận khi tạo hồ sơ (mục "Nhi đã chốt", ý 2).
 - Không mua review, không đổi quà lấy review 5 sao.
 
 ### 5. Biết khách tìm tới WingX bằng cách nào, không thêm công cụ theo dõi
@@ -886,12 +886,14 @@ Giữ cam kết trong Privacy: không cookie theo dõi, không công cụ phân 
 - [ ] Test: ô "How did you find WingX?" đi đủ đường form → MySQL → sheet → dashboard; giá trị lạ lưu rỗng; form gửi được khi bỏ trống và khi tắt JavaScript.
 - [ ] Email báo cáo tháng đầu tiên về info@ (nếu hosting có log).
 
-### Nhi cần chốt
+### Nhi đã chốt (19/12/2026)
 
-1. Mở cho CCBot (Common Crawl, nguồn dữ liệu huấn luyện của nhiều mô hình AI) và Bytespider (ByteDance)? Đề xuất: mở CCBot, giữ chặn Bytespider.
-2. Google Business Profile: hiện địa chỉ văn phòng, hay kiểu vùng phục vụ (ẩn địa chỉ)?
-3. Ô "How did you find WingX?": đồng ý thêm vào form và Privacy như mục 5?
-4. Ai chạy bộ câu hỏi hằng tháng: Claude trong trình duyệt (đề xuất), hay Nhi.
+Nhi duyệt theo đề xuất:
+
+1. Mở cho CCBot, giữ chặn Bytespider.
+2. Google Business Profile: hiện địa chỉ văn phòng nếu văn phòng có người làm việc, không thì kiểu vùng phục vụ.
+3. Thêm ô "How did you find WingX?" vào form và Privacy như mục 5.
+4. Claude chạy bộ câu hỏi hằng tháng trong trình duyệt.
 
 ### Ngoài R10 (ngày 31 đến 90, SPEC riêng sau khi có mốc đo)
 
