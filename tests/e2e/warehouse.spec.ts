@@ -17,7 +17,7 @@ test('đủ khối, số liệu lấy từ dữ liệu kho, không có chữ gi�
     'Space for your goods, sized to what you store.',
   );
   await expect(
-    page.getByText('6 warehouses, each with about 1,000 m² free (checked 18 Dec 2026)'),
+    page.getByText('6 warehouses, each with about 1,000 m² free, or sized'),
   ).toBeVisible();
   await expect(page.getByText('Storage in 1 of 6 warehouses')).toBeVisible();
   await expect(page.getByRole('region', { name: 'All warehouses' }).locator('article')).toHaveCount(
