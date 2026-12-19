@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { routes } from '@/content/home';
+import { pageNames, routes } from '@/content/home';
 import { privacy } from '@/content/privacy';
 import styles from '@/components/privacy/privacy.module.css';
 import { footerLines } from '@/lib/footer';
@@ -9,6 +9,7 @@ import { privacyState, splitEmail } from '@/lib/privacy';
 import { getSiteData } from '@/lib/sanity';
 import { pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
+import { BreadcrumbLd } from '@/components/shared/JsonLd';
 
 // SPEC R8 Đợt 3, mục 3. Web thật chỉ có trang khi tài liệu trong Sanity đã có ngày duyệt.
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,31 +45,34 @@ export default async function PrivacyPage() {
   const email = settings?.email || site.email;
 
   return (
-    <article className={`wrap ${styles.page}`}>
-      {state === 'draft' && (
-        <p className={styles.draft} role="note">
-          {privacy.draft}
-        </p>
-      )}
-      <h1 className={styles.h1}>{privacy.title}</h1>
-      <p className="muted">{privacy.updated(dayLabel(doc.updatedAt))}</p>
+    <>
+      <BreadcrumbLd trail={[{ name: pageNames.privacy, path: routes.privacy }]} />
+      <article className={`wrap ${styles.page}`}>
+        {state === 'draft' && (
+          <p className={styles.draft} role="note">
+            {privacy.draft}
+          </p>
+        )}
+        <h1 className={styles.h1}>{privacy.title}</h1>
+        <p className="muted">{privacy.updated(dayLabel(doc.updatedAt))}</p>
 
-      {doc.sections.map((s) => (
-        <section key={s.heading} className={styles.section}>
-          <h2 className={styles.h2}>{s.heading}</h2>
-          <Paragraphs text={s.body} />
-        </section>
-      ))}
-
-      <section className={styles.section}>
-        <h2 className={styles.h2}>{privacy.who}</h2>
-        {company.map((line) => (
-          <p key={line}>{line}</p>
+        {doc.sections.map((s) => (
+          <section key={s.heading} className={styles.section}>
+            <h2 className={styles.h2}>{s.heading}</h2>
+            <Paragraphs text={s.body} />
+          </section>
         ))}
-        <p>
-          {privacy.contact}: <a href={`mailto:${email}`}>{email}</a>
-        </p>
-      </section>
-    </article>
+
+        <section className={styles.section}>
+          <h2 className={styles.h2}>{privacy.who}</h2>
+          {company.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <p>
+            {privacy.contact}: <a href={`mailto:${email}`}>{email}</a>
+          </p>
+        </section>
+      </article>
+    </>
   );
 }

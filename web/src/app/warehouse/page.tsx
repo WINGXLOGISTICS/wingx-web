@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import { routes } from '@/content/home';
+import { pageNames, routes } from '@/content/home';
 import { detail, landing } from '@/content/warehouse';
 import { Plans } from '@/components/shared/Plans';
 import { planItems } from '@/content/plans';
@@ -10,6 +10,9 @@ import styles from '@/components/warehouse/landing.module.css';
 import { WalkStrip } from '@/components/warehouse/WalkStrip';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
+import { BreadcrumbLd, JsonLd } from '@/components/shared/JsonLd';
+import { lowestRate, serviceJsonLd } from '@/lib/seo';
+import { site } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
   title: 'Warehouses',
@@ -27,39 +30,54 @@ function sharedArea(list: Warehouse[]) {
 }
 
 export default async function WarehouseLanding() {
-  const { warehouses } = await getSiteData();
+  const { warehouses, priceTable } = await getSiteData();
   const count = warehouses.length;
 
   return (
     <>
-      <section className={`wrap ${styles.hero}`}>
-        <div className={styles.heroText}>
-          <p className="eb eb-live">{landing.hero.eyebrow}</p>
-          <h1 className={styles.h1}>{landing.hero.title}</h1>
-          <FreeSpaceLead count={count} {...sharedArea(warehouses)} />
-        </div>
-        {count > 0 && <Finder warehouses={warehouses} />}
-      </section>
-
-      {count > 0 && (
-        <section className="section">
-          <div className={`wrap ${styles.stack}`}>
-            <WalkStrip count={count}>
-              {warehouses.map((w) => (
-                <Card key={w.slug} w={w} />
-              ))}
-            </WalkStrip>
-          </div>
-        </section>
-      )}
-
-      <Plans
-        eyebrow={landing.plans.eyebrow}
-        title={landing.plans.title}
-        lead={landing.plans.lead}
-        cta={landing.plans.cta}
-        items={planItems(count)}
+      <BreadcrumbLd trail={[{ name: pageNames.warehouse, path: routes.warehouse }]} />
+      <JsonLd
+        data={serviceJsonLd(
+          {
+            name: 'Warehouse rental',
+            serviceType: 'Warehousing',
+            path: routes.warehouse,
+            description: landing.hero.title,
+            priceFrom: lowestRate(priceTable),
+          },
+          site.url,
+        )}
       />
+      <>
+        <section className={`wrap ${styles.hero}`}>
+          <div className={styles.heroText}>
+            <p className="eb eb-live">{landing.hero.eyebrow}</p>
+            <h1 className={styles.h1}>{landing.hero.title}</h1>
+            <FreeSpaceLead count={count} {...sharedArea(warehouses)} />
+          </div>
+          {count > 0 && <Finder warehouses={warehouses} />}
+        </section>
+
+        {count > 0 && (
+          <section className="section">
+            <div className={`wrap ${styles.stack}`}>
+              <WalkStrip count={count}>
+                {warehouses.map((w) => (
+                  <Card key={w.slug} w={w} />
+                ))}
+              </WalkStrip>
+            </div>
+          </section>
+        )}
+
+        <Plans
+          eyebrow={landing.plans.eyebrow}
+          title={landing.plans.title}
+          lead={landing.plans.lead}
+          cta={landing.plans.cta}
+          items={planItems(count)}
+        />
+      </>
     </>
   );
 }

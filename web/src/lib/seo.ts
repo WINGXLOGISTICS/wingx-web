@@ -1,6 +1,7 @@
 // Tiêu đề, mô tả và thẻ chia sẻ link (Open Graph) cho mọi trang. SPEC R8 Đợt 1, mục 1 và 2.
 // Test: seo.test.ts.
 import type { Metadata } from 'next';
+import type { WarehousePriceTable } from '@wingx/pricing';
 import { SANITY_CDN } from './warehouse-view';
 
 export const SITE_NAME = 'WingX Logistics';
@@ -138,11 +139,13 @@ export function organizationJsonLd(s: OrgSettings | null, siteUrl: string) {
   );
   const ld = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    // SPEC R13: cùng một thực thể, kiêm LocalBusiness (văn phòng có địa chỉ, hotline).
+    '@type': ['Organization', 'LocalBusiness'],
     '@id': orgId(root),
     name: SITE_NAME,
     url: `${root}/`,
     logo: `${root}/logo.svg`,
+    image: `${root}${OG_IMAGE.url}`,
     email: clean(s?.email),
     telephone: clean(s?.hotline),
     legalName: clean(s?.legalName),
@@ -158,3 +161,72 @@ export function organizationJsonLd(s: OrgSettings | null, siteUrl: string) {
 
 /** JSON cho thẻ <script type="application/ld+json">, chặn "</script>" trong chữ. */
 export const jsonLdScript = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+/** BreadcrumbList (SPEC R13): Home rồi các bậc trong `trail`; địa chỉ tuyệt đối. */
+export function breadcrumbJsonLd(trail: Crumb[], siteUrl: string) {
+  const root = siteUrl.replace(/\/+$/, '');
+  const items = [{ name: 'Home', path: '/' }, ...trail];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: root + c.path,
+    })),
+  };
+}
+
+/** Giá thuê thấp nhất trong bảng giá (VND/m²/tháng, chưa VAT); chưa có bảng thì null. */
+export function lowestRate(table: WarehousePriceTable | null): number | null {
+  const rates = (table?.tiers ?? []).flatMap((t) => t.rates).filter((r) => r > 0);
+  return rates.length ? Math.min(...rates) : null;
+}
+
+interface ServiceInput {
+  name: string;
+  serviceType: string;
+  path: string;
+  description: string;
+  /** Giá từ, VND/m²/tháng chưa VAT (chỉ dịch vụ kho). */
+  priceFrom?: number | null;
+}
+
+/** Schema Service cho trang dịch vụ (SPEC R13), trỏ về Organization qua @id. */
+export function serviceJsonLd(s: ServiceInput, siteUrl: string) {
+  const root = siteUrl.replace(/\/+$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.name,
+    serviceType: s.serviceType,
+    url: root + s.path,
+    description: s.description,
+    provider: { '@id': orgId(root) },
+    areaServed: [
+      { '@type': 'City', name: 'Ho Chi Minh City' },
+      { '@type': 'AdministrativeArea', name: 'Dong Nai' },
+    ],
+    ...(s.priceFrom
+      ? {
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'VND',
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              minPrice: s.priceFrom,
+              priceCurrency: 'VND',
+              unitText: 'm² per month',
+              valueAddedTaxIncluded: false,
+            },
+          },
+        }
+      : {}),
+  };
+}

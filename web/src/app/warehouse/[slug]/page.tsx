@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { quoteHref } from '@/lib/quote-link';
 import { pageMeta, warehouseOgImage } from '@/lib/seo';
 import { notFound } from 'next/navigation';
-import { routes } from '@/content/home';
+import { pageNames, routes } from '@/content/home';
 import { detail, month } from '@/content/warehouse';
 import { FreeSpaceFact } from '@/components/warehouse/FreeSpace';
 import { Gallery } from '@/components/warehouse/Gallery';
@@ -11,6 +11,7 @@ import { WarehouseEstimate } from '@/components/warehouse/WarehouseEstimate';
 import styles from '@/components/warehouse/warehouse.module.css';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { eyebrow, otherWarehouses, photoSrc, photoSrcSet } from '@/lib/warehouse-view';
+import { BreadcrumbLd } from '@/components/shared/JsonLd';
 
 // Trang tĩnh: chỉ các slug có trong Sanity lúc build, slug lạ ra 404 (SPEC R3).
 export const dynamicParams = false;
@@ -46,87 +47,95 @@ export default async function WarehouseDetail({ params }: Props) {
 
   return (
     <>
-      <div className={`wrap ${styles.head}`}>
-        <nav aria-label="Breadcrumb" className={styles.crumb}>
-          <a href={routes.warehouse}>{detail.crumb}</a> / {w.region} / {w.name}
-        </nav>
-        <nav id="warehouse-pick" aria-label={detail.pickLabel} className={styles.pick}>
-          {warehouses.map((o) => (
-            <a
-              key={o.slug}
-              href={`${routes.warehouse}${o.slug}/`}
-              aria-current={o.slug === w.slug ? 'page' : undefined}
-            >
-              {o.code} {o.name}
-            </a>
-          ))}
-        </nav>
-        <p className={`tag ${styles.accent}`}>{eyebrow(w)}</p>
-        <h1 className={styles.h1}>
-          {w.name} {detail.titleSuffix}
-        </h1>
-        {w.area && <p className="muted">{w.area}</p>}
-      </div>
+      <BreadcrumbLd
+        trail={[
+          { name: pageNames.warehouse, path: routes.warehouse },
+          { name: w.name, path: `${routes.warehouse}${w.slug}/` },
+        ]}
+      />
+      <>
+        <div className={`wrap ${styles.head}`}>
+          <nav aria-label="Breadcrumb" className={styles.crumb}>
+            <a href={routes.warehouse}>{detail.crumb}</a> / {w.region} / {w.name}
+          </nav>
+          <nav id="warehouse-pick" aria-label={detail.pickLabel} className={styles.pick}>
+            {warehouses.map((o) => (
+              <a
+                key={o.slug}
+                href={`${routes.warehouse}${o.slug}/`}
+                aria-current={o.slug === w.slug ? 'page' : undefined}
+              >
+                {o.code} {o.name}
+              </a>
+            ))}
+          </nav>
+          <p className={`tag ${styles.accent}`}>{eyebrow(w)}</p>
+          <h1 className={styles.h1}>
+            {w.name} {detail.titleSuffix}
+          </h1>
+          {w.area && <p className="muted">{w.area}</p>}
+        </div>
 
-      <div className={`wrap ${styles.top}`}>
-        <Gallery name={w.name} photos={w.photos} mapUrl={w.mapUrl} />
-        <WarehouseEstimate table={priceTable} warehouse={w} />
-      </div>
-      <PickScroll navId="warehouse-pick" />
-      <QuoteBar name={w.name} href={quoteHref({ service: 'warehouse', warehouse: w.slug })} />
+        <div className={`wrap ${styles.top}`}>
+          <Gallery name={w.name} photos={w.photos} mapUrl={w.mapUrl} />
+          <WarehouseEstimate table={priceTable} warehouse={w} />
+        </div>
+        <PickScroll navId="warehouse-pick" />
+        <QuoteBar name={w.name} href={quoteHref({ service: 'warehouse', warehouse: w.slug })} />
 
-      <div className={`wrap ${styles.below}`}>
-        <section aria-labelledby="facts">
-          <h2 id="facts" className={styles.h3}>
-            {detail.facts.title}
-          </h2>
-          <dl className={styles.facts}>
-            <FreeSpaceFact
-              area={w.availableArea}
-              asOf={w.availableAreaAsOf}
-              label={detail.facts.space}
-              note={detail.facts.spaceNote}
-              classes={{
-                fact: styles.fact ?? '',
-                big: styles.big ?? '',
-                small: styles.small ?? '',
-              }}
-            />
-            <Fact label={detail.facts.fire}>{w.fire}</Fact>
-            <Fact label={detail.facts.security}>{w.security}</Fact>
-            <Fact label={detail.facts.loading}>{w.loading}</Fact>
-            <Fact label={detail.facts.cargo}>{w.cargo}</Fact>
-            {rentFrom != null && (
-              <Fact label={detail.facts.rentFrom} mono>
-                {month(rentFrom)}
-              </Fact>
-            )}
-            <Fact label={detail.facts.systems} wide>
-              {w.systems}
-            </Fact>
-          </dl>
-        </section>
-        {(w.services.length > 0 || w.note) && (
-          <section aria-labelledby="services">
-            <h2 id="services" className={styles.h3}>
-              {detail.services}
+        <div className={`wrap ${styles.below}`}>
+          <section aria-labelledby="facts">
+            <h2 id="facts" className={styles.h3}>
+              {detail.facts.title}
             </h2>
-            {w.services.length > 0 && (
-              <ul className={styles.services}>
-                {w.services.map((s) => (
-                  <li key={s.name}>
-                    <span>{s.name}</span>
-                    {s.code && <span className="tag muted">{s.code}</span>}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {w.note && <p className={styles.note}>{w.note}</p>}
+            <dl className={styles.facts}>
+              <FreeSpaceFact
+                area={w.availableArea}
+                asOf={w.availableAreaAsOf}
+                label={detail.facts.space}
+                note={detail.facts.spaceNote}
+                classes={{
+                  fact: styles.fact ?? '',
+                  big: styles.big ?? '',
+                  small: styles.small ?? '',
+                }}
+              />
+              <Fact label={detail.facts.fire}>{w.fire}</Fact>
+              <Fact label={detail.facts.security}>{w.security}</Fact>
+              <Fact label={detail.facts.loading}>{w.loading}</Fact>
+              <Fact label={detail.facts.cargo}>{w.cargo}</Fact>
+              {rentFrom != null && (
+                <Fact label={detail.facts.rentFrom} mono>
+                  {month(rentFrom)}
+                </Fact>
+              )}
+              <Fact label={detail.facts.systems} wide>
+                {w.systems}
+              </Fact>
+            </dl>
           </section>
-        )}
-      </div>
+          {(w.services.length > 0 || w.note) && (
+            <section aria-labelledby="services">
+              <h2 id="services" className={styles.h3}>
+                {detail.services}
+              </h2>
+              {w.services.length > 0 && (
+                <ul className={styles.services}>
+                  {w.services.map((s) => (
+                    <li key={s.name}>
+                      <span>{s.name}</span>
+                      {s.code && <span className="tag muted">{s.code}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {w.note && <p className={styles.note}>{w.note}</p>}
+            </section>
+          )}
+        </div>
 
-      <Others list={otherWarehouses(warehouses, w.slug)} />
+        <Others list={otherWarehouses(warehouses, w.slug)} />
+      </>
     </>
   );
 }

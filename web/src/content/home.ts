@@ -13,6 +13,18 @@ export const routes = {
   blog: '/blog/',
 } as const;
 
+/** Tên trang trong breadcrumb (SPEC R13). Trang chủ là nav.home. */
+export const pageNames = {
+  warehouse: 'Warehouses',
+  transport: 'Transport & Express',
+  allInOne: 'All in one',
+  tracking: 'Tracking',
+  about: 'About us',
+  quote: 'Get a quote',
+  privacy: 'Privacy policy',
+  blog: 'Blog',
+} as const;
+
 export const nav = {
   services: 'Our services',
   serviceLinks: [
