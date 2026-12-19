@@ -81,6 +81,8 @@ final class LeadHandler
         // Ô không bắt buộc (SPEC R10, mục 5): giá trị ngoài danh sách lưu rỗng, không báo lỗi.
         $found = is_string($lead['found_via'] ?? null) ? $lead['found_via'] : '';
         $lead['found_via'] = $this->rules->isOption('found_via', $found) ? $found : '';
+        // SPEC R12 Đợt 1: nguồn của khách; giá trị không hợp lệ lưu rỗng, không báo lỗi.
+        $lead += LeadSource::clean($post, $this->rules->list('source_fields'));
         $local = $now->setTimezone(new \DateTimeZone('Asia/Ho_Chi_Minh'));
         $lead['consent_at'] = $local->format(\DATE_ATOM);
         $lead['created_at'] = $local->format(\DATE_ATOM);

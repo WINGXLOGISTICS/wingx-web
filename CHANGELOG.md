@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Form báo giá gửi kèm nguồn của khách: UTM, trang vào đầu tiên, tên miền dẫn tới. Lưu trong tab, không cookie; máy chủ lọc giá trị lạ (SPEC R12 Đợt 1).
 ## v1.8.1 (19/12/2026)
 
 - Blog: ô bài nổi bật hiện nguyên ảnh bìa (1200×630). Ảnh nhỏ ở danh sách và Related posts không còn bị cắt hai lần, logo và dòng nguồn trên ảnh bìa không mất.

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { RevealOnScroll } from '@/components/shared/RevealOnScroll';
+import { SourceCapture } from '@/components/shared/SourceCapture';
 import { privacyState } from '@/lib/privacy';
 import { getSiteData } from '@/lib/sanity';
 import { OG_IMAGE, SITE_NAME, siteDescription } from '@/lib/seo';
@@ -48,6 +49,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <SiteHeader showBlog={showBlog} />
         <main id="main">{children}</main>
         <RevealOnScroll />
+        <SourceCapture />
         <SiteFooter settings={settings} showPrivacy={showPrivacy} showBlog={showBlog} />
       </body>
     </html>

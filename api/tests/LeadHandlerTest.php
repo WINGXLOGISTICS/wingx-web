@@ -238,4 +238,39 @@ final class LeadHandlerTest extends TestCase
         $this->handler()->handle($this->post(), $this->server(['REMOTE_ADDR' => '6.6.6.6']), $this->now);
         self::assertSame('', $this->store->leads['WX-2026-0003']['found_via']);
     }
+
+    public function testStoresLeadSource(): void
+    {
+        // SPEC R12 Đợt 1: ô nguồn không bắt buộc; giá trị lạ lưu rỗng, không báo lỗi.
+        $r = $this->handler()->handle(
+            $this->post([
+                'utm_source' => 'linkedin', 'utm_medium' => 'social', 'utm_campaign' => 'tet-2027',
+                'landing_page' => '/warehouse/?a=1', 'referrer_host' => 'ChatGPT.com',
+            ]),
+            $this->server(),
+            $this->now,
+        );
+        self::assertSame(200, $r['status']);
+        $lead = $this->store->leads['WX-2026-0001'];
+        self::assertSame('linkedin', $lead['utm_source']);
+        self::assertSame('social', $lead['utm_medium']);
+        self::assertSame('tet-2027', $lead['utm_campaign']);
+        self::assertSame('/warehouse/', $lead['landing_page']);
+        self::assertSame('chatgpt.com', $lead['referrer_host']);
+        self::assertSame('linkedin', $this->forwarder->sent[0]['utm_source']);
+
+        $r = $this->handler()->handle(
+            $this->post(['utm_source' => '<script>', 'landing_page' => 'https://evil.example/']),
+            $this->server(['REMOTE_ADDR' => '7.7.7.7']),
+            $this->now,
+        );
+        self::assertSame(200, $r['status']);
+        $lead = $this->store->leads['WX-2026-0002'];
+        self::assertSame('', $lead['utm_source']);
+        self::assertSame('', $lead['landing_page']);
+
+        // Không gửi ô nào (tắt JavaScript): vẫn nhận, các ô rỗng.
+        $this->handler()->handle($this->post(), $this->server(['REMOTE_ADDR' => '8.8.8.8']), $this->now);
+        self::assertSame('', $this->store->leads['WX-2026-0003']['referrer_host']);
+    }
 }
