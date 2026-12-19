@@ -29,12 +29,12 @@ describe('bản nháp Privacy policy', () => {
     expect(text).not.toMatch(/within \d+|\d+ (hours|days) to reply/i);
   });
 
-  it('nêu ô "How did you find WingX?" là không bắt buộc (SPEC R10, mục 5), vẫn không có công cụ phân tích', () => {
+  it('nêu ô "How did you find WingX?" là không bắt buộc (SPEC R10, mục 5), không cookie theo dõi', () => {
     const collect = (SECTIONS as { heading: string; body: string }[]).find(
       (s) => s.heading === 'What we collect',
     )!.body;
     expect(collect).toContain('how you found WingX (if you tell us)');
-    expect(text).toContain('does not use tracking cookies, analytics or advertising tools');
+    expect(text).toContain('does not use cookies to track you and has no advertising tools');
   });
 
   it('nêu ô nguồn gửi kèm form, lưu trong tab, không cookie (SPEC R12 Đợt 1)', () => {
@@ -45,6 +45,16 @@ describe('bản nháp Privacy policy', () => {
     expect(collect).toContain('the name of the website that sent you here');
     expect(collect).toContain('the campaign code in the link you followed');
     expect(collect).toContain('only until you close the tab');
+  });
+
+  it('nêu Umami: không cookie, không lưu IP, không ghi nội dung form (SPEC R12 Đợt 2)', () => {
+    const cookies = (SECTIONS as { heading: string; body: string }[]).find(
+      (s) => s.heading === 'Cookies',
+    )!.body;
+    expect(cookies).toContain('Umami');
+    expect(cookies).toContain('sets no cookies');
+    expect(cookies).toContain('does not store your IP address');
+    expect(cookies).toContain('never what you type into the quote form');
   });
 
   it('tài liệu chưa có ngày duyệt', () => {

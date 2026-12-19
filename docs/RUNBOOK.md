@@ -287,6 +287,36 @@ Lưu ý:
 - Mã chỉ giữ trong tab trình duyệt của khách; đóng tab là mất. Không dùng cookie.
 - Cột "Kết quả" trong sheet Leads: chọn `Đang trao đổi`, `Đã ký` hoặc `Không chốt` khi lead có tiến triển.
 
+## Umami: đếm lượt xem và lượt bấm (SPEC R12 Đợt 2)
+
+Umami Cloud, gói Hobby miễn phí: tối đa 100.000 lượt ghi nhận mỗi tháng, giữ số liệu 6 tháng. Không cookie, không lưu IP. Chỉ web thật gửi số liệu; staging và máy local không tải script.
+
+Làm 1 lần:
+
+1. Mở cloud.umami.is/signup, chọn "Continue with Google" bằng tài khoản Google của info@wingx-logistics.vn, chọn gói Hobby.
+2. Settings → Websites → Add website: Name `WingX Logistics`, Domain `wingx-logistics.vn`. Nếu được chọn vùng lưu dữ liệu thì chọn EU.
+3. Mở website vừa tạo → Edit → chép **Website ID** (dạng `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`). Mã này không phải bí mật.
+4. GitHub → Settings → Environments → `production` → Variables → thêm `UMAMI_WEBSITE_ID` = Website ID.
+5. Phát hành bản mới (tag `v*`) để web thật dựng lại có script Umami.
+
+Sự kiện web gửi (xem `web/src/lib/analytics.ts`):
+
+| Sự kiện | Khi nào | Kèm |
+|---|---|---|
+| `lead_submitted` | Máy chủ đã lưu lead. Khách tắt JavaScript thì xem lượt xem trang `/quote/sent/` | `service` |
+| `quote_start` | Lần đầu điền một ô sau khi chọn dịch vụ | `service` |
+| `form_error` | Bấm gửi mà form báo lỗi | `fields`: tên ô lỗi |
+| `contact_click` | Bấm hotline, email, LinkedIn, Facebook | `type` |
+| `estimate_used` | Đổi số trong bảng giá ước tính ở trang chủ (1 lần mỗi lần tải trang) | không |
+| `blog_read` | Đọc tới 75% bài | `slug` |
+
+Trong Umami (làm sau khi có số liệu vài ngày):
+
+- Goals: thêm goal kiểu Event `lead_submitted`, và goal kiểu URL `/quote/sent/`.
+- Funnel: bước 1 URL `/`, bước 2 URL `/quote/`, bước 3 Event `quote_start`, bước 4 Event `lead_submitted`.
+
+Gói Hobby giữ số liệu 6 tháng: báo cáo tháng (R12 Đợt 4) ghi số tổng vào sheet để giữ lịch sử.
+
 ## Database và file cấu hình (làm 1 lần cho mỗi môi trường)
 
 Actions → server-setup → Run workflow, chọn môi trường. Workflow:

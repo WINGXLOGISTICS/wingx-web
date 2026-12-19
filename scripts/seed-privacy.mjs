@@ -37,7 +37,7 @@ export const SECTIONS = [
   },
   {
     heading: 'Cookies',
-    body: 'This website does not use tracking cookies, analytics or advertising tools.',
+    body: 'This website does not use cookies to track you and has no advertising tools. To count visits and clicks, it uses Umami, a privacy-friendly analytics service. Umami sets no cookies, does not store your IP address, and cannot identify you. It records the page, the website that sent you here, your browser type and country, and which buttons you click, never what you type into the quote form.',
   },
   {
     heading: 'Changes',

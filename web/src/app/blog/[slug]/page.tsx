@@ -7,6 +7,7 @@ import { blog } from '@/content/blog';
 import { routes } from '@/content/home';
 import { PostBody } from '@/components/blog/PostBody';
 import { PostToc } from '@/components/blog/PostToc';
+import { ReadTracker } from '@/components/blog/ReadTracker';
 import { toCard } from '@/components/blog/cards';
 import list from '@/components/blog/blog.module.css';
 import styles from '@/components/blog/post.module.css';
@@ -63,6 +64,7 @@ export default async function PostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(articleJsonLd(post, site.url)) }}
       />
+      <ReadTracker slug={post.slug} />
       {/* SPEC R11: Article trỏ về Organization này qua @id. */}
       <script
         type="application/ld+json"
