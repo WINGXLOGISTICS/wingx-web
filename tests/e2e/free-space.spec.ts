@@ -17,7 +17,7 @@ test('/warehouse/: đoạn đầu có diện tích và ngày kiểm tra', async 
   await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
   await page.goto('/warehouse/');
   await expect(page.locator('.lead').first()).toContainText(
-    'each with about 1,000 m² free (checked 18 Dec 2026)',
+    'each with about 1,000 m² free, or sized',
   );
 });
 

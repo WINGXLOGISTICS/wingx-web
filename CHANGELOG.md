@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- /warehouse/: câu đầu trang không còn ghi ngày kiểm tra trong ngoặc (Nhi, 19/12/2026).
+
 - Tiêu đề chia dòng đều, đoạn văn không để một chữ lẻ ở dòng cuối (Nhi, 19/12/2026).
 
 - Câu đầu trang có số ở trang kho và /warehouse/ (diện tích trống, ngày kiểm tra, giá từ, khu vực, khoảng cách); mô tả trang có số; mô tả mới cho About, Transport, All in one; ô "Khoảng cách" cho kho trong Studio (SPEC R13).

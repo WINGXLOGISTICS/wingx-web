@@ -65,12 +65,7 @@ export function FreeSpaceLead({
   return (
     <p className="lead">
       {shown != null && asOf
-        ? landing.hero.lead(
-            count,
-            priceFrom,
-            shown,
-            checkedLabel(asOf).replace('Checked', 'checked'),
-          )
+        ? landing.hero.lead(count, priceFrom, shown)
         : landing.hero.lead(count, priceFrom)}
     </p>
   );
