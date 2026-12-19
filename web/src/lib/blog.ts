@@ -83,6 +83,28 @@ export function coverCrop(url: string, width: number, height: number): string {
   return `${url}?w=${width}&h=${height}&fit=crop&auto=format&q=75`;
 }
 
+/** Ảnh bìa blog làm cỡ 1200×630. Ô nổi bật hiện nguyên ảnh, cùng tỉ lệ này. */
+export const COVER = { w: 1200, h: 630 } as const;
+/** Ảnh nhỏ (danh sách /blog/, Related posts): 210×135 hiển thị, tải 2x; ảnh bìa chừa lề hai bên. */
+export const THUMB = { w: 420, h: 270 } as const;
+
+/**
+ * URL ảnh bìa cho thẻ bài. Khung CSS phải cùng tỉ lệ (blog.module.css, post.module.css),
+ * nếu không ảnh bị cắt hai lần. Test: blog-cover.test.ts.
+ */
+export function coverImage(
+  url: string,
+  featured: boolean,
+): { src: string; srcSet: string | undefined } {
+  if (!url.startsWith(SANITY_CDN)) return { src: url, srcSet: undefined };
+  if (!featured) return { src: coverCrop(url, THUMB.w, THUMB.h), srcSet: undefined };
+  const sizes = [640, COVER.w].map((w) => ({ w, h: Math.round((w * COVER.h) / COVER.w) }));
+  return {
+    src: coverCrop(url, COVER.w, COVER.h),
+    srcSet: sizes.map((s) => `${coverCrop(url, s.w, s.h)} ${s.w}w`).join(', '),
+  };
+}
+
 export const postPath = (slug: string) => `/blog/${slug}/`;
 export const topicPath = (slug: string) => `/blog/topic/${slug}/`;
 

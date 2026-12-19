@@ -98,7 +98,8 @@
 .featured .cover img {
   display: block;
   width: 100%;
-  aspect-ratio: 15 / 7;
+  /* = COVER trong lib/blog.ts: nguyên ảnh bìa 1200×630, không cắt. */
+  aspect-ratio: 40 / 21;
   object-fit: cover;
 }
 
@@ -118,6 +119,7 @@
 .item .cover img {
   display: block;
   width: 100%;
+  /* = THUMB trong lib/blog.ts. */
   aspect-ratio: 14 / 9;
   object-fit: cover;
   border-radius: var(--wx-radius-small);
