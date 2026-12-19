@@ -903,3 +903,38 @@ Nhi duyệt theo đề xuất:
 - Bản tiếng Việt `/vi/` (Round tiếng Việt).
 - Có mặt ở 3 đến 5 nguồn bên ngoài tìm được ở mục 3; LinkedIn, Facebook khớp số liệu với web.
 - Quảng cáo (nút chat Zalo OA trên quảng cáo tìm kiếm) chỉ cân nhắc sau khi đo được lead theo nguồn.
+
+## R11: Gỡ nhầm tên WingX trên công cụ AI (Nhi duyệt 19/12/2026)
+
+Mốc đo AI Search ngày 19/12/2026 (`WINGX/seo/ket-qua-2026-12.md`):
+- Hỏi thẳng "WingX Logistics là gì": ChatGPT 2/2 lần mô tả một doanh nghiệp khác trùng tên.
+- AI Mode gắn WingX với web cũ.
+- Gemini thêm một pháp nhân nước ngoài trùng tên.
+
+Nhi xác nhận các pháp nhân đó không phải WingX. Lý do: web chưa khai báo WingX là ai ở dạng máy đọc được. Trang chủ chưa có Organization; trang bài blog chỉ có tên "WingX Logistics".
+
+### Phạm vi
+
+1. **Organization JSON-LD ở trang chủ.** Lấy từ `siteSettings` trong Sanity, mỗi thông tin chỉ một chỗ:
+   - `name`, `url`, `logo`, `email`, `telephone` (hotline);
+   - `legalName`, `taxID`, `address` (văn phòng);
+   - `sameAs`: LinkedIn, Facebook, Google Business Profile.
+   Ô trống trong Sanity thì bỏ khỏi JSON-LD, không để chữ giữ chỗ.
+2. **Trang bài blog** dùng cùng khối Organization đó (một `@id`) cho `author` và `publisher`, không viết riêng.
+3. **Thêm ô `gbpUrl`** ("Google Business Profile link") vào `siteSettings`. Chỉ nhận link https.
+4. **Không nêu tên công ty khác ở đâu.** Không thêm `alternateName`. Nhi bỏ "Wing Xpress" (19/12/2026).
+
+### Cách làm
+
+- 1 PR, test viết trước trong `web/src/lib/seo.test.ts`:
+  - đủ ô;
+  - bỏ ô trống;
+  - `sameAs` chỉ có link https;
+  - chặn `</script>`.
+- Cập nhật CHANGELOG. Tag phát hành mới đưa lên web thật.
+
+### Xong khi (R11)
+
+- [ ] Trang chủ và trang bài trên web thật có Organization với tên pháp nhân, mã số thuế, địa chỉ, `sameAs`; Rich Results Test không báo lỗi.
+- [ ] Ô `gbpUrl` có trong Studio; điền link thì `sameAs` có thêm link đó sau lần build kế tiếp.
+- [ ] Chạy lại câu 20 và 40 sau 4 đến 6 tuần, ghi vào `WINGX/seo/`.
