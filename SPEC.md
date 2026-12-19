@@ -812,3 +812,92 @@ Luật không tự kiểm tra được (số liệu có nguồn, giọng văn, �
 - [x] RUNBOOK có mục "Đăng bài blog" cho phiên nội dung.
 - [x] Bài đầu tiên đăng bằng `post:publish` lên web thật trong vòng 5 phút (đồng thời đánh dấu 2 mục còn lại của R9).
   - 19/12/2026: hcmc-warehouses-99-1-percent-full-tet-2027, bản Anh và bản Việt. Chưa rà tên chủ kho bằng lệnh vì chưa có `WINGX/.blog-banned-names.txt`; phiên nội dung đã rà bằng mắt.
+
+## R10: SEO và AI Search, 30 ngày đầu (chờ Nhi duyệt)
+
+Nguồn: Claude Doc "Workshop Google x SEONGON: Search và AI 2027", mục 5.2 đến 5.6 (làm SEO làm nền trước, đo mốc rồi mới đặt KPI, gỡ chặn bot trước tiên). Hiện trạng kiểm tra trên web thật ngày 19/12/2026. R10 chỉ gồm việc ít công sức, tác động cao. Việc của ngày 31 đến 90 ghi ở cuối mục, viết SPEC riêng sau khi có mốc đo.
+
+### Hiện trạng (19/12/2026)
+
+- Máy chủ LiteSpeed của hosting trả mã 406 cho PerplexityBot, Applebot, CCBot và Bytespider. Googlebot, bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Perplexity-User vào được. `robots.txt` cho phép tất cả (trừ /studio/, /api/), và `.htaccess` trong repo không chặn theo User-Agent, nên việc chặn nằm ở tầng máy chủ.
+- Search Console: đã có file xác minh `web/public/google….html`, chưa gửi sitemap (R7 bước 4, chờ Nhi). Chưa có Bing Webmaster Tools.
+- Web không có công cụ phân tích; Privacy ghi rõ điều này. Không biết khách đến từ Google, từ AI hay từ mạng xã hội.
+- Chưa có Google Business Profile.
+- Chưa đo WingX có được ChatGPT, Gemini, Perplexity, AI Mode nhắc tên hay không.
+
+### 1. Cho bot tìm kiếm và bot AI vào web
+
+- Claude soạn yêu cầu gửi Mắt Bão (ghi vào RUNBOOK): cho phép PerplexityBot và Applebot (Apple dùng cho Siri, Spotlight và Apple Intelligence), kèm dòng User-Agent đầy đủ, URL bị chặn và mã 406. Nhi gửi qua kênh hỗ trợ của hosting.
+- CCBot và Bytespider: giữ nguyên bị chặn, trừ khi Nhi muốn mở (xem mục "Nhi cần chốt").
+- Lệnh kiểm tra `scripts/check-bots.sh`: gửi yêu cầu tới trang chủ và 1 trang kho với User-Agent của từng bot trong danh sách, in mã trả về; mã khác 200 thì thoát lỗi. Danh sách bot ở một chỗ trong script. Chạy tay, và chạy hằng tuần trong workflow mới `bot-check.yml` (thứ Hai 7:00 giờ Việt Nam) để biết khi hosting đổi luật; lỗi thì GitHub gửi email báo như các workflow khác. Không chạy trong CI của PR (không phụ thuộc web thật).
+- Không thêm `llms.txt` ở đợt này (các công cụ AI chưa dùng thống nhất).
+
+### 2. Search Console và Bing Webmaster Tools (Nhi làm, Claude hướng dẫn)
+
+- Search Console (tài khoản info@): gửi `https://wingx-logistics.vn/sitemap.xml`, kiểm tra 15 link được nhận. Bật bộ lọc truy vấn thương hiệu để tách lượt tìm "WingX".
+- Bing Webmaster Tools: thêm web bằng cách nhập từ Search Console (không cần file xác minh mới), gửi cùng sitemap. Bing là nguồn tìm kiếm của Copilot và một phần của ChatGPT.
+- Ghi lại mốc ngày gửi và số trang đã được lập chỉ mục sau 2 tuần vào RUNBOOK.
+
+### 3. Đo mốc AI Search bằng bộ câu hỏi cố định
+
+- Bộ 40 câu hỏi (prompt), 20 tiếng Việt và 20 tiếng Anh, chia theo ý định: thuê kho theo khu vực (TP.HCM, Bình Dương, Đồng Nai, Long An), kho nhỏ và thuê ngắn, hàng nguy hiểm, vận tải container và xe tải, chi phí và cách tính giá, mùa cao điểm Tết, so sánh nhà cung cấp cho SME. Câu hỏi viết như khách thật hỏi, dài trên 10 từ, ví dụ "thuê kho nhỏ khoảng 200 m2 theo tháng ở Bình Dương cho shop online, giá bao nhiêu".
+- Chạy trên ChatGPT, Gemini, Perplexity và Google AI Mode, ở chế độ chưa đăng nhập nếu công cụ cho phép (tránh kết quả cá nhân hóa). Công cụ cần đăng nhập thì Nhi đăng nhập trong trình duyệt, Claude không nhập mật khẩu.
+- Mỗi câu ghi: WingX có được nhắc tên không, ở vị trí thứ mấy, web nào được trích làm nguồn, đối thủ nào được nhắc, thông tin về WingX đúng hay sai.
+- Bộ câu hỏi và kết quả lưu ngoài repo, trong `WINGX/seo/` (có tên đối thủ). Không chép tên chủ kho vào file kết quả; AI có nhắc thì ghi "chủ kho đối tác".
+- Đo lại mỗi tháng với đúng bộ câu hỏi đó. KPI đặt sau lần đo đầu tiên.
+- Từ kết quả, lập danh sách 3 đến 5 nguồn bên ngoài AI hay trích nhất cho ngành kho vận. Đây là đầu vào cho việc của ngày 61 đến 90.
+
+### 4. Google Business Profile (Nhi làm, Claude hướng dẫn)
+
+- Một hồ sơ cho WingX Logistics, không tạo hồ sơ cho kho đối tác. Danh mục chính "Logistics service", phụ "Warehouse".
+- Tên, địa chỉ, hotline, email, web khớp đúng chữ với "Thông tin chung" trong Sanity và chân trang. Mô tả 2 đến 3 câu có số: số kho, khu vực, dịch vụ.
+- Địa chỉ văn phòng có người làm việc thì hiện địa chỉ; không thì chọn kiểu doanh nghiệp có vùng phục vụ (ẩn địa chỉ, ghi TP.HCM, Bình Dương, Đồng Nai, Long An). Xem mục "Nhi cần chốt".
+- Không mua review, không đổi quà lấy review 5 sao.
+
+### 5. Biết khách tìm tới WingX bằng cách nào, không thêm công cụ theo dõi
+
+Giữ cam kết trong Privacy: không cookie theo dõi, không công cụ phân tích.
+
+- Form báo giá thêm 1 ô không bắt buộc "How did you find WingX?" với các lựa chọn: Google search, ChatGPT or another AI assistant, LinkedIn, Facebook, Zalo, Someone recommended us, Other. Có ở cả 3 chế độ form, chạy được khi tắt JavaScript.
+- Giá trị đi theo lead tới MySQL (cột mới `source`, migration `003_lead_source.sql`), sheet Leads (cột mới) và dashboard R5b. `lead.php` chỉ nhận đúng các giá trị trong danh sách; giá trị khác thì lưu rỗng, không báo lỗi. Danh sách giá trị ở một chỗ, dùng chung cho web, PHP và Apps Script (có test chung như R5a).
+- Privacy: thêm "how you found WingX (optional)" vào mục "Thu gì". Trang Privacy chưa duyệt, nên chỉ sửa bản nháp.
+- Báo cáo hằng tháng từ log máy chủ (không gửi dữ liệu ra ngoài): cron trên hosting chạy `api/cron/traffic-report.php` ngày 1 hằng tháng, đọc log truy cập tháng trước và gửi email cho info@ gồm:
+  - số lượt mỗi bot (danh sách bot dùng chung với mục 1) và 10 trang bot AI đọc nhiều nhất;
+  - số lượt đến từ chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, claude.ai, google., bing.com, và từ mạng xã hội;
+  - số lead theo ô "How did you find WingX?".
+  Chỉ đếm, không lưu và không gửi IP hay User-Agent đầy đủ. Có PHPUnit với file log mẫu.
+- Điều kiện trước khi code phần báo cáo: kiểm tra hosting có giữ log truy cập theo tháng (cPanel thường xoay log hằng ngày; có thể cần bật lưu trữ log). Không có log thì bỏ phần báo cáo, giữ ô trong form.
+
+### Cách làm
+
+- 3 PR, test viết trước, cập nhật CHANGELOG:
+  - (a) `scripts/check-bots.sh` + chạy hằng tuần + yêu cầu gửi Mắt Bão và hướng dẫn mục 2, 4 trong RUNBOOK.
+  - (b) ô "How did you find WingX?" từ form tới MySQL, sheet, dashboard + bản nháp Privacy.
+  - (c) báo cáo log hằng tháng (sau khi kiểm tra có log).
+- Mục 3 không đụng code: Claude soạn bộ câu hỏi để Nhi duyệt, rồi chạy trong trình duyệt và ghi kết quả.
+- Sau khi gộp (a) và (b): tag phát hành mới đưa lên web thật.
+
+### Xong khi (R10)
+
+- [ ] `scripts/check-bots.sh` báo 200 cho mọi bot được mở (sau khi Mắt Bão gỡ chặn); workflow hằng tuần chạy.
+- [ ] Sitemap đã gửi ở Search Console và Bing; RUNBOOK ghi ngày gửi và số trang được lập chỉ mục.
+- [ ] Có kết quả đo mốc cho 40 câu hỏi trên 4 công cụ trong `WINGX/seo/`, kèm danh sách 3 đến 5 nguồn AI hay trích.
+- [ ] Google Business Profile đã xác minh, thông tin khớp chân trang.
+- [ ] Test: ô "How did you find WingX?" đi đủ đường form → MySQL → sheet → dashboard; giá trị lạ lưu rỗng; form gửi được khi bỏ trống và khi tắt JavaScript.
+- [ ] Email báo cáo tháng đầu tiên về info@ (nếu hosting có log).
+
+### Nhi cần chốt
+
+1. Mở cho CCBot (Common Crawl, nguồn dữ liệu huấn luyện của nhiều mô hình AI) và Bytespider (ByteDance)? Đề xuất: mở CCBot, giữ chặn Bytespider.
+2. Google Business Profile: hiện địa chỉ văn phòng, hay kiểu vùng phục vụ (ẩn địa chỉ)?
+3. Ô "How did you find WingX?": đồng ý thêm vào form và Privacy như mục 5?
+4. Ai chạy bộ câu hỏi hằng tháng: Claude trong trình duyệt (đề xuất), hay Nhi.
+
+### Ngoài R10 (ngày 31 đến 90, SPEC riêng sau khi có mốc đo)
+
+- Mở đầu các trang kho, /warehouse/, Transport, All in one bằng 2 đến 3 câu có số (vị trí, diện tích trống và ngày kiểm tra, giá từ, khoảng cách tới cảng hoặc khu công nghiệp); viết lại mô tả trang của /warehouse/ và /about/.
+- Dữ liệu có cấu trúc: Organization và LocalBusiness ở trang chủ, BreadcrumbList, Service cho trang dịch vụ; mục hỏi đáp trên trang kho lấy từ câu hỏi thật trong sheet Leads.
+- Blog theo cụm chủ đề từ câu hỏi thật của khách; biểu đồ trong bài có số liệu bằng chữ bên cạnh.
+- Bản tiếng Việt `/vi/` (Round tiếng Việt).
+- Có mặt ở 3 đến 5 nguồn bên ngoài tìm được ở mục 3; LinkedIn, Facebook khớp số liệu với web.
+- Quảng cáo (nút chat Zalo OA trên quảng cáo tìm kiếm) chỉ cân nhắc sau khi đo được lead theo nguồn.
