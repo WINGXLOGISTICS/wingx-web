@@ -937,7 +937,7 @@ Mốc đo AI Search ngày 19/12/2026 (`WINGX/seo/ket-qua-2026-12.md`):
 - [ ] Ô `gbpUrl` có trong Studio; điền link thì `sameAs` có thêm link đó sau lần build kế tiếp.
 - [ ] Chạy lại câu 20 và 40 sau 4 đến 6 tuần, ghi vào `WINGX/seo/`.
 
-## R12: Đo lường lead và hành vi trên web (bản nháp, chờ Nhi duyệt)
+## R12: Đo lường lead và hành vi trên web (Nhi duyệt 19/12/2026)
 
 Kế hoạch: `WINGX/seo/ke-hoach-do-luong-2026-12.md`.
 
