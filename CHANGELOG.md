@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.9.0 (19/12/2026)
+
 - Form báo giá gửi kèm nguồn của khách: UTM, trang vào đầu tiên, tên miền dẫn tới. Lưu trong tab, không cookie; máy chủ lọc giá trị lạ (SPEC R12 Đợt 1).
 - Sheet Leads có thêm cột "Nguồn (UTM)", "Trang vào đầu tiên", "Đến từ" và "Kết quả" (danh sách chọn); dashboard có mục "Nguồn lead" đếm lead theo nguồn và kết quả. RUNBOOK có bảng UTM mẫu (SPEC R12 Đợt 1).
 
