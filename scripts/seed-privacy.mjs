@@ -17,7 +17,7 @@ export const SECTIONS = [
   },
   {
     heading: 'What we collect',
-    body: 'When you send the quote form, we collect your name, company, department (if you give one), phone number and email address, how you found WingX (if you tell us), and the details of what you want us to store or move.\n\nWith each request we also keep the time you agreed to this policy, the type of browser you used, and a scrambled (hashed) form of your IP address. We cannot read your IP address back from it. We use it only to stop the form being sent too many times from one place.\n\nIf you email us, we keep the email and your address.',
+    body: 'When you send the quote form, we collect your name, company, department (if you give one), phone number and email address, how you found WingX (if you tell us), and the details of what you want us to store or move. We also keep the first page you opened on this site, the name of the website that sent you here, and the campaign code in the link you followed, if any. Your browser holds these only until you close the tab, and we do not use cookies for this.\n\nWith each request we also keep the time you agreed to this policy, the type of browser you used, and a scrambled (hashed) form of your IP address. We cannot read your IP address back from it. We use it only to stop the form being sent too many times from one place.\n\nIf you email us, we keep the email and your address.',
   },
   {
     heading: 'Why we use it',

@@ -6,6 +6,8 @@ import {
   dashLead,
   isAllowed,
   rowsToObjects,
+  sourceOf,
+  sourceStats,
 } from './dashboard';
 import { HEADERS, leadRow, type Lead, type SanityData } from './lead';
 
@@ -131,5 +133,89 @@ describe('cleanPrices', () => {
     expect(cleanPrices([1000], 2)).toBeNull();
     expect(cleanPrices([-5, null], 2)).toBeNull();
     expect(cleanPrices(['1000', null], 2)).toBeNull();
+  });
+});
+
+describe('nguồn của lead (SPEC R12 Đợt 1)', () => {
+  it('customerFields: 3 ô nguồn sau "Biết WingX qua"', () => {
+    const f = customerFields({
+      service: 'transport',
+      tr: ['LTL'],
+      found_via: 'LinkedIn',
+      utm_source: 'linkedin',
+      utm_medium: 'social',
+      landing_page: '/warehouse/',
+      referrer_host: 'www.linkedin.com',
+    });
+    expect(f.slice(-4)).toEqual([
+      { k: 'Biết WingX qua', v: 'LinkedIn' },
+      { k: 'Nguồn (UTM)', v: 'linkedin / social / -' },
+      { k: 'Trang vào đầu tiên', v: '/warehouse/' },
+      { k: 'Đến từ', v: 'www.linkedin.com' },
+    ]);
+  });
+
+  it('sourceOf: UTM trước, rồi "Biết WingX qua", rồi tên miền dẫn tới', () => {
+    expect(
+      sourceOf({ utm_source: 'zalo', found_via: 'LinkedIn', referrer_host: 'google.com' }),
+    ).toBe('zalo');
+    expect(sourceOf({ found_via: 'LinkedIn', referrer_host: 'google.com' })).toBe('LinkedIn');
+    expect(sourceOf({ referrer_host: 'chatgpt.com' })).toBe('chatgpt.com');
+    expect(sourceOf({})).toBe('Không rõ');
+  });
+
+  it('dashLead có nguồn, kết quả và môi trường', () => {
+    const [row] = sheet([{ ...wh, env: 'production', utm_source: 'zalo' }]);
+    const l = dashLead({ ...row!, 'Kết quả': 'Đã ký' }, data)!;
+    expect(l.source).toBe('zalo');
+    expect(l.outcome).toBe('Đã ký');
+    expect(l.env).toBe('production');
+  });
+
+  it('sourceStats: đếm 30 ngày qua và tất cả, bỏ lead staging, xếp theo tổng', () => {
+    const now = new Date('2026-12-19T10:00:00+07:00');
+    const rows = sheet([
+      {
+        ...wh,
+        ref: 'A',
+        env: 'production',
+        created_at: '2026-12-18T09:00:00+07:00',
+        utm_source: 'zalo',
+      },
+      {
+        ...wh,
+        ref: 'B',
+        env: 'production',
+        created_at: '2026-10-01T09:00:00+07:00',
+        utm_source: 'zalo',
+      },
+      {
+        ...wh,
+        ref: 'C',
+        env: 'production',
+        created_at: '2026-12-10T09:00:00+07:00',
+        found_via: 'LinkedIn',
+      },
+      {
+        ...wh,
+        ref: 'D',
+        env: 'staging',
+        created_at: '2026-12-18T09:00:00+07:00',
+        utm_source: 'test',
+      },
+    ]);
+    const leads = rows
+      .map((r, i) => dashLead(i === 0 ? { ...r, 'Kết quả': 'Đã ký' } : r, data))
+      .filter((l) => l !== null);
+    expect(sourceStats(leads, now)).toEqual({
+      source: [
+        { k: 'zalo', last30: 1, total: 2 },
+        { k: 'LinkedIn', last30: 1, total: 1 },
+      ],
+      outcome: [
+        { k: 'Chưa điền', last30: 1, total: 2 },
+        { k: 'Đã ký', last30: 1, total: 1 },
+      ],
+    });
   });
 });

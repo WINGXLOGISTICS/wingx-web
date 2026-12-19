@@ -37,6 +37,16 @@ describe('bản nháp Privacy policy', () => {
     expect(text).toContain('does not use tracking cookies, analytics or advertising tools');
   });
 
+  it('nêu ô nguồn gửi kèm form, lưu trong tab, không cookie (SPEC R12 Đợt 1)', () => {
+    const collect = (SECTIONS as { heading: string; body: string }[]).find(
+      (s) => s.heading === 'What we collect',
+    )!.body;
+    expect(collect).toContain('the first page you opened on this site');
+    expect(collect).toContain('the name of the website that sent you here');
+    expect(collect).toContain('the campaign code in the link you followed');
+    expect(collect).toContain('only until you close the tab');
+  });
+
   it('tài liệu chưa có ngày duyệt', () => {
     const doc = privacyDoc('2026-12-18');
     expect(doc._id).toBe('privacyPolicy');

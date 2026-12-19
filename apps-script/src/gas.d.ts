@@ -4,6 +4,7 @@ interface GasRange {
   setValues(v: string[][]): GasRange;
   setValue(v: string): GasRange;
   getDisplayValues(): string[][];
+  setDataValidation(rule: unknown): GasRange;
 }
 interface GasSheet {
   getLastRow(): number;
@@ -12,6 +13,7 @@ interface GasSheet {
   setFrozenRows(n: number): void;
   getRange(row: number, col: number, rows?: number, cols?: number): GasRange;
   getDataRange(): GasRange;
+  getMaxRows(): number;
   deleteRow(row: number): void;
 }
 interface GasResponse {
@@ -25,6 +27,14 @@ declare const SpreadsheetApp: {
   openById(id: string | null): {
     getSheetByName(name: string): GasSheet | null;
     insertSheet(name: string): GasSheet;
+  };
+  newDataValidation(): {
+    requireValueInList(
+      values: readonly string[],
+      showDropdown: boolean,
+    ): {
+      setAllowInvalid(allow: boolean): { build(): unknown };
+    };
   };
 };
 declare const UrlFetchApp: {

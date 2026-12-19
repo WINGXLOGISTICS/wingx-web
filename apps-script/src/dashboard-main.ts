@@ -7,7 +7,14 @@
  *   SEND_URL      https://<môi trường>/api/send-quote.php
  *   SECRET        trùng apps_script_secret trong wingx-config.php (Nhi tự dán)
  */
-import { DASH_HEADERS, cleanPrices, dashLead, isAllowed, rowsToObjects } from './dashboard';
+import {
+  DASH_HEADERS,
+  cleanPrices,
+  dashLead,
+  isAllowed,
+  rowsToObjects,
+  sourceStats,
+} from './dashboard';
 import { STATUS, safeCell } from './lead';
 import { buildEmail } from './quote';
 import { sanityData } from './sanity';
@@ -92,6 +99,7 @@ export function dashLoad() {
     staging: /staging\./.test(prop('SEND_URL') ?? ''),
     settings: data.settings ?? null,
     leads,
+    stats: sourceStats(leads, new Date()),
   };
 }
 
