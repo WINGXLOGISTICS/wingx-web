@@ -222,32 +222,29 @@ Lệnh không kiểm tra được: số liệu có nguồn trong bài, giọng v
 ### Bot tìm kiếm và bot AI vào được web
 
 - Danh sách bot phải vào được: `api/bots.json` (một chỗ). Kiểm tra: `node scripts/check-bots.mjs` (mặc định web thật). Workflow `bot-check` chạy thứ Hai 7:00; lỗi là có bot bị chặn.
-- 19/12/2026: máy chủ LiteSpeed của hosting trả mã 406 cho PerplexityBot, Applebot, CCBot (và Bytespider, giữ chặn theo SPEC). `.htaccess` và `robots.txt` của web không chặn, nên phải nhờ Mắt Bão. Cho tới khi Mắt Bão gỡ chặn, workflow `bot-check` sẽ báo lỗi mỗi tuần.
-- Nội dung gửi bộ phận hỗ trợ của Mắt Bão (Nhi gửi từ tài khoản quản lý hosting):
+- Hosting là AZDIGI (cPanel, LiteSpeed). Mắt Bão chỉ giữ tên miền và DNS. Việc chặn bot hay chặn truy cập nằm ở máy chủ, nên gửi ticket cho AZDIGI: my.azdigi.com → Hỗ trợ → Mở ticket, bộ phận Kỹ thuật, chọn gói hosting của wingx-logistics.vn.
+- 19/12/2026: máy chủ trả mã 406 cho GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Applebot, CCBot (và Bytespider, giữ chặn theo SPEC). `.htaccess` và `robots.txt` của web không chặn. Cho tới khi AZDIGI gỡ chặn, workflow `bot-check` sẽ báo lỗi mỗi tuần.
+- 19/12/2026: máy chủ chặn mọi kết nối từ ngoài Việt Nam (cổng 80 và 443 timeout từ Mỹ, Đức, Singapore, Nhật, Hồng Kông; chỉ node Việt Nam trả 200). Search Console báo "Server connection error" cho mọi trang và từ chối Request indexing. Ngày 18/12 Googlebot vẫn vào được. Từ máy ở Việt Nam sẽ không thấy lỗi này.
+- Kiểm tra truy cập từ nước ngoài: check-host.net → Check HTTP → `https://wingx-logistics.vn/`. Các node ngoài Việt Nam phải trả 200.
+- Nội dung ticket (Nhi gửi từ tài khoản AZDIGI), bản đầy đủ ở `WINGX/seo/ticket-azdigi-hosting.md`:
 
-  > Tiêu đề: Đề nghị gỡ chặn bot tìm kiếm trên wingx-logistics.vn (mã 406)
+  > Tiêu đề: GẤP: wingx-logistics.vn không truy cập được từ nước ngoài, Google không thu thập được
   >
-  > Chào bộ phận kỹ thuật,
+  > 1. Gỡ chặn theo quốc gia (geo-block hoặc anti-DDoS) cho wingx-logistics.vn (IP 103.221.221.94), hoặc ít nhất cho phép dải IP Googlebot (https://developers.google.com/static/search/apis/ipranges/googlebot.json) và Bingbot (https://www.bing.com/toolbox/bingbot.json).
+  > 2. Cho phép các bot đang bị trả 406 (User-Agent chứa): GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Applebot, CCBot. Không cần mở Bytespider.
   >
-  > Website wingx-logistics.vn (hosting cPanel của công ty) đang trả mã HTTP 406 Not Acceptable cho một số bot tìm kiếm hợp lệ. Website và file robots.txt của chúng tôi không chặn các bot này, nên chúng tôi nghĩ luật chặn nằm ở tường lửa hoặc ModSecurity của máy chủ.
-  >
-  > Các bot cần cho phép (User-Agent chứa):
-  > - PerplexityBot (https://perplexity.ai/perplexitybot)
-  > - Applebot (http://www.apple.com/go/applebot)
-  > - CCBot (https://commoncrawl.org/faq/)
-  >
-  > Cách kiểm tra: `curl -I -A "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)" https://wingx-logistics.vn/` trả về 406, trong khi cùng lệnh với Googlebot trả về 200.
-  >
-  > Bot Bytespider chúng tôi không cần mở. Nhờ anh chị cho phép 3 bot trên cho tên miền wingx-logistics.vn và báo lại giúp. Cảm ơn anh chị.
+  > Cách kiểm tra việc 2: `curl -I -A "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)" https://wingx-logistics.vn/` trả về 406, cùng lệnh với Googlebot trả về 200.
 
-- Mắt Bão báo xong: chạy `node scripts/check-bots.mjs`, thấy "Đạt" thì đánh dấu ô đầu của "Xong khi (R10)" trong SPEC.
+- AZDIGI báo xong: kiểm tra check-host.net như trên, chạy `node scripts/check-bots.mjs`, thấy "Đạt" thì đánh dấu ô đầu của "Xong khi (R10)" trong SPEC. Sau đó Request indexing các trang chưa có trên Google (khoảng 10 trang mỗi ngày).
 
 ### Search Console và Bing Webmaster Tools (làm 1 lần)
 
-1. Search Console, tài khoản info@, property `https://wingx-logistics.vn/` (đã xác minh bằng file `web/public/google….html`, không xóa file này).
-2. Mục Sitemaps: nhập `sitemap.xml`, bấm Submit. Sau vài phút trạng thái phải là "Success" và có 15 URL trở lên.
+1. Search Console, tài khoản info@, property tên miền `wingx-logistics.vn` (xác minh 19/12/2026 bằng bản ghi TXT `google-site-verification=…` ở `@` trong DNS Mắt Bão; không xóa bản ghi này). Property cũ `https://wingx-logistics.vn/` xác minh bằng file `web/public/google….html`, cũng không xóa file.
+2. Mục Sitemaps: `sitemap.xml` đã gửi 18/12/2026, Google đọc 19/12/2026, trạng thái "Success", 22 URL.
 3. Bing Webmaster Tools (bing.com/webmasters), đăng nhập bằng tài khoản Google info@, chọn "Import from Google Search Console", chọn wingx-logistics.vn. Bing tự nhận sitemap.
-4. Ghi vào đây: ngày gửi sitemap, và sau 2 tuần số trang "Indexed" ở cả hai nơi.
+4. Ghi vào đây: sau 2 tuần, số trang "Indexed" ở cả hai nơi.
+
+Lưu ý DNS Mắt Bão: bản ghi TXT cùng Host `@` là một bản ghi nhiều giá trị. Thêm TXT mới ở `@` bằng "Tạo bản ghi" sẽ ghi đè SPF. Muốn thêm thì bấm sửa bản ghi `@` TXT có sẵn → "Thêm giá trị". Sau khi sửa, kiểm tra `dig +short TXT wingx-logistics.vn @ns1.matbao.vn` vẫn còn dòng `v=spf1 …`.
 
 ### Google Business Profile (làm 1 lần)
 
