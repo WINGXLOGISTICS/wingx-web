@@ -1028,7 +1028,7 @@ Mục tiêu: biết mỗi lead đến từ đâu và khách làm gì trước kh
 - [ ] Umami trên web thật ghi lượt xem và 6 sự kiện; staging không gửi gì; Lighthouse không giảm quá 2 điểm.
 - [ ] Privacy bản nháp mô tả đúng Umami và các ô nguồn.
 
-## R13: SEO trên trang: dữ liệu có cấu trúc và đầu trang có số (bản nháp, chờ Nhi duyệt)
+## R13: SEO trên trang: dữ liệu có cấu trúc và đầu trang có số (Nhi duyệt 19/12/2026)
 
 Đây là Đợt 3 trong kế hoạch đo lường (`WINGX/seo/ke-hoach-do-luong-2026-12.md`), lấy từ mục "Ngoài R10" và tiếp R11.
 
