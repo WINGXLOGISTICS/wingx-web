@@ -29,6 +29,14 @@ describe('bản nháp Privacy policy', () => {
     expect(text).not.toMatch(/within \d+|\d+ (hours|days) to reply/i);
   });
 
+  it('nêu ô "How did you find WingX?" là không bắt buộc (SPEC R10, mục 5), vẫn không có công cụ phân tích', () => {
+    const collect = (SECTIONS as { heading: string; body: string }[]).find(
+      (s) => s.heading === 'What we collect',
+    )!.body;
+    expect(collect).toContain('how you found WingX (if you tell us)');
+    expect(text).toContain('does not use tracking cookies, analytics or advertising tools');
+  });
+
   it('tài liệu chưa có ngày duyệt', () => {
     const doc = privacyDoc('2026-12-18');
     expect(doc._id).toBe('privacyPolicy');

@@ -214,4 +214,28 @@ final class LeadHandlerTest extends TestCase
         self::assertArrayNotHasKey('cargo_other', $lead);
         self::assertSame('200', $lead['wh_qty']);
     }
+
+    public function testKeepsFoundViaOnlyFromList(): void
+    {
+        // SPEC R10, mục 5: ô không bắt buộc; giá trị ngoài danh sách lưu rỗng, không báo lỗi.
+        $r = $this->handler()->handle(
+            $this->post(['found_via' => 'ChatGPT or another AI assistant']),
+            $this->server(),
+            $this->now,
+        );
+        self::assertSame(200, $r['status']);
+        self::assertSame('ChatGPT or another AI assistant', $this->store->leads['WX-2026-0001']['found_via']);
+        self::assertSame('website /quote/', $this->store->leads['WX-2026-0001']['source']);
+
+        $r = $this->handler()->handle(
+            $this->post(['found_via' => '<script>']),
+            $this->server(['REMOTE_ADDR' => '5.5.5.5']),
+            $this->now,
+        );
+        self::assertSame(200, $r['status']);
+        self::assertSame('', $this->store->leads['WX-2026-0002']['found_via']);
+
+        $this->handler()->handle($this->post(), $this->server(['REMOTE_ADDR' => '6.6.6.6']), $this->now);
+        self::assertSame('', $this->store->leads['WX-2026-0003']['found_via']);
+    }
 }

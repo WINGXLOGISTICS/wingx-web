@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HEADERS, STATUS, leadRow, safeCell, type Lead, type SanityData } from './lead';
+import { HEADERS, STATUS, alignRow, leadRow, safeCell, type Lead, type SanityData } from './lead';
 
 const data: SanityData = {
   priceTable: {
@@ -121,5 +121,40 @@ describe('leadRow', () => {
     expect(safeCell('B Trading')).toBe('B Trading');
     const row = leadRow({ ...base, company: '=IMPORTXML("http://x")' }, data);
     expect(col(row, 'Công ty')).toBe(`'=IMPORTXML("http://x")`);
+  });
+});
+
+describe('ô Biết WingX qua (SPEC R10, mục 5)', () => {
+  it('nằm sau Liên hệ qua và lấy từ found_via', () => {
+    expect(HEADERS.indexOf('Biết WingX qua')).toBe(HEADERS.indexOf('Liên hệ qua') + 1);
+    const row = leadRow({ ...base, found_via: 'Google search' }, data);
+    expect(col(row, 'Biết WingX qua')).toBe('Google search');
+    expect(col(leadRow(base, data), 'Biết WingX qua')).toBe('');
+  });
+});
+
+describe('alignRow', () => {
+  const row = HEADERS.map((h) => `v:${h}`);
+
+  it('sheet mới: tiêu đề là HEADERS, dòng giữ nguyên', () => {
+    expect(alignRow([], row)).toEqual({ head: [...HEADERS], values: row });
+  });
+
+  it('sheet cũ thiếu cột mới: thêm cột vào cuối, sau cột của dashboard', () => {
+    const old = HEADERS.filter((h) => h !== 'Biết WingX qua');
+    const head = [...old, 'Giá sales điền', 'Người xử lý', 'Xử lý lúc'];
+    const r = alignRow(head, row);
+    expect(r.head).toEqual([...head, 'Biết WingX qua']);
+    expect(r.values[head.indexOf('Email')]).toBe('v:Email');
+    expect(r.values[head.indexOf('Giá sales điền')]).toBe('');
+    expect(r.values.at(-1)).toBe('v:Biết WingX qua');
+    expect(r.values).toHaveLength(r.head.length);
+  });
+
+  it('ghi theo tên cột, không theo vị trí', () => {
+    const head = ['Email', 'Mã', ...HEADERS.filter((h) => h !== 'Email' && h !== 'Mã')];
+    const r = alignRow(head, row);
+    expect(r.values[0]).toBe('v:Email');
+    expect(r.values[1]).toBe('v:Mã');
   });
 });

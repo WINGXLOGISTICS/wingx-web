@@ -598,6 +598,15 @@ export function QuoteForm({
           <Field id="channel" label="Best way to reach you" error={err('channel')}>
             <Select name="channel" values={opt.channel} a11y={a11y('channel')} />
           </Field>
+          {/* Không bắt buộc, không kiểm tra lỗi (SPEC R10, mục 5). */}
+          <Field id="found_via" label="How did you find WingX?">
+            <select name="found_via" id="q-found_via" className={styles.input}>
+              <option value="">Choose</option>
+              {opt.found_via.map((v) => (
+                <option key={v}>{v}</option>
+              ))}
+            </select>
+          </Field>
         </div>
         <label className={styles.consent}>
           <input

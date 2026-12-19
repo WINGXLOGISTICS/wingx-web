@@ -31,116 +31,182 @@
       "tr_volume": "Not sure yet",
       "need": "Electronics parts, about 4 containers a month."
     },
-    "cargo": { "cargo": ["Electronics or parts"], "cargo_other": "", "special": [] }
+    "cargo": {
+      "cargo": ["Electronics or parts"],
+      "cargo_other": "",
+      "special": []
+    }
   },
   "cases": [
     {
       "name": "kho hợp lệ",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse" },
+      "set": {
+        "service": "warehouse"
+      },
       "errors": []
     },
     {
       "name": "vận tải hợp lệ",
       "use": ["contact", "transport", "cargo"],
-      "set": { "service": "transport" },
+      "set": {
+        "service": "transport"
+      },
       "errors": []
     },
     {
       "name": "all in one hợp lệ",
       "use": ["contact", "warehouse", "transport", "cargo"],
-      "set": { "service": "all-in-one", "wh_cargo": "" },
+      "set": {
+        "service": "all-in-one",
+        "wh_cargo": ""
+      },
       "errors": []
     },
-    { "name": "thiếu dịch vụ", "use": ["contact"], "set": {}, "errors": ["service"] },
+    {
+      "name": "thiếu dịch vụ",
+      "use": ["contact"],
+      "set": {},
+      "errors": ["service"]
+    },
     {
       "name": "dịch vụ lạ",
       "use": ["contact"],
-      "set": { "service": "express" },
+      "set": {
+        "service": "express"
+      },
       "errors": ["service"]
     },
     {
       "name": "điện thoại có +84 và dấu chấm",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "phone": "+84 903.456.218" },
+      "set": {
+        "service": "warehouse",
+        "phone": "+84 903.456.218"
+      },
       "errors": []
     },
     {
       "name": "điện thoại bàn bị từ chối",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "phone": "028 3822 1234" },
+      "set": {
+        "service": "warehouse",
+        "phone": "028 3822 1234"
+      },
       "errors": ["phone"]
     },
     {
       "name": "email sai",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "email": "b@btrading" },
+      "set": {
+        "service": "warehouse",
+        "email": "b@btrading"
+      },
       "errors": ["email"]
     },
     {
       "name": "chưa đồng ý",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "consent": "" },
+      "set": {
+        "service": "warehouse",
+        "consent": ""
+      },
       "errors": ["consent"]
     },
     {
       "name": "tên và công ty quá ngắn",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "name": " B ", "company": "" },
+      "set": {
+        "service": "warehouse",
+        "name": " B ",
+        "company": ""
+      },
       "errors": ["name", "company"]
     },
     {
       "name": "phòng ban và kênh lạ",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "department": "CEO", "channel": "Fax" },
+      "set": {
+        "service": "warehouse",
+        "department": "CEO",
+        "channel": "Fax"
+      },
       "errors": ["department", "channel"]
     },
     {
       "name": "kho: diện tích, số tháng không phải số nguyên dương",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "wh_qty": "0", "wh_months": "1.5" },
+      "set": {
+        "service": "warehouse",
+        "wh_qty": "0",
+        "wh_months": "1.5"
+      },
       "errors": ["wh_qty", "wh_months"]
     },
     {
       "name": "kho: thuê theo pallet",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "wh_unit": "pallet", "wh_qty": "40" },
+      "set": {
+        "service": "warehouse",
+        "wh_unit": "pallet",
+        "wh_qty": "40"
+      },
       "errors": []
     },
     {
       "name": "kho: thiếu loại hàng khi chỉ thuê kho",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "wh_cargo": "" },
+      "set": {
+        "service": "warehouse",
+        "wh_cargo": ""
+      },
       "errors": ["wh_cargo"]
     },
     {
       "name": "kho: ngày và mã kho sai định dạng",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "wh_movein": "22/12/2026", "wh_warehouse": "Kho <b>" },
+      "set": {
+        "service": "warehouse",
+        "wh_movein": "22/12/2026",
+        "wh_warehouse": "Kho <b>"
+      },
       "errors": ["wh_movein", "wh_warehouse"]
     },
     {
       "name": "kho: ngày và mã kho đúng",
       "use": ["contact", "warehouse"],
-      "set": { "service": "warehouse", "wh_movein": "2027-01-15", "wh_warehouse": "song-than-3" },
+      "set": {
+        "service": "warehouse",
+        "wh_movein": "2027-01-15",
+        "wh_warehouse": "song-than-3"
+      },
       "errors": []
     },
     {
       "name": "vận tải: chưa chọn dịch vụ",
       "use": ["contact", "transport", "cargo"],
-      "set": { "service": "transport", "tr": [] },
+      "set": {
+        "service": "transport",
+        "tr": []
+      },
       "errors": ["tr"]
     },
     {
       "name": "vận tải: dịch vụ sắp mở không chọn được",
       "use": ["contact", "transport", "cargo"],
-      "set": { "service": "transport", "tr": ["Express"] },
+      "set": {
+        "service": "transport",
+        "tr": ["Express"]
+      },
       "errors": ["tr"]
     },
     {
       "name": "FCL: đi và đến trùng nhau",
       "use": ["contact", "transport", "cargo"],
-      "set": { "service": "transport", "fcl_to": "Ho Chi Minh City" },
+      "set": {
+        "service": "transport",
+        "fcl_to": "Ho Chi Minh City"
+      },
       "errors": ["fcl_route"]
     },
     {
@@ -187,32 +253,66 @@
     {
       "name": "vận tải: mô tả dưới 10 ký tự",
       "use": ["contact", "transport", "cargo"],
-      "set": { "service": "transport", "need": "Phones" },
+      "set": {
+        "service": "transport",
+        "need": "Phones"
+      },
       "errors": ["need"]
     },
     {
       "name": "hàng hóa: chọn Other mà không mô tả",
       "use": ["contact", "transport", "cargo"],
-      "set": { "service": "transport", "cargo": ["Other"], "cargo_other": "" },
+      "set": {
+        "service": "transport",
+        "cargo": ["Other"],
+        "cargo_other": ""
+      },
       "errors": ["cargo"]
     },
     {
       "name": "hàng hóa: chưa chọn loại",
       "use": ["contact", "transport", "cargo"],
-      "set": { "service": "transport", "cargo": [] },
+      "set": {
+        "service": "transport",
+        "cargo": []
+      },
       "errors": ["cargo"]
     },
     {
       "name": "hàng hóa: hàng đặc biệt lạ",
       "use": ["contact", "transport", "cargo"],
-      "set": { "service": "transport", "special": ["Frozen"] },
+      "set": {
+        "service": "transport",
+        "special": ["Frozen"]
+      },
       "errors": ["special"]
     },
     {
       "name": "mô tả quá dài",
       "use": ["contact", "transport", "cargo"],
-      "set": { "service": "transport", "need": "LONG1501" },
+      "set": {
+        "service": "transport",
+        "need": "LONG1501"
+      },
       "errors": ["need"]
+    },
+    {
+      "name": "found_via lạ không làm form lỗi (máy chủ lưu rỗng)",
+      "use": ["contact", "warehouse"],
+      "set": {
+        "service": "warehouse",
+        "found_via": "Hacked value"
+      },
+      "errors": []
+    },
+    {
+      "name": "found_via hợp lệ",
+      "use": ["contact", "warehouse"],
+      "set": {
+        "service": "warehouse",
+        "found_via": "ChatGPT or another AI assistant"
+      },
+      "errors": []
     }
   ]
 }
