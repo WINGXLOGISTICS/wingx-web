@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.8.1 (19/12/2026)
+
 - Blog: ô bài nổi bật hiện nguyên ảnh bìa (1200×630). Ảnh nhỏ ở danh sách và Related posts không còn bị cắt hai lần, logo và dòng nguồn trên ảnh bìa không mất.
 
 ## v1.8.0 (19/12/2026)
