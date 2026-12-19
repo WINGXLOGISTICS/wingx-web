@@ -377,7 +377,8 @@ Hiện trang mời "enter your number to see where your goods are" và có mục
 - [x] Test: trang chủ có tiêu đề mới.
 - [x] Playwright: từ giá trị không tràn thẻ ở 5 bề rộng ở mục 3.
 - [x] Unit test `tracking`: mã đơn, mã container, mã sai, chữ hoa thường; Playwright: nhập WX-2026-0001 thấy câu "not open yet" và nút email đúng tiêu đề.
-- [ ] Lighthouse không thấp hơn hiện nay ở trang chủ và Tracking.
+- [x] Lighthouse không thấp hơn hiện nay ở trang chủ và Tracking.
+  - 19/12/2026, web thật: trang chủ desktop 100 (lúc ra mắt 99), mobile 87–98 qua 3 lần đo (audit: 85–100); Tracking 100 cả mobile và desktop. Accessibility, Best Practices, SEO đều 100.
 - [ ] Nhi dán link trang chủ và 1 trang kho vào Zalo hoặc Facebook, thấy ảnh và tiêu đề.
 
 ### Nhi đã chốt (18/12/2026)
@@ -716,12 +717,12 @@ Bài đầu tiên: "HCMC warehouses are 99.1% full: how to make sure you have sp
 ### Xong khi (R9)
 
 - [x] Loại post có kiểm tra ô bắt buộc trong Studio, có test.
-- [ ] /blog/, trang chủ đề và trang bài khớp mẫu ở cả 1440px và 390px.
+- [x] /blog/, trang chủ đề và trang bài khớp mẫu ở cả 1440px và 390px (xem trên web thật 19/12/2026).
 - [x] Hàm tính mục lục, thời gian đọc và bài liên quan có test unit.
 - [x] Playwright + axe cho trang danh sách và trang bài, không có lỗi mức serious.
 - [x] Sitemap có các bài, có test.
-- [ ] Publish trong Studio thì trong vòng 5 phút bài lên web thật.
-- [ ] Bài đầu tiên đã lên web (bản Anh), bản Việt đã lưu trong Studio.
+- [x] Publish trong Studio thì trong vòng 5 phút bài lên web thật (19/12/2026: webhook gọi content-rebuild, bài lên sau khoảng 2 phút).
+- [x] Bài đầu tiên đã lên web (bản Anh), bản Việt đã lưu trong Studio.
 
 ## R9b: đăng bài tự động sau khi Nhi duyệt (Nhi duyệt 18/12/2026)
 
@@ -806,7 +807,8 @@ Luật không tự kiểm tra được (số liệu có nguồn, giọng văn, �
 
 ### Xong khi (R9b)
 
-- [ ] `post:check` và `post:publish` có test unit cho phần đọc bài, kiểm tra luật và tạo NDJSON.
-- [ ] Studio và lệnh dùng chung một bộ luật trong `packages/blog`.
-- [ ] RUNBOOK có mục "Đăng bài blog" cho phiên nội dung.
-- [ ] Bài đầu tiên đăng bằng `post:publish` lên web thật trong vòng 5 phút (đồng thời đánh dấu 2 mục còn lại của R9).
+- [x] `post:check` và `post:publish` có test unit cho phần đọc bài, kiểm tra luật và tạo NDJSON.
+- [x] Studio và lệnh dùng chung một bộ luật trong `packages/blog`.
+- [x] RUNBOOK có mục "Đăng bài blog" cho phiên nội dung.
+- [x] Bài đầu tiên đăng bằng `post:publish` lên web thật trong vòng 5 phút (đồng thời đánh dấu 2 mục còn lại của R9).
+  - 19/12/2026: hcmc-warehouses-99-1-percent-full-tet-2027, bản Anh và bản Việt. Chưa rà tên chủ kho bằng lệnh vì chưa có `WINGX/.blog-banned-names.txt`; phiên nội dung đã rà bằng mắt.
