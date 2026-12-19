@@ -907,11 +907,9 @@ Nhi duyệt theo đề xuất:
 ## R11: Gỡ nhầm tên WingX trên công cụ AI (Nhi duyệt 19/12/2026)
 
 Mốc đo AI Search ngày 19/12/2026 (`WINGX/seo/ket-qua-2026-12.md`):
-- Hỏi thẳng "WingX Logistics là gì": ChatGPT 2/2 lần mô tả một doanh nghiệp khác trùng tên.
+- Hỏi thẳng "WingX Logistics là gì": ChatGPT 2/2 lần nêu đúng pháp nhân và mã số thuế của WingX nhưng gắn sai web (một tên miền khác) và một email gmail, không nhắc wingx-logistics.vn.
 - AI Mode gắn WingX với web cũ.
-- Gemini thêm một pháp nhân nước ngoài trùng tên.
-
-Nhi xác nhận các pháp nhân đó không phải WingX. Lý do: web chưa khai báo WingX là ai ở dạng máy đọc được. Trang chủ chưa có Organization; trang bài blog chỉ có tên "WingX Logistics".
+- Gemini thêm một pháp nhân nước ngoài trùng tên; Nhi xác nhận pháp nhân đó không phải WingX. Lý do: web chưa khai báo WingX là ai ở dạng máy đọc được. Trang chủ chưa có Organization; trang bài blog chỉ có tên "WingX Logistics".
 
 ### Phạm vi
 

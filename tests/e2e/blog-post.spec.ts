@@ -107,10 +107,14 @@ test('bài không có thì không có trang', async ({ page }) => {
   expect(res?.status()).toBe(404);
 });
 
-test('schema Article hợp lệ', async ({ page }) => {
-  const raw = await page.locator('script[type="application/ld+json"]').textContent();
-  const ld = JSON.parse(raw ?? '{}');
-  expect(ld['@type']).toBe('Article');
+test('schema Article hợp lệ, trỏ về Organization (SPEC R11)', async ({ page }) => {
+  const raws = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const all = raws.map((r) => JSON.parse(r));
+  const ld = all.find((x) => x['@type'] === 'Article');
+  const org = all.find((x) => x['@type'] === 'Organization');
+  expect(org?.name).toBe('WingX Logistics');
+  expect(ld.author['@id']).toBe(org['@id']);
+  expect(ld.publisher['@id']).toBe(org['@id']);
   expect(ld.headline).toBe('Sample post for tests: preparing warehouse space before Tet');
   expect(ld.datePublished).toBe('2026-12-18');
   expect(ld.mainEntityOfPage).toMatch(/\/blog\/sample-post-for-tests\/$/);

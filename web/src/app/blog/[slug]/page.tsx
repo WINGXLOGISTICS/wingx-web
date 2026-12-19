@@ -14,7 +14,7 @@ import { postPath, readingMinutes, relatedPosts, topicPath } from '@/lib/blog';
 import { dayLabel } from '@/lib/free-space';
 import { tableOfContents } from '@/lib/post-body';
 import { getPost, getSiteData } from '@/lib/sanity';
-import { articleJsonLd, jsonLdScript, pageMeta, postOgImage } from '@/lib/seo';
+import { articleJsonLd, jsonLdScript, organizationJsonLd, pageMeta, postOgImage } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 // SPEC R9: trang bài theo mẫu T2-v6 (docs/r9). Chỉ bài tiếng Anh đã Publish.
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
-  const { posts } = await getSiteData();
+  const { posts, settings } = await getSiteData();
   const topic = topicBySlug(post.topic);
   const toc = tableOfContents(post.body);
   const related = relatedPosts(posts, post).map((p) => toCard(p, false));
@@ -62,6 +62,11 @@ export default async function PostPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(articleJsonLd(post, site.url)) }}
+      />
+      {/* SPEC R11: Article trỏ về Organization này qua @id. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd(settings, site.url)) }}
       />
       <section className={`${list.hero} ${styles.hero}`}>
         <div

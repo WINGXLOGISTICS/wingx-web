@@ -11,6 +11,7 @@ const base = {
   transportLicence: null,
   linkedinUrl: null,
   facebookUrl: null,
+  gbpUrl: null,
 };
 
 describe('footerLines', () => {

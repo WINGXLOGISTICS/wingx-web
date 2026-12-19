@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import { homeTitle, pageMeta, siteDescription } from '@/lib/seo';
+import { homeTitle, jsonLdScript, organizationJsonLd, pageMeta, siteDescription } from '@/lib/seo';
 import { Estimate } from '@/components/home/Estimate';
 import { Network } from '@/components/home/Network';
 import { Hero, HowItWorks, Services, WhyOnePartner } from '@/components/home/StaticSections';
 import { Values } from '@/components/home/Values';
 import { lowestRate } from '@/lib/estimate-view';
 import { getSiteData } from '@/lib/sanity';
+import { site } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
   title: homeTitle,
@@ -15,10 +16,15 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function Home() {
-  const { warehouses, priceTable } = await getSiteData();
+  const { warehouses, priceTable, settings } = await getSiteData();
 
   return (
     <>
+      {/* SPEC R11: WingX là ai, cho Google và công cụ AI. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd(settings, site.url)) }}
+      />
       <Hero />
       <WhyOnePartner />
       <Services fromRate={priceTable ? lowestRate(priceTable) : undefined} />

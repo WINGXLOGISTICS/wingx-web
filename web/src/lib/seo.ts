@@ -95,7 +95,7 @@ interface ArticleInput {
 export function articleJsonLd(post: ArticleInput, siteUrl: string) {
   const root = siteUrl.replace(/\/+$/, '');
   const abs = (u: string) => (u.startsWith('http') ? u : root + u);
-  const org = { '@type': 'Organization', name: SITE_NAME };
+  const org = { '@id': orgId(root) };
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -104,9 +104,56 @@ export function articleJsonLd(post: ArticleInput, siteUrl: string) {
     datePublished: post.publishedAt,
     mainEntityOfPage: `${root}/blog/${post.slug}/`,
     image: [abs(postOgImage(post.cover, post.title).url)],
-    author: { ...org, url: `${root}/` },
-    publisher: { ...org, logo: { '@type': 'ImageObject', url: `${root}/logo.svg` } },
+    author: org,
+    publisher: org,
   };
+}
+
+/** Ô trong siteSettings dùng cho Organization (SPEC R11). */
+export interface OrgSettings {
+  email: string;
+  hotline: string | null;
+  legalName: string | null;
+  taxCode: string | null;
+  address: string | null;
+  linkedinUrl: string | null;
+  facebookUrl: string | null;
+  gbpUrl: string | null;
+}
+
+const orgId = (root: string) => `${root}/#organization`;
+
+/** Chữ một dòng, bỏ khoảng trắng thừa; rỗng thì undefined để JSON bỏ ô đó. */
+const clean = (v: string | null | undefined) => v?.replace(/\s+/g, ' ').trim() || undefined;
+
+/**
+ * Schema Organization ở trang chủ (SPEC R11): WingX là ai, lấy từ siteSettings.
+ * Ô trống thì bỏ. Không có alternateName (Nhi bỏ tên cũ, 19/12/2026).
+ */
+export function organizationJsonLd(s: OrgSettings | null, siteUrl: string) {
+  const root = siteUrl.replace(/\/+$/, '');
+  const address = clean(s?.address);
+  const sameAs = [s?.linkedinUrl, s?.facebookUrl, s?.gbpUrl].filter(
+    (u): u is string => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u.trim()),
+  );
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': orgId(root),
+    name: SITE_NAME,
+    url: `${root}/`,
+    logo: `${root}/logo.svg`,
+    email: clean(s?.email),
+    telephone: clean(s?.hotline),
+    legalName: clean(s?.legalName),
+    taxID: clean(s?.taxCode),
+    address: address && { '@type': 'PostalAddress', streetAddress: address, addressCountry: 'VN' },
+    sameAs: sameAs.length ? sameAs.map((u) => u.trim()) : undefined,
+  };
+  // Bỏ hẳn ô rỗng khỏi object, không để key mang giá trị undefined.
+  return Object.fromEntries(Object.entries(ld).filter(([, v]) => v !== undefined)) as Partial<
+    typeof ld
+  >;
 }
 
 /** JSON cho thẻ <script type="application/ld+json">, chặn "</script>" trong chữ. */

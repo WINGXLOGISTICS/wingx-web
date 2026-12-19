@@ -46,6 +46,14 @@ export const siteSettings = defineType({
       type: 'url',
       validation: (r) => r.uri({ scheme: ['https'] }),
     }),
+    defineField({
+      name: 'gbpUrl',
+      title: 'Google Business Profile link',
+      description:
+        'Link hồ sơ Google của WingX. Giúp Google và công cụ AI nhận đúng WingX (SPEC R11).',
+      type: 'url',
+      validation: (r) => r.uri({ scheme: ['https'] }),
+    }),
   ],
   preview: { prepare: () => ({ title: 'Thông tin chung' }) },
 });
