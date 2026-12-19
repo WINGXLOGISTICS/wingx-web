@@ -217,6 +217,47 @@ Sửa bài đã đăng bằng lệnh này: sửa file rồi chạy lại kèm `-
 
 Lệnh không kiểm tra được: số liệu có nguồn trong bài, giọng văn, ảnh người do AI tạo. Phiên nội dung tự rà trước khi gửi Nhi duyệt.
 
+## SEO và AI Search (SPEC R10)
+
+### Bot tìm kiếm và bot AI vào được web
+
+- Danh sách bot phải vào được: `api/bots.json` (một chỗ). Kiểm tra: `node scripts/check-bots.mjs` (mặc định web thật). Workflow `bot-check` chạy thứ Hai 7:00; lỗi là có bot bị chặn.
+- 19/12/2026: máy chủ LiteSpeed của hosting trả mã 406 cho PerplexityBot, Applebot, CCBot (và Bytespider, giữ chặn theo SPEC). `.htaccess` và `robots.txt` của web không chặn, nên phải nhờ Mắt Bão. Cho tới khi Mắt Bão gỡ chặn, workflow `bot-check` sẽ báo lỗi mỗi tuần.
+- Nội dung gửi bộ phận hỗ trợ của Mắt Bão (Nhi gửi từ tài khoản quản lý hosting):
+
+  > Tiêu đề: Đề nghị gỡ chặn bot tìm kiếm trên wingx-logistics.vn (mã 406)
+  >
+  > Chào bộ phận kỹ thuật,
+  >
+  > Website wingx-logistics.vn (hosting cPanel của công ty) đang trả mã HTTP 406 Not Acceptable cho một số bot tìm kiếm hợp lệ. Website và file robots.txt của chúng tôi không chặn các bot này, nên chúng tôi nghĩ luật chặn nằm ở tường lửa hoặc ModSecurity của máy chủ.
+  >
+  > Các bot cần cho phép (User-Agent chứa):
+  > - PerplexityBot (https://perplexity.ai/perplexitybot)
+  > - Applebot (http://www.apple.com/go/applebot)
+  > - CCBot (https://commoncrawl.org/faq/)
+  >
+  > Cách kiểm tra: `curl -I -A "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)" https://wingx-logistics.vn/` trả về 406, trong khi cùng lệnh với Googlebot trả về 200.
+  >
+  > Bot Bytespider chúng tôi không cần mở. Nhờ anh chị cho phép 3 bot trên cho tên miền wingx-logistics.vn và báo lại giúp. Cảm ơn anh chị.
+
+- Mắt Bão báo xong: chạy `node scripts/check-bots.mjs`, thấy "Đạt" thì đánh dấu ô đầu của "Xong khi (R10)" trong SPEC.
+
+### Search Console và Bing Webmaster Tools (làm 1 lần)
+
+1. Search Console, tài khoản info@, property `https://wingx-logistics.vn/` (đã xác minh bằng file `web/public/google….html`, không xóa file này).
+2. Mục Sitemaps: nhập `sitemap.xml`, bấm Submit. Sau vài phút trạng thái phải là "Success" và có 15 URL trở lên.
+3. Bing Webmaster Tools (bing.com/webmasters), đăng nhập bằng tài khoản Google info@, chọn "Import from Google Search Console", chọn wingx-logistics.vn. Bing tự nhận sitemap.
+4. Ghi vào đây: ngày gửi sitemap, và sau 2 tuần số trang "Indexed" ở cả hai nơi.
+
+### Google Business Profile (làm 1 lần)
+
+1. business.google.com, tài khoản info@, tạo hồ sơ "WingX Logistics".
+2. Danh mục chính "Logistics service", thêm danh mục phụ "Warehouse".
+3. Văn phòng có người làm việc: nhập địa chỉ như chân trang. Không: chọn không có địa chỉ cho khách đến, khu vực phục vụ TP.HCM, Bình Dương, Đồng Nai, Long An.
+4. Hotline, web `https://wingx-logistics.vn/`, giờ làm việc: chép đúng như "Thông tin chung" trong Sanity.
+5. Mô tả: 2 đến 3 câu có số (số kho, khu vực, dịch vụ). Không nêu tên chủ kho, không hứa thời gian phản hồi.
+6. Xác minh theo cách Google yêu cầu (thường là quay video văn phòng hoặc nhận mã). Không tạo hồ sơ cho kho đối tác. Không mua review.
+
 ## Database và file cấu hình (làm 1 lần cho mỗi môi trường)
 
 Actions → server-setup → Run workflow, chọn môi trường. Workflow:

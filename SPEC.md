@@ -829,7 +829,7 @@ Nguồn: Claude Doc "Workshop Google x SEONGON: Search và AI 2027", mục 5.2 �
 
 - Claude soạn yêu cầu gửi Mắt Bão (ghi vào RUNBOOK): cho phép PerplexityBot, Applebot (Apple dùng cho Siri, Spotlight và Apple Intelligence), kèm dòng User-Agent đầy đủ, URL bị chặn và mã 406. Nhi gửi qua kênh hỗ trợ của hosting.
 - Yêu cầu gửi Mắt Bão mở thêm CCBot (Common Crawl). Bytespider giữ bị chặn.
-- Lệnh kiểm tra `scripts/check-bots.sh`: gửi yêu cầu tới trang chủ và 1 trang kho với User-Agent của từng bot trong danh sách, in mã trả về; mã khác 200 thì thoát lỗi. Danh sách bot ở một chỗ trong script. Chạy tay, và chạy hằng tuần trong workflow mới `bot-check.yml` (thứ Hai 7:00 giờ Việt Nam) để biết khi hosting đổi luật; lỗi thì GitHub gửi email báo như các workflow khác. Không chạy trong CI của PR (không phụ thuộc web thật).
+- Lệnh kiểm tra `scripts/check-bots.mjs`: gửi yêu cầu tới trang chủ, 1 trang kho và /blog/ với User-Agent của từng bot trong danh sách, in mã trả về; mã khác 200 thì thoát lỗi. Danh sách bot ở một chỗ: `api/bots.json` (báo cáo log mục 5 dùng lại). Chạy tay, và chạy hằng tuần trong workflow mới `bot-check.yml` (thứ Hai 7:00 giờ Việt Nam) để biết khi hosting đổi luật; lỗi thì GitHub gửi email báo như các workflow khác. Không chạy trong CI của PR (không phụ thuộc web thật).
 - Không thêm `llms.txt` ở đợt này (các công cụ AI chưa dùng thống nhất).
 
 ### 2. Search Console và Bing Webmaster Tools (Nhi làm, Claude hướng dẫn)
@@ -871,7 +871,7 @@ Giữ cam kết trong Privacy: không cookie theo dõi, không công cụ phân 
 ### Cách làm
 
 - 3 PR, test viết trước, cập nhật CHANGELOG:
-  - (a) `scripts/check-bots.sh` + chạy hằng tuần + yêu cầu gửi Mắt Bão và hướng dẫn mục 2, 4 trong RUNBOOK.
+  - (a) `scripts/check-bots.mjs` + chạy hằng tuần + yêu cầu gửi Mắt Bão và hướng dẫn mục 2, 4 trong RUNBOOK.
   - (b) ô "How did you find WingX?" từ form tới MySQL, sheet, dashboard + bản nháp Privacy.
   - (c) báo cáo log hằng tháng (sau khi kiểm tra có log).
 - Mục 3 không đụng code: Claude soạn bộ câu hỏi để Nhi duyệt, rồi chạy trong trình duyệt và ghi kết quả.
@@ -879,7 +879,7 @@ Giữ cam kết trong Privacy: không cookie theo dõi, không công cụ phân 
 
 ### Xong khi (R10)
 
-- [ ] `scripts/check-bots.sh` báo 200 cho mọi bot được mở (sau khi Mắt Bão gỡ chặn); workflow hằng tuần chạy.
+- [ ] `scripts/check-bots.mjs` báo 200 cho mọi bot được mở (sau khi Mắt Bão gỡ chặn); workflow hằng tuần chạy.
 - [ ] Sitemap đã gửi ở Search Console và Bing; RUNBOOK ghi ngày gửi và số trang được lập chỉ mục.
 - [ ] Có kết quả đo mốc cho 40 câu hỏi trên 4 công cụ trong `WINGX/seo/`, kèm danh sách 3 đến 5 nguồn AI hay trích.
 - [ ] Google Business Profile đã xác minh, thông tin khớp chân trang.
