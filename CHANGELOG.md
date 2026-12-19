@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang chủ và trang bài khai báo WingX là ai cho Google và công cụ AI: tên pháp nhân, mã số thuế, địa chỉ, LinkedIn, Facebook (SPEC R11). Studio có thêm ô "Google Business Profile link" trong Thông tin chung.
+
 ## v1.7.0 (19/12/2026)
 
 - Form báo giá có ô không bắt buộc "How did you find WingX?". Giá trị hiện trong sheet Leads (cột "Biết WingX qua") và dashboard. Bản nháp Privacy ghi thêm ô này.

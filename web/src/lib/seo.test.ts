@@ -3,6 +3,7 @@ import {
   articleJsonLd,
   jsonLdScript,
   OG_IMAGE,
+  organizationJsonLd,
   pageMeta,
   postOgImage,
   siteDescription,
@@ -136,16 +137,9 @@ describe('articleJsonLd', () => {
       image: [
         'https://cdn.sanity.io/images/p/production/c.jpg?w=1200&h=630&fit=crop&auto=format&q=80',
       ],
-      author: {
-        '@type': 'Organization',
-        name: 'WingX Logistics',
-        url: 'https://wingx-logistics.vn/',
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: 'WingX Logistics',
-        logo: { '@type': 'ImageObject', url: 'https://wingx-logistics.vn/logo.svg' },
-      },
+      // SPEC R11: trỏ về cùng một Organization của trang chủ.
+      author: { '@id': 'https://wingx-logistics.vn/#organization' },
+      publisher: { '@id': 'https://wingx-logistics.vn/#organization' },
     });
   });
 
@@ -159,5 +153,91 @@ describe('articleJsonLd', () => {
 
   it('jsonLdScript chặn </script> trong chữ', () => {
     expect(jsonLdScript({ a: '</script><x>' })).toBe('{"a":"\\u003c/script>\\u003cx>"}');
+  });
+});
+
+// SPEC R11: khai báo WingX là ai, lấy từ siteSettings trong Sanity.
+describe('organizationJsonLd', () => {
+  const full = {
+    email: 'info@wingx-logistics.vn',
+    hotline: '0389001004',
+    legalName: 'WINGX INVESTMENT JOINT STOCK COMPANY',
+    taxCode: ' 0319776319 ',
+    address: '22C Dong Xoai, Tan Binh Ward,\nHo Chi Minh City, Vietnam',
+    linkedinUrl: 'https://www.linkedin.com/company/wingx-logistics/',
+    facebookUrl: 'https://www.facebook.com/wingxlogistics/',
+    gbpUrl: 'https://maps.app.goo.gl/abc',
+  };
+
+  it('đủ ô, địa chỉ tuyệt đối, một @id dùng chung', () => {
+    expect(organizationJsonLd(full, 'https://wingx-logistics.vn/')).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': 'https://wingx-logistics.vn/#organization',
+      name: 'WingX Logistics',
+      url: 'https://wingx-logistics.vn/',
+      logo: 'https://wingx-logistics.vn/logo.svg',
+      email: 'info@wingx-logistics.vn',
+      telephone: '0389001004',
+      legalName: 'WINGX INVESTMENT JOINT STOCK COMPANY',
+      taxID: '0319776319',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '22C Dong Xoai, Tan Binh Ward, Ho Chi Minh City, Vietnam',
+        addressCountry: 'VN',
+      },
+      sameAs: [
+        'https://www.linkedin.com/company/wingx-logistics/',
+        'https://www.facebook.com/wingxlogistics/',
+        'https://maps.app.goo.gl/abc',
+      ],
+    });
+  });
+
+  it('ô trống thì bỏ, không để chữ giữ chỗ', () => {
+    const ld = organizationJsonLd(
+      { ...full, hotline: null, legalName: '  ', taxCode: null, address: null, gbpUrl: null },
+      'https://wingx-logistics.vn',
+    );
+    expect(ld).not.toHaveProperty('telephone');
+    expect(ld).not.toHaveProperty('legalName');
+    expect(ld).not.toHaveProperty('taxID');
+    expect(ld).not.toHaveProperty('address');
+    expect(ld.sameAs).toHaveLength(2);
+  });
+
+  it('sameAs chỉ nhận link https; không có link nào thì bỏ', () => {
+    const ld = organizationJsonLd(
+      { ...full, linkedinUrl: 'http://x.com', facebookUrl: 'javascript:alert(1)', gbpUrl: null },
+      'https://wingx-logistics.vn',
+    );
+    expect(ld).not.toHaveProperty('sameAs');
+  });
+
+  it('chưa có siteSettings thì vẫn có tên, web, logo', () => {
+    expect(organizationJsonLd(null, 'https://wingx-logistics.vn')).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': 'https://wingx-logistics.vn/#organization',
+      name: 'WingX Logistics',
+      url: 'https://wingx-logistics.vn/',
+      logo: 'https://wingx-logistics.vn/logo.svg',
+    });
+  });
+
+  it('không có alternateName (Nhi bỏ tên cũ, 19/12/2026)', () => {
+    expect(organizationJsonLd(full, 'https://wingx-logistics.vn')).not.toHaveProperty(
+      'alternateName',
+    );
+  });
+
+  it('chữ trong Sanity không thoát được khỏi thẻ script', () => {
+    const html = jsonLdScript(
+      organizationJsonLd(
+        { ...full, legalName: 'A</script><script>x' },
+        'https://wingx-logistics.vn',
+      ),
+    );
+    expect(html).not.toContain('</script>');
   });
 });

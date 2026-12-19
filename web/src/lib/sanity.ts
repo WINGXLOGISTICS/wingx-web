@@ -86,6 +86,8 @@ export interface SiteSettings {
   transportLicence: string | null;
   linkedinUrl: string | null;
   facebookUrl: string | null;
+  /** Link Google Business Profile (SPEC R11). */
+  gbpUrl: string | null;
 }
 
 export interface SiteData {
@@ -138,7 +140,7 @@ const query = `{
   "posts": *[${POST_FILTER}] | order(publishedAt desc) {
     ${POST_SUMMARY}
   },
-  "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address, headOffice, transportLicence, linkedinUrl, facebookUrl }
+  "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address, headOffice, transportLicence, linkedinUrl, facebookUrl, gbpUrl }
 }`;
 
 /** Mọi dữ liệu Sanity của web, đọc một lần mỗi trang lúc build. */
