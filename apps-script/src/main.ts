@@ -5,7 +5,7 @@
  *   SHEET_ID  id Google Sheet (staging dùng sheet thử)
  *   SANITY_URL  https://zr3zhc01.apicdn.sanity.io/v2024-01-01/data/query/production
  */
-import { HEADERS, leadRow, type Lead } from './lead';
+import { alignRow, leadRow, type Lead } from './lead';
 import { expiredRows } from './retention';
 import { sanityData } from './sanity';
 
@@ -33,14 +33,20 @@ export function doPost(e: { postData?: { contents?: string } }) {
   try {
     const book = SpreadsheetApp.openById(props.getProperty('SHEET_ID'));
     const sheet = book.getSheetByName('Leads') ?? book.insertSheet('Leads');
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow([...HEADERS]);
-      sheet.setFrozenRows(1);
+    const empty = sheet.getLastRow() === 0;
+    const head = empty
+      ? []
+      : (sheet.getRange(1, 1, 1, sheet.getLastColumn()).getDisplayValues()[0] ?? []);
+    const aligned = alignRow(head, row);
+    if (aligned.head.length !== head.length) {
+      // Sheet mới, hoặc sheet cũ thiếu cột mới: ghi lại hàng tiêu đề.
+      sheet.getRange(1, 1, 1, aligned.head.length).setValues([aligned.head]);
+      if (empty) sheet.setFrozenRows(1);
     }
     // Ghi dạng chữ để Sheets không tự đổi số điện thoại hay ngày.
-    const range = sheet.getRange(sheet.getLastRow() + 1, 1, 1, row.length);
+    const range = sheet.getRange(sheet.getLastRow() + 1, 1, 1, aligned.values.length);
     range.setNumberFormat('@');
-    range.setValues([row]);
+    range.setValues([aligned.values]);
   } finally {
     lock.releaseLock();
   }

@@ -61,6 +61,33 @@ test('kho: gửi được, hiện mã yêu cầu', async ({ page }) => {
   ).toBeFocused();
   expect(posted[0]).toContain('name="wh_qty"\r\n\r\n200');
   expect(posted[0]).toMatch(/name="started_at"\r\n\r\n\d{13}/);
+  // Ô không bắt buộc, mặc định trống (SPEC R10, mục 5).
+  expect(posted[0]).toContain('name="found_via"\r\n\r\n\r\n');
+});
+
+test('ô "How did you find WingX?": không bắt buộc, đủ lựa chọn', async ({ page }) => {
+  const posted = await mockApi(page);
+  await page.getByLabel(/Warehouse only/).check();
+  const found = page.getByLabel('How did you find WingX?');
+  await expect(found).toBeVisible();
+  await expect(found).not.toHaveAttribute('required', '');
+  expect(await found.locator('option').allInnerTexts()).toEqual([
+    'Choose',
+    'Google search',
+    'ChatGPT or another AI assistant',
+    'LinkedIn',
+    'Facebook',
+    'Zalo',
+    'Someone recommended us',
+    'Other',
+  ]);
+  await page.getByLabel('Area (m²)').fill('200');
+  await page.getByLabel('Duration (months)').fill('6');
+  await fillContact(page);
+  await found.selectOption('ChatGPT or another AI assistant');
+  await page.getByRole('button', { name: 'Send request' }).click();
+  await expect(page.getByText('REFERENCE WX-2026-0007')).toBeVisible();
+  expect(posted[0]).toContain('name="found_via"\r\n\r\nChatGPT or another AI assistant');
 });
 
 test('vận tải: báo lỗi và đưa con trỏ tới ô sai đầu tiên', async ({ page }) => {

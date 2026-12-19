@@ -859,7 +859,7 @@ Nguồn: Claude Doc "Workshop Google x SEONGON: Search và AI 2027", mục 5.2 �
 Giữ cam kết trong Privacy: không cookie theo dõi, không công cụ phân tích.
 
 - Form báo giá thêm 1 ô không bắt buộc "How did you find WingX?" với các lựa chọn: Google search, ChatGPT or another AI assistant, LinkedIn, Facebook, Zalo, Someone recommended us, Other. Có ở cả 3 chế độ form, chạy được khi tắt JavaScript.
-- Giá trị đi theo lead tới MySQL (cột mới `source`, migration `003_lead_source.sql`), sheet Leads (cột mới) và dashboard R5b. `lead.php` chỉ nhận đúng các giá trị trong danh sách; giá trị khác thì lưu rỗng, không báo lỗi. Danh sách giá trị ở một chỗ, dùng chung cho web, PHP và Apps Script (có test chung như R5a).
+- Tên ô `found_via` (khóa `source` của lead đã dùng cho "website /quote/"). Giá trị đi theo lead vào cột JSON `payload` của bảng `leads` (không cần migration), sheet Leads (cột "Biết WingX qua"; sheet đã có dữ liệu thì cột thêm vào cuối, Apps Script ghi theo tên cột) và dashboard R5b. `lead.php` chỉ nhận đúng các giá trị trong danh sách; giá trị khác thì lưu rỗng, không báo lỗi. Danh sách ở một chỗ: `packages/quote/options.json`, dùng chung cho web và PHP; bộ ca chung có ca giá trị lạ.
 - Privacy: thêm "how you found WingX (optional)" vào mục "Thu gì". Trang Privacy chưa duyệt, nên chỉ sửa bản nháp.
 - Báo cáo hằng tháng từ log máy chủ (không gửi dữ liệu ra ngoài): cron trên hosting chạy `api/cron/traffic-report.php` ngày 1 hằng tháng, đọc log truy cập tháng trước và gửi email cho info@ gồm:
   - số lượt mỗi bot (danh sách bot dùng chung với mục 1) và 10 trang bot AI đọc nhiều nhất;

@@ -105,6 +105,7 @@ export function customerFields(lead: Lead): { k: string; v: string }[] {
     ['Lưu ý', str(lead.special)],
     ['Ghi chú', [str(lead.wh_notes), str(lead.need)].filter(Boolean).join(' / ')],
     ['Liên hệ qua', str(lead.channel)],
+    ['Biết WingX qua', str(lead.found_via)],
   ];
   return rows.filter(([, v]) => v).map(([k, v]) => ({ k, v }));
 }

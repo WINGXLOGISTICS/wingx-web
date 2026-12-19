@@ -31,6 +31,12 @@ final class QuoteRules
         return new self($json);
     }
 
+    /** Giá trị có nằm trong danh sách $key của options.json không. */
+    public function isOption(string $key, string $value): bool
+    {
+        return in_array($value, $this->options[$key] ?? [], true);
+    }
+
     public static function needsWarehouse(string $service): bool
     {
         return $service === 'warehouse' || $service === 'all-in-one';

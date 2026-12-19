@@ -47,6 +47,7 @@ export const HEADERS = [
   'Điện thoại',
   'Email',
   'Liên hệ qua',
+  'Biết WingX qua',
   'Kho',
   'Vận tải',
   'Hàng hóa',
@@ -188,6 +189,7 @@ export function leadRow(lead: Lead, data: SanityData): string[] {
     str(lead.phone),
     str(lead.email),
     str(lead.channel),
+    str(lead.found_via),
     whSummary,
     hasTr ? transportSummary(lead) : '',
     cargo,
@@ -198,4 +200,19 @@ export function leadRow(lead: Lead, data: SanityData): string[] {
     JSON.stringify(lead),
   ];
   return row.map(safeCell);
+}
+
+/**
+ * Xếp dòng theo tiêu đề đang có trong sheet, theo tên cột chứ không theo vị trí.
+ * Sheet cũ thiếu cột mới (ví dụ "Biết WingX qua", SPEC R10) thì thêm cột đó vào cuối,
+ * để không đè lên cột của dashboard. Sheet trống thì tiêu đề là HEADERS.
+ */
+export function alignRow(head: string[], row: string[]): { head: string[]; values: string[] } {
+  const cols = head.length === 0 ? [...HEADERS] : [...head];
+  for (const h of HEADERS) if (!cols.includes(h)) cols.push(h);
+  const values = cols.map((h) => {
+    const i = (HEADERS as readonly string[]).indexOf(h);
+    return i >= 0 ? (row[i] ?? '') : '';
+  });
+  return { head: cols, values };
 }

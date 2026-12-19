@@ -104,6 +104,19 @@ describe('dashLead', () => {
 });
 
 describe('customerFields', () => {
+  it('có "Biết WingX qua" sau "Liên hệ qua" (SPEC R10)', () => {
+    const f = customerFields({
+      service: 'transport',
+      tr: ['LTL'],
+      channel: 'Zalo',
+      found_via: 'LinkedIn',
+    });
+    expect(f.slice(-2)).toEqual([
+      { k: 'Liên hệ qua', v: 'Zalo' },
+      { k: 'Biết WingX qua', v: 'LinkedIn' },
+    ]);
+  });
+
   it('bỏ ô trống', () => {
     expect(customerFields({ service: 'transport', tr: ['LTL'] }).map((f) => f.k)).toEqual([
       'Dịch vụ',

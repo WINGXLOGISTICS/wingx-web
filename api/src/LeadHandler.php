@@ -18,7 +18,7 @@ final class LeadHandler
         'wh_warehouse', 'wh_notes', 'tr', 'fcl_from', 'fcl_to', 'fcl_size', 'fcl_qty', 'lcl_from',
         'lcl_to', 'lcl_vol', 'lcl_qty', 'ftl_to', 'ftl_truck', 'ftl_trips', 'ltl_route', 'ltl_load',
         'tr_date', 'tr_start', 'tr_volume', 'cargo', 'cargo_other', 'special', 'need', 'name',
-        'department', 'company', 'phone', 'email', 'channel',
+        'department', 'company', 'phone', 'email', 'channel', 'found_via',
     ];
 
     public function __construct(
@@ -78,6 +78,9 @@ final class LeadHandler
             }
         }
         $lead = self::onlySelected($lead);
+        // Ô không bắt buộc (SPEC R10, mục 5): giá trị ngoài danh sách lưu rỗng, không báo lỗi.
+        $found = is_string($lead['found_via'] ?? null) ? $lead['found_via'] : '';
+        $lead['found_via'] = $this->rules->isOption('found_via', $found) ? $found : '';
         $local = $now->setTimezone(new \DateTimeZone('Asia/Ho_Chi_Minh'));
         $lead['consent_at'] = $local->format(\DATE_ATOM);
         $lead['created_at'] = $local->format(\DATE_ATOM);

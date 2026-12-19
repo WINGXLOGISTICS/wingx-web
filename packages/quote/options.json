@@ -42,5 +42,14 @@
     "Over 200 tonnes"
   ],
   "department": ["Logistics", "Purchasing", "Accounting", "Other"],
-  "channel": ["Email", "Phone call", "Zalo"]
+  "channel": ["Email", "Phone call", "Zalo"],
+  "found_via": [
+    "Google search",
+    "ChatGPT or another AI assistant",
+    "LinkedIn",
+    "Facebook",
+    "Zalo",
+    "Someone recommended us",
+    "Other"
+  ]
 }
