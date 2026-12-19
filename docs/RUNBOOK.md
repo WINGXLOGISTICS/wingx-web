@@ -258,6 +258,35 @@ Lệnh không kiểm tra được: số liệu có nguồn trong bài, giọng v
 5. Mô tả: 2 đến 3 câu có số (số kho, khu vực, dịch vụ). Không nêu tên chủ kho, không hứa thời gian phản hồi.
 6. Xác minh theo cách Google yêu cầu (thường là quay video văn phòng hoặc nhận mã). Không tạo hồ sơ cho kho đối tác. Không mua review.
 
+## Gắn UTM cho link đăng ngoài web (SPEC R12 Đợt 1)
+
+Khi khách bấm link có UTM rồi gửi form báo giá, sheet Leads ghi mã đó ở cột "Nguồn (UTM)". Dashboard → "Nguồn lead" đếm lead theo nguồn.
+
+Quy ước (chữ thường, không dấu, không khoảng trắng; nối bằng `-`):
+
+| Ô | Ý nghĩa | Giá trị dùng |
+|---|---|---|
+| `utm_source` | Kênh | `linkedin`, `facebook`, `zalo`, `email`, `gbp` |
+| `utm_medium` | Kiểu đăng | `social` (bài đăng), `message` (tin nhắn), `email`, `profile` (link trên hồ sơ) |
+| `utm_campaign` | Đợt hoặc bài | tên ngắn, ví dụ `tet-2027`, `blog-dem-det`, `signature` |
+
+5 link mẫu:
+
+| Dùng ở | Link |
+|---|---|
+| Bài LinkedIn của trang WingX | `https://wingx-logistics.vn/warehouse/?utm_source=linkedin&utm_medium=social&utm_campaign=tet-2027` |
+| Bài Facebook | `https://wingx-logistics.vn/?utm_source=facebook&utm_medium=social&utm_campaign=tet-2027` |
+| Tin nhắn Zalo gửi khách | `https://wingx-logistics.vn/quote/?utm_source=zalo&utm_medium=message&utm_campaign=chao-gia` |
+| Chữ ký email của sale | `https://wingx-logistics.vn/?utm_source=email&utm_medium=email&utm_campaign=signature` |
+| Ô website trên Google Business Profile | `https://wingx-logistics.vn/?utm_source=gbp&utm_medium=profile&utm_campaign=gbp` |
+
+Lưu ý:
+
+- Giá trị có dấu, khoảng trắng hoặc ký tự lạ bị bỏ (lưu rỗng). Mỗi ô tối đa 100 ký tự.
+- Không gắn UTM cho link nội bộ giữa các trang WingX: chỉ trang khách vào đầu tiên được ghi.
+- Mã chỉ giữ trong tab trình duyệt của khách; đóng tab là mất. Không dùng cookie.
+- Cột "Kết quả" trong sheet Leads: chọn `Đang trao đổi`, `Đã ký` hoặc `Không chốt` khi lead có tiến triển.
+
 ## Database và file cấu hình (làm 1 lần cho mỗi môi trường)
 
 Actions → server-setup → Run workflow, chọn môi trường. Workflow:

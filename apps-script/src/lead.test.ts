@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { HEADERS, STATUS, alignRow, leadRow, safeCell, type Lead, type SanityData } from './lead';
+import {
+  HEADERS,
+  OUTCOMES,
+  STATUS,
+  alignRow,
+  leadRow,
+  safeCell,
+  utmLabel,
+  type Lead,
+  type SanityData,
+} from './lead';
 
 const data: SanityData = {
   priceTable: {
@@ -156,5 +166,60 @@ describe('alignRow', () => {
     const r = alignRow(head, row);
     expect(r.values[0]).toBe('v:Email');
     expect(r.values[1]).toBe('v:Mã');
+  });
+});
+
+describe('ô nguồn và Kết quả (SPEC R12 Đợt 1)', () => {
+  const src = {
+    utm_source: 'linkedin',
+    utm_medium: 'social',
+    utm_campaign: 'tet-2027',
+    landing_page: '/warehouse/',
+    referrer_host: 'chatgpt.com',
+  };
+
+  it('4 cột mới nằm cuối HEADERS', () => {
+    expect(HEADERS.slice(-4)).toEqual(['Nguồn (UTM)', 'Trang vào đầu tiên', 'Đến từ', 'Kết quả']);
+  });
+
+  it('lấy từ lead; Kết quả để trống cho Nhi hoặc sale chọn', () => {
+    const row = leadRow({ ...base, ...src }, data);
+    expect(col(row, 'Nguồn (UTM)')).toBe('linkedin / social / tet-2027');
+    expect(col(row, 'Trang vào đầu tiên')).toBe('/warehouse/');
+    expect(col(row, 'Đến từ')).toBe('chatgpt.com');
+    expect(col(row, 'Kết quả')).toBe('');
+  });
+
+  it('lead cũ không có ô nguồn: các cột trống', () => {
+    const row = leadRow(base, data);
+    expect(col(row, 'Nguồn (UTM)')).toBe('');
+    expect(col(row, 'Trang vào đầu tiên')).toBe('');
+    expect(col(row, 'Đến từ')).toBe('');
+  });
+
+  it('utmLabel: phần thiếu ghi "-", không có UTM thì trống', () => {
+    expect(utmLabel({ utm_source: 'zalo' })).toBe('zalo / - / -');
+    expect(utmLabel({ utm_campaign: 'tet' })).toBe('- / - / tet');
+    expect(utmLabel({})).toBe('');
+  });
+
+  it('danh sách Kết quả', () => {
+    expect(OUTCOMES).toEqual(['Đang trao đổi', 'Đã ký', 'Không chốt']);
+  });
+
+  it('sheet đã có cột dashboard: cột mới thêm sau cùng, không đè', () => {
+    const row = HEADERS.map((h) => `v:${h}`);
+    const head = [...HEADERS.slice(0, -4), 'Giá sales điền', 'Người xử lý', 'Xử lý lúc'];
+    const r = alignRow(head, row);
+    expect(r.head).toEqual([...head, 'Nguồn (UTM)', 'Trang vào đầu tiên', 'Đến từ', 'Kết quả']);
+    expect(r.values.slice(-7)).toEqual([
+      '',
+      '',
+      '',
+      'v:Nguồn (UTM)',
+      'v:Trang vào đầu tiên',
+      'v:Đến từ',
+      'v:Kết quả',
+    ]);
   });
 });

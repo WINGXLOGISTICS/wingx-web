@@ -2,7 +2,7 @@
  * Logic của dashboard duyệt báo giá (SPEC R5b), không gọi dịch vụ Google để test được bằng Vitest.
  * Đọc sheet Leads theo tên cột, nên thêm cột mới không làm lệch dữ liệu cũ.
  */
-import { STATUS, warehouseQuoteInput, type Lead, type SanityData } from './lead';
+import { STATUS, utmLabel, warehouseQuoteInput, type Lead, type SanityData } from './lead';
 import { quoteFromLead, type Quote } from './quote';
 
 /** Cột dashboard ghi thêm vào sheet Leads (thêm vào cuối nếu chưa có). */
@@ -106,6 +106,9 @@ export function customerFields(lead: Lead): { k: string; v: string }[] {
     ['Ghi chú', [str(lead.wh_notes), str(lead.need)].filter(Boolean).join(' / ')],
     ['Liên hệ qua', str(lead.channel)],
     ['Biết WingX qua', str(lead.found_via)],
+    ['Nguồn (UTM)', utmLabel(lead)],
+    ['Trang vào đầu tiên', str(lead.landing_page)],
+    ['Đến từ', str(lead.referrer_host)],
   ];
   return rows.filter(([, v]) => v).map(([k, v]) => ({ k, v }));
 }
@@ -129,6 +132,12 @@ export interface DashLead {
   hints: string[];
   handledBy: string;
   handledAt: string;
+  /** Môi trường gửi lead (production, staging). */
+  env: string;
+  /** Nguồn gộp, xem sourceOf. */
+  source: string;
+  /** Cột "Kết quả" trong sheet. */
+  outcome: string;
 }
 
 export type Row = Record<string, string>;
@@ -191,6 +200,9 @@ export function dashLead(row: Row, data: SanityData): DashLead | null {
     hints,
     handledBy: g('Người xử lý') || '',
     handledAt: g('Xử lý lúc') || '',
+    env: str(lead.env),
+    source: sourceOf(lead),
+    outcome: g('Kết quả') || '',
   };
 }
 
@@ -201,4 +213,39 @@ export function cleanPrices(input: unknown, lines: number): (number | null)[] | 
     typeof p === 'number' && Number.isInteger(p) && p > 0 && p < 1e12 ? p : null,
   );
   return input.every((p, i) => p === null || out[i] !== null) ? out : null;
+}
+
+/**
+ * Nguồn gộp của lead (SPEC R12 Đợt 1): mã UTM trong link (do WingX gắn nên chắc nhất),
+ * rồi câu trả lời "Biết WingX qua" của khách, rồi tên miền dẫn tới.
+ */
+export function sourceOf(lead: Lead): string {
+  return str(lead.utm_source) || str(lead.found_via) || str(lead.referrer_host) || 'Không rõ';
+}
+
+export interface StatRow {
+  k: string;
+  last30: number;
+  total: number;
+}
+
+/** Đếm lead theo nguồn và theo kết quả, 30 ngày qua và tất cả. Bỏ lead từ staging. */
+export function sourceStats(
+  leads: DashLead[],
+  now: Date,
+): { source: StatRow[]; outcome: StatRow[] } {
+  const since = now.getTime() - 30 * 24 * 3600e3;
+  const real = leads.filter((l) => l.env !== 'staging');
+  const count = (key: (l: DashLead) => string) => {
+    const m = new Map<string, StatRow>();
+    for (const l of real) {
+      const k = key(l);
+      const r = m.get(k) ?? { k, last30: 0, total: 0 };
+      r.total++;
+      if (new Date(l.receivedAt).getTime() >= since) r.last30++;
+      m.set(k, r);
+    }
+    return [...m.values()].sort((a, b) => b.total - a.total);
+  };
+  return { source: count((l) => l.source), outcome: count((l) => l.outcome || 'Chưa điền') };
 }

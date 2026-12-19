@@ -314,3 +314,26 @@ body {
   color: #4a5170;
   padding: 12px;
 }
+/* Bảng đếm lead theo nguồn và kết quả (SPEC R12 Đợt 1). */
+.stats {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background: #fff;
+}
+.stats caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0 0 8px;
+}
+.stats th,
+.stats td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e4e2da;
+}
+.stats th:not(:first-child),
+.stats td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

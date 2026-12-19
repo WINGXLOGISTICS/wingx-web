@@ -56,7 +56,15 @@ export const HEADERS = [
   'Tiêu đề email nháp',
   'Email nháp',
   'Dữ liệu gốc',
+  // SPEC R12 Đợt 1: thêm vào cuối để không lệch cột của sheet đang dùng.
+  'Nguồn (UTM)',
+  'Trang vào đầu tiên',
+  'Đến từ',
+  'Kết quả',
 ] as const;
+
+/** Lựa chọn của cột "Kết quả" (Nhi hoặc sale điền khi lead có tiến triển). SPEC R12 Đợt 1. */
+export const OUTCOMES = ['Đang trao đổi', 'Đã ký', 'Không chốt'] as const;
 
 const DANGEROUS = 'Chemicals or dangerous goods (MSDS needed)';
 const fmt = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -153,6 +161,12 @@ function transportSummary(lead: Lead): string {
   return [...parts, when].filter(Boolean).join('\n');
 }
 
+/** "source / medium / campaign", phần thiếu ghi "-"; không có UTM thì trống. */
+export function utmLabel(lead: Lead): string {
+  const parts = [str(lead.utm_source), str(lead.utm_medium), str(lead.utm_campaign)];
+  return parts.some(Boolean) ? parts.map((p) => p || '-').join(' / ') : '';
+}
+
 /** Một dòng cho sheet Leads, theo đúng thứ tự HEADERS. */
 export function leadRow(lead: Lead, data: SanityData): string[] {
   const service = str(lead.service);
@@ -198,6 +212,10 @@ export function leadRow(lead: Lead, data: SanityData): string[] {
     draft.subject,
     draft.body,
     JSON.stringify(lead),
+    utmLabel(lead),
+    str(lead.landing_page),
+    str(lead.referrer_host),
+    '',
   ];
   return row.map(safeCell);
 }

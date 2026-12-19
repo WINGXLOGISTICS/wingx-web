@@ -2,7 +2,7 @@
  * Giao diện dashboard (chạy trong trình duyệt, trong HtmlService). Theo artboard Dashboard trong demo.
  * Email xem trước dựng bằng đúng buildEmail mà máy chủ dùng khi gửi.
  */
-import type { DashLead } from './dashboard';
+import type { DashLead, StatRow } from './dashboard';
 import type { SiteSettings } from './lead';
 import { buildEmail, escapeHtml as e, fmt } from './quote';
 
@@ -16,7 +16,13 @@ interface Run {
 }
 declare const google: { script: { run: Run } };
 
-type Load = { user: string; staging: boolean; settings: SiteSettings | null; leads: DashLead[] };
+type Load = {
+  user: string;
+  staging: boolean;
+  settings: SiteSettings | null;
+  leads: DashLead[];
+  stats: { source: StatRow[]; outcome: StatRow[] };
+};
 type Result = { ok: boolean; error?: string; sentTo?: string; at?: string };
 
 const DONE = ['Đã gửi', 'Từ chối'];
@@ -31,7 +37,7 @@ const TAG: Record<string, string> = {
 const st = {
   data: null as Load | null,
   sel: '',
-  filter: 'open' as 'open' | 'Đã gửi' | 'Từ chối',
+  filter: 'open' as 'open' | 'Đã gửi' | 'Từ chối' | 'stats',
   prices: {} as Record<string, string[]>,
   busy: false,
   note: '',
@@ -92,6 +98,7 @@ function render() {
       ['open', `Chờ duyệt ${open.length}`],
       ['Đã gửi', `Đã gửi ${count('Đã gửi')}`],
       ['Từ chối', `Từ chối ${count('Từ chối')}`],
+      ['stats', 'Nguồn lead'],
     ]
       .map(
         ([k, t]) =>
@@ -99,6 +106,13 @@ function render() {
       )
       .join('') + `<span class="who">${e(d.user)}</span>`;
 
+  if (st.filter === 'stats') {
+    $('list').innerHTML =
+      statsTable('Nguồn', d.stats.source) + statsTable('Kết quả', d.stats.outcome);
+    $('detail').innerHTML =
+      '<p class="empty">Nguồn: mã UTM trong link, nếu không có thì câu trả lời "Biết WingX qua", rồi trang dẫn tới. Không tính lead từ staging. Điền cột "Kết quả" trong sheet Leads.</p>';
+    return;
+  }
   const shown = st.filter === 'open' ? open : d.leads.filter((l) => l.status === st.filter);
   $('list').innerHTML =
     shown
@@ -122,6 +136,15 @@ function render() {
       : '<p style="font:14px sans-serif;color:#4A5170;padding:20px">Điền đủ giá để xem email khách sẽ nhận.</p>';
     $('subject').textContent = mail?.subject ?? '';
   }
+}
+
+/** Bảng đếm lead (SPEC R12 Đợt 1). */
+function statsTable(label: string, rows: StatRow[]): string {
+  const body =
+    rows
+      .map((r) => `<tr><td>${e(r.k)}</td><td>${r.last30}</td><td>${r.total}</td></tr>`)
+      .join('') || '<tr><td colspan="3">Chưa có lead.</td></tr>';
+  return `<table class="stats"><caption>Lead theo ${e(label.toLowerCase())}</caption><thead><tr><th>${e(label)}</th><th>30 ngày</th><th>Tất cả</th></tr></thead><tbody>${body}</tbody></table>`;
 }
 
 function detail(l: DashLead, d: Load): string {
