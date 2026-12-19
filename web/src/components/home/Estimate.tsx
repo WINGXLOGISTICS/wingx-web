@@ -1,6 +1,7 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { track } from '@/lib/analytics';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { estimate } from '@/content/home';
 import { useFreshArea } from '@/components/warehouse/FreeSpace';
@@ -22,6 +23,13 @@ export function Estimate({
   })[];
 }) {
   const id = useId();
+  // estimate_used: một lần mỗi lần tải trang (SPEC R12 Đợt 2).
+  const used = useRef(false);
+  const touch = () => {
+    if (used.current) return;
+    used.current = true;
+    track('estimate_used');
+  };
   const [code, setCode] = useState(
     warehouses.find((w) => w.code === estimate.defaults.warehouse)?.code ??
       warehouses[0]?.code ??
@@ -57,7 +65,10 @@ export function Estimate({
             id={`${id}-wh`}
             className={styles.field}
             value={code}
-            onChange={(e) => setCode(e.target.value)}
+            onChange={(e) => {
+              touch();
+              setCode(e.target.value);
+            }}
           >
             {warehouses.map((w) => (
               <option key={w.code} value={w.code}>
@@ -77,7 +88,10 @@ export function Estimate({
                 inputMode="numeric"
                 min={1}
                 value={area}
-                onChange={(e) => setArea(e.target.value)}
+                onChange={(e) => {
+                  touch();
+                  setArea(e.target.value);
+                }}
                 {...fieldError(lines.areaError, `${id}-area-err`)}
               />
               {lines.areaError && (
@@ -97,7 +111,10 @@ export function Estimate({
                 inputMode="numeric"
                 min={1}
                 value={months}
-                onChange={(e) => setMonths(e.target.value)}
+                onChange={(e) => {
+                  touch();
+                  setMonths(e.target.value);
+                }}
                 {...fieldError(lines.monthsError, `${id}-months-err`)}
               />
               {lines.monthsError && (

@@ -10,6 +10,7 @@ import {
 } from '@wingx/quote';
 import { routes } from '@/content/home';
 import { fieldErrors, quote } from '@/content/quote';
+import { track } from '@/lib/analytics';
 import { readSource, rememberSource } from '@/lib/lead-source';
 import { readQuoteLink } from '@/lib/quote-link';
 import styles from './quote.module.css';
@@ -110,7 +111,16 @@ export function QuoteForm({
   const a11y = (f: QuoteField) =>
     has(f) ? { 'aria-invalid': true as const, 'aria-describedby': `q-${f}-err` } : {};
 
-  function onChange() {
+  const quoteStarted = useRef(false);
+  const service = () => String(form.current ? (toInput(form.current).service ?? '') : '');
+
+  function onChange(e: FormEvent<HTMLFormElement>) {
+    // quote_start: lần đầu khách điền một ô sau khi chọn dịch vụ (SPEC R12 Đợt 2).
+    const name = (e.target as HTMLInputElement).name;
+    if (!quoteStarted.current && name && name !== 'service' && service()) {
+      quoteStarted.current = true;
+      track('quote_start', { service: service() });
+    }
     if (tried && form.current) setErrors(validateQuote(toInput(form.current)));
   }
 
@@ -122,6 +132,7 @@ export function QuoteForm({
     setTried(true);
     setErrors(found);
     if (found.length) {
+      track('form_error', { fields: found.join(',') });
       setMessage(quote.submit.hasErrors);
       document.getElementById(anchorId(found[0]!))?.focus();
       return;
@@ -141,6 +152,7 @@ export function QuoteForm({
         fields?: QuoteField[];
       };
       if (body.ok) {
+        track('lead_submitted', { service: String(input.service ?? '') });
         setSent({
           ref: body.ref ?? null,
           name: String(input.name ?? '').trim(),

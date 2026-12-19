@@ -3,7 +3,9 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { RevealOnScroll } from '@/components/shared/RevealOnScroll';
+import { ContactClicks } from '@/components/shared/ContactClicks';
 import { SourceCapture } from '@/components/shared/SourceCapture';
+import { umamiScript } from '@/lib/analytics';
 import { privacyState } from '@/lib/privacy';
 import { getSiteData } from '@/lib/sanity';
 import { OG_IMAGE, SITE_NAME, siteDescription } from '@/lib/seo';
@@ -31,6 +33,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const showPrivacy = privacyState(privacy, site.env) !== 'hidden';
   // Mục Blog chỉ hiện khi đã có bài tiếng Anh (SPEC R9).
   const showBlog = posts.length > 0;
+  // Umami chỉ chạy trên web thật (SPEC R12 Đợt 2).
+  const umami = umamiScript(site.env, process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID, site.url);
   return (
     // suppressHydrationWarning: lớp "js" do đoạn script dưới gắn trước khi React chạy.
     <html lang="en" suppressHydrationWarning>
@@ -41,6 +45,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script
           dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
         />
+        {umami && (
+          <script
+            defer
+            src={umami.src}
+            data-website-id={umami.websiteId}
+            data-domains={umami.domains}
+          />
+        )}
       </head>
       <body>
         <a className="skip" href="#main">
@@ -50,6 +62,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <main id="main">{children}</main>
         <RevealOnScroll />
         <SourceCapture />
+        <ContactClicks />
         <SiteFooter settings={settings} showPrivacy={showPrivacy} showBlog={showBlog} />
       </body>
     </html>
