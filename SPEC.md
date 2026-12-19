@@ -936,3 +936,94 @@ Mốc đo AI Search ngày 19/12/2026 (`WINGX/seo/ket-qua-2026-12.md`):
 - [ ] Trang chủ và trang bài trên web thật có Organization với tên pháp nhân, mã số thuế, địa chỉ, `sameAs`; Rich Results Test không báo lỗi.
 - [ ] Ô `gbpUrl` có trong Studio; điền link thì `sameAs` có thêm link đó sau lần build kế tiếp.
 - [ ] Chạy lại câu 20 và 40 sau 4 đến 6 tuần, ghi vào `WINGX/seo/`.
+
+## R12: Đo lường lead và hành vi trên web (bản nháp, chờ Nhi duyệt)
+
+Kế hoạch: `WINGX/seo/ke-hoach-do-luong-2026-12.md`.
+
+Ngày 19/12/2026 Nhi chọn phương án B: công cụ phân tích không cookie **Umami Cloud, gói Hobby miễn phí**. Gói này cho:
+- tối đa 100.000 lượt ghi nhận mỗi tháng;
+- 1 website;
+- giữ số liệu 6 tháng;
+- sự kiện, mục tiêu, phễu, UTM.
+
+Không dùng GA4, không có banner cookie. Khi bắt đầu chạy quảng cáo sẽ xem lại.
+
+Mục tiêu: biết mỗi lead đến từ đâu và khách làm gì trước khi gửi form, mà vẫn không đặt cookie theo dõi.
+
+### Đợt 1: ghi nguồn vào lead (không cần công cụ ngoài)
+
+1. **Form báo giá gửi kèm 4 ô ẩn:**
+   - `utm_source`, `utm_medium`, `utm_campaign`: lấy từ link khách bấm vào web;
+   - `landing_page`: chỉ đường dẫn của trang khách vào đầu tiên, bỏ phần sau `?`;
+   - `referrer_host`: chỉ tên miền của trang dẫn khách tới, ví dụ `chatgpt.com`.
+2. **Cách lấy:**
+   - Lưu ở trang khách vào đầu tiên, trong `sessionStorage` của tab. Đóng tab là mất. Không dùng cookie, không dùng localStorage.
+   - Tắt JavaScript thì các ô để trống, form vẫn gửi được.
+   - Khách đi từ trang này sang trang khác của WingX thì không ghi đè.
+3. **Máy chủ (`lead.php`):**
+   - Nhận các ô này và cắt tối đa 100 ký tự mỗi ô.
+   - `utm_*` chỉ giữ chữ, số, `-`, `_`, `.`. `referrer_host` chỉ giữ tên miền hợp lệ. `landing_page` chỉ giữ đường dẫn bắt đầu bằng `/`.
+   - Ô không hợp lệ thì lưu rỗng, không báo lỗi.
+   - Lưu trong cột JSON `payload`, không cần migration.
+   - Danh sách ô và luật lọc nằm một chỗ (`packages/quote`), dùng chung cho web và PHP, có bộ ca chung.
+4. **Sheet Leads:**
+   - Thêm cột "Nguồn (UTM)" (gộp source / medium / campaign), "Trang vào đầu tiên", "Đến từ" (tên miền).
+   - Thêm cột **"Kết quả"** để Nhi hoặc sale chọn: `Đang trao đổi`, `Đã ký`, `Không chốt`. Đây là cột riêng, khác cột "Trạng thái" hiện có (trạng thái báo giá).
+   - Cột thêm vào cuối, Apps Script ghi theo tên cột như R10.
+5. **Dashboard:** hiện 3 ô nguồn trong chi tiết lead. Thêm bảng đếm lead theo nguồn (gộp "Biết WingX qua", UTM và "Đến từ") và theo "Kết quả".
+6. **Bảng UTM mẫu** trong RUNBOOK. Quy ước:
+   - `utm_source`: linkedin, facebook, zalo, email, gbp…
+   - `utm_medium`: social, message, email, profile…
+   - `utm_campaign`: tên ngắn, viết thường, nối bằng `-`.
+   Kèm 5 link mẫu cho các kênh WingX đang dùng.
+7. **Privacy (bản nháp):** mục "Thu gì" thêm "trang bạn vào đầu tiên, trang dẫn bạn tới và mã chiến dịch trong link (nếu có), chỉ khi bạn gửi form".
+
+### Đợt 2: Umami Cloud
+
+1. **Script Umami** (`https://cloud.umami.is/script.js`):
+   - Thêm một chỗ trong `layout.tsx`, tải sau trang (`defer`).
+   - Chỉ có khi `SITE_ENV=production` và có biến `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, ghi trong `.env.example`.
+   - Đặt `data-domains="wingx-logistics.vn"`. Staging và máy local không gửi gì.
+2. **Sự kiện:** gửi qua một hàm duy nhất `track(name, props)` trong `web/src/lib/`. Hàm không làm gì nếu chưa có Umami.
+
+| Sự kiện | Khi nào | Thông tin kèm |
+|---|---|---|
+| `lead_submitted` | Máy chủ trả `ok` sau khi lưu lead (form có JavaScript). Không JavaScript thì đếm lượt xem `/quote/sent/`. | `service` |
+| `quote_start` | Lần đầu khách chạm vào một ô của form | `service` |
+| `form_error` | Form báo lỗi khi bấm gửi | `fields`: tên ô lỗi, không kèm giá trị |
+| `contact_click` | Bấm hotline, email, LinkedIn, Facebook ở chân trang hoặc trang khác | `type` |
+| `estimate_used` | Khách đổi số trong bảng giá ước tính ở trang chủ (mỗi lần tải trang tính 1 lần) | không |
+| `blog_read` | Đọc tới 75% bài | `slug` |
+
+3. **Không gửi dữ liệu cá nhân.** Không có tên, công ty, điện thoại, email, nội dung ô ghi chú. Test kiểm tra mọi lần gọi `track` chỉ có các khóa trong bảng trên.
+4. **Mục tiêu trong Umami** (Nhi bấm tạo, mình hướng dẫn):
+   - `lead_submitted` và lượt xem `/quote/sent/` là chuyển đổi chính;
+   - phễu: trang bất kỳ → `/quote/` → `quote_start` → `lead_submitted`.
+5. **Privacy (bản nháp):**
+   - Thay câu "không có công cụ phân tích" bằng: web dùng Umami để đếm lượt xem và lượt bấm; không cookie, không lưu IP, không nhận diện từng người.
+   - Ghi nơi Umami xử lý dữ liệu theo vùng chọn khi tạo tài khoản.
+   - Người tư vấn của Nhi đọc trước khi Privacy lên web thật.
+6. **Tốc độ:** chạy Lighthouse trước và sau khi thêm Umami, Performance không giảm quá 2 điểm.
+
+### Việc Nhi làm
+
+- Tạo tài khoản Umami Cloud (gói Hobby) và đồng ý điều khoản. Thêm website `wingx-logistics.vn`. Nếu có chọn vùng máy chủ thì chọn EU. Gửi mình Website ID (mã này không phải bí mật).
+- Duyệt bản nháp Privacy (gộp với việc duyệt Privacy đang chờ).
+- Gắn UTM khi đăng link lên LinkedIn, Facebook, Zalo, email theo bảng mẫu.
+- Điền cột "Kết quả" trong sheet Leads khi lead có tiến triển.
+
+### Cách làm
+
+- Đợt 1: 2 PR, test viết trước.
+  - (a) `packages/quote` + `lead.php` + PHPUnit + form + Playwright, kiểm tra cả khi tắt JavaScript.
+  - (b) Apps Script (sheet, dashboard) + RUNBOOK (bảng UTM) + Privacy.
+- Đợt 2: 1 PR sau khi Nhi gửi Website ID. Có unit test cho `track` và Playwright (sự kiện gọi đúng tên, đúng khóa; staging không tải script).
+- Cập nhật CHANGELOG. Tag phát hành sau mỗi đợt.
+
+### Xong khi (R12)
+
+- [ ] Lead mới trên web thật có "Nguồn (UTM)", "Trang vào đầu tiên", "Đến từ" trong sheet và dashboard; giá trị lạ lưu rỗng; form gửi được khi tắt JavaScript.
+- [ ] Cột "Kết quả" có danh sách chọn; dashboard đếm lead theo nguồn và theo kết quả.
+- [ ] Umami trên web thật ghi lượt xem và 6 sự kiện; staging không gửi gì; Lighthouse không giảm quá 2 điểm.
+- [ ] Privacy bản nháp mô tả đúng Umami và các ô nguồn.
