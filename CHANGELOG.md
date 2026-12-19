@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.10.0 (19/12/2026)
+
 - Web thật đếm lượt xem và 6 sự kiện bằng Umami Cloud (không cookie, không lưu IP, không gửi dữ liệu khách nhập). Bản nháp Privacy nêu Umami (SPEC R12 Đợt 2).
 
 ## v1.9.0 (19/12/2026)
