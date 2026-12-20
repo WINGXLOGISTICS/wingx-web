@@ -8,6 +8,7 @@ import type {
   WarehouseService,
 } from '../sanity';
 import type { PrivacyPolicy } from '../privacy';
+import type { JobOpening } from '../careers';
 import type { Locale } from './locales';
 
 // SPEC R14 mục 4: ô chữ trong Sanity dạng { en, vi }. Dữ liệu chưa chuyển (chữ thường) vẫn đọc được,
@@ -70,10 +71,26 @@ export type RawPrivacy = Omit<PrivacyPolicy, 'sections'> & {
   sections: { heading: Localized<string>; body: Localized<string> }[];
 };
 
+/** Ô chữ của vị trí tuyển dụng (R15, bản tiếng Việt). */
+const JOB_TEXT = [
+  'title',
+  'subtitle',
+  'team',
+  'experience',
+  'pay',
+  'hours',
+  'workMode',
+  'summary',
+  'about',
+] as const;
+const JOB_LINES = ['duties', 'requirements', 'niceToHave', 'benefits'] as const;
+export type RawJob = Raw<JobOpening, (typeof JOB_TEXT)[number] | (typeof JOB_LINES)[number]>;
+
 export interface RawSiteData extends Omit<
   SiteData,
-  'warehouses' | 'transportServices' | 'stats' | 'settings' | 'privacy'
+  'warehouses' | 'transportServices' | 'stats' | 'settings' | 'privacy' | 'jobs'
 > {
+  jobs: RawJob[];
   warehouses: RawWarehouse[];
   transportServices: RawTransportService[];
   stats: RawStat[];
@@ -155,8 +172,28 @@ export function localizeSiteData(
     })),
   };
 
+  const jobs = (raw.jobs ?? []).map((j): JobOpening => {
+    const out = { ...j } as unknown as JobOpening;
+    const path = (k: string) => `job-${j.slug}.${k}`;
+    for (const k of JOB_TEXT)
+      (out as unknown as Record<string, string | null>)[k] = t(j[k], path(k)) as string | null;
+    for (const k of JOB_LINES) {
+      const v = Array.isArray(j[k]) ? (j[k] as string[]) : j[k];
+      // Bỏ dòng trống trước khi chọn bản, để ô vi chỉ có dòng trống thì dùng tạm en.
+      const clean = (x: unknown) =>
+        Array.isArray(x) ? x.filter((d) => typeof d === 'string' && d.trim() !== '') : x;
+      const pair =
+        v && typeof v === 'object' && !Array.isArray(v)
+          ? { en: clean(v.en) as string[] | null, vi: clean(v.vi) as string[] | null }
+          : (clean(v) as string[] | null);
+      out[k] = t<string[]>(pair, path(k)) ?? [];
+    }
+    if (!out.title) out.title = j.slug;
+    return out;
+  });
+
   return {
-    data: { ...raw, warehouses, transportServices, stats, settings, privacy },
+    data: { ...raw, warehouses, transportServices, stats, settings, privacy, jobs },
     missing,
   };
 }

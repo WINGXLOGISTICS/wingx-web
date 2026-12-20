@@ -61,9 +61,36 @@ export const localeStringList = defineType({
   ],
 });
 
-export const localeTypes = [localeString, localeText, localeStringList];
+/** Danh sách dòng không giới hạn số dòng (vị trí tuyển dụng: việc, yêu cầu, quyền lợi). */
+export const localeLines = defineType({
+  name: 'localeLines',
+  title: 'Các dòng hai ngôn ngữ',
+  type: 'object',
+  options: { columns: 2 },
+  fields: [
+    defineField({
+      name: 'en',
+      title: EN,
+      type: 'array',
+      of: [defineArrayMember({ type: 'string' })],
+    }),
+    defineField({
+      name: 'vi',
+      title: VI,
+      type: 'array',
+      of: [defineArrayMember({ type: 'string' })],
+    }),
+  ],
+});
 
-const TYPE = { string: 'localeString', text: 'localeText', list: 'localeStringList' } as const;
+export const localeTypes = [localeString, localeText, localeStringList, localeLines];
+
+const TYPE = {
+  string: 'localeString',
+  text: 'localeText',
+  list: 'localeStringList',
+  lines: 'localeLines',
+} as const;
 
 type CustomRule = {
   custom: (fn: (v: Pair) => true | string) => { warning: () => unknown; error: () => unknown };
