@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Hình trong bài blog (biểu đồ, infographic) nét hơn: hình PNG giữ định dạng PNG thay vì để CDN đổi sang WebP/AVIF chất lượng 75 làm mờ chữ. Hình JPG (ảnh chụp), ảnh kho và ảnh bìa giữ như cũ.
 - Trang chủ, khối "Latest insights" / "Bài viết mới": dải thẻ cuộn ngang 8 bài mới nhất của đúng ngôn ngữ (desktop thấy 4 thẻ, tablet 2, điện thoại 1 thẻ và lộ mép thẻ sau). Có chuột: 2 nút mũi tên trước/sau cuộn mỗi lần một thẻ, mờ ở đầu/cuối, dùng được bằng bàn phím; điện thoại vuốt ngang. Nút "All posts" / "Xem tất cả bài" lên góc trên bên phải, ngang tiêu đề. Dải thẻ dùng chung component với dải ảnh "Walk through every warehouse" ở trang kho; nút mũi tên ở trang kho khi mờ giờ vẫn giữ focus bàn phím (Nhi duyệt 20/12/2026).
 - `post:check` / `post:publish`: `post.vi.md` có thể ghi ảnh bìa riêng (`coverImage.file`, `coverImage.credit`) để bài tiếng Việt có ảnh bìa và ảnh chia sẻ chữ tiếng Việt; không ghi thì dùng ảnh bản Anh như trước (R14 h).
 - Bản Việt: tên kho và khu vực ngắn có bản tiếng Việt (Sóng Thần 3, Dĩ An; Kho hàng nguy hiểm), cả ở ô chọn kho của ước tính giá và form báo giá, tiêu đề trang kho, bản đồ, email báo giá tiếng Việt. Studio: "Tên kho" và "Khu vực ngắn" thành ô hai ngôn ngữ (R14 g).
