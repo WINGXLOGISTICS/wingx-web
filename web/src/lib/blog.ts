@@ -158,7 +158,6 @@ export function blogRecommended<T extends PostSummary>(sorted: T[]): T[] {
   );
 }
 
-/** Khối "Latest insights" trên trang chủ (SPEC R16 mục 11). */
 /** Số bài mỗi lần hiện ở trang danh sách, kể cả thẻ lớn (SPEC R16 mục 2). */
 export const PAGE_SIZE = 5;
 
@@ -204,7 +203,11 @@ export function readProgress(scrollY: number, viewport: number, top: number, bot
   return Math.min(1, Math.max(0, (scrollY + viewport - top) / (bottom - top)));
 }
 
-export const LATEST_MAX = 4;
+/**
+ * Khối "Latest insights" trên trang chủ (SPEC R16 mục 11): 8 bài mới nhất trong dải thẻ cuộn ngang,
+ * desktop thấy 4, bấm mũi tên xem thêm (Nhi duyệt 20/12/2026).
+ */
+export const LATEST_MAX = 8;
 
 export function latestPosts<T extends PostSummary>(posts: T[]): T[] {
   return sortPosts(posts).slice(0, LATEST_MAX);

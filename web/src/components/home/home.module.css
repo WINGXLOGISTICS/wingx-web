@@ -285,10 +285,16 @@
   margin-bottom: var(--wx-space-12);
 }
 
-/* Latest insights (SPEC R16 mục 11): ảnh bìa trên, chữ dưới, cả thẻ bấm được. */
-.latestGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Latest insights (SPEC R16 mục 11): ảnh bìa trên, chữ dưới, cả thẻ bấm được. Dải thẻ cuộn ngang
+   (shared/Carousel.tsx, Nhi duyệt 20/12/2026): desktop 4 thẻ, tablet 2, điện thoại 1 thẻ và lộ mép thẻ sau. */
+.latestWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-32);
+}
+
+.latestTrack {
+  grid-auto-columns: calc((100% - 3 * var(--wx-gutter)) / 4);
   gap: var(--wx-gutter);
 }
 
@@ -338,18 +344,14 @@
   margin: 0;
 }
 
-.latestAll {
-  margin: var(--wx-space-32) 0 0;
-}
-
 @media (max-width: 1100px) {
-  .latestGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .latestTrack {
+    grid-auto-columns: calc((100% - var(--wx-gutter)) / 2);
   }
 }
 
 @media (max-width: 600px) {
-  .latestGrid {
-    grid-template-columns: minmax(0, 1fr);
+  .latestTrack {
+    grid-auto-columns: 85%;
   }
 }

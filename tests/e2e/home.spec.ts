@@ -121,12 +121,15 @@ test('máy tính giá: ô chọn kho không có mã nội bộ', async ({ page }
   for (const o of options) expect(o).not.toMatch(/^(AS|DG|HP|ST1|ST3|LD) /);
 });
 
-// SPEC R16 mục 11: 4 bài mới nhất, ảnh bìa ở trên, chữ ở dưới. Dữ liệu mẫu có 12 bài tiếng Anh.
-test('khối Latest insights: bài mới nhất, ảnh trên chữ dưới, link tới /blog/', async ({ page }) => {
+// SPEC R16 mục 11: bài mới nhất, ảnh bìa ở trên, chữ ở dưới. Dữ liệu mẫu có 12 bài tiếng Anh.
+// Nhi duyệt 20/12/2026: dải thẻ cuộn ngang 8 bài, "All posts" ở góc trên bên phải ngang tiêu đề.
+test('khối Latest insights: 8 bài mới nhất, ảnh trên chữ dưới, All posts ngang tiêu đề', async ({
+  page,
+}) => {
   const block = page.getByRole('region', { name: 'Latest insights' });
   await expect(block).toBeVisible();
   const cards = block.getByRole('article');
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(8);
   const card = cards.first();
   await expect(
     card.getByRole('link', { name: 'Sample post for tests: preparing warehouse space before Tet' }),
@@ -136,10 +139,82 @@ test('khối Latest insights: bài mới nhất, ảnh trên chữ dưới, link
   const img = await card.locator('img').boundingBox();
   const title = await card.getByRole('heading').boundingBox();
   expect(img && title && img.y + img.height <= title.y).toBe(true);
-  await expect(block.getByRole('link', { name: 'All posts' })).toHaveAttribute('href', '/blog/');
+  // Nút "All posts" ở trên dải thẻ, bên phải, cùng hàng với tiêu đề khối.
+  const all = block.getByRole('link', { name: 'All posts' });
+  await expect(all).toHaveAttribute('href', '/blog/');
+  const btn = (await all.boundingBox())!;
+  const h2 = (await block.getByRole('heading', { name: 'Latest insights' }).boundingBox())!;
+  const strip = (await block.getByRole('region', { name: 'Latest posts' }).boundingBox())!;
+  expect(btn.y + btn.height).toBeLessThanOrEqual(strip.y);
+  expect(btn.x).toBeGreaterThan(h2.x + h2.width);
+  expect(btn.y).toBeLessThan(h2.y + h2.height);
+  expect(btn.y + btn.height).toBeGreaterThan(h2.y);
   const a11y = await new AxeBuilder({ page }).include('#latest-insights').analyze();
   expect(a11y.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual(
     [],
+  );
+});
+
+test('Latest insights desktop: 4 thẻ một hàng, mũi tên cuộn từng thẻ, mờ ở đầu/cuối, dùng bàn phím', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'chỉ desktop');
+  const block = page.getByRole('region', { name: 'Latest insights' });
+  const strip = block.getByRole('region', { name: 'Latest posts' });
+  const prev = block.getByRole('button', { name: 'Previous post' });
+  const next = block.getByRole('button', { name: 'Next post' });
+  // 4 thẻ đầu vừa khung, thẻ thứ 5 nằm ngoài.
+  const box = (await strip.boundingBox())!;
+  const fourth = (await block.getByRole('article').nth(3).boundingBox())!;
+  const fifth = (await block.getByRole('article').nth(4).boundingBox())!;
+  expect(fourth.x + fourth.width).toBeLessThanOrEqual(box.x + box.width + 1);
+  expect(fifth.x).toBeGreaterThanOrEqual(box.x + box.width);
+  await expect(prev).toBeDisabled();
+  await expect(prev).toHaveAttribute('aria-controls', 'latest-strip');
+  // Bàn phím: Tab tới nút sau, Enter cuộn đúng một thẻ; nút trước sáng lên.
+  await block.getByRole('link', { name: 'All posts' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(prev).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(next).toBeFocused();
+  await page.keyboard.press('Enter');
+  const step = fifth.x - fourth.x;
+  await expect.poll(() => strip.evaluate((el) => el.scrollLeft)).toBeCloseTo(step, -1);
+  await expect(prev).toBeEnabled();
+  // Tới cuối: nút sau mờ nhưng vẫn giữ focus bàn phím.
+  for (let i = 0; i < 6 && (await next.isEnabled()); i++) {
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(100);
+  }
+  await expect(next).toBeDisabled();
+  await expect(next).toBeFocused();
+  expect(
+    await strip.evaluate((el) => el.scrollWidth - el.clientWidth - el.scrollLeft),
+  ).toBeLessThan(3);
+});
+
+test('Latest insights điện thoại: không có nút, vuốt ngang được, lộ mép thẻ sau', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'chỉ mobile');
+  const block = page.getByRole('region', { name: 'Latest insights' });
+  const strip = block.getByRole('region', { name: 'Latest posts' });
+  await expect(block.getByRole('button', { name: 'Next post' })).toBeHidden();
+  await expect(block.getByRole('link', { name: 'All posts' })).toBeVisible();
+  const style = await strip.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return { overflow: cs.overflowX, snap: cs.scrollSnapType };
+  });
+  expect(style.overflow).toBe('auto');
+  expect(style.snap).toContain('x');
+  const second = (await block.getByRole('article').nth(1).boundingBox())!;
+  expect(second.x).toBeLessThan(page.viewportSize()!.width);
+  await strip.evaluate((el) => el.scrollBy({ left: el.clientWidth }));
+  await expect.poll(() => strip.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    page.viewportSize()!.width,
   );
 });
 
@@ -156,4 +231,10 @@ test('/vi/: khối bài viết mới chỉ có bài tiếng Việt, link tới /
     'href',
     '/vi/blog/',
   );
+  // Chỉ có 1 bài tiếng Việt: hai nút mũi tên (nếu hiện) đều mờ.
+  await expect(block.getByRole('region', { name: 'Các bài viết mới' })).toBeVisible();
+  for (const name of ['Bài trước', 'Bài sau']) {
+    const btn = block.getByRole('button', { name, includeHidden: true });
+    await expect(btn).toHaveAttribute('aria-disabled', 'true');
+  }
 });

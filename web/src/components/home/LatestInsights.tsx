@@ -1,4 +1,5 @@
 import { topicBySlug } from '@wingx/blog';
+import { Carousel } from '@/components/shared/Carousel';
 import { homeText } from '@/content/home';
 import { coverImage, type PostSummary } from '@/lib/blog';
 import { formatDate } from '@/lib/i18n/format';
@@ -7,8 +8,10 @@ import { localizedPath, postPath } from '@/lib/i18n/routes';
 import styles from './home.module.css';
 
 /**
- * 4 bài blog mới nhất (SPEC R16 mục 11, Nhi yêu cầu 20/12/2026). Ảnh bìa đã có chữ nên đặt ảnh ở
+ * Bài blog mới nhất (SPEC R16 mục 11, Nhi yêu cầu 20/12/2026). Ảnh bìa đã có chữ nên đặt ảnh ở
  * trên, chữ ở dưới, giữ nguyên tỉ lệ bìa 1200×630 để không cắt mất chữ. Cả thẻ bấm được.
+ * Nhi duyệt 20/12/2026: dải thẻ cuộn ngang như trang kho (desktop 4 thẻ, nút mũi tên xem thêm),
+ * nút "All posts" ở góc trên bên phải, ngang tiêu đề.
  */
 export function LatestInsights({ posts, locale }: { posts: PostSummary[]; locale: Locale }) {
   const { latest } = homeText[locale];
@@ -18,14 +21,27 @@ export function LatestInsights({ posts, locale }: { posts: PostSummary[]; locale
       className={`section ${styles.white}`}
       aria-labelledby="latest-insights-title"
     >
-      <div className="wrap">
-        <div className={`${styles.stack16} ${styles.titleGap}`}>
-          <p className="eb">{latest.eyebrow}</p>
-          <h2 id="latest-insights-title" className="h2">
-            {latest.title}
-          </h2>
-        </div>
-        <div className={styles.latestGrid}>
+      <div className={`wrap ${styles.latestWrap}`}>
+        <Carousel
+          id="latest-strip"
+          label={latest.label}
+          prev={latest.prev}
+          next={latest.next}
+          head={
+            <div className={styles.stack16}>
+              <p className="eb">{latest.eyebrow}</p>
+              <h2 id="latest-insights-title" className="h2">
+                {latest.title}
+              </h2>
+            </div>
+          }
+          aside={
+            <a className="btn btn-o" href={localizedPath('blog', locale)}>
+              {latest.all}
+            </a>
+          }
+          trackClass={styles.latestTrack}
+        >
           {posts.map((p) => {
             const cover = p.cover && coverImage(p.cover.url, true);
             return (
@@ -35,7 +51,7 @@ export function LatestInsights({ posts, locale }: { posts: PostSummary[]; locale
                     <img
                       src={cover.src}
                       srcSet={cover.srcSet}
-                      sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                      sizes="(max-width: 600px) 85vw, (max-width: 1100px) 50vw, 25vw"
                       alt=""
                       loading="lazy"
                       decoding="async"
@@ -53,12 +69,7 @@ export function LatestInsights({ posts, locale }: { posts: PostSummary[]; locale
               </article>
             );
           })}
-        </div>
-        <p className={styles.latestAll}>
-          <a className="btn btn-o" href={localizedPath('blog', locale)}>
-            {latest.all}
-          </a>
-        </p>
+        </Carousel>
       </div>
     </section>
   );

@@ -211,6 +211,10 @@ export const latest = {
   eyebrow: 'WingX blog',
   title: 'Latest insights',
   all: 'All posts',
+  // Dải thẻ cuộn ngang (Nhi duyệt 20/12/2026): tên vùng và 2 nút mũi tên cho trình đọc màn hình.
+  label: 'Latest posts',
+  prev: 'Previous post',
+  next: 'Next post',
 };
 
 /** Chữ chung của khung trang (đầu trang, chân trang). */
@@ -402,6 +406,9 @@ const vi: HomeText = {
     eyebrow: 'Blog WingX',
     title: 'Bài viết mới',
     all: 'Xem tất cả bài',
+    label: 'Các bài viết mới',
+    prev: 'Bài trước',
+    next: 'Bài sau',
   },
   values: {
     eyebrow: 'Những điều WingX cam kết',
