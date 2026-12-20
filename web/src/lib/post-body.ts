@@ -154,6 +154,6 @@ export const cleanCaption = (caption: string) =>
 
 /** Chữ đứng trước số hình và nguồn, theo ngôn ngữ của bài. */
 export const FIGURE_TEXT = {
-  en: { figure: 'Figure', source: 'Source:' },
-  vi: { figure: 'Hình', source: 'Nguồn:' },
+  en: { figure: 'Figure', source: 'Source:', photo: 'Photo:' },
+  vi: { figure: 'Hình', source: 'Nguồn:', photo: 'Ảnh:' },
 } as const;
