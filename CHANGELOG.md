@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Khối chọn dịch vụ vận tải trên điện thoại và máy tính bảng (tới 900 px), ở trang Vận tải và phần vận tải của trang Trọn gói: bấm dịch vụ nào thì chi tiết xổ xuống ngay dưới dòng đó, mỗi lúc một mục, mục đầu mở sẵn, bấm lại thì đóng; nhãn "Đang chạy" / "Sắp có" giữ trên từng dòng. Màn rộng giữ tab như cũ (R18 mục 27).
 - Bỏ hiệu ứng vệt cam chạy ngang tiêu đề khối khi cuộn (Nhi, 20/12/2026); tiêu đề khối đứng yên ở mọi trang, cả bản Việt và bản Anh.
 - Trang chủ, khối giá trị: tiêu đề mới "Đặt chữ tín lên hàng đầu." / "Trust comes first." (thay "Mỗi lời hứa đều có bằng chứng ở mặt sau." / "Every promise has proof on the back."). Vài câu tiếng Việt ở trang chủ và About viết lại cho tự nhiên hơn.
 - Trang chủ, khối "WingX khác biệt thế nào" / "How WingX is different": thẻ "Công nghệ" ngắn lại, có danh sách OMS – quản lý đơn hàng, WMS – quản lý kho, TMS – quản lý vận tải (bản Anh: order, warehouse, transport management). 3 thẻ cân nhau.

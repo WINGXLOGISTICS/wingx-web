@@ -142,10 +142,67 @@
   .rows {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* Trước khi JavaScript chạy: mục đầu, khung đang chọn, rồi các mục sau (giống dạng xổ xuống). */
+  :global(.js) .picker {
+    gap: 6px;
+  }
+
+  :global(.js) .tabs {
+    display: contents;
+  }
+
+  :global(.js) .panel {
+    order: 1;
+  }
+}
+
+/* Dạng xổ xuống tới 900 px (SPEC R18 mục 27): chi tiết mở ngay dưới dòng vừa bấm. */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.accordion .tab {
+  width: 100%;
+}
+
+.accordion .tab[aria-expanded='true'] {
+  border: 2px solid var(--wx-cta);
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e1);
+}
+
+.chevron {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 2px 4px var(--wx-space-4);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s;
+}
+
+[aria-expanded='true'] > .chevron {
+  margin-bottom: -4px;
+  transform: rotate(-135deg);
+}
+
+.accordion .panel[hidden] {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tab {
+  .tab,
+  .chevron {
     transition: none;
   }
 }
