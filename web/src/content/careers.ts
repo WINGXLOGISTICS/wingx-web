@@ -23,14 +23,6 @@ const en = {
   },
   working: {
     title: 'Working at WingX',
-    // Nhi thêm 20/12/2026 (SPEC R15 mục 3).
-    highlights: [
-      'A fast-paced startup: small team, quick decisions, no red tape',
-      'Own your full scope from day one',
-      'Work directly with the CEO',
-      'Learn and use new technology, AI included',
-      'Grow as fast as the company grows',
-    ],
     workMode: 'Work mode',
     workModeValue: 'Hybrid, 2 days a week from home, flexible hours',
     office: 'Office',
@@ -38,6 +30,40 @@ const en = {
     hoursValue: 'Monday to Saturday, 9:00 to 18:00',
     visits: 'Site visits',
     visitsValue: 'Partner warehouses around HCMC, fuel allowance included',
+  },
+  // Khối sau Open roles (Nhi chọn phương án B nền sáng 20/12/2026, SPEC R15 mục 3).
+  why: {
+    eyebrow: 'Why WingX',
+    title: 'Small team, big scope, and room to grow fast.',
+    lead: 'What it is like to work here, and what you get on top of your salary.',
+    points: [
+      { title: 'Move fast', text: 'Small team, quick decisions, no red tape.' },
+      {
+        title: 'Own it from day one',
+        text: 'Your scope is yours from the first day, not after a year of waiting.',
+      },
+      {
+        title: 'Work with the CEO',
+        text: 'A direct line to the person who decides. No layers in between.',
+      },
+      {
+        title: 'Learn new tech',
+        text: 'Claude, AI tools and new workflows are part of the job, not a side project.',
+      },
+      {
+        title: 'Grow as we grow',
+        text: 'As WingX takes on more customers and services, your role grows with it.',
+      },
+    ],
+    perks: [
+      { title: 'Hybrid', text: '2 days a week from home, flexible hours' },
+      { title: '12 days', text: 'paid annual leave a year' },
+      {
+        title: 'Full-salary insurance',
+        text: 'social, health and unemployment, after probation; not for internships',
+      },
+      { title: 'Fuel allowance', text: 'for visits to partner warehouses' },
+    ],
   },
   open: {
     title: 'Open roles',
@@ -186,13 +212,6 @@ const vi: CareersText = {
   },
   working: {
     title: 'Làm việc tại WingX',
-    highlights: [
-      'Startup nhịp nhanh: đội nhỏ, quyết nhanh, không rườm rà thủ tục',
-      'Tự làm chủ trọn phần việc ngay từ ngày đầu',
-      'Làm việc trực tiếp với CEO',
-      'Học và dùng công nghệ mới, trong đó có AI',
-      'Phát triển cùng tốc độ lớn lên của công ty',
-    ],
     office: 'Văn phòng',
     hours: 'Giờ làm',
     hoursValue: 'Thứ Hai đến thứ Bảy, 9:00 đến 18:00',
@@ -200,6 +219,39 @@ const vi: CareersText = {
     workModeValue: 'Hybrid, làm tại nhà 2 ngày mỗi tuần, giờ giấc linh hoạt',
     visits: 'Đi kho',
     visitsValue: 'Kho đối tác quanh TP.HCM, có phụ cấp xăng xe',
+  },
+  why: {
+    eyebrow: 'Vì sao chọn WingX',
+    title: 'Đội nhỏ, việc lớn, phát triển nhanh.',
+    lead: 'Làm việc ở đây ra sao, và bạn nhận được gì ngoài lương.',
+    points: [
+      { title: 'Nhịp làm việc nhanh', text: 'Đội nhỏ, quyết nhanh, không rườm rà thủ tục.' },
+      {
+        title: 'Làm chủ từ ngày đầu',
+        text: 'Phần việc của bạn thuộc về bạn ngay từ ngày đầu, không phải chờ cả năm.',
+      },
+      {
+        title: 'Làm việc trực tiếp với CEO',
+        text: 'Trao đổi thẳng với người ra quyết định, không qua nhiều tầng.',
+      },
+      {
+        title: 'Học công nghệ mới',
+        text: 'Claude, công cụ AI và quy trình mới là một phần công việc, không phải việc làm thêm.',
+      },
+      {
+        title: 'Lớn lên cùng công ty',
+        text: 'WingX có thêm khách hàng và dịch vụ, vai trò của bạn cũng rộng ra.',
+      },
+    ],
+    perks: [
+      { title: 'Hybrid', text: 'làm tại nhà 2 ngày mỗi tuần, giờ giấc linh hoạt' },
+      { title: '12 ngày', text: 'phép năm có lương' },
+      {
+        title: 'Bảo hiểm trên lương đầy đủ',
+        text: 'xã hội, y tế, thất nghiệp, sau thử việc; không áp dụng cho thực tập',
+      },
+      { title: 'Phụ cấp xăng xe', text: 'khi đi kho đối tác' },
+    ],
   },
   open: {
     title: 'Vị trí đang tuyển',

@@ -54,9 +54,9 @@ test('trang danh sách tiếng Việt: chữ, thẻ vị trí, 5 bước', async
   await expect(page.locator('h1')).toHaveText(
     'Cùng WingX định hình tương lai logistics cho doanh nghiệp vừa và nhỏ.',
   );
-  await expect(page.getByRole('region', { name: 'Làm việc tại WingX' })).toContainText(
-    'Làm việc trực tiếp với CEO',
-  );
+  await expect(
+    page.getByRole('region', { name: 'Đội nhỏ, việc lớn, phát triển nhanh.' }),
+  ).toContainText('Làm việc trực tiếp với CEO');
   const intern = page.locator('article', { hasText: 'Thực tập sinh Marketing' });
   await expect(intern.locator('[data-chip]').first()).toHaveText(/Toàn thời gian/i);
   await expect(intern.getByRole('link', { name: /Xem mô tả đầy đủ/ })).toHaveAttribute(
