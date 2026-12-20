@@ -11,14 +11,16 @@ const VI_FIELDS = {
     label: 'Số vận đơn hoặc số container',
     placeholder: 'ví dụ WX-2026-0142 hoặc MSKU1234567',
     help: [
-      'Số vận đơn có dạng WX-2026-0142.',
+      'Số vận đơn gồm 6–20 ký tự: chữ, số hoặc dấu gạch ngang, ví dụ WX-2026-0142.',
       'Số container gồm 4 chữ cái và 7 chữ số, ví dụ MSKU1234567.',
     ],
   },
   warehouse: {
     label: 'Số vận đơn',
     placeholder: 'ví dụ WX-2026-0142',
-    help: ['Số vận đơn có dạng WX-2026-0142, ghi trong email xác nhận WingX gửi bạn.'],
+    help: [
+      'Số vận đơn gồm 6–20 ký tự: chữ, số hoặc dấu gạch ngang, ví dụ WX-2026-0142. Số này ghi trong email xác nhận WingX gửi bạn.',
+    ],
   },
 };
 
@@ -29,30 +31,32 @@ export function trackingFields(type: BookingType, l: Locale = 'en') {
         label: 'Bill or container number',
         placeholder: 'e.g. WX-2026-0142 or MSKU1234567',
         help: [
-          'Bill numbers look like WX-2026-0142.',
+          'Bill numbers have 6–20 letters, digits or hyphens, like WX-2026-0142.',
           'Container numbers have 4 letters and 7 digits, like MSKU1234567.',
         ],
       }
     : {
         label: 'Bill number',
         placeholder: 'e.g. WX-2026-0142',
-        help: ['Bill numbers look like WX-2026-0142 and are on your confirmation email.'],
+        help: [
+          'Bill numbers have 6–20 letters, digits or hyphens, like WX-2026-0142. They are on your confirmation email.',
+        ],
       };
 }
 
-/** Số vận đơn: WX-<năm>-<số thứ tự từ 4 số>, như mã api/src/PdoLeadStore.php tạo. */
-const ORDER = /^WX-\d{4}-\d{4,}$/;
-/** Mã container ISO 6346: 4 chữ + 7 số (không kiểm số cuối). */
-const CONTAINER = /^[A-Z]{4}\d{7}$/;
+/**
+ * Số vận đơn (Nhi chốt 20/12/2026): chữ, số, dấu gạch ngang, 6–20 ký tự, có ít nhất một chữ hoặc số.
+ * Kiểm sau khi bỏ khoảng trắng hai đầu và viết hoa. Số container (4 chữ + 7 số) cũng khớp.
+ * Siết lại theo định dạng của TMS khi API mở (SPEC R18 mục 23).
+ */
+const BILL = /^(?=.*[A-Z0-9])[A-Z0-9-]{6,20}$/;
 
 export type TrackResult = { kind: 'not-open'; code: string } | { kind: 'invalid' };
 
-/** Khi có tracking thật thì tra cứu ở đây. Hiện chỉ kiểm định dạng. */
-export function track(type: BookingType, input: string): TrackResult {
+/** Khi có tracking thật thì tra cứu ở đây (theo loại đơn). Hiện chỉ kiểm định dạng. */
+export function track(_type: BookingType, input: string): TrackResult {
   const code = input.trim().toUpperCase();
-  if (ORDER.test(code)) return { kind: 'not-open', code };
-  if (type === 'transport' && CONTAINER.test(code)) return { kind: 'not-open', code };
-  return { kind: 'invalid' };
+  return BILL.test(code) ? { kind: 'not-open', code } : { kind: 'invalid' };
 }
 
 export function trackingMailto(email: string, code: string, l: Locale = 'en'): string {

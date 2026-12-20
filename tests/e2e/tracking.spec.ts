@@ -28,7 +28,7 @@ test('mã đúng định dạng: chưa mở, nút email có sẵn mã; mã sai: 
   await trackBtn.click();
   await expect(page.getByRole('link', { name: 'Email about MSKU1234567' })).toBeVisible();
 
-  await input.fill('WX-DEMO-001');
+  await input.fill('WX/2026/0001');
   await trackBtn.click();
   await expect(alert).toHaveText(
     'This does not look like a bill or container number. Check it against your confirmation email.',
@@ -46,7 +46,9 @@ test('đổi loại booking thì đổi nhãn và gợi ý', async ({ page }) =>
   await page.getByLabel('Booking type').selectOption('warehouse');
   await expect(page.getByLabel('Bill number', { exact: true })).toBeVisible();
   await expect(
-    page.getByText('Bill numbers look like WX-2026-0142 and are on your confirmation email.'),
+    page.getByText(
+      'Bill numbers have 6–20 letters, digits or hyphens, like WX-2026-0142. They are on your confirmation email.',
+    ),
   ).toBeVisible();
 });
 
