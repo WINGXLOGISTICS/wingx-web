@@ -349,13 +349,12 @@ Actions → server-setup → Run workflow, chọn môi trường. Workflow:
 
 ## Form ứng tuyển: thư mục CV (R15, làm 1 lần cho mỗi môi trường)
 
-CV ứng viên lưu ngoài `public_html`, không ai mở được qua web. Nhi làm trong cPanel:
+CV ứng viên lưu ngoài `public_html`, không ai mở được qua web. Không cần làm tay: mỗi lần deploy, `scripts/deploy.sh` tạo thư mục `cv/` (quyền 700) cạnh `wingx-config.php`, ví dụ `/home/khvobsfh/staging.wingx-logistics.vn/cv`, và PHP tự dùng thư mục này.
 
-1. File Manager → thư mục nhà (`/home/khvobsfh`) → New Folder: `wingx-cv-staging` (staging) hoặc `wingx-cv` (web thật). Permissions: 700.
-2. Mở `wingx-config.php` của môi trường đó, thêm dòng `'cv_dir' => '/home/khvobsfh/wingx-cv-staging',` (web thật: `/home/khvobsfh/wingx-cv`), lưu.
-3. Lần deploy sau, migration tạo bảng `applications`. File `api/.user.ini` nâng giới hạn tải lên PHP (CV tới 5 MB). Kiểm tra: gửi form thử trên staging với PDF khoảng 4 MB; báo lỗi "server" thì xem cPanel → Select PHP Version → Options, đặt `upload_max_filesize` 6M, `post_max_size` 8M.
+- Muốn đặt chỗ khác: thêm `'cv_dir' => '/đường/dẫn',` vào `wingx-config.php`; dòng này thắng thư mục mặc định.
+- Lần deploy đầu sau R15, migration tạo bảng `applications`. File `api/.user.ini` nâng giới hạn tải lên PHP (CV tới 5 MB). Kiểm tra: gửi form thử trên staging với PDF khoảng 4 MB; báo lỗi "server" thì xem cPanel → Select PHP Version → Options, đặt `upload_max_filesize` 6M, `post_max_size` 8M.
 
-Chưa đặt `cv_dir` thì form báo lỗi và ứng viên được mời gửi CV qua info@; không mất hồ sơ nào trong im lặng.
+Không có thư mục CV thì form báo lỗi và ứng viên được mời gửi CV qua info@; không mất hồ sơ nào trong im lặng.
 
 ## Apps Script: sheet Leads (làm 1 lần cho mỗi môi trường)
 

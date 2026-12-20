@@ -15,5 +15,5 @@ $db = new PDO($c['db_dsn'], $c['db_user'], $c['db_pass'], [PDO::ATTR_ERRMODE => 
 $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
 $done = (new Wingx\Retention($db))->purge($now);
 // SPEC R15 mục 7: hồ sơ ứng tuyển và file CV quá 12 tháng.
-$done += (new Wingx\ApplicationRetention($db, new Wingx\CvStorage((string) ($c['cv_dir'] ?? ''))))->purge($now);
+$done += (new Wingx\ApplicationRetention($db, new Wingx\CvStorage(Wingx\CvStorage::dirFor($c, wingx_config_path()))))->purge($now);
 echo 'Đã xóa: ' . json_encode($done) . "\n";

@@ -29,7 +29,7 @@ try {
         ApplyRules::fromFile(__DIR__ . '/apply.json'),
         JobDirectory::fromFile(__DIR__ . '/jobs.json'),
         new PdoApplicationStore(new PDO($c['db_dsn'], $c['db_user'], $c['db_pass'])),
-        new CvStorage($c['cv_dir'] ?? ''),
+        new CvStorage(CvStorage::dirFor($c, wingx_config_path())),
         new AppsScriptApplicantForwarder($c['apps_script_url'] ?? '', $c['apps_script_secret'] ?? ''),
         new SmtpMailer(
             static fn () => new TlsSmtpConnection($c['smtp_host'] ?? 'mail.wingx-logistics.vn', (int) ($c['smtp_port'] ?? 465)),

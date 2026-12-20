@@ -18,6 +18,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Sau khi nhận hồ sơ (R15 c2): PHP chuyển hồ sơ và CV sang Apps Script, gửi email xác nhận tiếng Anh cho ứng viên (mã hồ sơ, các bước tiếp theo) và email "[New applicant] <vị trí> · <tên>" tới info@ có nút mở CV trên Drive và mở sheet; CV không đính kèm. Staging: cả hai email về info@ với tiêu đề [STAGING].
 - Hồ sơ ứng tuyển tự xóa sau 12 tháng từ ngày nộp (R15 d): bảng `applications` và file CV trên hosting (cron hằng ngày), tab Applicants và CV trong Drive (trigger hằng tuần).
 - Trang Senior Marketing Executive: câu dưới tên vị trí bỏ "Your title depends on your experience." (Nhi, 20/12/2026); dòng phụ "Title depends on experience" giữ nguyên. Đã sửa trong Sanity.
+- Thư mục CV ứng viên tự tạo khi deploy (`cv/` cạnh `wingx-config.php`, quyền 700); không cần thêm `cv_dir` vào file cấu hình.
 
 ## v1.11.0 (19/12/2026)
 

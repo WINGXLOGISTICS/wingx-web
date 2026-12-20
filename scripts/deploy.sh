@@ -26,6 +26,8 @@ base="$1"; release="$2"; keep="$3"
 cd "$base"
 # Lần đầu: current là thư mục thật do cPanel tạo. Đổi tên để giữ lại, không xóa.
 if [ -d current ] && [ ! -L current ]; then mv current "cpanel-original-$(date +%s)"; fi
+# Thư mục CV ứng viên (R15): cạnh file cấu hình, ngoài public_html, chỉ chủ tài khoản đọc được.
+mkdir -p "$base/cv" && chmod 700 "$base/cv"
 # Cấu trúc MySQL: chạy migration mới trước khi đổi bản (chỉ khi đã có file cấu hình).
 if [ -f "$base/wingx-config.php" ]; then
   WINGX_CONFIG="$base/wingx-config.php" php "releases/$release/api/migrate.php"

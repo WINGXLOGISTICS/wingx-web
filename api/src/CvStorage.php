@@ -45,4 +45,18 @@ final class CvStorage
     {
         return $this->dir === '' ? [] : (glob(rtrim($this->dir, '/') . '/UV-*.pdf') ?: []);
     }
+
+    /**
+     * Thư mục CV của môi trường: 'cv_dir' trong cấu hình nếu có, không thì thư mục cv/ cạnh file
+     * cấu hình (ngoài public_html; scripts/deploy.sh tạo với quyền 700). Chưa có thư mục thì trả ''.
+     */
+    public static function dirFor(array $config, string $configPath): string
+    {
+        $dir = (string) ($config['cv_dir'] ?? '');
+        if ($dir !== '') {
+            return $dir;
+        }
+        $beside = dirname($configPath) . '/cv';
+        return $configPath !== '' && is_dir($beside) ? $beside : '';
+    }
 }
