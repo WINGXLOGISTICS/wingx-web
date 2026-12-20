@@ -10,6 +10,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - `post:check` và `post:publish` nhận thêm khối `::: bars` (biểu đồ thanh: single, grouped, stacked, range) và `::: card` (thẻ có ảnh chụp). Số trên thanh phải là số, range thì số nhỏ không lớn hơn số lớn, ảnh của card phải có trong thư mục bài (SPEC R17 a2).
 - `post:check` và `post:publish` nhận 4 khối số liệu dạng chữ trong post.md: `::: stats`, `::: checklist`, `::: timeline`, `::: table`. Có kiểm tra ô bắt buộc, số mục, số phần mỗi dòng, thuật ngữ bản Việt, và bản Việt phải có cùng các khối như bản Anh. Trang bài chưa hiện các khối này (SPEC R17 a1).
 - Studio: vị trí tuyển dụng có ô tiếng Anh và tiếng Việt cạnh nhau (tên, mô tả, việc, yêu cầu, quyền lợi), chuẩn bị cho trang /vi/tuyen-dung/.
+- Trang Careers dùng chung cho hai ngôn ngữ, có sẵn chữ tiếng Việt (chưa mở trang /vi/tuyen-dung/); form ứng tuyển gửi kèm ngôn ngữ.
 
 ## v1.12.0 (20/12/2026)
 
