@@ -131,6 +131,25 @@ describe('jobsIndex', () => {
     });
     expect(jobsIndex([]).org).toEqual({ legalName: '', address: '' });
   });
+
+  it('có bản tiếng Việt: thêm tên vị trí và địa chỉ tiếng Việt cho email ứng viên (SPEC R15 mục 10)', () => {
+    const out = jobsIndex(
+      [job()],
+      { legalName: 'L', address: '22C Dong Xoai' },
+      {
+        jobs: [job({ title: 'Thực tập sinh Marketing' })],
+        settings: { legalName: 'L', address: '22C Đồng Xoài' },
+      },
+    );
+    expect(out.jobs).toEqual([
+      { slug: 'marketing-intern', title: 'Marketing Intern', titleVi: 'Thực tập sinh Marketing' },
+    ]);
+    expect(out.org).toEqual({
+      legalName: 'L',
+      address: '22C Dong Xoai',
+      addressVi: '22C Đồng Xoài',
+    });
+  });
 });
 
 // Bản tiếng Việt (SPEC R15 mục 10).

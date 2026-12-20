@@ -59,4 +59,4 @@ if ($wantsJson) {
 
 // Không có JavaScript: chuyển sang trang tĩnh.
 $ok = (bool) ($result['body']['ok'] ?? false);
-header('Location: ' . ApplyHandler::redirectPath($ok, $result['body']['ref'] ?? null), true, 303);
+header('Location: ' . ApplyHandler::redirectPath($ok, $result['body']['ref'] ?? null, ApplyHandler::lang($_POST)), true, 303);

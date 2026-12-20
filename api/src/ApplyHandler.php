@@ -88,7 +88,7 @@ final class ApplyHandler
             'consent_at' => $local->format(\DATE_ATOM),
             'created_at' => $local->format(\DATE_ATOM),
             'source' => 'website /careers/',
-            'lang' => 'en',
+            'lang' => self::lang($post),
             'env' => $this->env,
         ];
         $ua = isset($server['HTTP_USER_AGENT']) ? (string) $server['HTTP_USER_AGENT'] : null;
@@ -127,8 +127,11 @@ final class ApplyHandler
     {
         $live = $this->env === 'production';
         $tag = $live ? '' : '[' . strtoupper($this->env) . '] ';
+        // Ứng viên nộp ở trang tiếng Việt: email tiếng Việt, tên vị trí tiếng Việt (SPEC R15 mục 10).
+        $lang = $application['lang'];
+        $forApplicant = ['job_title' => $this->jobs->title($application['job_slug'], $lang) ?? $application['job_title']] + $application;
         $mails = [
-            [$live ? $application['email'] : $this->internalEmail, ApplicationMails::applicant($application, $this->jobs->orgLine())],
+            [$live ? $application['email'] : $this->internalEmail, ApplicationMails::applicant($forApplicant, $this->jobs->orgLine($lang), $lang)],
             [$this->internalEmail, ApplicationMails::recruiter($application, $links['cvUrl'] ?? '', $links['sheetUrl'] ?? '')],
         ];
         foreach ($mails as [$to, $m]) {
@@ -142,13 +145,20 @@ final class ApplyHandler
         }
     }
 
-    /** Trang chuyển tới khi form gửi không có JavaScript. */
-    public static function redirectPath(bool $ok, ?string $ref): string
+    /** Ngôn ngữ của trang có form: 'vi' hoặc 'en'. */
+    public static function lang(array $post): string
     {
+        return ($post['lang'] ?? '') === 'vi' ? 'vi' : 'en';
+    }
+
+    /** Trang chuyển tới khi form gửi không có JavaScript, theo ngôn ngữ của form. */
+    public static function redirectPath(bool $ok, ?string $ref, string $lang = 'en'): string
+    {
+        [$sent, $error] = $lang === 'vi' ? ['/vi/tuyen-dung/da-gui/', '/vi/tuyen-dung/loi/'] : ['/careers/sent/', '/careers/error/'];
         if (!$ok) {
-            return '/careers/error/';
+            return $error;
         }
-        return $ref === null ? '/careers/sent/' : '/careers/sent/?id=' . rawurlencode($ref);
+        return $ref === null ? $sent : $sent . '?id=' . rawurlencode($ref);
     }
 
     /** @param array<string, mixed> $server */

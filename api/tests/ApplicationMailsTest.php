@@ -35,6 +35,27 @@ final class ApplicationMailsTest extends TestCase
         self::assertStringContainsString('<b>Marketing Intern</b>', $m['html']);
     }
 
+    /** SPEC R15 mục 10: ứng viên nộp ở trang tiếng Việt nhận email tiếng Việt. */
+    public function testApplicantEmailInVietnamese(): void
+    {
+        $m = ApplicationMails::applicant(self::app(['job_title' => 'Thực tập sinh Marketing']), 'WINGX Investment JSC · 22C Đồng Xoài', 'vi');
+        self::assertSame('WingX Logistics đã nhận hồ sơ ứng tuyển Thực tập sinh Marketing của bạn', $m['subject']);
+        self::assertStringContainsString('Chào Nguyễn Minh Anh,', $m['text']);
+        self::assertStringContainsString('Cảm ơn bạn đã ứng tuyển vị trí Thực tập sinh Marketing tại WingX Logistics. Chúng tôi nhận được hồ sơ lúc 09:12 ngày 20/12/2026.', $m['text']);
+        self::assertStringContainsString('Mã hồ sơ: UV-2612-0418', $m['text']);
+        self::assertStringContainsString('2. Nếu hồ sơ phù hợp, chúng tôi gọi điện trao đổi ngắn với bạn, rồi hẹn lịch phỏng vấn.', $m['text']);
+        self::assertStringContainsString('Hồ sơ được lưu 12 tháng, sau đó được xóa.', $m['text']);
+        self::assertStringContainsString('<html lang="vi">', $m['html']);
+        self::assertStringNotContainsString('application', $m['text']);
+    }
+
+    public function testRecruiterEmailShowsVietnameseLanguage(): void
+    {
+        $m = ApplicationMails::recruiter(self::app(['lang' => 'vi']), '', '');
+        self::assertStringContainsString('Language: Vietnamese', $m['text']);
+        self::assertStringNotContainsString('Language:', ApplicationMails::recruiter(self::app(), '', '')['text']);
+    }
+
     public function testApplicantFooterWithoutOrg(): void
     {
         $m = ApplicationMails::applicant(self::app(), '');
