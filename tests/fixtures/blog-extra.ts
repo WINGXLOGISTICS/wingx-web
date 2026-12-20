@@ -78,6 +78,57 @@ const dataBlocks = [
     ],
     ...tail,
   },
+  {
+    _type: 'bars',
+    _key: 'd5',
+    title: 'Sample single bars',
+    unit: 'VND per m² per month',
+    kind: 'single',
+    rows: [
+      { _key: 'r0', label: 'Sample city A', values: [150000], texts: ['VND 150,000'] },
+      { _key: 'r1', label: 'Sample city B', values: [75000], texts: ['VND 75,000'] },
+      { _key: 'r2', label: 'Sample city C', values: [0], texts: ['None'] },
+    ],
+    ...tail,
+  },
+  {
+    _type: 'bars',
+    _key: 'd6',
+    title: 'Sample stacked bars',
+    unit: '% of declarations',
+    kind: 'stacked',
+    series: ['Green', 'Yellow', 'Red'],
+    rows: [
+      { _key: 'r0', label: 'Sample year 1', values: [60, 30, 10], texts: ['60%', '30%', '10%'] },
+      { _key: 'r1', label: 'Sample year 2', values: [50, 30, 20], texts: ['50%', '30%', '20%'] },
+    ],
+    ...tail,
+  },
+  {
+    _type: 'bars',
+    _key: 'd7',
+    title: 'Sample range bars',
+    unit: 'USD per m² per month',
+    kind: 'range',
+    rows: [
+      { _key: 'r0', label: 'Sample area A', values: [3, 4.5], texts: ['USD 3 to 4.5'] },
+      { _key: 'r1', label: 'Sample area B', values: [2, 6], texts: ['USD 2 to 6'] },
+    ],
+    ...tail,
+  },
+  {
+    _type: 'card',
+    _key: 'd8',
+    image: { url: '/og.png', width: 1200, height: 630 },
+    alt: 'Sample card photo',
+    imageCredit: 'Sample photographer',
+    title: 'Sample card title',
+    rows: [
+      { _key: 'r0', label: 'Best for', text: 'Sample full loads' },
+      { _key: 'r1', label: 'Book', text: 'Sample days ahead' },
+    ],
+    ...tail,
+  },
 ];
 
 export const extraPosts = TITLES.map((title, i) => {

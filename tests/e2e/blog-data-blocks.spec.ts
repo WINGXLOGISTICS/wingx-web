@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 // SPEC R17: khối số liệu dạng chữ. Bài mẫu: fixture-post-02 (tests/fixtures/blog-extra.ts),
-// có 1 hình ảnh rồi các khối stats, checklist, timeline, table.
+// có 1 hình ảnh rồi các khối stats, checklist, timeline, table, bars (single, stacked, range), card.
 
 const PAGE = '/blog/fixture-post-02/';
 
@@ -19,6 +19,10 @@ test('hình đánh số liên tục: ảnh rồi các khối chữ, có dòng So
     'Figure 3. Sample caption',
     'Figure 4. Sample caption',
     'Figure 5. Sample caption',
+    'Figure 6. Sample caption',
+    'Figure 7. Sample caption',
+    'Figure 8. Sample caption',
+    'Figure 9. Sample caption',
   ]);
   await expect(page.locator('article figure figcaption').nth(1)).toContainText(
     'Source: Sample publisher',
@@ -56,10 +60,43 @@ test('timeline: ngày đúng chuẩn dùng <time datetime>, nhãn thì giữ ch�
 test('table: tiêu đề cột và tiêu đề dòng có scope, có caption cho trình đọc màn hình', async ({
   page,
 }) => {
-  const table = page.locator('figure table');
+  const table = page.locator('figure').filter({ hasText: 'Bonded warehouse' }).locator('table');
   await expect(table.locator('thead th[scope="col"]')).toHaveCount(3);
   await expect(table.locator('tbody th[scope="row"]')).toHaveCount(2);
   await expect(table.locator('caption')).toHaveText('Sample caption');
+});
+
+test('bars: bảng số có chữ thật, thanh dài theo số, thanh dài nhất 100%', async ({ page }) => {
+  const single = page.locator('figure').filter({ hasText: 'Sample single bars' });
+  const table = single.locator('table');
+  await expect(table.locator('caption')).toHaveText('Sample single bars (VND per m² per month)');
+  await expect(table.locator('tbody th[scope="row"]')).toHaveText([
+    'Sample city A',
+    'Sample city B',
+    'Sample city C',
+  ]);
+  await expect(table.getByRole('cell', { name: 'VND 150,000' })).toBeVisible();
+  const widths = await single
+    .locator('[data-bar]')
+    .evaluateAll((els) => els.map((e) => (e as HTMLElement).style.width));
+  expect(widths).toEqual(['100%', '50%', '0%']);
+});
+
+test('bars stacked có tên nhóm, range vẽ từ số nhỏ', async ({ page }) => {
+  const stacked = page.locator('figure').filter({ hasText: 'Sample stacked bars' });
+  await expect(stacked.locator('thead th[scope="col"]')).toContainText(['Green', 'Yellow', 'Red']);
+  await expect(stacked.locator('tbody tr').first().locator('[data-bar]')).toHaveCount(3);
+  const range = page.locator('figure').filter({ hasText: 'Sample range bars' });
+  const first = range.locator('[data-bar]').first();
+  expect(await first.evaluate((e) => [e.style.left, e.style.width])).toEqual(['50%', '25%']);
+});
+
+test('card: ảnh chụp có alt, tiêu đề và các dòng nhãn: nội dung', async ({ page }) => {
+  const card = page.locator('figure').filter({ hasText: 'Sample card title' });
+  await expect(card.getByRole('img', { name: 'Sample card photo' })).toBeVisible();
+  await expect(card.locator('dl dt')).toHaveText(['Best for', 'Book']);
+  await expect(card.locator('dl dd')).toHaveText(['Sample full loads', 'Sample days ahead']);
+  await expect(card.getByText('Photo: Sample photographer')).toBeVisible();
 });
 
 test('ở 390 px trang không cuộn ngang; bảng cuộn trong khung riêng', async ({ page }) => {
