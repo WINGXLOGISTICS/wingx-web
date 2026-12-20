@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   APPLICANT_HEADERS,
+  applicantsFolderName,
   applicantCutoff,
   expiredApplicantRows,
   applicantRow,
@@ -72,5 +73,12 @@ describe('xóa hồ sơ quá 12 tháng', () => {
 
   it('sheet chưa có cột Nộp lúc thì không xóa gì', () => {
     expect(expiredApplicantRows([['Email'], ['a@a.vn']], now)).toEqual([]);
+  });
+});
+
+describe('applicantsFolderName', () => {
+  it('sheet staging dùng thư mục thử', () => {
+    expect(applicantsFolderName('WingX Leads (staging)')).toBe('Applicants (staging)');
+    expect(applicantsFolderName('WingX Leads')).toBe('Applicants');
   });
 });
