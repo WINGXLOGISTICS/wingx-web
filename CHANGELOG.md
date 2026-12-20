@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Đầu trang: nút ba gạch dùng đến 1080 px (trước là 900 px), cả hai ngôn ngữ. Từ 901 đến 1050 px, menu chữ bị xuống 2 dòng (bản Việt rõ nhất, bản Anh ở 901 đến 960 px). Từ 901 đến 1080 px, menu mở ra gọn ở bên phải, rộng 320 px. Máy tính từ 1081 px và điện thoại giữ nguyên.
+
 ## v1.13.1 (20/12/2026)
 
 - Bảng thuật ngữ viết tắt (bản Việt, `post:check`): thêm B2B, CRM, KPI, SEO; test thuật ngữ kiểm cả chữ trang Tuyển dụng và Blog tiếng Việt (R14 i).

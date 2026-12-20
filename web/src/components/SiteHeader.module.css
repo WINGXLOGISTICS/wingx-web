@@ -37,6 +37,7 @@
 .link {
   color: var(--wx-text);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .link:hover {
@@ -57,6 +58,7 @@
   background: none;
   font: 500 15px var(--font-sans);
   color: var(--wx-text);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -110,6 +112,7 @@
 
 .cta {
   height: 40px;
+  white-space: nowrap;
 }
 
 .right {
@@ -176,7 +179,9 @@
   color: var(--wx-on-cta);
 }
 
-@media (max-width: 900px) {
+/* Nút ba gạch đến 1080 px (cả hai ngôn ngữ): từ 901 đến 1050 px, menu chữ (nhất là bản Việt)
+   không đủ chỗ trên một dòng và bị xuống dòng. */
+@media (max-width: 1080px) {
   .cta {
     display: none;
   }
@@ -195,5 +200,13 @@
 
   .lang {
     display: none;
+  }
+}
+
+/* 901 đến 1080 px: menu thả xuống gọn ở bên phải, không trải hết khung như trên điện thoại. */
+@media (min-width: 901px) and (max-width: 1080px) {
+  .mobilePanel {
+    left: auto;
+    width: 320px;
   }
 }
