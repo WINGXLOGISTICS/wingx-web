@@ -9,8 +9,9 @@ export const allInOne = {
   },
   hero: {
     eyebrow: 'All in one',
-    title: 'Three services. One invoice at the end of the month.',
-    lead: 'Store with WingX, move with WingX, clear customs with WingX, and soon deliver with WingX. Every line on one bill, every question to one person.',
+    // SPEC R18 mục 21.
+    title: 'All services – One invoice',
+    lead: 'Warehousing, transport, customs clearance and container haulage from port to warehouse, all with WingX. Every line on one bill, every question to one person.',
     cta: 'Get a bundled quote',
   },
   // Hình minh họa: không có số tiền, mã hóa đơn hay tên người (mockup để [PRICE], [TOTAL], [NAME]).
@@ -20,6 +21,7 @@ export const allInOne = {
       { label: 'Warehouse, 200 m²' },
       { label: 'FCL 40ft, HCMC to Hai Phong' },
       { label: 'FTL, 8 tonnes, 10 trips' },
+      { label: 'Container haulage, Cat Lai port to warehouse' },
       { label: 'Customs clearance, 1 declaration' },
       { label: 'Express', note: 'SOON' },
     ] as { label: string; note?: string }[],
@@ -33,9 +35,26 @@ export const allInOne = {
   },
   transport: {
     eyebrow: 'Transport & Express',
-    title: 'Move it with the same team.',
+    title: 'Deliver it with the same team.',
     more: 'See all transport',
     label: 'Transport services',
+  },
+  // SPEC R18 mục 21: thêm thủ tục hải quan và kéo container từ cảng về kho.
+  port: {
+    eyebrow: 'Customs and haulage',
+    title: 'From the port to your warehouse.',
+    items: [
+      {
+        icon: 'wingx-customs-light.svg',
+        title: 'Customs clearance',
+        text: 'Our team handles your import declarations, on the same invoice as your storage and transport.',
+      },
+      {
+        icon: 'wingx-container-light.svg',
+        title: 'Container haulage from port to warehouse',
+        text: 'We collect your container at the port and bring it straight to the warehouse for unloading.',
+      },
+    ],
   },
   plans: {
     eyebrow: 'Plans',
@@ -55,8 +74,8 @@ const vi: AllInOneText = {
   },
   hero: {
     eyebrow: 'Trọn gói',
-    title: 'Ba dịch vụ. Cuối tháng chỉ một hóa đơn.',
-    lead: 'Lưu kho, vận chuyển, thông quan với WingX, sắp tới có cả giao hàng. Mọi khoản trên một hóa đơn, mọi câu hỏi gửi cho một người.',
+    title: 'Mọi dịch vụ – Một hóa đơn',
+    lead: 'Kho bãi, vận tải, thủ tục hải quan và kéo container từ cảng về kho, tất cả cùng WingX. Mọi khoản trên một hóa đơn, mọi câu hỏi gửi cho một người.',
     cta: 'Nhận báo giá trọn gói',
   },
   invoice: {
@@ -65,6 +84,7 @@ const vi: AllInOneText = {
       { label: 'Lưu kho, 200 m²' },
       { label: 'FCL (Full Container Load, hàng nguyên container) 40 feet, TP.HCM đi Hải Phòng' },
       { label: 'FTL (Full Truckload, thuê nguyên xe), xe 8 tấn, 10 chuyến' },
+      { label: 'Kéo container từ cảng Cát Lái về kho' },
       { label: 'Thông quan, 1 tờ khai' },
       { label: 'Chuyển phát nhanh', note: 'SẮP CÓ' },
     ],
@@ -78,9 +98,25 @@ const vi: AllInOneText = {
   },
   transport: {
     eyebrow: 'Vận tải',
-    title: 'Vận chuyển cùng một đội.',
+    title: 'Giao hàng cùng một đội.',
     more: 'Xem dịch vụ vận tải',
     label: 'Dịch vụ vận tải',
+  },
+  port: {
+    eyebrow: 'Hải quan và kéo container',
+    title: 'Từ cảng về tận kho.',
+    items: [
+      {
+        icon: 'wingx-customs-light.svg',
+        title: 'Thủ tục hải quan',
+        text: 'Đội WingX lo tờ khai hàng nhập khẩu, tính chung một hóa đơn với lưu kho và vận tải.',
+      },
+      {
+        icon: 'wingx-container-light.svg',
+        title: 'Kéo container từ cảng về kho',
+        text: 'WingX nhận container tại cảng và kéo thẳng về kho để dỡ hàng.',
+      },
+    ],
   },
   plans: {
     eyebrow: 'Các gói',

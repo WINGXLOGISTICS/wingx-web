@@ -8,6 +8,13 @@
   padding-bottom: var(--wx-space-96);
 }
 
+/* "Coming soon" trên tiêu đề (SPEC R18 mục 23). */
+.soon {
+  align-self: flex-start;
+  margin: 0 0 calc(-1 * var(--wx-space-12));
+  color: var(--wx-cta);
+}
+
 .h1 {
   margin: 0;
   font-size: 49px;

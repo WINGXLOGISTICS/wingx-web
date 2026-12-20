@@ -114,7 +114,7 @@ export const quote = {
   },
   need: {
     title: 'Shipment details',
-    lead: 'Tell us what to move and how often.',
+    lead: 'Tell us what to deliver and how often.',
     label: 'Describe your shipment',
     placeholder:
       'e.g. Electronics, about 20 tonnes a week from Ho Chi Minh City to Hanoi, starting in January',

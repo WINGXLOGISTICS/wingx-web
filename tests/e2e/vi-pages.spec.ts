@@ -47,7 +47,9 @@ test.describe('HTML (một lần)', () => {
 
 test('trang chủ tiếng Việt: chữ tiếng Việt, menu dẫn tới trang tiếng Việt', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('Hàng của bạn về tới nơi, phần còn lại để WingX lo.');
+  await expect(page.locator('h1')).toHaveText(
+    'Giao hàng đa kênh – Thiết kế riêng cho bạn, quản lý trên một nền tảng',
+  );
   const footer = page.getByRole('navigation', { name: 'Chân trang' });
   await expect(footer.getByRole('link', { name: 'Kho bãi' })).toHaveAttribute('href', '/kho-bai/');
   await expect(footer.getByRole('link', { name: 'Vận tải' })).toHaveAttribute('href', '/van-tai/');

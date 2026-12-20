@@ -11,12 +11,10 @@ test.beforeEach(async ({ page }) => {
 test('đủ khối, không có giá hay chữ giữ chỗ', async ({ page }) => {
   const text = await page.locator('body').innerText();
   expect(text).not.toMatch(/\[[A-Z ]+\]|\{\{|₫|VND|WX-INV/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Three services. One invoice at the end of the month.',
-  );
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('All services – One invoice');
   for (const h of [
     'Store close to where you sell.',
-    'Move it with the same team.',
+    'Deliver it with the same team.',
     'Pick how much you want us to handle.',
   ]) {
     await expect(page.getByRole('heading', { name: h })).toBeVisible();
