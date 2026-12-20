@@ -997,37 +997,89 @@
       "postedAt": "2026-12-20"
     },
     {
-      "title": "Marketing Intern",
-      "subtitle": "Path to a full-time role after 2 months",
+      "title": {
+        "en": "Marketing Intern",
+        "vi": "Thực tập sinh Marketing"
+      },
+      "subtitle": {
+        "en": "Path to a full-time role after 2 months",
+        "vi": "Cơ hội lên nhân viên chính thức sau 2 tháng"
+      },
       "slug": "marketing-intern",
-      "team": "Marketing",
+      "team": {
+        "en": "Marketing",
+        "vi": "Marketing"
+      },
       "employmentType": "full-time",
-      "experience": "2 months",
-      "pay": "Paid",
-      "hours": "Monday to Saturday, 9:00 to 18:00",
-      "workMode": "Hybrid, 2 days a week from home",
-      "summary": "A paid, full-time 2-month marketing internship, with a path to a full-time role.",
-      "about": "You spend two months in the marketing team at WingX Logistics. You write, shoot and edit content, help run ads and see warehouses and trucks up close. If it goes well, we consider you for a full-time role after 2 months.",
-      "duties": [
-        "Write for the website, SEO blog, Facebook and LinkedIn",
-        "Shoot and edit short videos at the office and partner warehouses",
-        "Help run ads and put together weekly reports",
-        "Research the market and competitors, and help plan monthly content",
-        "Design simple materials and keep your progress up to date in Jira"
-      ],
-      "requirements": [
-        "Graduate in Marketing, Media, Journalism or Logistics",
-        "Strong written Vietnamese, English at B2, Canva",
-        "Confident with Claude: Design, Skills, Cowork",
-        "A grounding in planning, digital marketing and measurement",
-        "Happy to visit partner warehouses, and your own laptop"
-      ],
+      "experience": {
+        "en": "2 months",
+        "vi": "2 tháng"
+      },
+      "pay": {
+        "en": "Paid",
+        "vi": "Có lương"
+      },
+      "hours": {
+        "en": "Monday to Saturday, 9:00 to 18:00",
+        "vi": "Thứ Hai đến thứ Bảy, 9:00 đến 18:00"
+      },
+      "workMode": {
+        "en": "Hybrid, 2 days a week from home",
+        "vi": "Hybrid, làm tại nhà 2 ngày mỗi tuần"
+      },
+      "summary": {
+        "en": "A paid, full-time 2-month marketing internship, with a path to a full-time role.",
+        "vi": "Thực tập marketing toàn thời gian 2 tháng, có lương và cơ hội trở thành nhân viên chính thức."
+      },
+      "about": {
+        "en": "You spend two months in the marketing team at WingX Logistics. You write, shoot and edit content, help run ads and see warehouses and trucks up close. If it goes well, we consider you for a full-time role after 2 months.",
+        "vi": "Bạn làm việc 2 tháng cùng đội marketing của WingX Logistics: viết bài, quay và dựng nội dung, hỗ trợ chạy quảng cáo, và tận mắt thấy kho bãi, xe tải vận hành ra sao. Nếu phù hợp, sau 2 tháng bạn được xem xét lên nhân viên chính thức."
+      },
+      "duties": {
+        "en": [
+          "Write for the website, SEO blog, Facebook and LinkedIn",
+          "Shoot and edit short videos at the office and partner warehouses",
+          "Help run ads and put together weekly reports",
+          "Research the market and competitors, and help plan monthly content",
+          "Design simple materials and keep your progress up to date in Jira"
+        ],
+        "vi": [
+          "Viết bài cho website, blog SEO (Search Engine Optimization, tối ưu hóa công cụ tìm kiếm), Facebook và LinkedIn",
+          "Quay và dựng video ngắn tại văn phòng và kho đối tác",
+          "Hỗ trợ chạy quảng cáo và tổng hợp báo cáo hằng tuần",
+          "Nghiên cứu thị trường, đối thủ và hỗ trợ lên kế hoạch nội dung hằng tháng",
+          "Thiết kế ấn phẩm đơn giản và cập nhật tiến độ công việc trên Jira"
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Graduate in Marketing, Media, Journalism or Logistics",
+          "Strong written Vietnamese, English at B2, Canva",
+          "Confident with Claude: Design, Skills, Cowork",
+          "A grounding in planning, digital marketing and measurement",
+          "Happy to visit partner warehouses, and your own laptop"
+        ],
+        "vi": [
+          "Tốt nghiệp ngành Marketing, Truyền thông, Báo chí hoặc Logistics",
+          "Viết tiếng Việt tốt, tiếng Anh trình độ B2, biết dùng Canva",
+          "Sử dụng thành thạo Claude: Design, Skills, Cowork",
+          "Có nền tảng về lập kế hoạch, marketing số và đo lường hiệu quả",
+          "Sẵn sàng đi kho đối tác, có laptop riêng"
+        ]
+      },
       "niceToHave": [],
-      "benefits": [
-        "Allowance agreed with you",
-        "Fuel allowance for warehouse visits",
-        "Considered for a full-time role after 2 months"
-      ],
+      "benefits": {
+        "en": [
+          "Allowance agreed with you",
+          "Fuel allowance for warehouse visits",
+          "Considered for a full-time role after 2 months"
+        ],
+        "vi": [
+          "Phụ cấp thỏa thuận",
+          "Phụ cấp xăng xe khi đi kho",
+          "Được xem xét lên nhân viên chính thức sau 2 tháng"
+        ]
+      },
       "postedAt": "2026-12-20"
     }
   ]
