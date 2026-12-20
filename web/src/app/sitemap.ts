@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { topics: topicCounts(posts).map((t) => t.slug), posts: posts.map((p) => p.slug) },
     jobs.map((j) => j.slug),
   );
-  // SPEC R14: có bản tiếng Việt thì thêm URL /vi/ và xhtml:link hai chiều.
+  // SPEC R14: có bản tiếng Việt thì thêm URL bản Việt (ở gốc từ R18) và xhtml:link hai chiều.
   const entries = withLanguages(urls, site.url, { posts: await getPostTranslations() });
   // SPEC R16 mục 7: trang bài có lastmod theo ngày cập nhật của từng bản.
   const { posts: viPosts } = await getSiteData('vi');

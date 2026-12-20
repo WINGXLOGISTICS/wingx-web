@@ -121,6 +121,8 @@ export function SiteHeader({
             </a>
             {/* Màn hình nhỏ: nút ba gạch, đầu trang chỉ còn logo và nút này; nút báo giá nằm
                 cuối menu (Nhi duyệt 20/12/2026). */}
+            {/* Đến 1080 px: nút đổi ngôn ngữ gọn, ngoài menu, cạnh nút ba gạch (SPEC R18 mục 2). */}
+            <LanguageSwitch posts={posts} className={styles.langCompact} compact />
             <div ref={mobileRef} className={styles.mobile}>
               <button
                 ref={mobileBtnRef}
@@ -154,7 +156,6 @@ export function SiteHeader({
                     {l.label}
                   </a>
                 ))}
-                <LanguageSwitch posts={posts} />
                 <a className={`btn ${styles.mobileCta}`} href={localizedPath('quote', locale)}>
                   {nav.cta}
                 </a>

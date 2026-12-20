@@ -3,7 +3,7 @@ import styles from '@/components/not-found/not-found.module.css';
 import { notFoundText } from '@/content/not-found';
 import type { Locale } from '@/lib/i18n/locales';
 
-/** Thân trang 404, dùng chung cho /404.html và /vi/404/ (SPEC R14 mục 1). */
+/** Thân trang 404, dùng chung cho /404.html (tiếng Việt) và /en/404/ (SPEC R14 mục 1, R18 mục 2). */
 export function NotFoundBody({ locale }: { locale: Locale }) {
   const page = notFoundText[locale];
   return (

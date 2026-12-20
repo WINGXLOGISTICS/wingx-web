@@ -11,7 +11,7 @@ test.describe('điện thoại', () => {
   test('hàng chọn kho một dòng, cao tối đa 48px, kho đang xem nằm trong khung', async ({
     page,
   }) => {
-    await page.goto('/warehouse/long-duc/');
+    await page.goto('/en/warehouse/long-duc/');
     const nav = page.getByRole('navigation', { name: 'Choose a warehouse' });
     const box = await nav.boundingBox();
     expect(box!.height).toBeLessThanOrEqual(48);
@@ -22,7 +22,7 @@ test.describe('điện thoại', () => {
   test('thanh báo giá: hiện khi nút trong trang khuất, ẩn khi nút hiện, không che chân trang', async ({
     page,
   }) => {
-    await page.goto('/warehouse/song-than-3/');
+    await page.goto('/en/warehouse/song-than-3/');
     await expect(bar(page)).toBeVisible();
     const link = bar(page).getByRole('link', { name: 'Get a quote' });
     await expect(link).toHaveAttribute('href', /service=warehouse&warehouse=song-than-3/);
@@ -39,7 +39,7 @@ test.describe('điện thoại', () => {
   });
 
   test('thanh báo giá mang theo diện tích đang nhập', async ({ page }) => {
-    await page.goto('/warehouse/song-than-3/');
+    await page.goto('/en/warehouse/song-than-3/');
     await page.getByLabel('Area (m²)').fill('400');
     await page.evaluate(() => window.scrollTo(0, 0));
     await bar(page).getByRole('link', { name: 'Get a quote' }).click();
@@ -49,6 +49,6 @@ test.describe('điện thoại', () => {
 
 test('desktop: không có thanh dính đáy', async ({ page, viewport }) => {
   test.skip((viewport?.width ?? 0) < 768, 'chỉ desktop');
-  await page.goto('/warehouse/song-than-3/');
+  await page.goto('/en/warehouse/song-than-3/');
   await expect(bar(page)).toBeHidden();
 });

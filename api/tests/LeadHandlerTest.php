@@ -232,11 +232,11 @@ final class LeadHandlerTest extends TestCase
     public function testRedirectFollowsLanguage(): void
     {
         // Không có JavaScript: chuyển về trang đã gửi / lỗi cùng ngôn ngữ với form.
-        self::assertSame('/quote/sent/', LeadHandler::redirectPath(true, []));
-        self::assertSame('/quote/error/', LeadHandler::redirectPath(false, ['lang' => 'en']));
-        self::assertSame('/vi/bao-gia/da-gui/', LeadHandler::redirectPath(true, ['lang' => 'vi']));
-        self::assertSame('/vi/bao-gia/loi/', LeadHandler::redirectPath(false, ['lang' => 'vi']));
-        self::assertSame('/quote/sent/', LeadHandler::redirectPath(true, ['lang' => ['vi']]));
+        self::assertSame('/en/quote/sent/', LeadHandler::redirectPath(true, []));
+        self::assertSame('/en/quote/error/', LeadHandler::redirectPath(false, ['lang' => 'en']));
+        self::assertSame('/bao-gia/da-gui/', LeadHandler::redirectPath(true, ['lang' => 'vi']));
+        self::assertSame('/bao-gia/loi/', LeadHandler::redirectPath(false, ['lang' => 'vi']));
+        self::assertSame('/en/quote/sent/', LeadHandler::redirectPath(true, ['lang' => ['vi']]));
     }
 
     public function testKeepsFoundViaOnlyFromList(): void

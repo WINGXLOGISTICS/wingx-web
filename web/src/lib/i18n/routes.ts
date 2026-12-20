@@ -1,27 +1,27 @@
-// Bảng địa chỉ hai ngôn ngữ (SPEC R14 mục 1). Menu, nút chuyển ngôn ngữ, breadcrumb,
+// Bảng địa chỉ hai ngôn ngữ (SPEC R14 mục 1; R18 mục 2: tiếng Việt ở gốc, tiếng Anh dưới /en/). Menu, nút chuyển ngôn ngữ, breadcrumb,
 // sitemap, hreflang đều lấy địa chỉ từ đây. Test: routes.test.ts.
 import { otherLocale, type Locale } from './locales';
 
 export const PAGE_PATHS = {
-  home: { en: '/', vi: '/vi/' },
-  warehouse: { en: '/warehouse/', vi: '/vi/kho-bai/' },
-  transport: { en: '/transport/', vi: '/vi/van-tai/' },
-  allInOne: { en: '/all-in-one/', vi: '/vi/tron-goi/' },
-  about: { en: '/about/', vi: '/vi/gioi-thieu/' },
-  quote: { en: '/quote/', vi: '/vi/bao-gia/' },
-  quoteSent: { en: '/quote/sent/', vi: '/vi/bao-gia/da-gui/' },
-  quoteError: { en: '/quote/error/', vi: '/vi/bao-gia/loi/' },
-  tracking: { en: '/tracking/', vi: '/vi/tra-cuu/' },
-  privacy: { en: '/privacy/', vi: '/vi/chinh-sach-bao-mat/' },
-  blog: { en: '/blog/', vi: '/vi/blog/' },
-  careers: { en: '/careers/', vi: '/vi/tuyen-dung/' },
-  careersSent: { en: '/careers/sent/', vi: '/vi/tuyen-dung/da-gui/' },
-  careersError: { en: '/careers/error/', vi: '/vi/tuyen-dung/loi/' },
+  home: { en: '/en/', vi: '/' },
+  warehouse: { en: '/en/warehouse/', vi: '/kho-bai/' },
+  transport: { en: '/en/transport/', vi: '/van-tai/' },
+  allInOne: { en: '/en/all-in-one/', vi: '/tron-goi/' },
+  about: { en: '/en/about/', vi: '/gioi-thieu/' },
+  quote: { en: '/en/quote/', vi: '/bao-gia/' },
+  quoteSent: { en: '/en/quote/sent/', vi: '/bao-gia/da-gui/' },
+  quoteError: { en: '/en/quote/error/', vi: '/bao-gia/loi/' },
+  tracking: { en: '/en/tracking/', vi: '/tra-cuu/' },
+  privacy: { en: '/en/privacy/', vi: '/chinh-sach-bao-mat/' },
+  blog: { en: '/en/blog/', vi: '/blog/' },
+  careers: { en: '/en/careers/', vi: '/tuyen-dung/' },
+  careersSent: { en: '/en/careers/sent/', vi: '/tuyen-dung/da-gui/' },
+  careersError: { en: '/en/careers/error/', vi: '/tuyen-dung/loi/' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type PageKey = keyof typeof PAGE_PATHS;
 
-const TOPIC: Record<Locale, string> = { en: '/blog/topic/', vi: '/vi/blog/chu-de/' };
+const TOPIC: Record<Locale, string> = { en: '/en/blog/topic/', vi: '/blog/chu-de/' };
 
 /**
  * Trang đã có bản tiếng Việt trong bản build. Thêm dần theo từng PR của R14.
@@ -64,8 +64,9 @@ export const localizedPath = (key: PageKey, l: Locale, vi: ReadonlySet<PageKey> 
 export const localizedWarehousePath = (slug: string, l: Locale) =>
   warehousePath(slug, linkLocale('warehouse', l));
 
+// SPEC R18 mục 2: tiếng Việt ở gốc, tiếng Anh dưới /en/.
 export const localeOfPath = (path: string): Locale =>
-  path === '/vi' || path.startsWith('/vi/') ? 'vi' : 'en';
+  path === '/en' || path.startsWith('/en/') ? 'en' : 'vi';
 
 /** Bỏ ?query và #hash, thêm dấu / cuối. */
 const normalize = (path: string) => {

@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test';
 test.beforeEach(async ({ page }) => {
   // Diện tích trống trong fixture kiểm tra 18/12/2026: cố định giờ để số còn hiện.
   await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
-  await page.goto('/warehouse/');
+  await page.goto('/en/warehouse/');
   await page.waitForLoadState('networkidle');
 });
 
@@ -25,7 +25,7 @@ test('đủ khối, số liệu lấy từ dữ liệu kho, không có chữ gi�
   );
   await expect(page.getByRole('link', { name: 'View warehouse Long Duc' })).toHaveAttribute(
     'href',
-    '/warehouse/long-duc/',
+    '/en/warehouse/long-duc/',
   );
 });
 
@@ -41,7 +41,7 @@ test('"What do you store?" lọc kho theo loại hàng', async ({ page }) => {
   await expect(count).toHaveText('1 WAREHOUSE FITS');
   await expect(page.getByRole('link', { name: /Dangerous goods/ }).first()).toHaveAttribute(
     'href',
-    '/warehouse/dangerous-goods/',
+    '/en/warehouse/dangerous-goods/',
   );
 
   await page.getByRole('button', { name: 'Bonded or cross-border' }).click();

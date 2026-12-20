@@ -11,7 +11,7 @@ const meta = (html: string, attr: 'property' | 'name', key: string) =>
 test('mọi trang trong sitemap và Tracking có đủ thẻ chia sẻ', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const paths = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-  paths.push('/tracking/');
+  paths.push('/en/tracking/');
   expect(paths.length).toBeGreaterThanOrEqual(7);
 
   for (const p of paths) {
@@ -41,14 +41,14 @@ test('trang 404, đã gửi, lỗi có đủ thẻ chia sẻ, bản Việt có c
   request,
 }) => {
   const pages = {
-    '/404.html': 'en_US',
-    '/quote/sent/': 'en_US',
-    '/quote/error/': 'en_US',
-    '/careers/sent/': 'en_US',
-    '/careers/error/': 'en_US',
-    '/vi/404/': 'vi_VN',
-    '/vi/bao-gia/da-gui/': 'vi_VN',
-    '/vi/bao-gia/loi/': 'vi_VN',
+    '/en/404/': 'en_US',
+    '/en/quote/sent/': 'en_US',
+    '/en/quote/error/': 'en_US',
+    '/en/careers/sent/': 'en_US',
+    '/en/careers/error/': 'en_US',
+    '/404.html': 'vi_VN',
+    '/bao-gia/da-gui/': 'vi_VN',
+    '/bao-gia/loi/': 'vi_VN',
   };
   for (const [p, locale] of Object.entries(pages)) {
     const html = await (await request.get(p)).text();
@@ -63,7 +63,7 @@ test('trang 404, đã gửi, lỗi có đủ thẻ chia sẻ, bản Việt có c
 });
 
 test('trang chủ có tiêu đề mới', async ({ request }) => {
-  const html = await (await request.get('/')).text();
+  const html = await (await request.get('/en/')).text();
   expect(html).toContain(
     '<title>Warehouse &amp; transport in Ho Chi Minh City | WingX Logistics</title>',
   );
@@ -71,6 +71,6 @@ test('trang chủ có tiêu đề mới', async ({ request }) => {
 
 // Favicon nền trong suốt: địa chỉ có ?v=2 để trình duyệt không dùng bản cũ đã lưu.
 test('favicon trỏ bản mới', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en/');
   await expect(page.locator('link[rel="icon"][href="/favicon.svg?v=2"]')).toHaveCount(1);
 });

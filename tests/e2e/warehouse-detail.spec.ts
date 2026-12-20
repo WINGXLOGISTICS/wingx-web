@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
-  await page.goto('/warehouse/song-than-3/');
+  await page.goto('/en/warehouse/song-than-3/');
   await page.waitForLoadState('networkidle');
 });
 
@@ -51,13 +51,13 @@ test('ước tính giá cho kho đang xem', async ({ page }) => {
 });
 
 test('kho hàng nguy hiểm: báo giá qua email, có ghi chú MSDS', async ({ page }) => {
-  await page.goto('/warehouse/dangerous-goods/');
+  await page.goto('/en/warehouse/dangerous-goods/');
   await expect(page.locator('output')).toContainText('quoted by email after we review your MSDS');
   await expect(page.getByText(/needs the MSDS of each product/)).toBeVisible();
 });
 
 test('slug lạ ra 404', async ({ request }) => {
-  const res = await request.get('/warehouse/khong-co/');
+  const res = await request.get('/en/warehouse/khong-co/');
   expect(res.status()).toBe(404);
 });
 

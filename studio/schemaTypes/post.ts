@@ -48,7 +48,7 @@ export const post = defineType({
       name: 'language',
       title: 'Ngôn ngữ',
       description:
-        'Bài English hiện ở /blog/, bài tiếng Việt hiện ở /vi/blog/. Nối hai bản bằng ô "Bản dịch".',
+        'Bài tiếng Việt hiện ở /blog/, bài English hiện ở /en/blog/. Nối hai bản bằng ô "Bản dịch".',
       type: 'string',
       options: { list: LANGUAGES.map((l) => ({ ...l })), layout: 'radio', direction: 'horizontal' },
       initialValue: 'en',

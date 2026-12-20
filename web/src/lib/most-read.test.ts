@@ -13,10 +13,14 @@ const post = (slug: string, publishedAt: string) => ({ slug, publishedAt, title:
 describe('viewsBySlug', () => {
   it('đọc lượt xem bài theo ngôn ngữ, gộp đường dẫn thiếu dấu / cuối', () => {
     const rows = [
-      { x: '/blog/a/', y: 10 },
-      { x: '/blog/a', y: 2 },
-      { x: '/vi/blog/a/', y: 7 },
-      { x: '/blog/topic/market-news/', y: 50 },
+      { x: '/en/blog/a/', y: 10 },
+      { x: '/en/blog/a', y: 2 },
+      { x: '/blog/a/', y: 5 },
+      // Địa chỉ bản Việt trước R18 vẫn được tính (SPEC R18 mục 2).
+      { x: '/vi/blog/a/', y: 2 },
+      { x: '/en/blog/topic/market-news/', y: 50 },
+      { x: '/blog/chu-de/tin-thi-truong/', y: 40 },
+      { x: '/en/blog/', y: 99 },
       { x: '/blog/', y: 99 },
       { x: '/warehouse/', y: 30 },
     ];
@@ -26,10 +30,10 @@ describe('viewsBySlug', () => {
 
   it('bỏ phần ?query, #hash và số lạ', () => {
     const rows = [
-      { x: '/blog/b/?utm_source=x', y: 3 },
-      { x: '/blog/b/#sources', y: 1 },
-      { x: '/blog/c/', y: Number.NaN },
-      { x: '/blog/../', y: 5 },
+      { x: '/en/blog/b/?utm_source=x', y: 3 },
+      { x: '/en/blog/b/#sources', y: 1 },
+      { x: '/en/blog/c/', y: Number.NaN },
+      { x: '/en/blog/../', y: 5 },
     ];
     expect(viewsBySlug(rows, 'en')).toEqual(new Map([['b', 4]]));
   });

@@ -1,18 +1,21 @@
-import { counterpartPath, postPath, type CounterpartOptions } from './i18n/routes';
+import {
+  counterpartPath,
+  jobPath,
+  pagePath,
+  postPath,
+  topicPath,
+  warehousePath,
+  type CounterpartOptions,
+} from './i18n/routes';
 import type { Locale } from './i18n/locales';
 /** Trang chính đưa vào sitemap (SPEC R7). Tracking không có: trang đó chỉ báo mã không hợp lệ. */
-const PAGES = [
-  '/',
-  '/warehouse/',
-  '/transport/',
-  '/all-in-one/',
-  '/about/',
-  '/quote/',
-  '/careers/',
-];
+const PAGES = (
+  ['home', 'warehouse', 'transport', 'allInOne', 'about', 'quote', 'careers'] as const
+).map((k) => pagePath(k, 'en'));
 
 /** withPrivacy: trang Privacy đã duyệt (SPEC R8 Đợt 3, mục 3); bản nháp không vào sitemap. */
-/** blog: chủ đề có bài và slug các bài tiếng Anh (SPEC R9). Chưa có bài thì không có link blog. */
+/** blog: chủ đề có bài và slug các bài tiếng Anh (SPEC R9). Chưa có bài thì không có link blog.
+ *  Danh sách lấy bản tiếng Anh (/en/...); withLanguages thêm bản tiếng Việt ở gốc (SPEC R18 mục 2). */
 export function sitemapUrls(
   base: string,
   warehouseSlugs: string[],
@@ -24,14 +27,14 @@ export function sitemapUrls(
   const root = base.replace(/\/+$/, '');
   return [
     ...PAGES,
-    ...(withPrivacy ? ['/privacy/'] : []),
-    ...warehouseSlugs.map((s) => `/warehouse/${s}/`),
-    ...jobs.map((s) => `/careers/${s}/`),
+    ...(withPrivacy ? [pagePath('privacy', 'en')] : []),
+    ...warehouseSlugs.map((s) => warehousePath(s, 'en')),
+    ...jobs.map((s) => jobPath(s, 'en')),
     ...(blog.posts.length
       ? [
-          '/blog/',
-          ...blog.topics.map((t) => `/blog/topic/${t}/`),
-          ...blog.posts.map((s) => `/blog/${s}/`),
+          pagePath('blog', 'en'),
+          ...blog.topics.map((t) => topicPath(t, 'en')),
+          ...blog.posts.map((s) => postPath(s, 'en')),
         ]
       : []),
   ].map((p) => root + p);
@@ -43,7 +46,7 @@ export interface SitemapEntry {
 }
 
 /**
- * Thêm bản tiếng Việt vào sitemap (SPEC R14 mục 5): URL nào có trang tương ứng thì thêm URL /vi/
+ * Thêm bản tiếng Việt vào sitemap (SPEC R14 mục 5): URL nào có trang tương ứng thì thêm URL bản Việt
  * và cả hai kèm xhtml:link trỏ nhau. Next xuất `alternates.languages` thành xhtml:link.
  */
 export function withLanguages(

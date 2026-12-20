@@ -16,7 +16,7 @@ test('thẻ bài blog: hover tiêu đề không gạch chân, đổi màu CTA, �
 }) => {
   // Cấu hình chung chạy ở chế độ giảm chuyển động; test này cần chuyển động bình thường.
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/blog/');
+  await page.goto('/en/blog/');
   const card = page
     .locator('article')
     .filter({ has: page.locator('img') })
@@ -33,7 +33,7 @@ test('thẻ bài blog: hover tiêu đề không gạch chân, đổi màu CTA, �
 });
 
 test('không có mũi tên trong tiêu đề thẻ', async ({ page }) => {
-  await page.goto('/blog/');
+  await page.goto('/en/blog/');
   const title = page.locator('article h2 a').first();
   await title.hover();
   expect(await title.textContent()).not.toMatch(/→/);
@@ -43,7 +43,7 @@ test('không có mũi tên trong tiêu đề thẻ', async ({ page }) => {
 test.describe('giảm chuyển động', () => {
   test.use({ reducedMotion: 'reduce' });
   test('ảnh không phóng khi khách bật giảm chuyển động', async ({ page }) => {
-    await page.goto('/blog/');
+    await page.goto('/en/blog/');
     const card = page
       .locator('article')
       .filter({ has: page.locator('img') })
@@ -54,7 +54,7 @@ test.describe('giảm chuyển động', () => {
 });
 
 test('link trong bài: gạch chân 1px, hover lên 2px và màu CTA', async ({ page }) => {
-  await page.goto('/blog/sample-post-for-tests/');
+  await page.goto('/en/blog/sample-post-for-tests/');
   const link = page.getByRole('link', { name: 'link to the quote page' });
   expect(await style(link, 'text-decoration-line')).toBe('underline');
   expect(await style(link, 'text-decoration-thickness')).toBe('1px');
@@ -64,7 +64,7 @@ test('link trong bài: gạch chân 1px, hover lên 2px và màu CTA', async ({ 
 });
 
 test('link chân trang: có gạch chân mảnh, không chỉ dựa vào màu', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en/');
   const link = page.locator('footer nav a').first();
   expect(await style(link, 'text-decoration-line')).toBe('underline');
   expect(await style(link, 'text-decoration-thickness')).toBe('1px');

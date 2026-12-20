@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 
 // Trang tĩnh: đợi JavaScript nạp xong rồi mới thao tác (React gắn sự kiện sau khi tải).
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en/');
   await page.waitForLoadState('networkidle');
 });
 
@@ -46,7 +46,7 @@ test('ước tính giá theo bảng giá và báo giá qua email khi cần', asy
 test('máy tính giá: số sai báo đúng ô, quá diện tích trống thì mời email', async ({ page }) => {
   // Diện tích trống chỉ dùng khi ngày kiểm tra (fixture 18/12/2026) còn trong 60 ngày.
   await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
-  await page.goto('/');
+  await page.goto('/en/');
   const result = page.locator('output');
   const area = page.getByLabel('Area (m²)');
   const months = page.getByLabel('Duration (months)');
@@ -77,7 +77,7 @@ test('bản đồ: bấm ghim thì hiện kho, nút toàn bản đồ thì quay 
   );
   await expect(page.getByRole('link', { name: 'View warehouse', exact: true })).toHaveAttribute(
     'href',
-    '/warehouse/long-duc/',
+    '/en/warehouse/long-duc/',
   );
 
   await page.getByRole('button', { name: 'Show the whole map' }).click();
@@ -133,7 +133,7 @@ test('khối Latest insights: 8 bài mới nhất, ảnh trên chữ dưới, Al
   const card = cards.first();
   await expect(
     card.getByRole('link', { name: 'Sample post for tests: preparing warehouse space before Tet' }),
-  ).toHaveAttribute('href', '/blog/sample-post-for-tests/');
+  ).toHaveAttribute('href', '/en/blog/sample-post-for-tests/');
   await expect(card).toContainText('Costs and tips');
   await expect(card).toContainText('18 Dec 2026');
   const img = await card.locator('img').boundingBox();
@@ -141,7 +141,7 @@ test('khối Latest insights: 8 bài mới nhất, ảnh trên chữ dưới, Al
   expect(img && title && img.y + img.height <= title.y).toBe(true);
   // Nút "All posts" ở trên dải thẻ, bên phải, cùng hàng với tiêu đề khối.
   const all = block.getByRole('link', { name: 'All posts' });
-  await expect(all).toHaveAttribute('href', '/blog/');
+  await expect(all).toHaveAttribute('href', '/en/blog/');
   const btn = (await all.boundingBox())!;
   const h2 = (await block.getByRole('heading', { name: 'Latest insights' }).boundingBox())!;
   const strip = (await block.getByRole('region', { name: 'Latest posts' }).boundingBox())!;
@@ -218,18 +218,18 @@ test('Latest insights điện thoại: không có nút, vuốt ngang được, l
   );
 });
 
-// SPEC R14 (e): /vi/ hiện bài tiếng Việt, link sang /vi/blog/.
-test('/vi/: khối bài viết mới chỉ có bài tiếng Việt, link tới /vi/blog/', async ({ page }) => {
-  await page.goto('/vi/');
+// SPEC R14 (e), R18 mục 2: trang chủ tiếng Việt (/) hiện bài tiếng Việt, link sang /blog/.
+test('/: khối bài viết mới chỉ có bài tiếng Việt, link tới /blog/', async ({ page }) => {
+  await page.goto('/');
   const block = page.getByRole('region', { name: 'Bài viết mới' });
   await expect(block.getByRole('link', { name: 'Bài mẫu để chạy test' })).toHaveAttribute(
     'href',
-    '/vi/blog/bai-mau-de-test/',
+    '/blog/bai-mau-de-test/',
   );
   await expect(block.getByText('Sample post', { exact: false })).toHaveCount(0);
   await expect(block.getByRole('link', { name: 'Xem tất cả bài' })).toHaveAttribute(
     'href',
-    '/vi/blog/',
+    '/blog/',
   );
   // Chỉ có 1 bài tiếng Việt: hai nút mũi tên (nếu hiện) đều mờ.
   await expect(block.getByRole('region', { name: 'Các bài viết mới' })).toBeVisible();

@@ -119,13 +119,13 @@ final class LeadHandler
         return ($post['lang'] ?? '') === 'vi' ? 'vi' : 'en';
     }
 
-    /** Trang chuyển tới khi form gửi không có JavaScript, theo ngôn ngữ của form (SPEC R14). */
+    /** Trang chuyển tới khi form gửi không có JavaScript, theo ngôn ngữ của form (SPEC R14; R18 mục 2: bản Việt ở gốc, bản Anh dưới /en/). */
     public static function redirectPath(bool $ok, array $post): string
     {
         if (self::lang($post) === 'vi') {
-            return $ok ? '/vi/bao-gia/da-gui/' : '/vi/bao-gia/loi/';
+            return $ok ? '/bao-gia/da-gui/' : '/bao-gia/loi/';
         }
-        return $ok ? '/quote/sent/' : '/quote/error/';
+        return $ok ? '/en/quote/sent/' : '/en/quote/error/';
     }
 
     /**

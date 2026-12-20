@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 // Các test khác chạy ở chế độ giảm chuyển động; ở đây bật hiệu ứng thật.
 test.use({ contextOptions: { reducedMotion: 'no-preference' } });
 
-const PAGES = ['/warehouse/', '/transport/', '/about/'];
+const PAGES = ['/en/warehouse/', '/en/transport/', '/en/about/'];
 
 for (const path of PAGES) {
   test(`${path}: tiêu đề khối hiện hẳn, không blur, không chạy ngược`, async ({ page }) => {
@@ -36,7 +36,7 @@ for (const path of PAGES) {
 }
 
 test('hiệu ứng khi tải trang không dùng blur', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en/');
   const lead = page.locator('main h1 ~ p').first();
   await expect(lead).toHaveCSS('opacity', '1');
   await expect(lead).toHaveCSS('filter', 'none');

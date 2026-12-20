@@ -46,7 +46,7 @@ jobs:
           WINGX_TEST_USER: root
           WINGX_TEST_PASS: test
       - name: E2E (Home, dữ liệu mẫu)
-        run: npm run build:fixture && npm run e2e
+        run: npm run build:fixture && node scripts/check-links.mjs web/out && npm run e2e
         env:
           NEXT_TELEMETRY_DISABLED: 1
       - name: Build

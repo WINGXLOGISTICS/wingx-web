@@ -174,9 +174,9 @@ export const extraPosts = TITLES.map((title, i) => {
  * bài 07, rồi 03, 11, 05, bài mẫu chính; đủ ngưỡng 100 lượt và 5 bài.
  */
 export const fixtureViews = [
-  { x: '/blog/fixture-post-07/', y: 90 },
-  { x: '/blog/fixture-post-03/', y: 60 },
-  { x: '/blog/fixture-post-11/', y: 40 },
-  { x: '/blog/fixture-post-05/', y: 30 },
-  { x: '/blog/sample-post-for-tests/', y: 20 },
+  { x: '/en/blog/fixture-post-07/', y: 90 },
+  { x: '/en/blog/fixture-post-03/', y: 60 },
+  { x: '/en/blog/fixture-post-11/', y: 40 },
+  { x: '/en/blog/fixture-post-05/', y: 30 },
+  { x: '/en/blog/sample-post-for-tests/', y: 20 },
 ];

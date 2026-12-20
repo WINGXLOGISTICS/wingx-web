@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // SPEC R8, chân trang: 4 nút liên hệ có icon.
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/about/');
+  await page.goto('/en/about/');
 });
 
 test('chân trang có 4 nút liên hệ, mỗi nút có icon và link đúng', async ({ page }) => {
@@ -45,18 +45,18 @@ test('chân trang không có lỗi axe serious hoặc critical', async ({ page }
 test('chân trang có link điều hướng đúng', async ({ page }) => {
   const nav = page.locator('footer').getByRole('navigation', { name: 'Footer' });
   const expected = [
-    ['Warehouse', '/warehouse/'],
-    ['Transport & Express', '/transport/'],
-    ['All in one', '/all-in-one/'],
-    ['Tracking', '/tracking/'],
+    ['Warehouse', '/en/warehouse/'],
+    ['Transport & Express', '/en/transport/'],
+    ['All in one', '/en/all-in-one/'],
+    ['Tracking', '/en/tracking/'],
     // Fixture có 1 bài blog tiếng Anh nên có Blog (SPEC R9).
-    ['Blog', '/blog/'],
+    ['Blog', '/en/blog/'],
     // SPEC R15 mục 8: Careers trước About us (Nhi đổi 20/12/2026).
-    ['Careers', '/careers/'],
-    ['About us', '/about/'],
-    ['Get a quote', '/quote/'],
+    ['Careers', '/en/careers/'],
+    ['About us', '/en/about/'],
+    ['Get a quote', '/en/quote/'],
     // Fixture có bản nháp Privacy, dựng ở máy nên có link (web thật: chỉ khi đã duyệt).
-    ['Privacy policy', '/privacy/'],
+    ['Privacy policy', '/en/privacy/'],
   ];
   const links = nav.getByRole('link');
   await expect(links).toHaveText(expected.map(([name]) => name!));

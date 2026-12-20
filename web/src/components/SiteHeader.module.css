@@ -125,7 +125,11 @@
   display: none;
 }
 
-/* Nút EN | VI: desktop nằm cạnh nút báo giá, mobile nằm trong menu (SPEC R14 mục 2). */
+/* Nút đổi ngôn ngữ: từ 1081 px là cờ cạnh nút báo giá; đến 1080 px là nút gọn cạnh nút ba gạch,
+   không nằm trong menu (SPEC R18 mục 2). */
+.right > .langCompact {
+  display: none;
+}
 
 .burger {
   display: flex;
@@ -200,6 +204,10 @@
 
   .lang {
     display: none;
+  }
+
+  .right > .langCompact {
+    display: inline-flex;
   }
 }
 

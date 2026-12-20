@@ -16,27 +16,27 @@ import {
 // SPEC R8 Đợt 1, mục 1 và 2: thẻ chia sẻ link và tiêu đề trang chủ.
 
 describe('pageMeta: hai ngôn ngữ (SPEC R14 mục 5)', () => {
-  const both = { canonical: '/vi/gioi-thieu/' };
-  it('có trang tương ứng: hreflang en, vi và x-default trỏ bản tiếng Anh', () => {
+  const both = { canonical: '/gioi-thieu/' };
+  it('có trang tương ứng: hreflang en, vi và x-default trỏ bản tiếng Việt (SPEC R18 mục 2)', () => {
     const en = pageMeta({
       title: 'About',
       description: 'd',
-      path: '/about/',
-      counterpart: '/vi/gioi-thieu/',
+      path: '/en/about/',
+      counterpart: '/gioi-thieu/',
     });
     expect(en.alternates).toEqual({
-      canonical: '/about/',
-      languages: { en: '/about/', vi: '/vi/gioi-thieu/', 'x-default': '/about/' },
+      canonical: '/en/about/',
+      languages: { en: '/en/about/', vi: '/gioi-thieu/', 'x-default': '/gioi-thieu/' },
     });
     const vi = pageMeta({
       title: 'Giới thiệu',
       description: 'd',
-      path: '/vi/gioi-thieu/',
-      counterpart: '/about/',
+      path: '/gioi-thieu/',
+      counterpart: '/en/about/',
     });
     expect(vi.alternates).toEqual({
       ...both,
-      languages: { en: '/about/', vi: '/vi/gioi-thieu/', 'x-default': '/about/' },
+      languages: { en: '/en/about/', vi: '/gioi-thieu/', 'x-default': '/gioi-thieu/' },
     });
   });
 
@@ -44,38 +44,44 @@ describe('pageMeta: hai ngôn ngữ (SPEC R14 mục 5)', () => {
     const vi = pageMeta({
       title: 'Giới thiệu',
       description: 'd',
-      path: '/vi/gioi-thieu/',
+      path: '/gioi-thieu/',
       counterpart: null,
     });
     expect(vi.alternates).toEqual(both);
-    expect(vi.openGraph).toMatchObject({ locale: 'vi_VN', url: '/vi/gioi-thieu/' });
+    expect(vi.openGraph).toMatchObject({ locale: 'vi_VN', url: '/gioi-thieu/' });
   });
 
   it('không truyền counterpart thì tự tìm trong bảng địa chỉ; chưa có bản vi thì không có hreflang', () => {
-    expect(pageMeta({ title: 'A', description: 'd', path: '/about/' }).alternates).toEqual({
-      canonical: '/about/',
-      languages: { en: '/about/', vi: '/vi/gioi-thieu/', 'x-default': '/about/' },
+    expect(pageMeta({ title: 'A', description: 'd', path: '/en/about/' }).alternates).toEqual({
+      canonical: '/en/about/',
+      languages: { en: '/en/about/', vi: '/gioi-thieu/', 'x-default': '/gioi-thieu/' },
     });
     // Bài chưa có bản dịch: không có hreflang.
-    expect(pageMeta({ title: 'A', description: 'd', path: '/blog/only-en/' }).alternates).toEqual({
-      canonical: '/blog/only-en/',
+    expect(
+      pageMeta({ title: 'A', description: 'd', path: '/en/blog/only-en/' }).alternates,
+    ).toEqual({
+      canonical: '/en/blog/only-en/',
     });
   });
 });
 
 describe('pageMeta', () => {
   it('trang thường: tiêu đề theo mẫu, og:title đủ tên web, đủ thẻ chia sẻ', () => {
-    const m = pageMeta({ title: 'About us', description: 'We run the service.', path: '/about/' });
+    const m = pageMeta({
+      title: 'About us',
+      description: 'We run the service.',
+      path: '/en/about/',
+    });
     expect(m.title).toBe('About us');
     expect(m.description).toBe('We run the service.');
     expect(m.alternates).toEqual({
-      canonical: '/about/',
-      languages: { en: '/about/', vi: '/vi/gioi-thieu/', 'x-default': '/about/' },
+      canonical: '/en/about/',
+      languages: { en: '/en/about/', vi: '/gioi-thieu/', 'x-default': '/gioi-thieu/' },
     });
     expect(m.openGraph).toEqual({
       title: 'About us | WingX Logistics',
       description: 'We run the service.',
-      url: '/about/',
+      url: '/en/about/',
       type: 'website',
       siteName: 'WingX Logistics',
       locale: 'en_US',
@@ -205,7 +211,7 @@ describe('articleJsonLd', () => {
       description: 'What to do before Tet.',
       datePublished: '2026-12-18',
       dateModified: '2026-12-18',
-      mainEntityOfPage: 'https://wingx-logistics.vn/blog/hcmc-full/',
+      mainEntityOfPage: 'https://wingx-logistics.vn/en/blog/hcmc-full/',
       inLanguage: 'en',
       image: [
         'https://cdn.sanity.io/images/p/production/c.jpg?w=1200&h=630&fit=crop&auto=format&q=80',
@@ -322,8 +328,8 @@ describe('breadcrumbJsonLd (SPEC R13)', () => {
     expect(
       breadcrumbJsonLd(
         [
-          { name: 'Warehouses', path: '/warehouse/' },
-          { name: 'Song Than 3', path: '/warehouse/song-than-3/' },
+          { name: 'Warehouses', path: '/en/warehouse/' },
+          { name: 'Song Than 3', path: '/en/warehouse/song-than-3/' },
         ],
         'https://wingx-logistics.vn/',
       ),
@@ -331,18 +337,18 @@ describe('breadcrumbJsonLd (SPEC R13)', () => {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wingx-logistics.vn/' },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wingx-logistics.vn/en/' },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Warehouses',
-          item: 'https://wingx-logistics.vn/warehouse/',
+          item: 'https://wingx-logistics.vn/en/warehouse/',
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Song Than 3',
-          item: 'https://wingx-logistics.vn/warehouse/song-than-3/',
+          item: 'https://wingx-logistics.vn/en/warehouse/song-than-3/',
         },
       ],
     });
@@ -372,7 +378,7 @@ describe('serviceJsonLd (SPEC R13)', () => {
   const base = {
     name: 'Warehousing',
     serviceType: 'Warehousing',
-    path: '/warehouse/',
+    path: '/en/warehouse/',
     description: 'Warehouses in Ho Chi Minh City and Dong Nai.',
   };
 
@@ -382,7 +388,7 @@ describe('serviceJsonLd (SPEC R13)', () => {
       '@type': 'Service',
       name: 'Warehousing',
       serviceType: 'Warehousing',
-      url: 'https://wingx-logistics.vn/warehouse/',
+      url: 'https://wingx-logistics.vn/en/warehouse/',
       description: 'Warehouses in Ho Chi Minh City and Dong Nai.',
       inLanguage: 'en',
       provider: { '@id': 'https://wingx-logistics.vn/#organization' },

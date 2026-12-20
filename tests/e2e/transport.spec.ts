@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // SPEC R4: Transport & Express. Dữ liệu từ tests/fixtures/home.json (WINGX_FIXTURE=home).
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/transport/');
+  await page.goto('/en/transport/');
   await page.waitForLoadState('networkidle');
 });
 
@@ -46,7 +46,7 @@ test('chọn dịch vụ bằng chuột và bàn phím', async ({ page }) => {
 test('không có JavaScript vẫn đọc được đủ 6 dịch vụ', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('/transport/');
+  await page.goto('/en/transport/');
   await expect(page.getByRole('tabpanel').filter({ visible: true })).toHaveCount(6);
   await context.close();
 });

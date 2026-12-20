@@ -29,7 +29,7 @@ describe('câu đầu trang và mô tả trang', () => {
     );
   });
 
-  it('/vi/kho-bai/', () => {
+  it('/kho-bai/', () => {
     expect(warehousesDescription(6, 150000, '2026-12-17', 'vi')).toBe(
       '6 kho tại TP.HCM và Đồng Nai. Giá thuê từ 150.000 đồng/m²/tháng, diện tích trống cập nhật 17/12/2026.',
     );
@@ -127,25 +127,25 @@ describe('khác', () => {
   });
 
   it('link báo giá: trang tiếng Việt khi đã có, chưa có thì trang tiếng Anh', () => {
-    expect(quoteHref({ service: 'warehouse' }, 'en')).toBe('/quote/?service=warehouse');
+    expect(quoteHref({ service: 'warehouse' }, 'en')).toBe('/en/quote/?service=warehouse');
     expect(quoteHref({ service: 'warehouse' }, 'vi')).toBe(
       `${localizedPath('quote', 'vi')}?service=warehouse`,
     );
   });
 
   it('breadcrumb: "Trang chủ" trỏ /vi/', () => {
-    const b = breadcrumbJsonLd([{ name: 'Kho bãi', path: '/vi/kho-bai/' }], 'https://x.vn', 'vi');
+    const b = breadcrumbJsonLd([{ name: 'Kho bãi', path: '/kho-bai/' }], 'https://x.vn', 'vi');
     expect(b.itemListElement[0]).toEqual({
       '@type': 'ListItem',
       position: 1,
       name: 'Trang chủ',
-      item: 'https://x.vn/vi/',
+      item: 'https://x.vn/',
     });
   });
 
   it('Service JSON-LD ghi ngôn ngữ', () => {
     const d = serviceJsonLd(
-      { name: 'Cho thuê kho', serviceType: 'Warehousing', path: '/vi/kho-bai/', description: 'x' },
+      { name: 'Cho thuê kho', serviceType: 'Warehousing', path: '/kho-bai/', description: 'x' },
       'https://x.vn',
       'vi',
     );

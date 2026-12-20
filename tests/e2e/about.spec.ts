@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // SPEC R4: About us. Dữ liệu từ tests/fixtures/home.json (WINGX_FIXTURE=home).
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/about/');
+  await page.goto('/en/about/');
   await page.waitForLoadState('networkidle');
 });
 

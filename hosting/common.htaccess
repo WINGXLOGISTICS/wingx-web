@@ -1,10 +1,10 @@
 # Dùng chung cho web thật và staging. Ghép vào .htaccess bởi scripts/assemble-release.sh.
 Options -Indexes
 DirectoryIndex index.html
+# Trang 404 mặc định là tiếng Việt (SPEC R18 mục 2). Địa chỉ /en/... không có: trang 404 tiếng Anh.
 ErrorDocument 404 /404.html
-# Địa chỉ /vi/... không có: trang 404 tiếng Việt (SPEC R14 mục 1).
-<If "%{REQUEST_URI} =~ m#^/vi/#">
-  ErrorDocument 404 /vi/404/index.html
+<If "%{REQUEST_URI} =~ m#^/en/#">
+  ErrorDocument 404 /en/404/index.html
 </If>
 
 <IfModule mod_rewrite.c>
@@ -15,6 +15,18 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # BEGIN chuyển địa chỉ cũ (SPEC R18 mục 2 và 17). Test: scripts/redirects.test.ts.
+  # Tiếng Việt lên gốc, tiếng Anh xuống /en/. Giữ nguyên query (?service=..., UTM).
+  # Trang chủ / và /blog/, /blog/<slug>/ nay là bản Việt nên không chuyển (Nhi chốt 20/12/2026).
+  # Kho hóa chất đổi slug dangerous-goods thành binh-chanh: chuyển thẳng một lần.
+  RewriteRule ^(?:en/)?warehouse/dangerous-goods/?$ /en/warehouse/binh-chanh/ [R=301,L]
+  RewriteRule ^(?:vi/)?kho-bai/dangerous-goods/?$ /kho-bai/binh-chanh/ [R=301,L]
+  RewriteRule ^vi/?$ / [R=301,L]
+  RewriteRule ^vi/(.*)$ /$1 [R=301,L]
+  RewriteRule ^(warehouse|transport|all-in-one|about|quote|tracking|privacy|careers)(/.*)?$ /en/$1$2 [R=301,L]
+  RewriteRule ^blog/topic/(.*)$ /en/blog/topic/$1 [R=301,L]
+  # END chuyển địa chỉ cũ
 
   # Sanity Studio là ứng dụng 1 trang: mọi đường dẫn /studio/... trả về /studio/index.html.
   RewriteCond %{REQUEST_URI} ^/studio/

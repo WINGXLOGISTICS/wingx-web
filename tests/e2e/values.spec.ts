@@ -7,7 +7,7 @@ test.skip(({ viewport }) => (viewport?.width ?? 0) < 1000, 'tự đổi bề r�
 for (const width of [375, 768, 1024, 1280, 1440]) {
   test(`từ giá trị không tràn thẻ ở ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('/en/');
     const section = page.locator('section', {
       has: page.getByRole('heading', { name: 'Every promise has proof on the back.' }),
     });
@@ -34,7 +34,7 @@ for (const width of [375, 768, 1024, 1280, 1440]) {
 // Nhi yêu cầu 18/12/2026: 4 thẻ chung một dải nền, mỗi thẻ là một phần liên tiếp.
 test('4 thẻ dùng chung một dải nền', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/en/');
   const section = page.locator('section', {
     has: page.getByRole('heading', { name: 'Every promise has proof on the back.' }),
   });
@@ -58,8 +58,8 @@ test('4 thẻ dùng chung một dải nền', async ({ page }) => {
 // SPEC R8 Đợt 4, mục 5: dòng gợi ý lật thẻ đã bỏ ở cả hai ngôn ngữ (Nhi duyệt 20/12/2026).
 test('không còn dòng gợi ý lật thẻ dưới 4 thẻ', async ({ page }) => {
   for (const [path, title] of [
-    ['/', 'Every promise has proof on the back.'],
-    ['/vi/', 'Mỗi lời hứa đều có bằng chứng ở mặt sau.'],
+    ['/en/', 'Every promise has proof on the back.'],
+    ['/', 'Mỗi lời hứa đều có bằng chứng ở mặt sau.'],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
@@ -70,7 +70,7 @@ test('không còn dòng gợi ý lật thẻ dưới 4 thẻ', async ({ page }) 
 
 test('mobile: thẻ cao khoảng 1/3 màn hình, mặt sau không tràn chữ', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'chỉ mobile');
-  await page.goto('/');
+  await page.goto('/en/');
   const cards = page.getByRole('button', { name: /^(Fair|Accountable|Caring|Transparent):/ });
   const vh = page.viewportSize()?.height ?? 844;
   for (let i = 0; i < 4; i++) {

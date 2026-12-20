@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 
 test('trang kho: giá ghi "reference price", diện tích có ngày kiểm tra', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
-  await page.goto('/warehouse/song-than-3/');
+  await page.goto('/en/warehouse/song-than-3/');
   await expect(page.locator('output')).toContainText('per month, reference price, excl. VAT');
   await expect(page.getByText('Your final price comes in your quote.')).toBeVisible();
   const facts = page.locator('dl');
@@ -13,9 +13,9 @@ test('trang kho: giá ghi "reference price", diện tích có ngày kiểm tra',
   await expect(facts).toContainText('Checked 18 Dec 2026, or sized to your needs');
 });
 
-test('/warehouse/: đoạn đầu có diện tích và ngày kiểm tra', async ({ page }) => {
+test('/en/warehouse/: đoạn đầu có diện tích và ngày kiểm tra', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
-  await page.goto('/warehouse/');
+  await page.goto('/en/warehouse/');
   await expect(page.locator('.lead').first()).toContainText(
     'each with about 1,000 m² free, or sized',
   );
@@ -23,11 +23,11 @@ test('/warehouse/: đoạn đầu có diện tích và ngày kiểm tra', async 
 
 test('quá 60 ngày: ẩn con số và ngày, máy tính giá không dùng số cũ', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-03-01T09:00:00+07:00'));
-  await page.goto('/warehouse/song-than-3/');
+  await page.goto('/en/warehouse/song-than-3/');
   await expect(page.locator('dl')).not.toContainText('1,000 m²');
   await expect(page.locator('dl')).not.toContainText('Checked');
   await page.getByLabel('Area (m²)').fill('5000');
   await expect(page.locator('output')).not.toContainText('1,000 m²');
-  await page.goto('/warehouse/');
+  await page.goto('/en/warehouse/');
   await expect(page.locator('.lead').first()).not.toContainText('m² free');
 });

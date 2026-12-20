@@ -1,21 +1,47 @@
+/* Nút đổi ngôn ngữ bằng cờ (SPEC R18 mục 2). Vùng bấm tối thiểu 44 px. */
 .switch {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--wx-space-8);
   min-height: 44px;
+  min-width: 44px;
   padding: 0 var(--wx-space-8);
-  color: var(--wx-midnight-70);
-  font: 500 14px var(--font-mono, var(--font-sans));
-  letter-spacing: 0.02em;
   text-decoration: none;
 }
 
-.switch:hover span:not([aria-current]),
-.switch:focus-visible span:not([aria-current]) {
+.flag {
+  display: inline-flex;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--wx-midnight-20, rgb(0 0 0 / 0.15));
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+
+.flag[data-current] {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--wx-text);
+}
+
+.switch:hover .flag,
+.switch:focus-visible .flag {
+  opacity: 1;
+}
+
+/* Bản gọn: cờ của ngôn ngữ đích và mã "EN" / "VI". */
+.compact {
+  gap: var(--wx-space-4);
+  font-weight: 600;
+  font-size: 0.875rem;
   color: var(--wx-text);
 }
 
-.switch [aria-current] {
-  color: var(--wx-text);
-  font-weight: 700;
+.compact .flag {
+  box-shadow: 0 0 0 1px var(--wx-midnight-20, rgb(0 0 0 / 0.15));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flag {
+    transition: none;
+  }
 }

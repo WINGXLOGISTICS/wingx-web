@@ -154,7 +154,7 @@ final class ApplyHandler
     /** Trang chuyển tới khi form gửi không có JavaScript, theo ngôn ngữ của form. */
     public static function redirectPath(bool $ok, ?string $ref, string $lang = 'en'): string
     {
-        [$sent, $error] = $lang === 'vi' ? ['/vi/tuyen-dung/da-gui/', '/vi/tuyen-dung/loi/'] : ['/careers/sent/', '/careers/error/'];
+        [$sent, $error] = $lang === 'vi' ? ['/tuyen-dung/da-gui/', '/tuyen-dung/loi/'] : ['/en/careers/sent/', '/en/careers/error/'];
         if (!$ok) {
             return $error;
         }

@@ -57,7 +57,7 @@ describe('trang danh sách', () => {
   });
 
   it('địa chỉ trang chi tiết', () => {
-    expect(jobPath('marketing-intern')).toBe('/careers/marketing-intern/');
+    expect(jobPath('marketing-intern')).toBe('/en/careers/marketing-intern/');
   });
 });
 
@@ -76,7 +76,7 @@ describe('JobPosting', () => {
       datePosted: '2026-12-20',
       employmentType: 'FULL_TIME',
       directApply: true,
-      url: 'https://wingx-logistics.vn/careers/marketing-intern/',
+      url: 'https://wingx-logistics.vn/en/careers/marketing-intern/',
       hiringOrganization: {
         '@type': 'Organization',
         '@id': 'https://wingx-logistics.vn/#organization',
@@ -166,7 +166,7 @@ describe('theo ngôn ngữ', () => {
   });
 
   it('địa chỉ trang chi tiết và tên mục bản tiếng Việt', () => {
-    expect(jobPath('marketing-intern', 'vi')).toBe('/vi/tuyen-dung/marketing-intern/');
+    expect(jobPath('marketing-intern', 'vi')).toBe('/tuyen-dung/marketing-intern/');
     expect(jobSections(job(), 'vi').map((s) => s.title)).toEqual([
       'Bạn sẽ làm',
       'Bạn cần có',
@@ -176,7 +176,7 @@ describe('theo ngôn ngữ', () => {
 
   it('JobPosting của trang tiếng Việt trỏ về địa chỉ tiếng Việt, mô tả dùng tên mục tiếng Việt', () => {
     const ld = jobPostingJsonLd(job(), null, 'https://wingx-logistics.vn', 'vi');
-    expect(ld.url).toBe('https://wingx-logistics.vn/vi/tuyen-dung/marketing-intern/');
+    expect(ld.url).toBe('https://wingx-logistics.vn/tuyen-dung/marketing-intern/');
     expect(ld.description).toContain('<h3>Bạn sẽ làm</h3>');
   });
 });

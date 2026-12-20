@@ -53,12 +53,12 @@ interface PageMetaInput {
   counterpart?: string | null;
 }
 
-/** canonical trỏ chính trang; có bản dịch thì thêm hreflang en, vi, x-default (bản tiếng Anh). */
+/** canonical trỏ chính trang; có bản dịch thì thêm hreflang en, vi, x-default (bản tiếng Việt, SPEC R18 mục 2). */
 export function alternatesFor(path: string, counterpart: string | null) {
   if (!counterpart) return { canonical: path };
   const en = localeOfPath(path) === 'en' ? path : counterpart;
   const vi = en === path ? counterpart : path;
-  return { canonical: path, languages: { en, vi, 'x-default': en } };
+  return { canonical: path, languages: { en, vi, 'x-default': vi } };
 }
 
 export function pageMeta({

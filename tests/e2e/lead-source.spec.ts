@@ -36,7 +36,7 @@ test('vào thẳng /quote/ từ link có UTM: gửi kèm UTM, trang đầu tiên
   page,
 }) => {
   const posted = await mockApi(page);
-  await page.goto('/quote/?utm_source=linkedin&utm_medium=social&utm_campaign=tet-2027', {
+  await page.goto('/en/quote/?utm_source=linkedin&utm_medium=social&utm_campaign=tet-2027', {
     referer: 'https://chatgpt.com/c/abc',
   });
   await sendWarehouseQuote(page);
@@ -44,36 +44,36 @@ test('vào thẳng /quote/ từ link có UTM: gửi kèm UTM, trang đầu tiên
   expect(body).toContain(field('utm_source', 'linkedin'));
   expect(body).toContain(field('utm_medium', 'social'));
   expect(body).toContain(field('utm_campaign', 'tet-2027'));
-  expect(body).toContain(field('landing_page', '/quote/'));
+  expect(body).toContain(field('landing_page', '/en/quote/'));
   expect(body).toContain(field('referrer_host', 'chatgpt.com'));
 });
 
 test('giữ nguồn của trang vào đầu tiên khi khách đi sang trang khác', async ({ page }) => {
   const posted = await mockApi(page);
-  await page.goto('/?utm_source=zalo&utm_medium=message', { referer: 'https://zalo.me/' });
+  await page.goto('/en/?utm_source=zalo&utm_medium=message', { referer: 'https://zalo.me/' });
   await page.waitForLoadState('networkidle');
-  await page.goto('/quote/?utm_source=email');
+  await page.goto('/en/quote/?utm_source=email');
   await sendWarehouseQuote(page);
   const body = posted[0]!;
   expect(body).toContain(field('utm_source', 'zalo'));
   expect(body).toContain(field('utm_medium', 'message'));
   expect(body).toContain(field('utm_campaign', ''));
-  expect(body).toContain(field('landing_page', '/'));
+  expect(body).toContain(field('landing_page', '/en/'));
   expect(body).toContain(field('referrer_host', 'zalo.me'));
 });
 
 test('không có nguồn: các ô gửi rỗng', async ({ page }) => {
   const posted = await mockApi(page);
-  await page.goto('/quote/');
+  await page.goto('/en/quote/');
   await sendWarehouseQuote(page);
   const body = posted[0]!;
   expect(body).toContain(field('utm_source', ''));
   expect(body).toContain(field('referrer_host', ''));
-  expect(body).toContain(field('landing_page', '/quote/'));
+  expect(body).toContain(field('landing_page', '/en/quote/'));
 });
 
 test('không cookie, không localStorage', async ({ page, context }) => {
-  await page.goto('/?utm_source=zalo');
+  await page.goto('/en/?utm_source=zalo');
   await page.waitForLoadState('networkidle');
   expect(await context.cookies()).toEqual([]);
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
@@ -82,7 +82,7 @@ test('không cookie, không localStorage', async ({ page, context }) => {
 test('tắt JavaScript: form vẫn có các ô nguồn, để trống', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('/quote/?utm_source=linkedin');
+  await page.goto('/en/quote/?utm_source=linkedin');
   for (const name of [
     'utm_source',
     'utm_medium',

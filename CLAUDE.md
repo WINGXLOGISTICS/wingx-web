@@ -25,7 +25,7 @@ Kế hoạch tổng: Claude Doc "Kế hoạch xây lại website WingX Logistics
 - Email liên hệ duy nhất: info@wingx-logistics.vn.
 - Màu cam #F24405 chỉ làm điểm nhấn. Nút CTA dùng #C43A0E.
 - Mỗi màn hình tối đa 1 thẻ glass và 1 Ghost X.
-- Icon dùng đúng file trong `design/handoff-2026-12-17/01-brand/icons`, không vẽ lại. Ngoại lệ đã duyệt: icon email (vẽ theo kiểu utility) và logo LinkedIn, Facebook ở chân trang (SPEC R8, chân trang); icon cặp `wingx-job-light.svg` ở thẻ vị trí tuyển dụng (SPEC R15 mục 3); logo Facebook, LinkedIn, Zalo và icon sao chép link (vẽ theo kiểu utility) ở khung chia sẻ bài blog (SPEC R16 mục 5, đổi 20/12/2026).
+- Icon dùng đúng file trong `design/handoff-2026-12-17/01-brand/icons`, không vẽ lại. Ngoại lệ đã duyệt: icon email (vẽ theo kiểu utility) và logo LinkedIn, Facebook ở chân trang (SPEC R8, chân trang); icon cặp `wingx-job-light.svg` ở thẻ vị trí tuyển dụng (SPEC R15 mục 3); logo Facebook, LinkedIn, Zalo và icon sao chép link (vẽ theo kiểu utility) ở khung chia sẻ bài blog (SPEC R16 mục 5, đổi 20/12/2026); cờ Việt Nam và Vương quốc Anh ở nút đổi ngôn ngữ (SPEC R18 mục 2).
 - Số liệu trên trang phải có nguồn và ngày trong Sanity. Không có thì ẩn khối, không để chữ giữ chỗ.
 
 ### Bản tiếng Việt (SPEC R14 mục 8, Nhi chốt 20/12/2026)
@@ -33,7 +33,7 @@ Kế hoạch tổng: Claude Doc "Kế hoạch xây lại website WingX Logistics
 - Mọi quy tắc ở trên áp dụng cho cả bản tiếng Việt. "As soon as possible" viết là "sớm nhất có thể". Tên thương hiệu luôn là WingX Logistics, không dịch.
 - Viết tiếng Việt tự nhiên, gần gũi, không dịch từng câu. Chọn từ ngành theo cách báo chính thống viết về logistics (VnExpress, VnEconomy, Báo Đầu tư, Thời báo Kinh tế Sài Gòn, Báo Hải quan), không chép câu.
 - Thuật ngữ viết tắt: lần đầu trên mỗi trang hoặc bài viết `Viết tắt (Tên tiếng Anh đầy đủ, nghĩa tiếng Việt)`, ví dụ "FCL (Full Container Load, hàng nguyên container)". Bảng thuật ngữ: SPEC R14 mục 8. Thuật ngữ mới thì thêm vào bảng trước khi dùng.
-- Địa chỉ trang, số và ngày lấy từ `web/src/lib/i18n/` (routes.ts, format.ts). Không viết cứng "/vi/..." hay `toLocaleString` trong component.
+- Bản Việt ở gốc, bản Anh dưới `/en/` (SPEC R18 mục 2). Địa chỉ trang, số và ngày lấy từ `web/src/lib/i18n/` (routes.ts, format.ts). Không viết cứng địa chỉ trang hay `toLocaleString` trong component.
 
 ## Cấu trúc
 

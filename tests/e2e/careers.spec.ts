@@ -5,9 +5,9 @@ import { expect, test } from '@playwright/test';
 
 const SENIOR = 'Senior Marketing Executive / Marketing Team Lead';
 
-test.describe('/careers/', () => {
+test.describe('/en/careers/', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/careers/');
+    await page.goto('/en/careers/');
   });
 
   test('đầu trang, thẻ kính, nút xem vị trí', async ({ page }) => {
@@ -35,11 +35,11 @@ test.describe('/careers/', () => {
     await expect(senior.locator('ul').nth(1).locator('li')).toHaveCount(3);
     await expect(senior.getByRole('link', { name: 'Apply' })).toHaveAttribute(
       'href',
-      '/careers/senior-marketing-executive/#apply',
+      '/en/careers/senior-marketing-executive/#apply',
     );
     await expect(senior.getByRole('link', { name: 'Read the full description' })).toHaveAttribute(
       'href',
-      '/careers/senior-marketing-executive/',
+      '/en/careers/senior-marketing-executive/',
     );
   });
 
@@ -62,9 +62,9 @@ test.describe('/careers/', () => {
   });
 });
 
-test.describe('/careers/<slug>/', () => {
+test.describe('/en/careers/<slug>/', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/careers/senior-marketing-executive/');
+    await page.goto('/en/careers/senior-marketing-executive/');
   });
 
   test('đầu trang: breadcrumb, tên, nút Apply, ngày đăng', async ({ page }) => {
@@ -123,7 +123,7 @@ test.describe('/careers/<slug>/', () => {
 
 test('menu chính: Careers ngay trước About us (desktop)', async ({ page, isMobile }) => {
   test.skip(isMobile, 'chỉ desktop');
-  await page.goto('/');
+  await page.goto('/en/');
   const names = await page.locator('header nav a:visible').allTextContents();
   // Nhi đổi 20/12/2026: Tracking, Careers, About us, rồi nút báo giá.
   expect(names.indexOf('Careers')).toBe(names.indexOf('About us') - 1);
@@ -131,16 +131,16 @@ test('menu chính: Careers ngay trước About us (desktop)', async ({ page, isM
 });
 
 test('About có dòng "We are hiring" khi có vị trí mở', async ({ page }) => {
-  await page.goto('/about/');
+  await page.goto('/en/about/');
   await expect(page.getByRole('link', { name: 'We are hiring' })).toHaveAttribute(
     'href',
-    '/careers/',
+    '/en/careers/',
   );
 });
 
 test('dải 5 bước nền sáng, tách khỏi chân trang tối', async ({ page }) => {
   // Nhi đổi 20/12/2026: dải tối dính vào chân trang.
-  await page.goto('/careers/');
+  await page.goto('/en/careers/');
   const band = page.locator('section', { has: page.locator('#steps') });
   await expect(band).not.toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('footer')).toHaveAttribute('data-theme', 'dark');
@@ -148,7 +148,7 @@ test('dải 5 bước nền sáng, tách khỏi chân trang tối', async ({ pag
 
 test('khối Why WingX sau Open roles, nền sáng; 5 bước có phone screen', async ({ page }) => {
   // Nhi chọn phương án B nền sáng 20/12/2026: điểm mạnh và quyền lợi tách khỏi khung đầu trang.
-  await page.goto('/careers/');
+  await page.goto('/en/careers/');
   const card = page.getByRole('region', { name: 'Working at WingX' });
   await expect(card).toContainText('Hybrid, 2 days a week from home, flexible hours');
   await expect(card).not.toContainText('Work with the CEO');
