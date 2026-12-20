@@ -15,6 +15,16 @@ export const careers = {
   },
   working: {
     title: 'Working at WingX',
+    // Nhi thêm 20/12/2026 (SPEC R15 mục 3).
+    highlights: [
+      'A fast-paced startup: small team, quick decisions, no red tape',
+      'Own your full scope from day one',
+      'Work directly with the CEO',
+      'Learn and use new technology, AI included',
+      'Grow as fast as the company grows',
+    ],
+    workMode: 'Work mode',
+    workModeValue: 'Hybrid, 2 days a week from home, flexible hours',
     office: 'Office',
     hours: 'Hours',
     hoursValue: 'Monday to Saturday, 9:00 to 18:00',
@@ -44,12 +54,12 @@ export const careers = {
         text: 'An email with your application ID, so you can follow up.',
       },
       {
-        title: 'Online interview',
-        text: 'If it looks like a fit, we email you a time and a meeting link.',
+        title: 'Phone screen',
+        text: 'If it looks like a fit, we call you for a short chat about the role.',
       },
       {
-        title: 'In-person interview',
-        text: 'Meet the team at our office, 22C Dong Xoai, Tan Binh Ward.',
+        title: 'Interview',
+        text: 'Online or at our office, 22C Dong Xoai, Tan Binh Ward, depending on the role. We email you the time.',
       },
       { title: 'Hear back', text: 'Whatever the outcome, we reply by email.' },
     ],

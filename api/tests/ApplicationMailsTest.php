@@ -28,7 +28,7 @@ final class ApplicationMailsTest extends TestCase
         self::assertStringContainsString('Hi Nguyễn Minh Anh,', $m['text']);
         self::assertStringContainsString('Thanks for applying for the Marketing Intern role at WingX Logistics. Your application arrived at 09:12 on 20 Dec 2026.', $m['text']);
         self::assertStringContainsString('UV-2612-0418', $m['text']);
-        self::assertStringContainsString('2. If it looks like a fit, we email you to set up an interview.', $m['text']);
+        self::assertStringContainsString('2. If it looks like a fit, we call you for a short phone screen, then set up an interview.', $m['text']);
         self::assertStringContainsString('Just reply to this email and include your application ID.', $m['text']);
         self::assertStringContainsString('We keep applications for 12 months, then delete them.', $m['text']);
         self::assertStringContainsString('WINGX Investment JSC · 22C Dong Xoai', $m['html']);
