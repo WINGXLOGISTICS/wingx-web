@@ -184,11 +184,12 @@ export const warehouse = defineType({
       ],
       validation: (r) => r.unique(),
     }),
-    defineField({
+    localeField({
       name: 'distancesSource',
       title: 'Nguồn khoảng cách',
-      description: 'Ví dụ "Google Maps".',
-      type: 'string',
+      description:
+        'Ví dụ "Google Maps, shortest driving route, rounded to 5 km" / "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km".',
+      kind: 'string',
     }),
     defineField({
       name: 'distancesAsOf',

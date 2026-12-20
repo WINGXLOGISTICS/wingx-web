@@ -44,7 +44,10 @@ export const HUB_KM = {
   LD: [35, 45, 30, 45],
 };
 export const DISTANCES_AS_OF = '2026-12-20';
-export const DISTANCES_SOURCE = 'Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km';
+export const DISTANCES_SOURCE = loc(
+  'Google Maps, shortest driving route, rounded to 5 km',
+  'Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km',
+);
 
 /** _key theo điểm đến: chạy lại ra đúng giá trị cũ, không đổi gì. */
 const hubDistances = (code) =>

@@ -64,6 +64,7 @@ export interface Warehouse extends MapWarehouse {
   serviceTags: ServiceCode[];
   /** SPEC R18 mục 16: khoảng cách tới 4 điểm. Chỉ có khi Sanity có ngày đo. */
   hubDistances: HubDistance[];
+  /** Nguồn đo theo ngôn ngữ trang. Null khi không có khoảng cách. */
   distancesSource: string | null;
   /** Ngày đo khoảng cách, dạng 2026-12-21. Null khi không có khoảng cách. */
   distancesAsOf: string | null;

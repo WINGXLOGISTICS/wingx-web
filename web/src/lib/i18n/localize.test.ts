@@ -140,7 +140,10 @@ describe('localizeSiteData', () => {
           ...raw.warehouses[0]!,
           serviceTags: ['docking', 'dc', 'unknown'],
           hubDistances: [{ target: 'cat-lai', km: 25 }],
-          distancesSource: 'Google Maps',
+          distancesSource: {
+            en: 'Google Maps, shortest driving route, rounded to 5 km',
+            vi: 'Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km',
+          },
           distancesAsOf: '2026-12-21',
           minLeaseMonths: 3,
           areaNote: { en: 'Flexible to your needs', vi: 'Linh hoạt theo nhu cầu' },
@@ -152,15 +155,35 @@ describe('localizeSiteData', () => {
     expect(data.warehouses[0]).toMatchObject({
       serviceTags: ['dc', 'docking'],
       hubDistances: [{ target: 'cat-lai', km: 25 }],
-      distancesSource: 'Google Maps',
+      distancesSource: 'Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km',
       distancesAsOf: '2026-12-21',
       minLeaseMonths: 3,
       areaNote: 'Linh hoạt theo nhu cầu',
     });
     expect(data.settings!.legalNameVi).toBe('Công ty Cổ phần Đầu tư WingX');
+    expect(localizeSiteData(after, 'en').data.warehouses[0]!.distancesSource).toBe(
+      'Google Maps, shortest driving route, rounded to 5 km',
+    );
     expect(localizeSiteData(after, 'en').data.warehouses[0]!.areaNote).toBe(
       'Flexible to your needs',
     );
+  });
+
+  it('nguồn khoảng cách thiếu bản vi: dùng en và báo ô thiếu', () => {
+    const enOnly = {
+      ...raw,
+      warehouses: [
+        {
+          ...raw.warehouses[0]!,
+          hubDistances: [{ target: 'cat-lai', km: 25 }],
+          distancesAsOf: '2026-12-20',
+          distancesSource: { en: 'Google Maps' },
+        },
+      ],
+    } as RawSiteData;
+    const { data, missing } = localizeSiteData(enOnly, 'vi');
+    expect(data.warehouses[0]!.distancesSource).toBe('Google Maps');
+    expect(missing).toContain('warehouse-as.distancesSource');
   });
 
   it('khoảng cách không có ngày đo thì không hiện', () => {

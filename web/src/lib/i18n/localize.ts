@@ -74,7 +74,7 @@ export type RawWarehouse = Raw<
   services: (Omit<WarehouseService, 'name'> & { name: Localized<string> })[];
   serviceTags?: unknown;
   hubDistances?: unknown;
-  distancesSource?: string | null;
+  distancesSource?: Localized<string>;
   distancesAsOf?: string | null;
   minLeaseMonths?: number | null;
   areaNote?: Localized<string>;
@@ -154,7 +154,7 @@ export function localizeSiteData(
       })),
       serviceTags: serviceTags(w.serviceTags),
       hubDistances: distances,
-      distancesSource: distances.length ? (w.distancesSource ?? null) : null,
+      distancesSource: distances.length ? t(w.distancesSource, f('distancesSource')) : null,
       distancesAsOf: distances.length ? (w.distancesAsOf ?? null) : null,
       minLeaseMonths:
         typeof w.minLeaseMonths === 'number' && w.minLeaseMonths > 0 ? w.minLeaseMonths : null,

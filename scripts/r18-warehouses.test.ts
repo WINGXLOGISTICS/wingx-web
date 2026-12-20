@@ -128,7 +128,11 @@ describe('r18-warehouses: bước A', () => {
       expect(rows.map((r) => r._key)).toEqual([...HUB_TARGETS]);
       expect(rows.every((r) => r.km > 0 && r.km % 5 === 0)).toBe(true);
       expect(f.distancesAsOf).toBe('2026-12-20');
-      expect(f.distancesSource).toBe('Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km');
+      expect(f.distancesSource).toEqual({
+        _type: 'localeString',
+        en: 'Google Maps, shortest driving route, rounded to 5 km',
+        vi: 'Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km',
+      });
       expect(hubDistances(rows, f.distancesAsOf as string)).toEqual(
         rows.map(({ target, km }) => ({ target, km })),
       );
