@@ -32,7 +32,8 @@ test('6 thẻ kho dẫn tới trang chi tiết, gói nói đúng số kho', asyn
   await expect(page.getByText('Storage in 1 of 6 warehouses')).toBeVisible();
 });
 
-test('khối chọn dịch vụ dùng chữ nút của trang All in one', async ({ page }) => {
+test('khối chọn dịch vụ dùng chữ nút của trang All in one', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'điện thoại dùng dạng xổ xuống (service-accordion.spec.ts)');
   const panel = page.getByRole('tabpanel').filter({ visible: true });
   await expect(panel.getByRole('link', { name: 'Get a quote' })).toBeVisible();
   await page.getByRole('tab', { name: /Last mile/ }).click();

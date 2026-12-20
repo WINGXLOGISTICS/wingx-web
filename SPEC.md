@@ -1948,6 +1948,9 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
     - **Rà sau phát hành (20/12/2026):** lỗi định dạng gắn với ô nhập: ô có `aria-invalid="true"` và `aria-describedby` trỏ cả gợi ý lẫn câu báo lỗi, để trình đọc màn hình đọc lỗi khi focus vào ô.
 24. **Careers:** thẻ vị trí có hiệu ứng như thẻ bài blog: nổi lên khi rê chuột, ảnh phóng nhẹ, tên chuyển màu #C43A0E. Có cả khi focus bằng bàn phím. `prefers-reduced-motion` thì không chuyển động, chỉ đổi màu.
 25. Đầu trang tiếng Việt xuống dòng ở 901–1050 px: đã có PR R14 [#173](https://github.com/WINGXLOGISTICS/wingx-web/pull/173) đang mở; R18 không làm lại. Nếu #173 chưa gộp khi R18 sẵn sàng phát hành thì báo phiên chính.
+27. **Khối chọn dịch vụ vận tải trên điện thoại** (trang Vận tải và phần vận tải của trang Trọn gói, cả hai ngôn ngữ). Nhi góp ý 20/12/2026: "giao diện điện thoại khi chọn dịch vụ đó thì info phải hiện ra liền … list service chiếm full độ dài màn hình r thì info phía dưới change đâu thấy, suggest trên điện thoại bấm cái nào là info xổ xuống luôn"; "Cái điểm thứ 2 cũng bị ở trang all in one phần vận tải nhé".
+    - Tới 900 px (khổ khối xếp dọc): dạng xổ xuống. Chi tiết mở ngay dưới dòng vừa bấm; mỗi lúc chỉ mở một mục, mục đầu mở sẵn, bấm lại mục đang mở thì đóng. Nút thật (`<button>`, `aria-expanded`, `aria-controls`), khung chi tiết là vùng (`region`) đặt tên theo nút; Enter và Space đóng mở. Sau khi mở chỉ cuộn khi dòng vừa bấm ra khỏi màn hình (`scrollIntoView`, `block: 'nearest'`). Nhãn "Đang chạy" / "Sắp có" giữ trên từng dòng; nút báo giá trong khung vẫn chọn sẵn dịch vụ đó (`?tr=`).
+    - Trên 900 px giữ tab như cũ. Một component (`ServicePicker`), một nguồn dữ liệu, mỗi lúc chỉ một cây DOM. Không có JavaScript: hiện đủ các khung như cũ. Khối này chưa có link sâu chọn sẵn dịch vụ (hash hay tham số), nên không có gì phải giữ.
 
 ### Nhi đã chốt (20/12/2026, "Duyệt, theo mặc định")
 

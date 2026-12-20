@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Khối chọn dịch vụ vận tải trên điện thoại và máy tính bảng (tới 900 px), ở trang Vận tải và phần vận tải của trang Trọn gói: bấm dịch vụ nào thì chi tiết xổ xuống ngay dưới dòng đó, mỗi lúc một mục, mục đầu mở sẵn, bấm lại thì đóng; nhãn "Đang chạy" / "Sắp có" giữ trên từng dòng. Màn rộng giữ tab như cũ (R18 mục 27).
 - Bỏ hiệu ứng vệt cam chạy ngang tiêu đề khối khi cuộn (Nhi, 20/12/2026); tiêu đề khối đứng yên ở mọi trang, cả bản Việt và bản Anh.
 
 ## v1.14.1 (20/12/2026)

@@ -22,7 +22,9 @@ test('đủ khối, số liệu từ Sanity, không có chữ giữ chỗ', asyn
   }
 });
 
-test('chọn dịch vụ bằng chuột và bàn phím', async ({ page }) => {
+// Tab chỉ ở màn rộng; điện thoại là dạng xổ xuống (service-accordion.spec.ts, SPEC R18 mục 27).
+test('chọn dịch vụ bằng chuột và bàn phím', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'điện thoại dùng dạng xổ xuống');
   const tabs = page.getByRole('tab');
   await expect(tabs).toHaveCount(6);
   const panel = page.getByRole('tabpanel').filter({ visible: true });
