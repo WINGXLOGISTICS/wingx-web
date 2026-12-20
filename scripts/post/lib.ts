@@ -129,7 +129,7 @@ export function readPostDir(dir: string): { en: PostDraft; vi: PostDraft; errors
   errors.push(
     ...unknownKeys(VI_FILE, 'phần đầu', v, VI_KEYS, ' (ô này lấy từ bản Anh, bỏ khỏi post.vi.md)'),
   );
-  errors.push(...unknownKeys(VI_FILE, 'coverImage', v.coverImage, ['alt']));
+  errors.push(...unknownKeys(VI_FILE, 'coverImage', v.coverImage, COVER_KEYS));
   for (const s of Array.isArray(v.sources) ? v.sources : [])
     errors.push(...unknownKeys(VI_FILE, 'sources', s, SOURCE_KEYS));
 
@@ -159,12 +159,25 @@ export function readPostDir(dir: string): { en: PostDraft; vi: PostDraft; errors
     language: 'vi',
     title: str(v.title),
     description: str(v.description),
-    coverImage: { ...en.coverImage, alt: str(obj(v.coverImage).alt) },
+    coverImage: viCover(en.coverImage, obj(v.coverImage)),
     body: viFile?.blocks ?? [],
     sources: v.sources == null ? en.sources : readSources(v.sources),
     recommended: [],
   };
   return { en, vi, errors };
+}
+
+/**
+ * Ảnh bìa bản Việt: alt riêng; file và credit riêng nếu post.vi.md có (ảnh bìa có chữ tiếng Việt),
+ * không có thì dùng ảnh và credit của bản Anh.
+ */
+function viCover(en: PostDraft['coverImage'], v: Meta): PostDraft['coverImage'] {
+  const file = str(v.file);
+  return {
+    file: file || en.file,
+    alt: str(v.alt),
+    credit: v.credit == null ? en.credit : str(v.credit),
+  };
 }
 
 /** Kích thước ảnh PNG, JPEG, WebP đọc từ phần đầu file. null nếu không phải ảnh. */
