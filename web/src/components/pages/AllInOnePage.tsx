@@ -24,7 +24,7 @@ export const allInOneMeta = (locale: Locale): Metadata =>
   });
 
 export async function AllInOnePage({ locale }: { locale: Locale }) {
-  const { warehouses, transportServices } = await getSiteData();
+  const { warehouses, transportServices } = await getSiteData(locale);
   const allInOne = allInOneText[locale];
   const { hero, invoice, warehouse, transport, plans } = allInOne;
   const path = pagePath('allInOne', locale);

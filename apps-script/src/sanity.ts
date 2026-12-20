@@ -1,10 +1,11 @@
 /** Đọc bảng giá, danh sách kho, thông tin công ty từ Sanity (cache 10 phút). */
 import type { SanityData } from './lead';
 
-const QUERY = `{
+// Địa chỉ là ô hai ngôn ngữ { en, vi } từ R14 (PR d); chữ cũ vẫn đọc được để đẩy script trước khi chuyển dữ liệu.
+export const QUERY = `{
   "priceTable": *[_id == "warehousePriceTable" && defined(confirmedAt)][0]{ durationBands, "tiers": tiers[]{ minArea, maxArea, rates } },
   "warehouses": *[_type == "warehouse" && defined(slug.current)]{ code, name, "slug": slug.current, "dangerousGoods": coalesce(dangerousGoods, false) },
-  "settings": *[_id == "siteSettings"][0]{ hotline, legalName, address }
+  "settings": *[_id == "siteSettings"][0]{ hotline, legalName, "address": coalesce(address.en, address) }
 }`;
 
 export function sanityData(url: string | null): SanityData {

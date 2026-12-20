@@ -1,4 +1,5 @@
 import { jobOpening } from './jobOpening';
+import { localeTypes } from './locale';
 import { post } from './post';
 import { privacyPolicy } from './privacyPolicy';
 import { siteSettings } from './siteSettings';
@@ -8,6 +9,7 @@ import { warehouse } from './warehouse';
 import { warehousePriceTable } from './warehousePriceTable';
 
 export const schemaTypes = [
+  ...localeTypes,
   siteSettings,
   warehouse,
   warehousePriceTable,

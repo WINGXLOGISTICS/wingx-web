@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity';
+import { localeField } from './locale';
 
 // Số liệu trên trang (dải số đếm chạy ở Transport, About us).
 // Quy tắc brand: số nào cũng phải có nguồn và ngày; trang không có số nào thì ẩn cả dải.
@@ -26,18 +27,18 @@ export const stat = defineType({
       type: 'number',
       validation: (r) => r.required().integer().min(0),
     }),
-    defineField({
+    localeField({
       name: 'unit',
       title: 'Đơn vị sau số',
-      description: 'Ví dụ "t".',
-      type: 'string',
+      description: 'Ví dụ "t" / "tấn".',
+      kind: 'string',
     }),
-    defineField({
+    localeField({
       name: 'label',
       title: 'Nhãn',
-      description: 'Ví dụ "km FTL radius from HCMC".',
-      type: 'string',
-      validation: (r) => r.required(),
+      description: 'Ví dụ "km FTL radius from HCMC" / "km bán kính chở nguyên xe từ TP.HCM".',
+      kind: 'string',
+      required: true,
     }),
     defineField({
       name: 'source',
@@ -56,7 +57,7 @@ export const stat = defineType({
   ],
   orderings: [{ title: 'Thứ tự', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
   preview: {
-    select: { value: 'value', unit: 'unit', label: 'label', page: 'page' },
+    select: { value: 'value', unit: 'unit.en', label: 'label.en', page: 'page' },
     prepare: ({ value, unit, label, page }) => ({
       title: `${value ?? ''}${unit ? ` ${unit}` : ''} ${label ?? ''}`,
       subtitle: page,
