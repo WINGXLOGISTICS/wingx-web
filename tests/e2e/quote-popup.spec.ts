@@ -110,10 +110,10 @@ test.describe('tắt JavaScript', () => {
   test('nút vẫn là link tới trang báo giá có ?service=', async ({ page }) => {
     await page.goto('/en/all-in-one/');
     const plan = page.locator('article', {
-      has: page.getByRole('heading', { name: 'Warehouse + transport' }),
+      has: page.getByRole('heading', { name: 'Transport only' }),
     });
     await plan.getByRole('link', { name: 'Get a quote' }).click();
-    await expect(page).toHaveURL(/\/quote\/\?service=warehouse-transport$/);
+    await expect(page).toHaveURL(/\/quote\/\?service=transport$/);
   });
 });
 

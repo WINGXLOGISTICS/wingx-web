@@ -2,7 +2,8 @@ import type { Plan } from '@/components/shared/Plans';
 import type { Locale } from '../lib/i18n/locales';
 
 // 3 gói dùng chung cho /warehouse/ và /all-in-one/ (SPEC R8 Đợt 3, mục 5).
-// Tên trùng tên dịch vụ trên form báo giá; mỗi gói mở đúng form của nó (SPEC R18 mục 11). Không thẻ nào nổi bật hơn: chưa có số liệu "được chọn nhiều nhất".
+// Tên trùng 3 lựa chọn của form báo giá: Chỉ thuê kho, Chỉ vận tải, Trọn gói; mỗi gói mở đúng form của nó
+// (SPEC R18 mục 11, Nhi sửa 20/12/2026). Không thẻ nào nổi bật hơn: chưa có số liệu "được chọn nhiều nhất".
 const enPlans = (count: number): Plan[] => [
   {
     tag: 'PLAN',
@@ -17,10 +18,14 @@ const enPlans = (count: number): Plan[] => [
   },
   {
     tag: 'PLAN',
-    name: 'Warehouse + transport',
-    service: 'warehouse-transport',
-    text: 'Your storage and your trucks, planned together.',
-    points: ['Everything in Warehouse only', 'FCL, LCL, FTL or LTL', 'One invoice for both'],
+    name: 'Transport only',
+    service: 'transport',
+    text: 'Trucks and containers, booked by the shipment.',
+    points: [
+      'Full or shared container (FCL, LCL)',
+      'Full or shared truck (FTL, LTL)',
+      'North–South routes and southern Vietnam',
+    ],
   },
   {
     tag: 'PLAN',
@@ -28,7 +33,7 @@ const enPlans = (count: number): Plan[] => [
     service: 'all-in-one',
     text: "From inbound to your customer's door.",
     points: [
-      'Everything in Warehouse + transport',
+      'Warehouse and transport, one contract and one invoice',
       'Customs clearance for imports',
       // SPEC R18 mục 21.
       'Container haulage from port to warehouse',
@@ -47,13 +52,13 @@ const viPlans = (count: number): Plan[] => [
   },
   {
     tag: 'GÓI',
-    name: 'Kho + vận tải',
-    service: 'warehouse-transport',
-    text: 'Kho và xe của bạn được lên kế hoạch cùng nhau.',
+    name: 'Chỉ vận tải',
+    service: 'transport',
+    text: 'Xe tải và container, đặt theo từng chuyến hàng.',
     points: [
-      'Mọi thứ trong gói Chỉ thuê kho',
-      'Hàng nguyên container, hàng lẻ, thuê nguyên xe hoặc ghép xe',
-      'Một hóa đơn cho cả hai',
+      'Hàng nguyên container hoặc hàng lẻ ghép container',
+      'Thuê nguyên xe hoặc ghép xe',
+      'Tuyến Bắc Nam và khu vực phía Nam',
     ],
   },
   {
@@ -62,7 +67,7 @@ const viPlans = (count: number): Plan[] => [
     service: 'all-in-one',
     text: 'Từ lúc hàng về kho tới tận tay khách của bạn.',
     points: [
-      'Mọi thứ trong gói Kho + vận tải',
+      'Kho và vận tải, một hợp đồng, một hóa đơn',
       'Thủ tục hải quan hàng nhập khẩu',
       'Kéo container từ cảng về kho',
       'Một điều phối viên lo từ đầu tới cuối',
