@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 // SPEC R8 Đợt 3, mục 5: hai trang cùng 3 tên gói, không còn "MOST CHOSEN".
-const names = ['Warehouse only', 'Warehouse + transport', 'All in one'];
+// R18 mục 11 (Nhi sửa 20/12/2026): gói giữa là Chỉ vận tải, giống 3 lựa chọn của form báo giá.
+const names = ['Warehouse only', 'Transport only', 'All in one'];
 
 for (const path of ['/en/warehouse/', '/en/all-in-one/']) {
   test(`${path}: 3 gói cùng tên, không gói nào nổi bật`, async ({ page }) => {
@@ -13,11 +14,10 @@ for (const path of ['/en/warehouse/', '/en/all-in-one/']) {
   });
 }
 
-// SPEC R18 mục 8, 11: mỗi gói luôn mở popup với đúng form. Lỗi cũ: gói "Warehouse + transport"
-// trỏ tới all-in-one. Bấm mỗi gói 5 lần liên tiếp, đóng popup giữa các lần (form dựng lại mỗi lần mở).
+// SPEC R18 mục 8, 11: mỗi gói luôn mở popup với đúng form (lỗi cũ: gói giữa trỏ tới all-in-one). Bấm mỗi gói 5 lần liên tiếp, đóng popup giữa các lần (form dựng lại mỗi lần mở).
 const plans = [
   { name: 'Warehouse only', service: 'warehouse' },
-  { name: 'Warehouse + transport', service: 'warehouse-transport' },
+  { name: 'Transport only', service: 'transport' },
   { name: 'All in one', service: 'all-in-one' },
 ];
 
@@ -41,3 +41,14 @@ for (const path of ['/en/warehouse/', '/en/all-in-one/']) {
     await expect(page).toHaveURL(new RegExp(`${path}$`));
   });
 }
+
+test('/kho-bai/: bản Việt có Chỉ thuê kho, Chỉ vận tải, Trọn gói', async ({ page }) => {
+  await page.goto('/kho-bai/');
+  const plans = page.locator('article', { has: page.getByRole('link', { name: 'Nhận báo giá' }) });
+  await expect(plans.getByRole('heading', { level: 3 })).toHaveText([
+    'Chỉ thuê kho',
+    'Chỉ vận tải',
+    'Trọn gói',
+  ]);
+  await expect(plans.nth(1)).not.toContainText(/kho/i);
+});
