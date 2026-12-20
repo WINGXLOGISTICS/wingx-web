@@ -205,3 +205,43 @@ test.describe('dải ảnh Walk through every warehouse', () => {
     await expect(page.getByRole('button', { name: 'Next warehouse' })).toBeHidden();
   });
 });
+
+// SPEC R18 mục 2 (Nhi thêm 20/12/2026): đến 1080 px, nút đổi ngôn ngữ nằm ngoài menu, cạnh nút ba
+// gạch; một chạm sang ngôn ngữ kia; hiện cờ và mã của ngôn ngữ sẽ chuyển sang. Menu không còn nút này.
+test.describe('nút đổi ngôn ngữ cạnh nút ba gạch', () => {
+  for (const width of [390, 768, 1080]) {
+    test(`${width} px: bản Việt có nút "EN" ngoài menu, bấm sang bản Anh rồi quay lại`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/kho-bai/');
+      const header = page.locator('header');
+      const toEn = header.getByRole('link', { name: 'Switch to English' });
+      await expect(toEn).toBeVisible();
+      await expect(toEn.locator('span:not(.visually-hidden)').last()).toHaveText('EN');
+      const box = await toEn.boundingBox();
+      expect(box!.width).toBeGreaterThanOrEqual(44);
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+      await header.getByRole('button', { name: 'Menu' }).click();
+      await expect(page.locator('#mobile-menu [data-lang-switch]')).toHaveCount(0);
+      await page.keyboard.press('Escape');
+      await toEn.click();
+      await expect(page).toHaveURL(/\/en\/warehouse\/$/);
+      const toVi = page.locator('header').getByRole('link', { name: 'Chuyển sang tiếng Việt' });
+      await expect(toVi.locator('span:not(.visually-hidden)').last()).toHaveText('VI');
+      await toVi.click();
+      await expect(page).toHaveURL(/\/kho-bai\/$/);
+    });
+  }
+
+  test('1081 px trở lên: không có nút gọn, chỉ có cờ cạnh nút báo giá', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'đổi khổ màn hình trên dự án desktop');
+    await page.setViewportSize({ width: 1081, height: 800 });
+    await page.goto('/kho-bai/');
+    await expect(page.getByRole('link', { name: 'Switch to English' })).toBeHidden();
+    await expect(page.locator('header [data-lang-switch]:visible')).toHaveCount(1);
+  });
+});

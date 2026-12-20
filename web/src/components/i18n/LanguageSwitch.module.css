@@ -28,6 +28,18 @@
   opacity: 1;
 }
 
+/* Bản gọn: cờ của ngôn ngữ đích và mã "EN" / "VI". */
+.compact {
+  gap: var(--wx-space-4);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--wx-text);
+}
+
+.compact .flag {
+  box-shadow: 0 0 0 1px var(--wx-midnight-20, rgb(0 0 0 / 0.15));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flag {
     transition: none;

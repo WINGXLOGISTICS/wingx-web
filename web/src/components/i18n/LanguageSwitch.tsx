@@ -9,6 +9,8 @@ import styles from './LanguageSwitch.module.css';
 // Nút đổi ngôn ngữ bằng cờ Việt Nam và Vương quốc Anh (SPEC R14 mục 2, R18 mục 2): sang đúng trang
 // tương ứng, không tự chuyển theo trình duyệt. Link thường (tải lại trang) để <html lang> luôn đúng;
 // chạy cả khi không có JavaScript. Cờ đang xem đậm, cờ kia mờ; chữ ẩn đọc cho trình đọc màn hình.
+// Bản gọn (đến 1080 px, cạnh nút ba gạch, R18 mục 2 Nhi thêm 20/12/2026): chỉ cờ và mã của ngôn ngữ
+// sẽ chuyển sang, đọc thành hành động "Switch to English" / "Chuyển sang tiếng Việt".
 
 function FlagVn() {
   return (
@@ -51,14 +53,20 @@ function FlagGb() {
 
 const FLAGS: Record<Locale, ComponentType> = { vi: FlagVn, en: FlagGb };
 const NAMES: Record<Locale, string> = { vi: 'Tiếng Việt', en: 'English' };
+const CODES: Record<Locale, string> = { vi: 'VI', en: 'EN' };
+// Tên đọc bắt đầu bằng chữ đang hiện ("EN" / "VI") để người dùng giọng nói gọi đúng nút (WCAG 2.5.3).
+const SWITCH_TO: Record<Locale, string> = { vi: 'Chuyển sang tiếng Việt', en: 'Switch to English' };
 
 export function LanguageSwitch({
   posts,
   className,
+  compact = false,
 }: {
   /** Slug bài → slug bản dịch, đủ hai chiều. */
   posts: Readonly<Record<string, string>>;
   className?: string | undefined;
+  /** Bản gọn cạnh nút ba gạch: cờ và mã của ngôn ngữ đích. */
+  compact?: boolean;
 }) {
   const path = usePathname() ?? '/';
   const href = counterpartPath(path, { posts, fallback: true });
@@ -69,6 +77,25 @@ export function LanguageSwitch({
   const keepQuery = (e: MouseEvent<HTMLAnchorElement>) => {
     if (window.location.search) e.currentTarget.href = href + window.location.search;
   };
+  if (compact) {
+    const Flag = FLAGS[target];
+    return (
+      <a
+        href={href}
+        hrefLang={target}
+        lang={target}
+        onClick={keepQuery}
+        className={`${styles.switch} ${styles.compact} ${className ?? ''}`}
+        data-lang-switch
+      >
+        <span className={styles.flag} data-current>
+          <Flag />
+        </span>
+        <span>{CODES[target]}</span>
+        <span className="visually-hidden">{`: ${SWITCH_TO[target]}`}</span>
+      </a>
+    );
+  }
   return (
     <a
       href={href}

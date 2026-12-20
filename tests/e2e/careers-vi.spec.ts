@@ -40,7 +40,7 @@ test.describe('HTML (một lần)', () => {
   });
 });
 
-test('menu bản tiếng Việt dẫn tới /vi/tuyen-dung/', async ({ page, isMobile }) => {
+test('menu bản tiếng Việt dẫn tới /tuyen-dung/', async ({ page, isMobile }) => {
   await page.goto('/');
   if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await expect(page.getByRole('link', { name: 'Tuyển dụng' }).first()).toHaveAttribute(
@@ -70,13 +70,11 @@ test('trang danh sách tiếng Việt: chữ, thẻ vị trí, 5 bước', async
   );
 });
 
-test('nút EN | VI chuyển đúng trang vị trí, hai chiều', async ({ page, isMobile }) => {
+test('nút đổi ngôn ngữ chuyển đúng trang vị trí, hai chiều', async ({ page }) => {
   await page.goto('/en/careers/marketing-intern/');
-  if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await page.locator('a[hreflang="vi"]:visible').first().click();
   await expect(page).toHaveURL(/\/tuyen-dung\/marketing-intern\/$/);
   await expect(page.locator('h1')).toHaveText('Thực tập sinh Marketing');
-  if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await page.locator('a[hreflang="en"]:visible').first().click();
   await expect(page).toHaveURL(/\/en\/careers\/marketing-intern\/$/);
 });
