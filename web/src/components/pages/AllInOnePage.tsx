@@ -27,7 +27,7 @@ export const allInOneMeta = (locale: Locale): Metadata =>
 export async function AllInOnePage({ locale }: { locale: Locale }) {
   const { warehouses, transportServices } = await getSiteData(locale);
   const allInOne = allInOneText[locale];
-  const { hero, invoice, warehouse, transport, plans } = allInOne;
+  const { hero, invoice, warehouse, transport, port, plans } = allInOne;
   const path = pagePath('allInOne', locale);
 
   return (
@@ -101,6 +101,24 @@ export async function AllInOnePage({ locale }: { locale: Locale }) {
                 />
               </div>
             )}
+            {/* SPEC R18 mục 21: thủ tục hải quan và kéo container từ cảng về kho. */}
+            <div className={styles.stack24}>
+              <div className={styles.stack12}>
+                <p className="eb">{port.eyebrow}</p>
+                <h2 className="h2">{port.title}</h2>
+              </div>
+              <ul className={`g2 ${styles.port}`}>
+                {port.items.map((p) => (
+                  <li key={p.title} className={styles.portItem}>
+                    <img src={`/icons/${p.icon}`} alt="" width={56} height={56} />
+                    <div>
+                      <h3 className={styles.portTitle}>{p.title}</h3>
+                      <p className="muted">{p.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 

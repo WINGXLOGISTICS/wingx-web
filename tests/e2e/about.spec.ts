@@ -14,8 +14,8 @@ test('đủ khối, số kho và số liệu lấy từ Sanity', async ({ page }
   await expect(page.getByText('partner warehouses (sample data)')).toBeVisible();
   await expect(page.getByText('6 sites we picked and work in every day.')).toBeVisible();
   for (const h of [
-    'We do not own warehouses. We run the service.',
-    'What you can hold us to.',
+    'Strategic partners, one service run end to end.',
+    'We commit to what we do best.',
     'Talk to us directly.',
   ]) {
     await expect(page.getByRole('heading', { name: h })).toBeVisible();

@@ -58,12 +58,12 @@ export const transport = {
       {
         title: 'Chilled, frozen or pharma',
         yes: false,
-        text: 'Not supported. We tell you up front.',
+        text: 'Outside our service. We specialise in dry cargo at normal temperature.',
       },
     ],
   },
   band: {
-    title: 'Moving goods next week?',
+    title: 'Delivering goods next week?',
     lead: 'Send your route today. A named coordinator replies with a price as soon as possible.',
     cta: 'Get a quote',
   },
@@ -110,7 +110,7 @@ const vi: TransportText = {
     ],
   },
   cargo: {
-    eyebrow: 'Hàng WingX nhận chở',
+    eyebrow: 'Loại hàng WingX nhận',
     title: 'Quy định rõ về loại hàng, để không bất ngờ lúc lấy hàng.',
     items: [
       {
@@ -131,12 +131,12 @@ const vi: TransportText = {
       {
         title: 'Hàng mát, hàng đông lạnh hoặc dược phẩm',
         yes: false,
-        text: 'Chưa nhận. WingX nói rõ ngay từ đầu.',
+        text: 'Ngoài phạm vi dịch vụ. WingX chuyên hàng khô ở nhiệt độ thường.',
       },
     ],
   },
   band: {
-    title: 'Tuần sau cần chuyển hàng?',
+    title: 'Tuần sau cần giao hàng?',
     lead: 'Gửi tuyến đường ngay hôm nay. Điều phối viên của WingX sẽ báo giá sớm nhất có thể.',
     cta: 'Nhận báo giá',
   },

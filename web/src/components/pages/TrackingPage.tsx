@@ -31,6 +31,7 @@ export async function TrackingPage({ locale }: { locale: Locale }) {
         locale={locale}
       />
       <div className={`wrap ${styles.page}`}>
+        <p className={`tag ${styles.soon}`}>{tracking.soon}</p>
         <h1 className={styles.h1}>{tracking.title}</h1>
         <p className={styles.lead}>{tracking.lead}</p>
         <TrackingForm email={email} hotline={hotline} locale={locale} />

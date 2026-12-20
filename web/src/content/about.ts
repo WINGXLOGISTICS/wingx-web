@@ -14,10 +14,11 @@ export const about = {
   },
   model: {
     eyebrow: 'How WingX works',
-    title: 'We do not own warehouses. We run the service.',
-    lead: 'We pick partner warehouses and trucks we trust, then one coordinator handles your order from start to finish.',
+    // SPEC R18 mục 22: đối tác chiến lược.
+    title: 'Strategic partners, one service run end to end.',
+    lead: 'WingX works with partner warehouse operators and carriers we trust as strategic partners. Together we run storage, transport and delivery as one service, and one coordinator handles your order from start to finish.',
     steps: (count: number) => [
-      { icon: 'instant-quote', title: 'You', text: 'Tell us what to store and move.' },
+      { icon: 'instant-quote', title: 'You', text: 'Tell us what to store and deliver.' },
       {
         icon: 'coordinator',
         title: 'Your WingX coordinator',
@@ -35,7 +36,7 @@ export const about = {
     ],
   },
   values: {
-    title: 'What you can hold us to.',
+    title: 'We commit to what we do best.',
     items: [
       {
         icon: 'instant-quote',
@@ -55,7 +56,7 @@ export const about = {
       {
         icon: 'location',
         title: 'Transparent',
-        text: 'Real photos, real free space, and an honest list of what we cannot do yet.',
+        text: 'Real photos, real free space and a clear scope for every service.',
       },
     ],
   },
@@ -83,10 +84,10 @@ const vi: AboutText = {
   },
   model: {
     eyebrow: 'WingX làm việc thế nào',
-    title: 'WingX không sở hữu kho. WingX vận hành dịch vụ.',
-    lead: 'WingX chọn kho và nhà xe đối tác đáng tin cậy, rồi một điều phối viên lo đơn hàng của bạn từ đầu tới cuối.',
+    title: 'Đối tác chiến lược, vận hành trọn gói cho bạn.',
+    lead: 'WingX hợp tác chiến lược với các chủ kho đối tác và nhà xe đáng tin cậy để vận hành trọn gói lưu kho, vận tải và giao hàng cho bạn. Một điều phối viên lo đơn hàng của bạn từ đầu tới cuối.',
     steps: (count: number) => [
-      { icon: 'instant-quote', title: 'Bạn', text: 'Cho WingX biết bạn cần lưu gì, chở gì.' },
+      { icon: 'instant-quote', title: 'Bạn', text: 'Cho WingX biết bạn cần lưu gì, giao gì.' },
       {
         icon: 'coordinator',
         title: 'Điều phối viên WingX',
@@ -108,7 +109,7 @@ const vi: AboutText = {
     ],
   },
   values: {
-    title: 'Những điều WingX cam kết.',
+    title: 'Chúng tôi cam kết những gì chúng tôi làm tốt nhất.',
     items: [
       {
         icon: 'instant-quote',
@@ -128,7 +129,7 @@ const vi: AboutText = {
       {
         icon: 'location',
         title: 'Minh bạch',
-        text: 'Ảnh thật, diện tích trống thật, và nói thẳng những việc WingX chưa làm được.',
+        text: 'Ảnh thật, diện tích trống thật và phạm vi rõ ràng cho từng dịch vụ.',
       },
     ],
   },

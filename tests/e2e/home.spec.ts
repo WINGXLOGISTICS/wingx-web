@@ -13,10 +13,10 @@ test('không có chữ giữ chỗ và đủ các khối', async ({ page }) => {
   const text = await page.locator('body').innerText();
   expect(text).not.toMatch(/\[[A-Z ]+\]|\{\{/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Your goods arrive. We handle the rest.',
+    'Omni-channel Delivery – Tailored for you, run on one platform',
   );
   for (const h of [
-    'Store it, move it, with one team.',
+    'Store it, deliver it, with one team.',
     'How WingX is different',
     'Warehouses close to your customers.',
     'How it works.',

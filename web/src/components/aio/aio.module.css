@@ -110,6 +110,39 @@
   transform: scale(1.03);
 }
 
+/* Thủ tục hải quan, kéo container (SPEC R18 mục 21) */
+.port {
+  gap: var(--wx-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wx-space-16);
+  padding: var(--wx-space-24);
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-card);
+  background: var(--wx-surface-raised);
+}
+
+.portItem img {
+  flex: none;
+}
+
+.portItem p {
+  margin: var(--wx-space-4) 0 0;
+  line-height: 1.55;
+}
+
+.portTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
 .code {
   color: var(--wx-cta);
 }
