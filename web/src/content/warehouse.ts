@@ -41,7 +41,6 @@ export const detail = {
   // SPEC R18 mục 16: khoảng cách đường bộ tới 4 điểm, có ngày đo.
   distances: {
     title: 'Distance to ports and airports',
-    note: (date: string) => `Estimated road distance, Google Maps, ${date}`,
   },
   services: 'What this warehouse does',
   others: 'Other warehouses in our network',
@@ -129,7 +128,6 @@ const vi: WarehouseText = {
     },
     distances: {
       title: 'Khoảng cách tới cảng và sân bay',
-      note: (date: string) => `Khoảng cách đường bộ ước tính, Google Maps, ${date}`,
     },
     services: 'Dịch vụ tại kho',
     others: 'Các kho khác trong mạng lưới',

@@ -153,6 +153,48 @@
   border-bottom: 0;
 }
 
+.distances {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-8);
+  padding: var(--wx-space-12) var(--wx-space-16);
+  border: 1px solid var(--wx-midnight-20);
+  border-radius: var(--wx-radius-block);
+  font-size: 13px;
+}
+
+.distances p {
+  margin: 0;
+}
+
+.distTitle {
+  font-weight: 600;
+}
+
+.distList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.distList div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--wx-space-8);
+}
+
+.distList dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.distNote {
+  color: var(--wx-text-secondary);
+  font-size: 12px;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

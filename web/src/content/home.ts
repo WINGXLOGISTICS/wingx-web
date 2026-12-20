@@ -1,5 +1,14 @@
 import { localizedPath, PAGE_PATHS } from '../lib/i18n/routes';
+import { PIN_XY } from '../lib/map-view';
+import type { Point } from '../lib/map-routes';
 import { khoName } from '../lib/warehouse-label';
+
+type PinCode = keyof typeof PIN_XY;
+/** Ghim theo mã kho: toạ độ chung (PIN_XY) và khu vực theo ngôn ngữ. */
+const pinsIn = (chips: Record<PinCode, string>): Record<string, Point & { chip: string }> =>
+  Object.fromEntries(
+    (Object.keys(PIN_XY) as PinCode[]).map((c) => [c, { ...PIN_XY[c], chip: chips[c] }]),
+  );
 
 /**
  * Chữ quảng cáo của trang Home, lấy nguyên văn từ mockup Main.dc.html.
@@ -135,19 +144,15 @@ export const network = {
     { name: 'Former Binh Duong', x: 275, y: 160, z: 2.2 },
     { name: 'Dong Nai', x: 390, y: 225, z: 2.2 },
   ],
-  /**
-   * Vị trí ghim trên hình /home-map.svg (viewBox 500 x 400), theo mã kho.
-   * Hình đã vẽ sẵn tuyến từ cảng tới đúng các điểm này, nên toạ độ đi cùng hình, không để ở Sanity.
-   * Kho có trong Sanity mà không có ở đây thì không có ghim.
-   */
-  pins: {
-    AS: { x: 140, y: 245, chip: 'Ho Chi Minh City' },
-    DG: { x: 168, y: 300, chip: 'Ho Chi Minh City' },
-    HP: { x: 215, y: 338, chip: 'Ho Chi Minh City' },
-    ST1: { x: 243, y: 200, chip: 'Former Binh Duong' },
-    ST3: { x: 268, y: 178, chip: 'Former Binh Duong' },
-    LD: { x: 402, y: 262, chip: 'Dong Nai' },
-  } as Record<string, { x: number; y: number; chip: string }>,
+  /** Khu vực (nút lọc) của từng ghim, theo mã kho. Toạ độ ghim: PIN_XY trong lib/map-view.ts. */
+  pins: pinsIn({
+    AS: 'Ho Chi Minh City',
+    DG: 'Ho Chi Minh City',
+    HP: 'Ho Chi Minh City',
+    ST1: 'Former Binh Duong',
+    ST3: 'Former Binh Duong',
+    LD: 'Dong Nai',
+  }),
   legend: ['Warehouse', 'Port', 'Route from port', 'Road', 'River', 'Province'],
   /** Chữ trên hình /home-map.svg đổi theo ngôn ngữ (khóa là chữ trong hình). Bản tiếng Anh giữ nguyên hình. */
   mapText: {} as Record<string, string>,
@@ -157,6 +162,8 @@ export const network = {
   zoomAll: 'Show the whole map',
   filter: 'Filter by region',
   legendLabel: 'Map legend',
+  // SPEC R18 mục 16: khoảng cách từ kho đang chọn tới 4 điểm. Tên kho: warehouseName().
+  distancesFrom: (name: string) => `Distances from ${name}`,
 };
 
 export const steps = {
@@ -358,14 +365,14 @@ const vi: HomeText = {
       { name: 'Bình Dương cũ', x: 275, y: 160, z: 2.2 },
       { name: 'Đồng Nai', x: 390, y: 225, z: 2.2 },
     ],
-    pins: {
-      AS: { x: 140, y: 245, chip: 'TP.HCM' },
-      DG: { x: 168, y: 300, chip: 'TP.HCM' },
-      HP: { x: 215, y: 338, chip: 'TP.HCM' },
-      ST1: { x: 243, y: 200, chip: 'Bình Dương cũ' },
-      ST3: { x: 268, y: 178, chip: 'Bình Dương cũ' },
-      LD: { x: 402, y: 262, chip: 'Đồng Nai' },
-    },
+    pins: pinsIn({
+      AS: 'TP.HCM',
+      DG: 'TP.HCM',
+      HP: 'TP.HCM',
+      ST1: 'Bình Dương cũ',
+      ST3: 'Bình Dương cũ',
+      LD: 'Đồng Nai',
+    }),
     legend: ['Kho', 'Cảng', 'Tuyến từ cảng', 'Đường bộ', 'Sông', 'Ranh giới tỉnh'],
     mapText: {
       'TAN SON NHAT': 'TÂN SƠN NHẤT',
@@ -391,6 +398,7 @@ const vi: HomeText = {
     zoomAll: 'Xem toàn bộ bản đồ',
     filter: 'Lọc theo khu vực',
     legendLabel: 'Chú thích bản đồ',
+    distancesFrom: (name: string) => `Khoảng cách từ ${name}`,
   },
   steps: {
     title: 'Cách WingX làm việc.',
