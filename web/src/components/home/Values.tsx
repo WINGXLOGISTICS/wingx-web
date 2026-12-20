@@ -1,10 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { values } from '@/content/home';
+import { homeText } from '@/content/home';
+import type { Locale } from '@/lib/i18n/locales';
 import styles from './Values.module.css';
 
-export function Values() {
+export function Values({ locale }: { locale: Locale }) {
+  const { values } = homeText[locale];
   const [flipped, setFlipped] = useState<boolean[]>(values.cards.map(() => false));
 
   return (

@@ -31,11 +31,14 @@ export function LanguageSwitch({
       lang={target}
       onClick={keepQuery}
       className={`${styles.switch} ${className ?? ''}`}
-      aria-label={target === 'vi' ? 'Xem bằng tiếng Việt' : 'View in English'}
     >
+      {/* Tên cho trình đọc màn hình chứa đúng chữ hiển thị (WCAG 2.5.3), nên không dùng aria-label. */}
       <span aria-current={current === 'en' ? 'true' : undefined}>EN</span>
       <span aria-hidden="true">|</span>
       <span aria-current={current === 'vi' ? 'true' : undefined}>VI</span>
+      <span className="visually-hidden">
+        {target === 'vi' ? ', xem bằng tiếng Việt' : ', view in English'}
+      </span>
     </a>
   );
 }

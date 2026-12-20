@@ -6,6 +6,7 @@ import { RevealOnScroll } from '@/components/shared/RevealOnScroll';
 import { ContactClicks } from '@/components/shared/ContactClicks';
 import { SourceCapture } from '@/components/shared/SourceCapture';
 import type { Locale } from '@/lib/i18n/locales';
+import { homeText } from '@/content/home';
 import { privacyState } from '@/lib/privacy';
 import { getSiteData } from '@/lib/sanity';
 import { site } from '@/lib/site';
@@ -21,14 +22,19 @@ export async function SiteChrome({ locale, children }: { locale: Locale; childre
     <>
       <HtmlLang locale={locale} />
       <a className="skip" href="#main">
-        Skip to content
+        {homeText[locale].chrome.skip}
       </a>
-      <SiteHeader showBlog={showBlog} />
+      <SiteHeader showBlog={showBlog} locale={locale} />
       <main id="main">{children}</main>
       <RevealOnScroll />
       <SourceCapture />
       <ContactClicks />
-      <SiteFooter settings={settings} showPrivacy={showPrivacy} showBlog={showBlog} />
+      <SiteFooter
+        settings={settings}
+        showPrivacy={showPrivacy}
+        showBlog={showBlog}
+        locale={locale}
+      />
     </>
   );
 }

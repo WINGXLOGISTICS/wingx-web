@@ -3,7 +3,8 @@
 import { useId, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import type { WarehousePriceTable } from '@wingx/pricing';
-import { estimate } from '@/content/home';
+import { homeText } from '@/content/home';
+import type { Locale } from '@/lib/i18n/locales';
 import { useFreshArea } from '@/components/warehouse/FreeSpace';
 import { estimateLines, fieldError } from '@/lib/estimate-view';
 import { quoteHref } from '@/lib/quote-link';
@@ -15,13 +16,16 @@ import styles from './Estimate.module.css';
 export function Estimate({
   table,
   warehouses,
+  locale,
 }: {
+  locale: Locale;
   table: WarehousePriceTable;
   warehouses: (MapWarehouse & {
     availableArea?: number | null;
     availableAreaAsOf?: string | null;
   })[];
 }) {
+  const { estimate } = homeText[locale];
   const id = useId();
   // estimate_used: một lần mỗi lần tải trang (SPEC R12 Đợt 2).
   const used = useRef(false);
@@ -47,6 +51,8 @@ export function Estimate({
       availableArea: freshAvailable,
     },
     { area: Number(area), months: Number(months) },
+    'home',
+    locale,
   );
 
   return (
@@ -135,12 +141,15 @@ export function Estimate({
           </output>
           <a
             className="btn"
-            href={quoteHref({
-              service: 'warehouse',
-              warehouse: wh?.slug,
-              area: Number(area),
-              months: Number(months),
-            })}
+            href={quoteHref(
+              {
+                service: 'warehouse',
+                warehouse: wh?.slug,
+                area: Number(area),
+                months: Number(months),
+              },
+              locale,
+            )}
           >
             {estimate.cta}
           </a>

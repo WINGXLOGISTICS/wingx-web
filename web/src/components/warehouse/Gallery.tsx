@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { detail } from '@/content/warehouse';
+import { warehouseText } from '@/content/warehouse';
+import type { Locale } from '@/lib/i18n/locales';
 import type { WarehousePhoto } from '@/lib/sanity';
 import { STAGE_MOBILE_MEDIA, photoSrc, stageSources, stepPhoto } from '@/lib/warehouse-view';
 import styles from './warehouse.module.css';
@@ -11,11 +12,14 @@ export function Gallery({
   name,
   photos,
   mapUrl,
+  locale = 'en',
 }: {
+  locale?: Locale;
   name: string;
   photos: WarehousePhoto[];
   mapUrl: string | null;
 }) {
+  const { detail } = warehouseText[locale];
   const [index, setIndex] = useState(0);
   const photo = photos[index];
   const total = photos.length;

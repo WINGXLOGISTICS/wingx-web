@@ -2,7 +2,8 @@
 
 import { useId, useState } from 'react';
 import type { WarehousePriceTable } from '@wingx/pricing';
-import { detail } from '@/content/warehouse';
+import { warehouseText } from '@/content/warehouse';
+import type { Locale } from '@/lib/i18n/locales';
 import { useFreshArea } from '@/components/warehouse/FreeSpace';
 import { estimateLines, fieldError } from '@/lib/estimate-view';
 import { quoteHref } from '@/lib/quote-link';
@@ -15,7 +16,9 @@ import styles from './warehouse.module.css';
 export function WarehouseEstimate({
   table,
   warehouse,
+  locale = 'en',
 }: {
+  locale?: Locale;
   table: WarehousePriceTable | null;
   warehouse: {
     slug: string;
@@ -25,6 +28,7 @@ export function WarehouseEstimate({
     availableAreaAsOf: string | null;
   };
 }) {
+  const { detail } = warehouseText[locale];
   const id = useId();
   const [area, setArea] = useState(String(detail.estimate.defaults.area));
   const [months, setMonths] = useState(String(detail.estimate.defaults.months));
@@ -36,6 +40,7 @@ export function WarehouseEstimate({
       { ...warehouse, availableArea: freshAvailable },
       { area: Number(area), months: Number(months) },
       'detail',
+      locale,
     );
 
   return (
@@ -90,11 +95,14 @@ export function WarehouseEstimate({
       <a
         id="quote-cta"
         className={`btn ${styles.cta}`}
-        href={quoteHref({
-          service: 'warehouse',
-          warehouse: warehouse.slug,
-          ...(lines ? { area: Number(area), months: Number(months) } : {}),
-        })}
+        href={quoteHref(
+          {
+            service: 'warehouse',
+            warehouse: warehouse.slug,
+            ...(lines ? { area: Number(area), months: Number(months) } : {}),
+          },
+          locale,
+        )}
       >
         {detail.estimate.cta}
       </a>
