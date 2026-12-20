@@ -11,6 +11,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - `post:check` và `post:publish` nhận 4 khối số liệu dạng chữ trong post.md: `::: stats`, `::: checklist`, `::: timeline`, `::: table`. Có kiểm tra ô bắt buộc, số mục, số phần mỗi dòng, thuật ngữ bản Việt, và bản Việt phải có cùng các khối như bản Anh. Trang bài chưa hiện các khối này (SPEC R17 a1).
 - Studio: vị trí tuyển dụng có ô tiếng Anh và tiếng Việt cạnh nhau (tên, mô tả, việc, yêu cầu, quyền lợi), chuẩn bị cho trang /vi/tuyen-dung/.
 - Trang Careers dùng chung cho hai ngôn ngữ, có sẵn chữ tiếng Việt (chưa mở trang /vi/tuyen-dung/); form ứng tuyển gửi kèm ngôn ngữ.
+- Trang Tuyển dụng tiếng Việt: /vi/tuyen-dung/, trang từng vị trí, trang đã gửi và lỗi; menu, chân trang, nút EN | VI, sitemap và hreflang trỏ đúng bản tiếng Việt.
 
 ## v1.12.0 (20/12/2026)
 
