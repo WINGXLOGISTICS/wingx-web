@@ -118,13 +118,13 @@ test.describe('/careers/<slug>/', () => {
   });
 });
 
-test('menu chính có Careers trước nút báo giá (desktop)', async ({ page, isMobile }) => {
+test('menu chính: Careers ngay trước About us (desktop)', async ({ page, isMobile }) => {
   test.skip(isMobile, 'chỉ desktop');
   await page.goto('/');
-  const links = page.locator('header nav a:visible');
-  // Bỏ nút EN | VI (nằm giữa menu và nút báo giá).
-  const names = (await links.allTextContents()).filter((n) => !n.startsWith('EN'));
-  expect(names.indexOf('Careers')).toBe(names.indexOf('Get a quote') - 1);
+  const names = await page.locator('header nav a:visible').allTextContents();
+  // Nhi đổi 20/12/2026: Tracking, Careers, About us, rồi nút báo giá.
+  expect(names.indexOf('Careers')).toBe(names.indexOf('About us') - 1);
+  expect(names.indexOf('About us')).toBeLessThan(names.indexOf('Get a quote'));
 });
 
 test('About có dòng "We are hiring" khi có vị trí mở', async ({ page }) => {
