@@ -1796,3 +1796,154 @@ Vì vậy R17 bắt đầu **sau khi R14 (e) và R16 (a) gộp**. Làm cùng lú
 - [ ] 12 bài, cả bản Anh và bản Việt, đã chuyển. Chỉ còn ảnh chụp và 3 sơ đồ là hình.
 - [ ] Chữ tiếng Việt trong số và nhãn dùng đúng font đơn cách.
 - [ ] Playwright và axe cho trang bài có đủ 6 khối, không lỗi mức serious.
+
+## R18: Sửa theo góp ý của Nhi (đang chờ Nhi duyệt)
+
+Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" và Google Sheet "WingX Logistics – Danh sách 8 kho" (dòng 1–6; kho 7 Thủ Đức và kho 8 Quận 10 chưa triển khai, không đưa lên web). Nhi đã chốt phạm vi và các mặc định ngày 20/12/2026 ở phiên chính. Mọi mục làm cho cả bản Anh và bản Việt.
+
+### Mục tiêu
+
+- Khách Việt vào web thấy tiếng Việt trước.
+- Khách gửi được yêu cầu ngay trên trang đang xem: báo giá mở trong cửa sổ popup, có trang Liên hệ và nút liên hệ luôn ở cạnh phải.
+- Thông tin 6 kho đúng theo sheet ở mọi chỗ trên web.
+- Giọng văn tích cực, khẳng định; bỏ mọi chỗ hứa giá tức thì.
+
+### 1. Chung
+
+1. **Logo WingX Logistics to hơn** ở đầu trang và chân trang (desktop cao khoảng 40 px thay 32 px, mobile khoảng 34 px; số cuối chốt khi xem ảnh chụp). Đầu trang không cao thêm quá 8 px.
+2. **Tiếng Việt là ngôn ngữ mặc định.**
+   - Bản Việt chuyển từ `/vi/...` lên gốc: `/kho-bai/`, `/van-tai/`, `/tron-goi/`, `/gioi-thieu/`, `/bao-gia/`, `/tra-cuu/`, `/tuyen-dung/`, `/blog/`, `/chinh-sach-bao-mat/`... Bản Anh chuyển xuống `/en/`: `/en/warehouse/`, `/en/about/`... Đổi một chỗ là bảng `web/src/lib/i18n/routes.ts`; menu, nút đổi ngôn ngữ, breadcrumb, sitemap, hreflang, canonical đều lấy từ đó.
+   - `hreflang`: `vi` → bản ở gốc, `en` → bản `/en/`, `x-default` → bản Việt. `<html lang>`, `og:locale`, trang 404 theo đúng thư mục.
+   - **Chuyển hướng 301** trong `hosting/common.htaccess`: `/vi/x/` → `/x/`; địa chỉ tiếng Anh cũ `/warehouse/...`, `/transport/`, `/all-in-one/`, `/about/`, `/quote/...`, `/tracking/`, `/privacy/`, `/careers/...`, `/blog/topic/...` → `/en/...`. Giữ query (`?service=...`, UTM).
+   - **Không chuyển hướng được 2 nhóm** vì địa chỉ cũ của bản Anh nay là địa chỉ của bản Việt: trang chủ `/` và blog `/blog/`, `/blog/<slug>/` (cả 12 bài đang dùng chung slug cho hai bản). Các địa chỉ này hiện bản Việt, có `hreflang` chỉ sang bản Anh và nút đổi ngôn ngữ. Google sẽ tự cập nhật sau vài tuần. *(Nhi xác nhận ở mục "Nhi cần chốt".)*
+   - Nút đổi ngôn ngữ dùng **cờ** Việt Nam và Vương quốc Anh (SVG nhỏ, có chữ ẩn "Tiếng Việt" / "English" cho trình đọc màn hình), thay chữ EN | VI.
+   - Script kiểm tra sau build: mọi link nội bộ trong `out/` trỏ tới trang có thật; mọi địa chỉ cũ trong sitemap v1.13.1 trả 301 tới đúng trang mới hoặc thuộc 2 nhóm ở trên.
+3. **Trang Liên hệ** `/lien-he/` (EN `/en/contact/`), thêm "Liên hệ" / "Contact" vào menu chính, menu mobile và chân trang.
+   - Nội dung: email info@wingx-logistics.vn, hotline, Zalo, LinkedIn, Facebook (icon kèm link), địa chỉ văn phòng Đồng Xoài (22C Đồng Xoài, Phường Tân Bình, TP.HCM, lấy từ Sanity), bản đồ tới văn phòng, form "Cần hỗ trợ?" có captcha (mục 10).
+   - Bản đồ: ảnh tĩnh và nút "Mở Google Maps"; chỉ tải khung Google Maps khi khách bấm (giữ tốc độ trang và không tải cookie bên thứ ba trước khi khách chọn).
+   - Form: họ tên, công ty (không bắt buộc), email, số điện thoại (không bắt buộc), chủ đề (Báo giá, Hỗ trợ đơn hàng, Hợp tác, Khác), nội dung. Gửi tới `api/contact.php`: kiểm tra captcha, lưu MySQL bảng mới `contact_messages` (migration mới), gửi email tới info@wingx-logistics.vn, xóa sau 12 tháng như lead. Email trả lời khách: "WingX sẽ liên hệ lại sớm nhất có thể". Trang Privacy thêm một đoạn về form liên hệ (Claude viết, Nhi duyệt trong Studio).
+   - **Trước khi làm, Claude dựng 3 demo bố cục** (ảnh chụp 1440 px và 390 px, cả hai ngôn ngữ), Nhi chọn 1. Ghi lựa chọn vào đây rồi mới làm.
+4. **Nút liên hệ nổi** ở cạnh phải, luôn hiện khi cuộn. Bấm thì xổ dọc 4 nút: Zalo, Email, LinkedIn, Facebook; Esc hoặc bấm ra ngoài thì đóng.
+   - Zalo mở `https://zalo.me/<hotline>` (số lấy từ Sanity, bỏ khoảng trắng) cho tới khi có OA; `ZALO_OA_ID` trong `web/src/lib/share.ts` giữ nguyên. LinkedIn, Facebook, email lấy từ Sanity như chân trang.
+   - Mobile: nút tròn góc dưới phải, không che nút gửi của form và popup báo giá (ẩn khi popup đang mở). Tôn trọng `prefers-reduced-motion`.
+   - Icon Zalo, LinkedIn, Facebook dùng lại file đã duyệt ở R16 mục 5 và chân trang; icon email kiểu utility (ngoại lệ đã có trong CLAUDE.md).
+   - Umami: sự kiện `contact_click` với `channel` (zalo, email, linkedin, facebook) và `place` (float, footer, contact).
+5. **Chân trang** thấp hơn rõ rệt (mục tiêu: cao không quá khoảng 60% bản hiện tại ở 1440 px).
+   - Dòng thuộc về: "WingX Logistics là thương hiệu thuộc Công ty Cổ phần Đầu tư WingX" / "WingX Logistics is part of WingX Investment Joint Stock Company", kèm logo WingX Holdings. Logo gốc trắng trên nền trong suốt: dùng thẳng trên nền tối của chân trang, xuất bản WebP và PNG nhỏ (cao 32–40 px, 2x). Nếu chân trang đổi nền sáng thì làm bản tối. File để ở `web/public/brand/`, alt "WingX Holdings".
+   - Một cụm chữ nhỏ duy nhất: văn phòng Đồng Xoài, mã số thuế, điện thoại, email (giá trị hiện có trong Sanity).
+   - **Bỏ** số giấy phép vận tải 792665629/GPKDVT và dòng trụ sở chính khỏi chân trang (ô trong Sanity giữ nguyên, chỉ không hiện; dữ liệu có cấu trúc của trang dùng địa chỉ văn phòng).
+   - Tên công ty tiếng Việt: ô mới `legalNameVi` trong "Thông tin chung" ("Công ty Cổ phần Đầu tư WingX"). Ô cũ `legalName` giữ cho bản Anh.
+6. **Giọng văn tích cực, khẳng định** trên toàn web, ví dụ "Chúng tôi cam kết những gì chúng tôi làm tốt nhất" thay cho "chúng tôi nói thật những gì chưa làm được". Không đổi sự thật: vẫn không hứa thời gian phản hồi, không hứa tracking.
+7. **Bỏ mọi khung ước tính giá** ở Home và trang kho, bỏ câu "See warehouse prices instantly" / "Xem giá ngay trên web" và mọi câu hứa giá tức thì (cả ở Tracking, menu, mô tả trang, dữ liệu có cấu trúc). Gỡ code khung ước tính và test của nó; `packages/pricing` và bảng giá trong Sanity giữ nguyên cho báo giá qua email. Blog: đã rà 24 bài trên Sanity production ngày 20/12/2026, không bài nào nhắc khung ước tính, nên phiên nội dung blog không phải sửa.
+
+### 2. Báo giá
+
+8. **Mọi nút báo giá mở popup ngay trên trang đang xem**, chỉ có form đúng ngữ cảnh:
+   - Trang kho và trang từng kho: form Kho (chọn sẵn kho đang xem).
+   - Trang Vận tải: form Vận tải (chọn sẵn dịch vụ của tab đang xem).
+   - Trang Trọn gói: form theo gói khách bấm (mục 11).
+   - Home, About, Blog và đầu trang: popup mở bước chọn dịch vụ.
+   - Popup: Esc và nút Đóng, Tab chỉ đi trong popup, trả focus về nút đã bấm, cuộn trang khóa khi mở, mobile chiếm toàn màn hình. Gửi xong hiện lời cảm ơn trong popup (sự kiện `lead_submitted` giữ nguyên). Tắt JavaScript: nút vẫn là link tới `/bao-gia/?service=...` như hiện nay.
+   - `/bao-gia/` (`/en/quote/`) giữ làm trang dự phòng, dùng chung một form.
+9. **Trang `/bao-gia/`:** chọn dịch vụ xong thì ẩn khối 3 lựa chọn, chỉ còn form của dịch vụ đó và link nhỏ "Đổi dịch vụ". Vào bằng link có `?service=` thì vào thẳng form.
+10. **Captcha Cloudflare Turnstile** cho form báo giá và form liên hệ.
+    - Khóa site (công khai) trong biến `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (ghi vào `.env.example`, GitHub variable theo môi trường). Khóa bí mật chỉ nằm trong `wingx-config.php` trên hosting, **Nhi tự tạo và tự dán**; Claude không đọc file này.
+    - `api/lead.php` và `api/contact.php` gọi `siteverify` của Cloudflare; sai hoặc thiếu mã thì từ chối (400) và trang báo lỗi kèm email. Chưa cấu hình khóa (máy dev, test) thì bỏ qua bước này, có PHPUnit cho cả hai trường hợp. Giữ bẫy honeypot và thời gian điền tối thiểu đang có.
+    - Script Turnstile chỉ tải khi popup hoặc form hiện ra, chế độ "managed" (thường không cần khách bấm). Trang Privacy thêm Cloudflare vào danh sách bên xử lý.
+11. **Sửa lỗi gói "Kho + vận tải"** ở trang Trọn gói và trang Kho: nút của gói này luôn mở form Kho + vận tải. Thêm giá trị dịch vụ mới `warehouse-transport` vào `packages/quote/options.json` (một nguồn cho web, PHP, Apps Script): form gồm phần kho và phần vận tải, không có phần thông quan. Gói "Trọn gói" mở form Trọn gói; "Chỉ thuê kho" mở form Kho. Dashboard và email báo giá hiện tên "Kho + vận tải" / "Warehouse + transport". Test: unit cho `quoteHref` và validate, Playwright bấm mỗi gói 5 lần liên tiếp đều ra đúng form (lỗi cũ xảy ra "có khi").
+
+### 3. Home
+
+12. **Hero mới.**
+    - VI: tiêu đề "Giao hàng đa kênh – Thiết kế riêng cho bạn, quản lý trên một nền tảng"; dòng dưới "Một kho, một tồn kho, giao cho mọi kênh bán".
+    - EN: "Omni-channel Delivery – Tailored for you, run on one platform"; "One warehouse. One inventory. Every sales channel."
+13. **"Why one partner" viết lại quanh "All services – One invoice" / "Mọi dịch vụ – Một hóa đơn"**: kho, vận tải, thông quan, kéo container và giao hàng gom về một đầu mối, một hóa đơn. Không giới hạn "3 dịch vụ" hay "3 nhà cung cấp".
+14. **"Move" đổi thành "deliver"** ở Services, "What you can hold us to", How it works và các chỗ khác (bản Việt: "chở/chuyển" → "giao"). Bước 3 How it works: "We store and deliver" / "Chúng tôi lưu kho và giao hàng". Giữ "move-in date" (ngày nhập kho) vì là nghĩa khác.
+15. **Khối ước tính giá đổi thành "WingX khác biệt thế nào" / "How WingX is different"**, 3 ý:
+    - **Công nghệ:** WingX có đội công nghệ riêng, tự phát triển phần mềm phục vụ khách (OMS, WMS, TMS).
+    - **Giải pháp trọn gói:** nhiều dịch vụ trên một nền tảng.
+    - **Kết nối:** mạng lưới kho và vận tải rộng khắp cả nước.
+    Icon lấy trong bộ icon thương hiệu, không vẽ mới.
+16. **Bản đồ mạng lưới kho:** sửa ghim theo vị trí mới (Bình Chánh ở KCN Lê Minh Xuân 3; Sóng Thần 3 ở KCN VSIP 2, Tân Phước Khánh, Tân Uyên). Thêm khoảng cách ước tính từ mỗi kho tới 4 điểm:
+    - cảng Cát Lái;
+    - sân bay Tân Sơn Nhất;
+    - sân bay Long Thành;
+    - cụm cảng Cái Mép – Thị Vải (ghi thuộc TP.HCM, **không** ghi Đồng Nai).
+    Số đo theo đường bộ trên Google Maps, làm tròn tới 5 km, ghi "khoảng"; nguồn và ngày đo lưu trong Sanity và hiện chú thích nhỏ "Khoảng cách đường bộ ước tính, Google Maps, <ngày>". Nhi xem bảng số trước khi đưa lên.
+
+### 4. Kho
+
+17. **Tên và thông tin 6 kho theo sheet (cột C)**, kiểu "Kho + địa danh", ở mọi chỗ: Home, trang Kho, trang từng kho, "Kho khác", ô chọn kho trong form, tên tiếng Việt, dữ liệu có cấu trúc (schema.org).
+
+    | Mã | Tên VI | Tên EN | Khu vực (VI) | Dịch vụ |
+    |---|---|---|---|---|
+    | AS | Kho An Sương | An Suong Warehouse | An Sương, QL1A (Quận 12 cũ), TP.HCM | eCom FFM, Retail FFM, DC |
+    | DG → BC | Kho Bình Chánh | Binh Chanh Warehouse | KCN Lê Minh Xuân 3, Bình Chánh, TP.HCM | Hóa chất nguy hiểm (DG) |
+    | HP | Kho Hiệp Phước | Hiep Phuoc Warehouse | KCN Hiệp Phước, Nhà Bè, TP.HCM | eCom FFM, Retail FFM, DC; có dock |
+    | ST1 | Kho Sóng Thần 1 | Song Than 1 Warehouse | KCN Sóng Thần 1, Dĩ An (Bình Dương cũ) | eCom FFM, DC |
+    | ST3 | Kho Sóng Thần 3 | Song Than 3 Warehouse | KCN VSIP 2, Tân Phước Khánh, Tân Uyên (Bình Dương cũ) | eCom FFM, Retail FFM, DC; có dock |
+    | LD | Kho Long Đức | Long Duc Warehouse | KCN Long Đức, Long Thành, Đồng Nai | eCom FFM, Retail FFM, DC, Ngoại quan/CFS, TMĐT xuyên biên giới; có dock |
+
+    - Diện tích: "Linh hoạt theo nhu cầu" / "Flexible to your needs" cho cả 6 kho; không hiện số diện tích trống nữa.
+    - PCCC: "Tự động"; riêng Bình Chánh "Hệ thống chữa cháy nước và foam chuyên dụng". An ninh: "CCTV, bảo vệ 24/7". Phần mềm: OMS, WMS, TMS (viết đủ lần đầu theo bảng thuật ngữ).
+    - Kho hóa chất: slug đổi `dangerous-goods` → `binh-chanh`, 301 từ `/en/warehouse/dangerous-goods/`, `/warehouse/dangerous-goods/` và `/vi/kho-bai/dangerous-goods/`. Mã kho giữ `DG` trong dữ liệu để lead cũ và dashboard không lệch.
+    - Thuật ngữ mới thêm vào bảng R14 mục 8 trước khi dùng: DC (Distribution Center, kho phân phối), FFM (Fulfillment, xử lý đơn hàng), CFS (Container Freight Station, kho gom hàng lẻ), DG (Dangerous Goods, hàng nguy hiểm), OMS, WMS, TMS nếu chưa có.
+    - **Dữ liệu Sanity dùng chung với web thật**, nên làm theo 2 bước để bản v1.13.1 không hỏng khi `content-rebuild` chạy:
+      - *Bước A (trước phát hành, chỉ thêm):* ô mới không bắt buộc `serviceTags` (danh sách mã: `ecom-ffm`, `retail-ffm`, `dc`, `bonded-cfs`, `dg-chemical`, `cross-border`, `docking`), `hubDistances` (mỗi dòng: điểm đến, số km; kèm `distancesSource`, `distancesAsOf`), `minLeaseMonths`, `areaNote`. Bản cũ bỏ qua ô lạ nên không hỏng. Điền giá trị cho 6 kho.
+      - *Bước B (ngay sau khi tag phát hành lên web thật):* chạy script đổi tên, khu vực, slug `binh-chanh`, mô tả dịch vụ. Script có chế độ chạy thử, lưu bản sao trước khi ghi, chạy lại không đổi gì thêm. Trước bước B, code mới đọc ô mới và vẫn chạy với dữ liệu cũ (test cả hai).
+18. **Trang Kho (tổng):**
+    - "Bonded or cross-border" → "Bonded or CFS" / "Ngoại quan hoặc CFS".
+    - Bộ lọc theo dịch vụ (chọn nhiều): DC, Retail FFM, eCom FFM, Hóa chất nguy hiểm (DG), Ngoại quan/CFS, TMĐT xuyên biên giới. **Không có** mục "Hóa chất" thường. Lọc không tải lại trang, địa chỉ ghi `?dv=dc,ecom-ffm` để chia sẻ được; tắt JavaScript thì hiện đủ 6 kho.
+    - Thẻ kho chỉ hiện các dịch vụ kho đó làm (nhãn), không hiện thông số.
+    - Bấm cả thẻ (ảnh, tên) đều vào trang kho, không chỉ nút "Xem kho". Một link bao trùm thẻ, không lồng link.
+19. **Kho Bình Chánh:** thêm "Thời gian thuê tối thiểu 3 tháng" / "Minimum lease: 3 months" ở phần thông tin chính (từ ô `minLeaseMonths`).
+20. Giữ ảnh kho hiện tại; ảnh mới thay sau, không thuộc R18.
+
+### 5. Trang khác
+
+21. **Trọn gói:** hero "Mọi dịch vụ – Một hóa đơn" / "All services – One invoice". Thêm 2 dịch vụ **thủ tục hải quan** và **kéo container từ cảng về kho** vào trang Trọn gói và khối Trọn gói trên trang Kho. Không viết lại thành "3 dịch vụ".
+22. **About:** tiêu đề "How WingX works" nói về **đối tác chiến lược** (WingX hợp tác với các chủ kho đối tác và nhà xe để vận hành trọn gói cho khách), bỏ câu "We do not own warehouses". Khối cam kết viết khẳng định, tích cực.
+23. **Tracking:** đổi thành tra cứu theo **số vận đơn (bill number)**, vẫn "Sắp ra mắt". Không gọi API của TMS (có nhưng chưa mở). Ô nhập kiểm tra định dạng số vận đơn như hiện nay kiểm tra mã: đúng định dạng thì báo chưa mở và mời email; sai thì nhắc kiểm tra. Không gửi mã đi đâu. Bỏ khối "Ước tính giá" trên trang này.
+24. **Careers:** thẻ vị trí có hiệu ứng như thẻ bài blog: nổi lên khi rê chuột, ảnh phóng nhẹ, tên chuyển màu #C43A0E. Có cả khi focus bằng bàn phím. `prefers-reduced-motion` thì không chuyển động, chỉ đổi màu.
+25. Đầu trang tiếng Việt xuống dòng ở 901–1050 px: đã có PR R14 [#173](https://github.com/WINGXLOGISTICS/wingx-web/pull/173) đang mở; R18 không làm lại. Nếu #173 chưa gộp khi R18 sẵn sàng phát hành thì báo phiên chính.
+
+### Nhi cần chốt (mặc định Claude đề xuất in đậm)
+
+1. Trang chủ `/` và 12 bài blog không thể chuyển hướng 301 sang `/en/` vì cùng địa chỉ với bản Việt (mục 1.2). **Chấp nhận: các địa chỉ này hiện bản Việt, có hreflang và nút sang bản Anh.**
+2. Gói "Kho + vận tải" dùng giá trị dịch vụ mới `warehouse-transport` (mục 11), dashboard và email có thêm loại này. **Đồng ý.**
+3. Khoảng cách: Claude đo trên Google Maps, làm tròn 5 km, ghi "khoảng"; Nhi xem bảng trước khi lên web (mục 16). **Đồng ý.**
+4. Form liên hệ lưu MySQL 12 tháng và gửi email về info@ (mục 3); trang Privacy thêm form liên hệ và Cloudflare. **Đồng ý.**
+
+### Việc của Nhi
+
+- Tạo tài khoản Cloudflare và widget Turnstile (tên miền wingx-logistics.vn, staging.wingx-logistics.vn, localhost), gửi Claude **khóa site** (công khai). Tự dán **khóa bí mật** vào `wingx-config.php` của web thật và staging. Claude gửi các bước cụ thể khi tới PR (f).
+- Chọn 1 trong 3 demo trang Liên hệ.
+- Xem bảng khoảng cách và bản Việt của các câu mới.
+
+### Cách làm
+
+PR nhỏ, test viết trước, mỗi PR dưới khoảng 400 dòng (không tính file đổi tên, ảnh). Thứ tự:
+
+- **(a) SPEC R18** (PR này).
+- **(b) Dữ liệu kho bước A:** schema Studio, script điền ô mới, bảng thuật ngữ. Unit test script (chạy thử, chạy lại).
+- **(c) Đổi địa chỉ ngôn ngữ:** chuyển thư mục route, `routes.ts`, hreflang, sitemap, `html-lang`, 404, chuyển hướng 301, cờ ở nút đổi ngôn ngữ. Playwright: mỗi trang có hreflang đúng; script kiểm 301 và link nội bộ.
+- **(d) Bỏ khung ước tính giá** và chữ hứa giá tức thì; khối "WingX khác biệt thế nào".
+- **(e) Nội dung:** hero, "Mọi dịch vụ – Một hóa đơn", "deliver", About, Trọn gói (hải quan, kéo container), Tracking.
+- **(f) Turnstile** trong PHP và form báo giá (PHPUnit trước).
+- **(g) Popup báo giá**, trang `/bao-gia/` ẩn 3 lựa chọn, sửa gói Kho + vận tải (`warehouse-transport`).
+- **(h) Trang Kho:** bộ lọc dịch vụ, thẻ chỉ có dịch vụ, cả thẻ là link; trang kho: dịch vụ mới, thuê tối thiểu, khoảng cách; ghim bản đồ.
+- **(i) Chân trang, logo, nút liên hệ nổi.**
+- **(j) Trang Liên hệ** (sau khi Nhi chọn demo) và `api/contact.php`.
+- **(k) Careers hover.**
+- Sau khi các PR gộp và staging xanh: báo phiên chính để xin Nhi "phát hành". Ngay sau khi tag lên web thật: chạy **bước B** dữ liệu kho, kiểm tra web thật.
+- Sau phát hành: rà toàn web ở 390, 768, 1440 px cả hai ngôn ngữ; link, 301, sitemap, hreflang; form chỉ thử trên staging; khả năng tiếp cận (axe), Lighthouse; `scripts/check-bots.mjs`. Sửa rồi báo.
+
+### Xong khi (R18)
+
+- [ ] Vào `wingx-logistics.vn` ra bản Việt; `/en/` ra bản Anh; mọi địa chỉ cũ (trừ 2 nhóm ở mục 1.2) trả 301 đúng trang.
+- [ ] Không còn khung ước tính giá hay câu hứa giá tức thì ở bất kỳ trang nào (kiểm bằng tìm chữ trong `out/`).
+- [ ] Mọi nút báo giá mở popup đúng form; gói Kho + vận tải luôn ra form Kho + vận tải.
+- [ ] Gửi form báo giá và liên hệ trên staging: thiếu hoặc sai captcha thì bị từ chối ở máy chủ; đúng thì lưu và gửi email "[STAGING]".
+- [ ] 6 kho đúng tên, khu vực, dịch vụ, PCCC theo sheet ở mọi chỗ; `/en/warehouse/dangerous-goods/` chuyển về `binh-chanh`.
+- [ ] Chân trang thấp hơn, có dòng thuộc Công ty Cổ phần Đầu tư WingX và logo WingX Holdings, không còn giấy phép vận tải và trụ sở chính.
+- [ ] axe không lỗi mức serious; Lighthouse không thấp hơn v1.13.1 quá 3 điểm ở mục nào.
