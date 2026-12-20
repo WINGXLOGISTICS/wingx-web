@@ -22,6 +22,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Trang báo giá: chọn dịch vụ xong (hoặc vào bằng link có `?service=`) thì ẩn khối 3 lựa chọn, chỉ còn form của dịch vụ đó và dòng "Service: … Change service" / "Dịch vụ: … Đổi dịch vụ" (R18 g2).
 - Sửa: gửi form báo giá lần hai sau khi báo lỗi không còn mất thời điểm mở form và nguồn khách (UTM, trang vào đầu tiên).
 - Sửa gói "Warehouse + transport" / "Kho + vận tải" ở trang Kho và trang Trọn gói: nút của gói này mở form Kho + vận tải (phần kho và phần vận tải, không có thông quan) thay vì form All in one. Dịch vụ mới `warehouse-transport` dùng chung cho web, PHP và Apps Script; sheet Leads, dashboard và email báo giá ghi "Kho + vận tải" / "Warehouse + transport", còn All in one ghi "Trọn gói" / "All in one" (R18 g1).
+- Bỏ khung ước tính giá ở trang chủ, trang từng kho và thẻ "Ước tính giá" ở trang Tra cứu; bỏ mọi câu hứa giá tức thì ("See warehouse prices instantly", "Xem ngay giá thuê kho", "Price shown instantly"...) ở cả hai ngôn ngữ, mô tả trang và dữ liệu có cấu trúc. Trang từng kho: khung bên ảnh chỉ còn nút báo giá. Sự kiện Umami `estimate_used` bỏ. `packages/pricing` và bảng giá trong Sanity giữ nguyên cho báo giá qua email (R18 d, mục 7).
+- Trang chủ: khối "How WingX is different" / "WingX khác biệt thế nào" thay chỗ khung ước tính giá, 3 ý Công nghệ (OMS, WMS, TMS tự phát triển), Giải pháp trọn gói, Kết nối; icon trong bộ icon thương hiệu. (R18 d, mục 15).
 - Đầu trang: nút ba gạch dùng đến 1080 px (trước là 900 px), cả hai ngôn ngữ. Từ 901 đến 1050 px, menu chữ bị xuống 2 dòng (bản Việt rõ nhất, bản Anh ở 901 đến 960 px). Từ 901 đến 1080 px, menu mở ra gọn ở bên phải, rộng 320 px. Máy tính từ 1081 px và điện thoại giữ nguyên.
 
 ## v1.13.1 (20/12/2026)

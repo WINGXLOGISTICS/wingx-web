@@ -133,9 +133,6 @@ test('tên kho và bản đồ tiếng Việt', async ({ page }) => {
   await page.goto('/kho-bai/dangerous-goods/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kho hàng nguy hiểm');
   await page.goto('/');
-  await expect(
-    page.locator('#estimate select option', { hasText: 'Sóng Thần 3 (Dĩ An)' }),
-  ).toHaveCount(1);
   await expect(page.locator('svg text', { hasText: 'CẢNG CÁT LÁI' })).toHaveCount(1);
   await expect(page.locator('svg text', { hasText: 'CAT LAI PORT' })).toHaveCount(0);
   await page.goto('/en/warehouse/song-than-3/');

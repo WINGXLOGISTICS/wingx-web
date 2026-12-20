@@ -64,7 +64,7 @@ export const nav = {
 export const hero = {
   eyebrow: 'One-stop logistics for SMEs',
   title: 'Your goods arrive. We handle the rest.',
-  lead: 'Warehousing and transport for SMEs in Ho Chi Minh City (including former Binh Duong) and Dong Nai. See warehouse prices instantly, or talk to a real person.',
+  lead: 'Warehousing and transport for SMEs in Ho Chi Minh City (including former Binh Duong) and Dong Nai. Tell us what you need and a real person sends your quote.',
   cta: 'Get a quote',
 };
 
@@ -75,7 +75,7 @@ export const whyOne = {
   points: [
     { title: 'One contact.', text: 'Who handles your order, by name.' },
     { title: 'One invoice.', text: 'Storage and transport together.' },
-    { title: 'Prices up front.', text: 'Warehouse rates on this site.' },
+    { title: 'Clear quotes.', text: 'Every fee written out, by email.' },
   ],
   papers: ['INVOICE · WAREHOUSE', 'INVOICE · TRUCKING', 'INVOICE · BROKER'],
   invoiceTitle: 'One invoice, every month',
@@ -91,7 +91,7 @@ export const services = {
     {
       key: 'warehouse',
       title: 'Warehouse',
-      text: 'Rent by m² or by pallet, from 1 month. General cargo. Price shown instantly.',
+      text: 'Rent by m² or by pallet, from 1 month. General cargo. Quote by email, every fee written out.',
       note: null, // Dòng giá "From … VND/m²/month" lấy từ bảng giá trong Sanity.
       link: 'View warehouses',
       href: routes.warehouse as string,
@@ -118,15 +118,27 @@ export const services = {
   ],
 };
 
-export const estimate = {
-  eyebrow: 'Instant estimate',
-  title: 'What would your space cost?',
-  lead: 'Pick a warehouse to see a reference price. Your final price comes in your quote. Prices exclude VAT. Under 50 m², pallets or handling: we quote by email.',
-  warehouseLabel: 'Warehouse',
-  areaLabel: 'Area (m²)',
-  monthsLabel: 'Duration (months)',
-  defaults: { warehouse: 'ST3', area: 200, months: 6 },
-  cta: 'Get the full quote by email',
+// SPEC R18 mục 15: thay khối ước tính giá. Icon lấy trong bộ icon thương hiệu.
+export const different = {
+  eyebrow: 'Why WingX',
+  title: 'How WingX is different',
+  points: [
+    {
+      title: 'Technology',
+      text: 'Our own in-house tech team builds the software we run for you: OMS (Order Management System), WMS (Warehouse Management System) and TMS (Transportation Management System).',
+      icon: 'wingx-tracking-light.svg',
+    },
+    {
+      title: 'Total solution',
+      text: 'Warehousing, transport, customs and delivery on one platform, with one team looking after your goods.',
+      icon: 'wingx-one-invoice-light.svg',
+    },
+    {
+      title: 'Connection',
+      text: 'A nationwide network of warehouses and transport that takes your goods wherever you sell.',
+      icon: 'wingx-route-light.svg',
+    },
+  ],
 };
 
 export const network = {
@@ -186,8 +198,8 @@ export const values = {
     {
       word: 'Fair',
       title: 'Know the price before the pallet moves.',
-      text: 'Rates are on this site from day one and match the service you actually use. No surprise lines on the invoice.',
-      tag: 'PRICE SHOWN FIRST',
+      text: 'Your quote lists every fee for the service you actually use. No surprise lines on the invoice.',
+      tag: 'EVERY FEE WRITTEN OUT',
       icon: 'wingx-instant-quote-light.svg',
     },
     {
@@ -245,7 +257,7 @@ const en = {
   hero,
   whyOne,
   services,
-  estimate,
+  different,
   network,
   steps,
   values,
@@ -289,7 +301,7 @@ const vi: HomeText = {
   hero: {
     eyebrow: 'Logistics trọn gói cho doanh nghiệp vừa và nhỏ',
     title: 'Hàng của bạn về tới nơi, phần còn lại để WingX lo.',
-    lead: 'Kho bãi và vận tải cho doanh nghiệp vừa và nhỏ tại TP.HCM (gồm cả Bình Dương cũ) và Đồng Nai. Xem ngay giá thuê kho, hoặc trao đổi trực tiếp với nhân viên WingX.',
+    lead: 'Kho bãi và vận tải cho doanh nghiệp vừa và nhỏ tại TP.HCM (gồm cả Bình Dương cũ) và Đồng Nai. Cho WingX biết bạn cần gì, nhân viên WingX sẽ gửi báo giá cho bạn.',
     cta: 'Nhận báo giá',
   },
   whyOne: {
@@ -299,7 +311,7 @@ const vi: HomeText = {
     points: [
       { title: 'Một đầu mối.', text: 'Bạn biết rõ ai đang lo đơn hàng của mình.' },
       { title: 'Một hóa đơn.', text: 'Lưu kho và vận chuyển chung một hóa đơn.' },
-      { title: 'Giá công khai.', text: 'Giá thuê kho có sẵn trên trang này.' },
+      { title: 'Báo giá rõ ràng.', text: 'Ghi rõ từng khoản phí, gửi qua email.' },
     ],
     papers: ['HÓA ĐƠN · KHO', 'HÓA ĐƠN · NHÀ XE', 'HÓA ĐƠN · HẢI QUAN'],
     invoiceTitle: 'Một hóa đơn mỗi tháng',
@@ -314,7 +326,7 @@ const vi: HomeText = {
       {
         key: 'warehouse',
         title: 'Kho bãi',
-        text: 'Thuê theo m² hoặc theo pallet, từ 1 tháng. Hàng thông thường. Xem giá ngay trên web.',
+        text: 'Thuê theo m² hoặc theo pallet, từ 1 tháng. Hàng thông thường. Báo giá qua email, ghi rõ từng khoản phí.',
         note: null,
         link: 'Xem các kho',
         href: vp('warehouse'),
@@ -340,15 +352,26 @@ const vi: HomeText = {
       },
     ],
   },
-  estimate: {
-    eyebrow: 'Ước tính nhanh',
-    title: 'Thuê kho cho lô hàng của bạn hết bao nhiêu?',
-    lead: 'Chọn một kho để xem giá tham khảo. Giá chính thức nằm trong báo giá WingX gửi bạn. Giá chưa gồm VAT (Value Added Tax, thuế giá trị gia tăng). Dưới 50 m², thuê theo pallet hoặc cần bốc xếp: WingX báo giá qua email.',
-    warehouseLabel: 'Kho',
-    areaLabel: 'Diện tích (m²)',
-    monthsLabel: 'Thời gian thuê (tháng)',
-    defaults: { warehouse: 'ST3', area: 200, months: 6 },
-    cta: 'Nhận báo giá chi tiết qua email',
+  different: {
+    eyebrow: 'Vì sao chọn WingX',
+    title: 'WingX khác biệt thế nào',
+    points: [
+      {
+        title: 'Công nghệ',
+        text: 'WingX có đội công nghệ riêng, tự phát triển phần mềm phục vụ khách hàng: OMS (Order Management System, hệ thống quản lý đơn hàng), WMS (Warehouse Management System, hệ thống quản lý kho) và TMS (Transportation Management System, hệ thống quản lý vận tải).',
+        icon: 'wingx-tracking-light.svg',
+      },
+      {
+        title: 'Giải pháp trọn gói',
+        text: 'Kho bãi, vận tải, thông quan và giao hàng trên cùng một nền tảng, một đội theo sát hàng của bạn.',
+        icon: 'wingx-one-invoice-light.svg',
+      },
+      {
+        title: 'Kết nối',
+        text: 'Mạng lưới kho và vận tải rộng khắp cả nước, đưa hàng tới mọi nơi bạn bán.',
+        icon: 'wingx-route-light.svg',
+      },
+    ],
   },
   network: {
     eyebrow: 'Mạng lưới kho',
@@ -430,8 +453,8 @@ const vi: HomeText = {
       {
         word: 'Công bằng',
         title: 'Biết giá trước khi hàng rời kệ.',
-        text: 'Giá có trên web ngay từ đầu và đúng với dịch vụ bạn dùng. Không có khoản phí bất ngờ trên hóa đơn.',
-        tag: 'GIÁ CÔNG KHAI TRƯỚC',
+        text: 'Báo giá ghi rõ từng khoản phí, đúng với dịch vụ bạn dùng. Không có khoản phí bất ngờ trên hóa đơn.',
+        tag: 'GHI RÕ TỪNG KHOẢN PHÍ',
         icon: 'wingx-instant-quote-light.svg',
       },
       {

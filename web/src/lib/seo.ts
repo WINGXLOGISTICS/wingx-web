@@ -9,7 +9,7 @@ import { counterpartPath, localeOfPath, PAGE_PATHS } from './i18n/routes';
 export const SITE_NAME = 'WingX Logistics';
 
 export const siteDescription =
-  'Warehousing and transport for SMEs in Ho Chi Minh City and Dong Nai. See warehouse prices instantly, or talk to a real person.';
+  'Warehousing and transport for SMEs in Ho Chi Minh City and Dong Nai. Warehousing, transport and customs from one partner, with one invoice.';
 
 export const homeTitle = 'Warehouse & transport in Ho Chi Minh City | WingX Logistics';
 
@@ -19,7 +19,7 @@ export const seoText: Record<Locale, { homeTitle: string; siteDescription: strin
   vi: {
     homeTitle: 'Cho thuê kho bãi và vận tải tại TP.HCM | WingX Logistics',
     siteDescription:
-      'Kho bãi và vận tải cho doanh nghiệp vừa và nhỏ tại TP.HCM và Đồng Nai. Xem ngay giá thuê kho, hoặc trao đổi trực tiếp với nhân viên WingX.',
+      'Kho bãi và vận tải cho doanh nghiệp vừa và nhỏ tại TP.HCM và Đồng Nai. Kho bãi, vận tải và thông quan từ một đối tác, một hóa đơn.',
   },
 };
 

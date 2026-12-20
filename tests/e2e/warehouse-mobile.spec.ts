@@ -37,17 +37,6 @@ test.describe('điện thoại', () => {
     const barBox = await bar(page).boundingBox();
     expect(footer!.y + footer!.height).toBeLessThanOrEqual(barBox!.y + 1);
   });
-
-  test('thanh báo giá mang theo diện tích đang nhập', async ({ page }) => {
-    await page.goto('/en/warehouse/song-than-3/');
-    await page.getByLabel('Area (m²)').fill('400');
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await bar(page).getByRole('link', { name: 'Get a quote' }).click();
-    // SPEC R18 mục 8: mở popup báo giá với kho và diện tích đang xem.
-    const dialog = page.getByRole('dialog', { name: 'Get a quote' });
-    await expect(dialog.locator('[name="wh_warehouse"]')).toHaveValue('song-than-3');
-    await expect(dialog.locator('[name="wh_qty"]')).toHaveValue('400');
-  });
 });
 
 test('desktop: không có thanh dính đáy', async ({ page, viewport }) => {

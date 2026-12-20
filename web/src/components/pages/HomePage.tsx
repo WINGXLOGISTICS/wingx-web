@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import { jsonLdScript, organizationJsonLd, pageMeta, seoText } from '@/lib/seo';
-import { Estimate } from '@/components/home/Estimate';
+import { jsonLdScript, lowestRate, organizationJsonLd, pageMeta, seoText } from '@/lib/seo';
+import { Different } from '@/components/home/Different';
 import { Network } from '@/components/home/Network';
 import { Hero, HowItWorks, Services, WhyOnePartner } from '@/components/home/StaticSections';
 import { LatestInsights } from '@/components/home/LatestInsights';
 import { Values } from '@/components/home/Values';
 import { latestPosts } from '@/lib/blog';
-import { lowestRate } from '@/lib/estimate-view';
 import type { Locale } from '@/lib/i18n/locales';
 import { pagePath } from '@/lib/i18n/routes';
 import { getSiteData } from '@/lib/sanity';
@@ -35,11 +34,9 @@ export async function HomePage({ locale }: { locale: Locale }) {
       />
       <Hero locale={locale} />
       <WhyOnePartner locale={locale} />
-      <Services fromRate={priceTable ? lowestRate(priceTable) : undefined} locale={locale} />
-      {/* Khối giá chỉ hiện khi có bảng giá đã xác nhận và có kho (SPEC R2, khối 5). */}
-      {priceTable && warehouses.length > 0 && (
-        <Estimate table={priceTable} warehouses={warehouses} locale={locale} />
-      )}
+      <Services fromRate={lowestRate(priceTable) ?? undefined} locale={locale} />
+      {/* SPEC R18 mục 15: thay khối ước tính giá. */}
+      <Different locale={locale} />
       {/* Bản đồ cần danh sách kho từ Sanity (SPEC R2, khối 6). */}
       {warehouses.length > 0 && <Network warehouses={warehouses} locale={locale} />}
       <HowItWorks locale={locale} />
