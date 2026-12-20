@@ -48,3 +48,12 @@ export function firstUseIssues(text: string): string[] {
     return at !== -1 && at + full.indexOf(term) === first ? [] : [term];
   });
 }
+
+/**
+ * Dòng viết đủ các từ viết tắt có trong chữ lấy từ dữ liệu (nhãn dịch vụ kho, ô "Hệ thống"),
+ * đặt ngay trước chữ đó trên trang tiếng Việt. Không có từ nào cần viết đủ thì null.
+ */
+export function glossaryNote(texts: string[]): string | null {
+  const terms = firstUseIssues(texts.join('\n'));
+  return terms.length ? `${terms.map((t) => GLOSSARY[t]).join('; ')}.` : null;
+}

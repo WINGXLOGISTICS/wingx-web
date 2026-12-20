@@ -1,4 +1,5 @@
 // Hàm thuần cho trang Kho và Chi tiết kho. Test: warehouse-view.test.ts.
+import { FILTER_SERVICES, type ServiceCode } from './warehouse-services';
 
 export const SANITY_CDN = 'https://cdn.sanity.io/';
 
@@ -53,9 +54,32 @@ export const otherWarehouses = <T extends { slug: string }>(list: T[], slug: str
 export const eyebrow = (w: { code: string; region: string }) =>
   `${w.code} · ${w.region.toUpperCase()}`;
 
-/** Bộ lọc "What do you store?" ở trang Kho: theo trường "Loại hàng nhận" trong Sanity. */
-export const matchWarehouses = <T extends { cargoTypes: string[] }>(list: T[], type: string) =>
-  list.filter((w) => w.cargoTypes.includes(type));
+/** Bộ lọc dịch vụ trang Kho (SPEC R18 mục 18): kho làm đủ mọi dịch vụ đã chọn. */
+export const matchServices = <T extends { serviceTags: ServiceCode[] }>(
+  list: T[],
+  codes: readonly ServiceCode[],
+) => list.filter((w) => codes.every((c) => w.serviceTags.includes(c)));
+
+/** Tham số địa chỉ của bộ lọc: ?dv=dc,ecom-ffm. */
+export const SERVICE_PARAM = 'dv';
+
+/** Đọc ?dv= từ location.search: chỉ mã có trong bộ lọc, không trùng, theo thứ tự chuẩn. */
+export function parseServiceParam(search: string): ServiceCode[] {
+  const raw = new URLSearchParams(search).get(SERVICE_PARAM) ?? '';
+  const picked = raw.split(',').map((s) => s.trim());
+  return FILTER_SERVICES.filter((c) => picked.includes(c));
+}
+
+/** location.search mới khi chọn bộ lọc. Giữ query khác (UTM); dấu phẩy để nguyên cho dễ đọc. */
+export function serviceSearch(search: string, codes: readonly ServiceCode[]): string {
+  const params = new URLSearchParams(search);
+  params.delete(SERVICE_PARAM);
+  const rest = params.toString();
+  const sorted = FILTER_SERVICES.filter((c) => codes.includes(c));
+  const dv = sorted.length ? `${SERVICE_PARAM}=${sorted.join(',')}` : '';
+  const q = [rest, dv].filter(Boolean).join('&');
+  return q ? `?${q}` : '';
+}
 
 export const matchLine = (n: number, l: 'en' | 'vi' = 'en') =>
   l === 'vi' ? `${n} KHO PHÙ HỢP` : n === 1 ? '1 WAREHOUSE FITS' : `${n} WAREHOUSES FIT`;

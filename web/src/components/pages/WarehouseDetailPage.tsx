@@ -15,6 +15,10 @@ import { WarehouseEstimate } from '@/components/warehouse/WarehouseEstimate';
 import styles from '@/components/warehouse/warehouse.module.css';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { eyebrow, otherWarehouses, photoSrc, photoSrcSet } from '@/lib/warehouse-view';
+import { warehouseName } from '@/lib/warehouse-label';
+import { hubLabel, serviceLabel } from '@/lib/warehouse-services';
+import { approxKm, formatDate } from '@/lib/i18n/format';
+import { glossaryNote } from '@/lib/i18n/glossary';
 import { BreadcrumbLd } from '@/components/shared/JsonLd';
 
 // Thân trang một kho, dùng chung cho /warehouse/<slug>/ và /vi/kho-bai/<slug>/ (SPEC R14).
@@ -33,12 +37,13 @@ async function find(params: Props['params'], locale: Locale) {
   return { ...data, warehouse };
 }
 
+// SPEC R18 mục 16, 17: có diện tích bằng chữ thì bỏ số; có khoảng cách mới thì bỏ ô cũ.
 const leadInput = (w: Warehouse, table: WarehousePriceTable | null): LeadInput => ({
-  area: w.availableArea,
-  asOf: w.availableAreaAsOf,
+  area: w.areaNote ? null : w.availableArea,
+  asOf: w.areaNote ? null : w.availableAreaAsOf,
   priceFrom: lowestRate(table),
   place: w.area,
-  distances: w.distances,
+  distances: w.hubDistances.length ? null : w.distances,
 });
 
 export async function warehouseMeta({ params }: Props, locale: Locale): Promise<Metadata> {
@@ -60,20 +65,34 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
   const home = pagePath('warehouse', locale);
   const here = (slug: string) => warehousePath(slug, locale);
   const rentFrom = priceTable?.durationBands[0];
+  const name = detail.title(w.name);
+  // Dịch vụ: ô mới serviceTags; dữ liệu cũ chưa có thì dùng danh sách cũ.
+  const services = w.serviceTags.length
+    ? w.serviceTags.map((c) => ({ name: serviceLabel(c, locale), code: null }))
+    : w.services;
+  // Bản Việt: viết đủ từ viết tắt trong chữ lấy từ dữ liệu, ngay trước lần đầu (SPEC R14 mục 8).
+  const gloss =
+    locale === 'vi'
+      ? glossaryNote(
+          [detail.facts.fire, w.fire, w.security, w.loading, w.cargo, w.systems]
+            .concat(services.flatMap((s) => [s.name, s.code]))
+            .filter((t): t is string => !!t),
+        )
+      : null;
 
   return (
     <>
       <BreadcrumbLd
         trail={[
           { name: homeText[locale].pageNames.warehouse, path: home },
-          { name: w.name, path: here(w.slug) },
+          { name, path: here(w.slug) },
         ]}
         locale={locale}
       />
       <>
         <div className={`wrap ${styles.head}`}>
           <nav aria-label="Breadcrumb" className={styles.crumb}>
-            <a href={home}>{detail.crumb}</a> / {w.region} / {w.name}
+            <a href={home}>{detail.crumb}</a> / {w.region} / {name}
           </nav>
           <nav id="warehouse-pick" aria-label={detail.pickLabel} className={styles.pick}>
             {warehouses.map((o) => (
@@ -87,7 +106,7 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
             ))}
           </nav>
           <p className={`tag ${styles.accent}`}>{eyebrow(w)}</p>
-          <h1 className={styles.h1}>{detail.title(w.name)}</h1>
+          <h1 className={styles.h1}>{name}</h1>
           <WarehouseLeadLine className="muted" input={leadInput(w, priceTable)} locale={locale} />
         </div>
 
@@ -97,7 +116,7 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
         </div>
         <PickScroll navId="warehouse-pick" />
         <QuoteBar
-          name={w.name}
+          name={name}
           href={quoteHref({ service: 'warehouse', warehouse: w.slug }, locale)}
           locale={locale}
         />
@@ -107,51 +126,82 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
             <h2 id="facts" className={styles.h3}>
               {detail.facts.title}
             </h2>
+            {gloss && <p className={`muted ${styles.gloss}`}>{gloss}</p>}
             <dl className={styles.facts}>
-              <FreeSpaceFact
-                area={w.availableArea}
-                asOf={w.availableAreaAsOf}
-                label={detail.facts.space}
-                note={detail.facts.spaceNote}
-                locale={locale}
-                classes={{
-                  fact: styles.fact ?? '',
-                  big: styles.big ?? '',
-                  small: styles.small ?? '',
-                }}
-              />
+              {w.areaNote ? (
+                <Fact label={detail.facts.area}>{w.areaNote}</Fact>
+              ) : (
+                <FreeSpaceFact
+                  area={w.availableArea}
+                  asOf={w.availableAreaAsOf}
+                  label={detail.facts.space}
+                  note={detail.facts.spaceNote}
+                  locale={locale}
+                  classes={{
+                    fact: styles.fact ?? '',
+                    big: styles.big ?? '',
+                    small: styles.small ?? '',
+                  }}
+                />
+              )}
               <Fact label={detail.facts.fire}>{w.fire}</Fact>
               <Fact label={detail.facts.security}>{w.security}</Fact>
               <Fact label={detail.facts.loading}>{w.loading}</Fact>
               <Fact label={detail.facts.cargo}>{w.cargo}</Fact>
-              {rentFrom != null && (
-                <Fact label={detail.facts.rentFrom} mono>
-                  {month(rentFrom)}
+              {w.minLeaseMonths != null ? (
+                <Fact label={detail.facts.minLease} mono>
+                  {month(w.minLeaseMonths)}
                 </Fact>
+              ) : (
+                rentFrom != null && (
+                  <Fact label={detail.facts.rentFrom} mono>
+                    {month(rentFrom)}
+                  </Fact>
+                )
               )}
               <Fact label={detail.facts.systems} wide>
                 {w.systems}
               </Fact>
             </dl>
           </section>
-          {(w.services.length > 0 || w.note) && (
-            <section aria-labelledby="services">
-              <h2 id="services" className={styles.h3}>
-                {detail.services}
-              </h2>
-              {w.services.length > 0 && (
+          <div className={styles.side}>
+            {(services.length > 0 || w.note) && (
+              <section aria-labelledby="services">
+                <h2 id="services" className={styles.h3}>
+                  {detail.services}
+                </h2>
+                {services.length > 0 && (
+                  <ul className={styles.services}>
+                    {services.map((s) => (
+                      <li key={s.name}>
+                        <span>{s.name}</span>
+                        {s.code && <span className="tag muted">{s.code}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {w.note && <p className={styles.note}>{w.note}</p>}
+              </section>
+            )}
+            {w.distancesAsOf && w.hubDistances.length > 0 && (
+              <section aria-labelledby="distances">
+                <h2 id="distances" className={styles.h3}>
+                  {detail.distances.title}
+                </h2>
                 <ul className={styles.services}>
-                  {w.services.map((s) => (
-                    <li key={s.name}>
-                      <span>{s.name}</span>
-                      {s.code && <span className="tag muted">{s.code}</span>}
+                  {w.hubDistances.map((d) => (
+                    <li key={d.target}>
+                      <span>{hubLabel(d.target, locale)}</span>
+                      <span className="mono">{approxKm(d.km, locale)}</span>
                     </li>
                   ))}
                 </ul>
-              )}
-              {w.note && <p className={styles.note}>{w.note}</p>}
-            </section>
-          )}
+                <p className={`muted ${styles.gloss}`}>
+                  {detail.distances.note(formatDate(w.distancesAsOf, locale))}
+                </p>
+              </section>
+            )}
+          </div>
         </div>
 
         <Others
@@ -159,6 +209,7 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
           href={here}
           title={detail.others}
           view={detail.view}
+          locale={locale}
         />
       </>
     </>
@@ -194,11 +245,13 @@ function Others({
   href,
   title,
   view,
+  locale,
 }: {
   list: Warehouse[];
   href: (slug: string) => string;
   title: string;
   view: string;
+  locale: Locale;
 }) {
   if (list.length === 0) return null;
   return (
@@ -224,7 +277,7 @@ function Others({
               )}
               <span className={styles.otherBody}>
                 <span className={`tag ${styles.accent}`}>{eyebrow(o)}</span>
-                <span className={styles.otherName}>{o.name}</span>
+                <span className={styles.otherName}>{warehouseName(o.name, locale)}</span>
                 {o.short && <span className="muted">{o.short}</span>}
                 <span className="lk">{view}</span>
               </span>

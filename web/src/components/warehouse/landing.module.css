@@ -44,6 +44,60 @@
   box-shadow: var(--wx-shadow-e3);
 }
 
+.finder[hidden] {
+  display: none;
+}
+
+/* fieldset: bỏ viền mặc định; legend đứng như tiêu đề */
+fieldset.finder {
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+fieldset.finder legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+fieldset.finder legend + * {
+  clear: both;
+}
+
+.gloss {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.filterFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wx-space-8);
+}
+
+.clear {
+  min-height: 44px;
+  padding: 0 var(--wx-space-4);
+  border: 0;
+  background: none;
+  color: var(--wx-cta);
+  font: 500 14px var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.empty {
+  margin: 0;
+  padding: var(--wx-space-24);
+  border-radius: var(--wx-radius-block);
+  background: var(--wx-surface-raised);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -68,43 +122,6 @@
 
 .count {
   margin: 0;
-}
-
-.matches {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.matches a {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 0;
-  border-top: 1px solid var(--wx-midnight-5);
-  color: var(--wx-text);
-  text-decoration: none;
-}
-
-.matches img {
-  width: 56px;
-  height: 44px;
-  object-fit: cover;
-  border-radius: var(--wx-radius-small);
-}
-
-.matchName {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-
-.matchName b {
-  font-weight: 600;
-}
-
-.matchName .muted {
-  font-size: 13px;
 }
 
 .code {
@@ -141,6 +158,7 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border-radius: var(--wx-radius-block);
@@ -170,13 +188,51 @@
   padding: var(--wx-space-24);
 }
 
-.cardBody p {
-  margin: 0;
+/* Cả thẻ là một link: link ở tên kho phủ toàn thẻ (không lồng link). */
+.cardLink {
+  color: inherit;
+  text-decoration: none;
 }
 
-.cardBody .muted {
-  font-size: 15px;
-  line-height: 1.55;
+.cardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.cardLink:focus-visible::after {
+  outline: 2px solid var(--wx-focus);
+  outline-offset: -3px;
+  border-radius: var(--wx-radius-block);
+}
+
+.card:hover .cardLink {
+  color: var(--wx-cta);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: var(--wx-space-4) 10px;
+  border-radius: var(--wx-radius-label);
+  background: var(--wx-surface-tint);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cardBody p {
+  margin: 0;
 }
 
 .cardBody :global(.lk) {

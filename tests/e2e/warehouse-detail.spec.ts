@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 test('đủ khối, không có chữ giữ chỗ', async ({ page }) => {
   const text = await page.locator('body').innerText();
   expect(text).not.toMatch(/\[[A-Z ]+\]|\{\{/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Song Than 3 warehouse');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Song Than 3 Warehouse');
   await expect(page.getByRole('link', { name: 'ST3 Song Than 3' })).toHaveAttribute(
     'aria-current',
     'page',

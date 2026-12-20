@@ -13,12 +13,12 @@ test('trang kho: giá ghi "reference price", diện tích có ngày kiểm tra',
   await expect(facts).toContainText('Checked 18 Dec 2026, or sized to your needs');
 });
 
-test('/en/warehouse/: đoạn đầu có diện tích và ngày kiểm tra', async ({ page }) => {
+// SPEC R18 mục 17: kho có ô areaNote ("Flexible to your needs") thì không hiện số diện tích trống.
+test('/en/warehouse/: có kho ghi diện tích bằng chữ thì đoạn đầu không có số', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
   await page.goto('/en/warehouse/');
-  await expect(page.locator('.lead').first()).toContainText(
-    'each with about 1,000 m² free, or sized',
-  );
+  await expect(page.locator('.lead').first()).toContainText('6 warehouses, sized to your needs.');
+  await expect(page.locator('.lead').first()).not.toContainText('m² free');
 });
 
 test('quá 60 ngày: ẩn con số và ngày, máy tính giá không dùng số cũ', async ({ page }) => {
