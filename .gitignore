@@ -32,3 +32,6 @@ web/next-env.d.ts
 *.tsbuildinfo
 test-results/
 playwright-report/
+
+# bản sao dữ liệu Sanity trước khi script ghi (scripts/r18-warehouses.mjs)
+backups/

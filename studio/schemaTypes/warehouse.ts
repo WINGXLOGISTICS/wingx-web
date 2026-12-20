@@ -1,4 +1,10 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import {
+  HUB_TARGETS,
+  SERVICE_CODES,
+  hubLabel,
+  serviceLabel,
+} from '../../web/src/lib/warehouse-services';
 import { localeField } from './locale';
 
 // Trường bám theo design/handoff-2026-12-17/04-content/warehouses.json.
@@ -125,6 +131,77 @@ export const warehouse = defineType({
       ],
     }),
     localeField({ name: 'note', title: 'Ghi chú (hiện dưới danh sách dịch vụ)', kind: 'text' }),
+    // SPEC R18 mục 16, 17, 19 (bước A): ô mới, không bắt buộc; web v1.13.1 bỏ qua ô lạ.
+    defineField({
+      name: 'serviceTags',
+      title: 'Dịch vụ (nhãn và bộ lọc trang Kho)',
+      type: 'array',
+      of: [defineArrayMember({ type: 'string' })],
+      options: { list: SERVICE_CODES.map((c) => ({ title: serviceLabel(c, 'vi'), value: c })) },
+    }),
+    localeField({
+      name: 'areaNote',
+      title: 'Diện tích (chữ)',
+      description:
+        'Ví dụ "Flexible to your needs" / "Linh hoạt theo nhu cầu". Thay cho số diện tích trống.',
+      kind: 'string',
+    }),
+    defineField({
+      name: 'minLeaseMonths',
+      title: 'Thời gian thuê tối thiểu (tháng)',
+      description:
+        'Để trống nếu không có. Ví dụ 3: trang kho hiện "Thời gian thuê tối thiểu 3 tháng".',
+      type: 'number',
+      validation: (r) => r.integer().positive(),
+    }),
+    defineField({
+      name: 'hubDistances',
+      title: 'Khoảng cách tới cảng, sân bay',
+      description:
+        'Đường bộ theo Google Maps, làm tròn tới 5 km. Cần nguồn và ngày đo bên dưới, thiếu ngày thì web không hiện.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'hubDistance',
+          fields: [
+            defineField({
+              name: 'target',
+              title: 'Điểm đến',
+              type: 'string',
+              options: { list: HUB_TARGETS.map((t) => ({ title: hubLabel(t, 'vi'), value: t })) },
+              validation: (r) => r.required(),
+            }),
+            defineField({
+              name: 'km',
+              title: 'Số km',
+              type: 'number',
+              validation: (r) => r.required().positive(),
+            }),
+          ],
+          preview: { select: { title: 'target', subtitle: 'km' } },
+        }),
+      ],
+      validation: (r) => r.unique(),
+    }),
+    defineField({
+      name: 'distancesSource',
+      title: 'Nguồn khoảng cách',
+      description: 'Ví dụ "Google Maps".',
+      type: 'string',
+    }),
+    defineField({
+      name: 'distancesAsOf',
+      title: 'Ngày đo khoảng cách',
+      description: 'Bắt buộc khi có khoảng cách.',
+      type: 'date',
+      validation: (r) =>
+        r.custom((v, ctx) =>
+          (ctx.document?.hubDistances as unknown[] | undefined)?.length && !v
+            ? 'Cần ngày đo cho khoảng cách'
+            : true,
+        ),
+    }),
     defineField({
       name: 'dangerousGoods',
       title: 'Kho hàng nguy hiểm (báo giá qua email)',

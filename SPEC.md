@@ -1200,6 +1200,12 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 | B/L | B/L (Bill of Lading, vận đơn đường biển) |
 | HS | mã HS (Harmonized System, mã phân loại hàng hóa) |
 | VAT | VAT (Value Added Tax, thuế giá trị gia tăng) |
+| DC | DC (Distribution Center, kho phân phối) |
+| FFM | FFM (Fulfillment, xử lý đơn hàng) |
+| DG | DG (Dangerous Goods, hàng nguy hiểm) |
+| OMS | OMS (Order Management System, hệ thống quản lý đơn hàng) |
+| WMS | WMS (Warehouse Management System, hệ thống quản lý kho) |
+| TMS | TMS (Transportation Management System, hệ thống quản lý vận tải) |
 
   - Từ viết tắt tiếng Việt cũng giải thích lần đầu: PCCC (phòng cháy chữa cháy), KCN (khu công nghiệp).
   - Gặp thuật ngữ mới chưa có trong bảng thì thêm vào bảng trước khi dùng.

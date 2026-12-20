@@ -10,6 +10,7 @@ import type {
 import type { PrivacyPolicy } from '../privacy';
 import type { JobOpening } from '../careers';
 import type { Locale } from './locales';
+import { hubDistances, serviceTags } from '../warehouse-services';
 
 // SPEC R14 mục 4: ô chữ trong Sanity dạng { en, vi }. Dữ liệu chưa chuyển (chữ thường) vẫn đọc được,
 // nên web và script chuyển dữ liệu không phải lên cùng lúc.
@@ -44,8 +45,17 @@ export function localize<T>(
 
 type Raw<T, K extends keyof T> = Omit<T, K> & { [P in K]: Localized<NonNullable<T[P]>> };
 
+/** Ô mới của R18 (bước A): không bắt buộc, dữ liệu cũ chưa có. */
+type R18Fields =
+  | 'serviceTags'
+  | 'hubDistances'
+  | 'distancesSource'
+  | 'distancesAsOf'
+  | 'minLeaseMonths'
+  | 'areaNote';
+
 export type RawWarehouse = Raw<
-  Omit<Warehouse, 'photos' | 'services'>,
+  Omit<Warehouse, 'photos' | 'services' | R18Fields>,
   | 'name'
   | 'locality'
   | 'region'
@@ -62,6 +72,12 @@ export type RawWarehouse = Raw<
   _id?: string;
   photos: (Omit<WarehousePhoto, 'alt'> & { alt: Localized<string> })[];
   services: (Omit<WarehouseService, 'name'> & { name: Localized<string> })[];
+  serviceTags?: unknown;
+  hubDistances?: unknown;
+  distancesSource?: string | null;
+  distancesAsOf?: string | null;
+  minLeaseMonths?: number | null;
+  areaNote?: Localized<string>;
 };
 export type RawTransportService = Raw<
   TransportService,
@@ -113,6 +129,7 @@ export function localizeSiteData(
     const f = (k: keyof RawWarehouse) => `${id}.${String(k)}`;
     const { _id, ...rest } = w;
     void _id;
+    const distances = hubDistances(w.hubDistances, w.distancesAsOf);
     return {
       ...rest,
       name: t(w.name, f('name')) ?? '',
@@ -135,6 +152,13 @@ export function localizeSiteData(
         ...s,
         name: t(s.name, `${id}.services[${i}].name`) ?? '',
       })),
+      serviceTags: serviceTags(w.serviceTags),
+      hubDistances: distances,
+      distancesSource: distances.length ? (w.distancesSource ?? null) : null,
+      distancesAsOf: distances.length ? (w.distancesAsOf ?? null) : null,
+      minLeaseMonths:
+        typeof w.minLeaseMonths === 'number' && w.minLeaseMonths > 0 ? w.minLeaseMonths : null,
+      areaNote: t(w.areaNote, f('areaNote')),
     };
   });
 
@@ -166,6 +190,7 @@ export function localizeSiteData(
     ...raw.settings,
     address: t(raw.settings.address, 'siteSettings.address'),
     headOffice: t(raw.settings.headOffice, 'siteSettings.headOffice'),
+    legalNameVi: raw.settings.legalNameVi ?? null,
   };
 
   const privacy: PrivacyPolicy | null = raw.privacy && {
