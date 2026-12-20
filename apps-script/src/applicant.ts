@@ -50,6 +50,11 @@ export function cvFileName(app: Application): string {
 }
 
 /** Thư mục con trong "Applicants": mỗi vị trí một thư mục, đặt theo tên vị trí. */
+/** Tên thư mục Drive gốc của CV, theo tên sheet lead: sheet thử (staging) thì thư mục thử. */
+export function applicantsFolderName(sheetName: string): string {
+  return /staging/i.test(sheetName) ? 'Applicants (staging)' : 'Applicants';
+}
+
 export function roleFolderName(app: Application): string {
   return s(app.job_title) || s(app.job_slug) || 'Other';
 }

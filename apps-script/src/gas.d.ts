@@ -21,13 +21,17 @@ interface GasResponse {
   getContentText(): string;
 }
 declare const PropertiesService: {
-  getScriptProperties(): { getProperty(key: string): string | null };
+  getScriptProperties(): {
+    getProperty(key: string): string | null;
+    setProperty(key: string, value: string): unknown;
+  };
 };
 declare const SpreadsheetApp: {
   openById(id: string | null): {
     getSheetByName(name: string): GasSheet | null;
     insertSheet(name: string): GasSheet;
     getUrl(): string;
+    getName(): string;
   };
   newDataValidation(): {
     requireValueInList(
@@ -79,10 +83,14 @@ interface GasIterator<T> {
   next(): T;
 }
 interface GasFolder {
+  getId(): string;
   getFoldersByName(name: string): GasIterator<GasFolder>;
   getFolders(): GasIterator<GasFolder>;
   getFiles(): GasIterator<GasFile>;
   createFolder(name: string): GasFolder;
   createFile(blob: unknown): GasFile;
 }
-declare const DriveApp: { getFolderById(id: string | null): GasFolder };
+declare const DriveApp: {
+  getFolderById(id: string | null): GasFolder;
+  getRootFolder(): GasFolder;
+};
