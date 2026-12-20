@@ -45,7 +45,7 @@ test('đầu trang: popup mở bước chọn dịch vụ, Esc đóng và trả 
   await expect(dialog(page)).toBeHidden();
   // Mobile: menu đã đóng nên nút không còn hiện; trả focus chỉ kiểm ở desktop.
   if (!isMobile) await expect(cta).toBeFocused();
-  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+  await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe('');
 });
 
 test('trang kho: form Kho, chọn sẵn kho đang xem; nút Close đóng', async ({ page }) => {
@@ -55,7 +55,7 @@ test('trang kho: form Kho, chọn sẵn kho đang xem; nút Close đóng', async
   await expect(checked(page)).toHaveValue('warehouse');
   await expect(dialog(page).locator('[name="wh_warehouse"]')).toHaveValue('an-suong');
   await expect(dialog(page).getByRole('group', { name: 'What do you need?' })).toBeHidden();
-  await expect(dialog(page).getByLabel('Rent by')).toBeVisible();
+  await expect(dialog(page).getByRole('combobox', { name: /^Rent by/ })).toBeVisible();
   await dialog(page).getByRole('button', { name: 'Close' }).click();
   await expect(dialog(page)).toBeHidden();
 });
@@ -126,8 +126,90 @@ test.describe('trang báo giá', () => {
     await page.getByRole('button', { name: 'Change service' }).click();
     await expect(page.getByLabel(/Transport only/)).toBeFocused();
     await page.getByLabel(/Warehouse only/).check();
-    await expect(page.getByLabel('Rent by')).toBeVisible();
+    await expect(page.getByRole('combobox', { name: /^Rent by/ })).toBeVisible();
     // Nút đầu trang trên chính trang báo giá: không mở popup.
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });
+
+// SPEC R18 mục 9a (Nhi thêm 20/12/2026): thẻ chọn dịch vụ dạng danh sách, 3 thẻ cao bằng nhau.
+const LISTS = {
+  en: {
+    page: '/quote/',
+    from: '/about/',
+    group: 'What do you need?',
+    cards: {
+      'Warehouse only': ['Rent by m²', 'Rent by pallet'],
+      'Transport only': [
+        'FCL – Full container load',
+        'LCL – Less than container load',
+        'FTL – Full truckload',
+        'LTL – Less than truckload',
+      ],
+      'All in one': [
+        'Warehouse + transport',
+        'Customs clearance',
+        'Container haulage from port to warehouse',
+        'One contract, one invoice',
+      ],
+    },
+  },
+  vi: {
+    page: '/vi/bao-gia/',
+    from: '/vi/gioi-thieu/',
+    group: 'Bạn cần dịch vụ nào?',
+    cards: {
+      'Chỉ thuê kho': ['Thuê theo m²', 'Thuê theo pallet'],
+      'Chỉ vận tải': [
+        'FCL – Hàng nguyên container',
+        'LCL – Hàng lẻ ghép container',
+        'FTL – Thuê nguyên xe tải',
+        'LTL – Hàng lẻ ghép xe',
+      ],
+      'Trọn gói': [
+        'Kho + vận tải',
+        'Thủ tục hải quan',
+        'Kéo container từ cảng về kho',
+        'Một hợp đồng, một hóa đơn',
+      ],
+    },
+  },
+} as const;
+
+for (const [lang, t] of Object.entries(LISTS)) {
+  for (const where of ['trang', 'popup'] as const) {
+    test(`${lang} ${where}: thẻ chọn dịch vụ là danh sách, cao bằng nhau`, async ({
+      page,
+      isMobile,
+    }) => {
+      if (where === 'trang') {
+        await page.goto(t.page);
+      } else {
+        await page.goto(t.from);
+        await page.waitForLoadState('networkidle');
+        await page.evaluate((p) => {
+          const a = [...document.querySelectorAll('a')].find((x) => x.getAttribute('href') === p);
+          a!.click();
+        }, t.page);
+        await expect(page.getByRole('dialog')).toBeVisible();
+      }
+      const scope = where === 'popup' ? page.getByRole('dialog') : page.locator('main');
+      const group = scope.getByRole('group', { name: t.group });
+      await expect(group).toBeVisible();
+      const boxes = [];
+      for (const [name, items] of Object.entries(t.cards)) {
+        const card = group.locator('label', { hasText: name });
+        await expect(card.getByRole('listitem')).toHaveText([...items]);
+        boxes.push({
+          card: (await card.boundingBox())!,
+          list: (await card.getByRole('list').boundingBox())!,
+        });
+      }
+      if (!isMobile) {
+        // 1440 px: 3 thẻ trên một hàng, cao bằng nhau, danh sách thẳng hàng ở trên.
+        expect(new Set(boxes.map((b) => Math.round(b.card.height))).size).toBe(1);
+        expect(new Set(boxes.map((b) => Math.round(b.list.y))).size).toBe(1);
+      }
+    });
+  }
+}

@@ -164,6 +164,23 @@
   font-weight: 600;
 }
 
+/* Danh sách trong thẻ chọn dịch vụ (SPEC R18 mục 9a): thẻ cao bằng nhau nhờ lưới, danh sách bám trên. */
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--wx-text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cardList abbr {
+  text-decoration: none;
+  font-weight: 600;
+}
+
 .cardDesc {
   color: var(--wx-text-secondary);
   font-size: 13px;

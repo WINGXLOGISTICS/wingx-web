@@ -31,6 +31,12 @@ export const GLOSSARY: Readonly<Record<string, string>> = {
   TMS: 'TMS (Transportation Management System, hệ thống quản lý vận tải)',
 };
 
+/** Tên tiếng Anh đầy đủ của từ viết tắt (phần trước dấu phẩy trong ngoặc), null nếu không có. */
+export function glossaryEnglish(term: string): string | null {
+  const m = /^[^(]*\(([^,()]+),/.exec(GLOSSARY[term] ?? '');
+  return m ? m[1]!.trim() : null;
+}
+
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 
 /** Vị trí đầu tiên của từ viết tắt đứng riêng (không nằm trong từ khác), -1 nếu không có. */

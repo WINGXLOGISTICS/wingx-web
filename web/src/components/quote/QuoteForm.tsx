@@ -18,6 +18,7 @@ import {
 } from '@wingx/quote';
 import { quoteText, uiText } from '@/content/quote';
 import type { Locale } from '@/lib/i18n/locales';
+import { glossaryEnglish } from '@/lib/i18n/glossary';
 import { localizedPath } from '@/lib/i18n/routes';
 import { track } from '@/lib/analytics';
 import { readSource, rememberSource } from '@/lib/lead-source';
@@ -293,7 +294,22 @@ export function QuoteForm({
               />
               <img src={`/icons/wingx-${o.icon}-light.svg`} alt="" width={64} height={64} />
               <span className={styles.cardName}>{o.name}</span>
-              <span className={styles.cardDesc}>{o.desc}</span>
+              {'points' in o ? (
+                <ul className={styles.cardList}>
+                  {o.points.map((p) => (
+                    <li key={p.text}>
+                      {p.abbr && (
+                        <>
+                          <abbr title={glossaryEnglish(p.abbr) ?? undefined}>{p.abbr}</abbr> –{' '}
+                        </>
+                      )}
+                      {p.text}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <span className={styles.cardDesc}>{o.desc}</span>
+              )}
             </label>
           ))}
         </div>

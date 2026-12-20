@@ -2,6 +2,10 @@
 import { OPTION_VI, type QuoteField } from '@wingx/quote';
 import type { Locale } from '../lib/i18n/locales';
 
+/** Một dòng trong thẻ chọn dịch vụ; abbr hiện trong <abbr> có tên tiếng Anh từ bảng thuật ngữ. */
+export type PickPoint = { abbr?: string; text: string };
+const points = (...xs: PickPoint[]): readonly PickPoint[] => xs;
+
 export const quote = {
   eyebrow: 'Get a quote',
   /** Nút đóng popup báo giá (SPEC R18 mục 8). */
@@ -14,19 +18,29 @@ export const quote = {
       {
         value: 'warehouse',
         name: 'Warehouse only',
-        desc: 'Store by m² or by pallet at one of our warehouses.',
+        points: points({ text: 'Rent by m²' }, { text: 'Rent by pallet' }),
         icon: 'warehouse',
       },
       {
         value: 'transport',
         name: 'Transport only',
-        desc: 'Full container (FCL), less than container (LCL), full truckload or shared truckload.',
+        points: points(
+          { abbr: 'FCL', text: 'Full container load' },
+          { abbr: 'LCL', text: 'Less than container load' },
+          { abbr: 'FTL', text: 'Full truckload' },
+          { abbr: 'LTL', text: 'Less than truckload' },
+        ),
         icon: 'trucking',
       },
       {
         value: 'all-in-one',
         name: 'All in one',
-        desc: 'Storage and transport on one contract and one invoice.',
+        points: points(
+          { text: 'Warehouse + transport' },
+          { text: 'Customs clearance' },
+          { text: 'Container haulage from port to warehouse' },
+          { text: 'One contract, one invoice' },
+        ),
         icon: 'one-invoice',
       },
     ],
@@ -190,19 +204,29 @@ const vi: QuoteText = {
       {
         value: 'warehouse',
         name: 'Chỉ thuê kho',
-        desc: 'Thuê theo m² hoặc theo pallet tại một trong các kho của WingX.',
+        points: points({ text: 'Thuê theo m²' }, { text: 'Thuê theo pallet' }),
         icon: 'warehouse',
       },
       {
         value: 'transport',
         name: 'Chỉ vận tải',
-        desc: 'FCL (Full Container Load, hàng nguyên container), LCL (Less than Container Load, hàng lẻ ghép container), FTL (Full Truckload, thuê nguyên xe) hoặc LTL (Less than Truckload, hàng lẻ ghép xe).',
+        points: points(
+          { abbr: 'FCL', text: 'Hàng nguyên container' },
+          { abbr: 'LCL', text: 'Hàng lẻ ghép container' },
+          { abbr: 'FTL', text: 'Thuê nguyên xe tải' },
+          { abbr: 'LTL', text: 'Hàng lẻ ghép xe' },
+        ),
         icon: 'trucking',
       },
       {
         value: 'all-in-one',
         name: 'Trọn gói',
-        desc: 'Lưu kho và vận tải trong một hợp đồng, một hóa đơn.',
+        points: points(
+          { text: 'Kho + vận tải' },
+          { text: 'Thủ tục hải quan' },
+          { text: 'Kéo container từ cảng về kho' },
+          { text: 'Một hợp đồng, một hóa đơn' },
+        ),
         icon: 'one-invoice',
       },
     ],
