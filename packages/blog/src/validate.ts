@@ -3,6 +3,7 @@
 // gọi hàm này. Giới hạn và danh sách lấy từ taxonomy.ts, Studio dùng cùng các hằng số đó;
 // REQUIRED dưới đây có test so với schema Studio (studio/schemaTypes/post.test.ts).
 
+import { dataBlockIssues, dataBlockText, isDataKind, type DraftDataBlock } from './datablocks';
 import {
   DESCRIPTION_MAX,
   LANGUAGES,
@@ -55,7 +56,8 @@ export type DraftFigure = {
 };
 export type DraftPullQuote = { _type: 'pullQuote'; text: string; attribution: string };
 export type DraftCallout = { _type: 'callout'; title?: string; text: string };
-export type DraftBlock = DraftTextBlock | DraftFigure | DraftPullQuote | DraftCallout;
+export type DraftBlock =
+  DraftTextBlock | DraftFigure | DraftPullQuote | DraftCallout | DraftDataBlock;
 
 export type DraftSource = { title: string; publisher: string; date?: string; url?: string };
 
@@ -175,7 +177,8 @@ export function postText(p: PostDraft): string {
     if (b._type === 'block') parts.push(b.children.map((c) => c.text).join(''));
     else if (b._type === 'figure') parts.push(b.file, b.alt, b.caption, b.credit);
     else if (b._type === 'pullQuote') parts.push(b.text, b.attribution);
-    else parts.push(b.title, b.text);
+    else if (b._type === 'callout') parts.push(b.title, b.text);
+    else parts.push(...dataBlockText(b));
   }
   for (const s of p.sources ?? []) parts.push(s.title, s.publisher);
   return parts.filter(Boolean).join('\n');
@@ -249,6 +252,8 @@ export function validatePost(p: PostDraft, opts: ValidateOptions = {}): string[]
       need(`${at}.attribution`, b.attribution);
     } else if (b._type === 'callout') {
       need(`${at}.text`, b.text);
+    } else if (isDataKind(b._type)) {
+      errors.push(...dataBlockIssues(b).map((e) => `${at}.${e}`));
     } else {
       errors.push(`${at}: loại khối "${(b as { _type: string })._type}" không có`);
     }

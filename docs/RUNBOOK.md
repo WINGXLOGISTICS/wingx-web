@@ -245,7 +245,38 @@ text: ...
 :::
 ```
 
-Cú pháp khác (H1, H4, bảng, ảnh Markdown, HTML, `>`, code) bị báo lỗi.
+**Khối số liệu dạng chữ (SPEC R17):** con số, checklist, mốc thời gian, bảng viết bằng chữ, không vẽ thành hình. Mỗi khối được đánh số chung với hình ("Figure 3.") và bắt buộc có `caption` và `credit`. Dòng `item:` hoặc `row:` lặp lại cho từng mục, các phần trong một dòng ngăn bằng `|`.
+
+```text
+::: stats
+title: ...
+subtitle: ... (không bắt buộc)
+item: tên | số | ghi chú (không bắt buộc) | nhãn ngày (không bắt buộc)
+caption: ...
+credit: ...
+:::
+
+::: checklist
+title: ...
+item: việc cần làm
+:::
+
+::: timeline
+title: ...
+item: 2027-03-01 hoặc nhãn | nội dung
+:::
+
+::: table
+head: | Cột 1 | Cột 2
+row: Dòng | ô | ô
+:::
+```
+
+(Hai khối sau cũng có `caption:` và `credit:` như `stats`.)
+
+Giới hạn: `stats` 1 đến 6 mục, `checklist` và `timeline` 2 đến 10 mục, `table` 2 đến 4 cột và 2 đến 8 dòng; mỗi dòng của `table` có đúng số ô như `head`. Bản Việt phải có đủ các khối như bản Anh, cùng loại, cùng thứ tự. Bảng Markdown (`|` đầu dòng) ngoài khối `::: table` bị báo lỗi.
+
+Cú pháp khác (H1, H4, bảng Markdown, ảnh Markdown, HTML, `>`, code) bị báo lỗi.
 
 **Các bước (chạy trong thư mục `wingx-web`):**
 

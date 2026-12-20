@@ -126,7 +126,7 @@ describe('parseBody: khối :::', () => {
     expect(parseBody('::: figure file=a.png\nalt: x').errors).toEqual([
       expect.stringMatching(/dòng 1.*:::/),
     ]);
-    expect(parseBody('::: table\n:::').errors).toEqual([expect.stringMatching(/dòng 1.*table/)]);
+    expect(parseBody('::: chart\n:::').errors).toEqual([expect.stringMatching(/dòng 1.*chart/)]);
     expect(parseBody('::: quote\ntext: a\nauthor: b\n:::').errors).toEqual([
       expect.stringMatching(/dòng 3.*author/),
     ]);
