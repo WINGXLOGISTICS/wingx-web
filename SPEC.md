@@ -1260,3 +1260,247 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 - [ ] 7 bài blog tiếng Việt lên web, nối hai chiều với bản tiếng Anh, thuật ngữ viết tắt có giải thích ở lần đầu.
 - [ ] Gửi form từ trang tiếng Việt: lead có `lang: vi`, khách nhận email báo giá tiếng Việt.
 - [ ] Search Console có các trang `/vi/` trong danh sách đã lập chỉ mục (kiểm tra sau phát hành khoảng 2 tuần).
+
+## R16: Nâng cấp trang blog (Nhi duyệt 20/12/2026)
+
+Yêu cầu do phiên nội dung blog gửi, Nhi đồng ý chuyển cả hai nhóm ngày 20/12/2026.
+
+### Mục tiêu
+
+- Blog đã có 12 bài và mỗi ngày thêm 1 bài. Danh sách dài ra, nên khách cần **xem nhanh bài hay nhất** và **không phải cuộn qua cả chục bài** mới tới cuối trang.
+- Trang chủ dẫn khách vào blog bằng 4 bài mới nhất.
+- Người đọc xong một bài có đường đi tiếp: bài trước, bài sau, bài cùng loạt, chia sẻ cho đồng nghiệp, theo dõi WingX Logistics.
+- Mọi thứ mới chạy được cả ở `/blog/` và `/vi/blog/`, dùng chung một khung như R14.
+
+### Hiện trạng (20/12/2026)
+
+- `/blog/` và trang chủ đề dùng chung `BlogPage` → `BlogBrowser` (component chạy trên trình duyệt). Toàn bộ bài nằm sẵn trong HTML, mới nhất trước (`sortPosts`). Bài đầu là thẻ lớn khi ô tìm kiếm trống. Ô tìm kiếm lọc theo tiêu đề và mô tả ngay trên trang.
+- Cột phải (`BlogSidebar`): Topics, khung "Need a warehouse or truck…", Recommended. Màn hình hẹp hơn 900 px thì cột phải xuống dưới danh sách, nên trên điện thoại phải cuộn hết bài mới thấy chủ đề.
+- 6 chủ đề cố định trong `packages/blog/src/taxonomy.ts`, dùng chung cho Studio, `post:check` và web. 12 bài hiện chỉ dùng 2 chủ đề: Costs and tips (7) và Market news (5).
+- Trang bài: mục lục bên trái, khung báo giá bên phải, Nguồn, Related posts (3 bài cùng chủ đề). Chưa có chia sẻ, bài trước/bài sau, ngày cập nhật, loạt bài.
+- `ReadTracker` gửi sự kiện `blog_read` khi khách đọc tới 75% trang (R12). Umami chỉ ghi số, web chưa đọc lại số đó.
+- Workflow `content-rebuild` đã dựng lại web thật **mỗi ngày lúc 6:00** (R9). Không cần thêm lịch mới để làm tươi số lượt đọc.
+- 7 bài có mục cuối "Stay in the loop" mời theo dõi Facebook và LinkedIn. Mục này là H2 nên còn hiện trong mục lục.
+- Trang cài đặt chung trong Sanity đã có link LinkedIn và Facebook (chân trang dùng). Chưa có link Zalo.
+
+### 1. Sắp xếp "Mới nhất / Đọc nhiều"
+
+- Ngay trên danh sách bài có 2 nút chọn: **Newest | Most read** (bản Việt: **Mới nhất | Đọc nhiều**). Có ở `/blog/`, trang chủ đề và bản `/vi/` tương ứng.
+- **Mặc định là Mới nhất.** HTML luôn xếp theo Mới nhất, nên Google và khách tắt JavaScript thấy đúng thứ tự cũ. Bấm "Đọc nhiều" thì trang xếp lại ngay, không tải lại.
+- **Số lượt đọc lấy lúc build** (dựng web), không lấy khi khách mở trang:
+  - Gọi API (Application Programming Interface, giao diện lập trình) của Umami Cloud, đọc **lượt xem từng đường dẫn bài** `/blog/<slug>/` và `/vi/blog/<slug>/` trong **90 ngày gần nhất**. Mỗi ngôn ngữ xếp riêng.
+  - Chọn lượt xem thay vì sự kiện `blog_read`: lượt xem có nhiều số hơn, nhất là lúc blog còn mới. Khi `blog_read` đủ lớn có thể đổi sang, chỉ sửa một hàm.
+  - Bài bằng lượt thì bài mới hơn đứng trước.
+  - Hàm xếp hạng là hàm thuần trong `web/src/lib/blog.ts`, có unit test. Phần gọi API nằm riêng một file chỉ chạy lúc build.
+- **Không lộ số:** HTML chỉ chứa thứ tự xếp hạng, không chứa số lượt xem. Trang không hiện số lượt đọc.
+- **Khóa API Umami:**
+  - Nhi tự tạo khóa trong Umami Cloud và dán vào GitHub Secret tên `UMAMI_API_KEY`, đặt ở mức repo để cả web thật và staging cùng đọc được. Claude không xem, không chép khóa.
+  - Khóa chỉ truyền vào bước build trong `deploy.yml`, tên biến không có tiền tố `NEXT_PUBLIC_`, nên không bao giờ nằm trong file gửi cho trình duyệt. `.env.example` thêm dòng `UMAMI_API_KEY=` kèm ghi chú.
+  - Khóa chỉ cần quyền đọc số liệu.
+- **Khi nào quay về Mới nhất:**
+  - Không có khóa, API lỗi hoặc quá 10 giây: build vẫn chạy tiếp, ghi một dòng cảnh báo, không có nút "Đọc nhiều".
+  - Chưa đủ dữ liệu: dưới 100 lượt xem bài trong 90 ngày, hoặc dưới 5 bài có lượt xem (tính riêng mỗi ngôn ngữ). Khi đó cũng ẩn nút, không hiện nút bấm mà không có tác dụng.
+- **Làm tươi số:** dùng lần dựng lại 6:00 mỗi ngày đã có. Mỗi lần Publish bài cũng dựng lại nên số cũng mới theo.
+- **Thẻ lớn:** luôn là bài đứng đầu theo cách đang xếp. Đang xem "Đọc nhiều" thì thẻ lớn là bài đọc nhiều nhất.
+- Phần này chỉ đọc lại số Umami đã ghi, không thu thêm gì từ khách, nên không phải sửa Privacy.
+
+### 2. Hiện 5 bài, nút "Xem thêm"
+
+- Danh sách hiện **5 bài đầu**, kể cả thẻ lớn. Dưới cùng có nút **"Load more posts"** (bản Việt: **"Xem thêm bài"**), mỗi lần bấm hiện thêm 5. Hết bài thì ẩn nút. Không có trang 1, 2, 3.
+- **Mọi bài vẫn nằm trong HTML.** Trang dựng đủ bài, JavaScript chạy xong mới ẩn bài thứ 6 trở đi. Google và khách tắt JavaScript thấy đủ danh sách, không có nút.
+- Ô tìm kiếm và trang chủ đề tìm trong **toàn bộ bài**, không chỉ 5 bài đang hiện. Kết quả tìm kiếm cũng hiện 5 đầu và có nút "Xem thêm".
+- Đổi ô tìm kiếm hoặc đổi cách xếp thì quay về 5 bài đầu.
+- Trợ năng: bấm "Xem thêm" thì con trỏ bàn phím nhảy tới bài đầu tiên vừa hiện. Nút ghi rõ còn bao nhiêu bài cho trình đọc màn hình, ví dụ "Load more posts (7 left)".
+- Đếm "5 bài" để một chỗ (hằng số `PAGE_SIZE` trong `lib/blog.ts`), có unit test cho hàm cắt danh sách.
+
+### 3. Thêm 3 chủ đề
+
+| Slug | Tiếng Anh | Tiếng Việt |
+|---|---|---|
+| `e-commerce` | E-commerce | Thương mại điện tử |
+| `customs-and-regulations` | Customs and regulations | Hải quan và quy định |
+| `warehousing` | Warehousing | Kho bãi |
+
+- Thêm vào `TOPICS` trong `packages/blog/src/taxonomy.ts`. Studio, `post:check` và web tự nhận, không viết lại ở đâu khác.
+- Phân biệt với chủ đề cũ: **Our warehouses** là bài giới thiệu từng kho WingX Logistics đang có. **Warehousing** là kiến thức kho bãi chung (chọn kho, thông số kho, vận hành kho).
+- Thứ tự trong cột Topics: Market news, E-commerce, Customs and regulations, Warehousing, Costs and tips, By industry, Our warehouses, Why WingX, Glossary. Chủ đề chưa có bài vẫn ẩn như R9.
+- Đường dẫn trang chủ đề giữ slug tiếng Anh ở cả hai bản (`/blog/topic/e-commerce/`, `/vi/blog/chu-de/e-commerce/`), theo bảng địa chỉ R14.
+- Chủ đề cũ mất hết bài sau khi gắn lại thì trang đó biến mất khỏi web và sitemap. Sau khi phát hành, kiểm tra Search Console không báo lỗi 404 cho trang chủ đề cũ.
+- Gộp xong PR có 3 chủ đề này thì báo phiên nội dung blog để gắn lại chủ đề cho bài 08 đến 12 bằng `post:publish --update`.
+
+### 4. Chủ đề dạng nút ngay dưới ô tìm kiếm (điện thoại)
+
+- Màn hình hẹp hơn 900 px: một hàng nút chủ đề ngay dưới ô tìm kiếm, vuốt ngang nếu dài: **All posts** (Tất cả bài), rồi các chủ đề có bài.
+- Mỗi nút là link thường tới trang chủ đề, giống cột Topics. Chủ đề đang xem có `aria-current="page"` và nổi bật. Chạy được khi tắt JavaScript.
+- Màn hình rộng giữ nguyên cột Topics bên phải, không hiện hàng nút để khỏi lặp.
+- Danh sách chủ đề và số bài lấy từ cùng hàm `topicCounts` như cột phải.
+
+### 5. Nút chia sẻ trong bài
+
+- Có **ở hai chỗ** (Nhi chốt 20/12/2026):
+  - **Đầu bài:** một hàng nút ngay dưới dòng thông tin (ngày, thời gian đọc), trước khung loạt bài nếu có.
+  - **Cuối bài:** ngay sau mục Nguồn, có tiêu đề "Share this post" (bản Việt "Chia sẻ bài này").
+  - Hai chỗ dùng chung một component, cùng 4 nút chữ: **Facebook**, **LinkedIn**, **Zalo**, **Copy link** (bản Việt "Sao chép link"). Hàng đầu bài có nhãn ẩn cho trình đọc màn hình "Share this post" để hai nhóm nút không trùng tên vùng (`aria-label` riêng: "Share this post (top)" / "Chia sẻ bài này (đầu bài)").
+- **Chỉ có chữ, không logo, không icon của bên thứ ba** (quy tắc brand; ngoại lệ logo chỉ áp dụng ở chân trang).
+- **Không tải script của Facebook, LinkedIn hay Zalo.** Không thêm cookie, không làm chậm trang.
+  - Facebook, LinkedIn: link mở trang chia sẻ của mạng đó trong tab mới. Chạy cả khi tắt JavaScript.
+  - Zalo: Zalo không có link chia sẻ thường như Facebook; nút chia sẻ chính thức của Zalo cần tải script của họ và cần tài khoản Zalo Official Account (OA). WingX Logistics đang xin OA, chưa có (20/12/2026). Trước mắt:
+    - Điện thoại có bảng chia sẻ của máy (Web Share): bấm "Zalo" mở bảng đó, khách chọn Zalo.
+    - Máy không có: sao chép link và hiện dòng "Link copied. Paste it into Zalo." (bản Việt "Đã sao chép link. Dán vào Zalo để gửi.").
+    - Tắt JavaScript thì ẩn nút Zalo và Copy link.
+    - **Khi có OA, đổi bằng một dòng cấu hình.** Cách Zalo chia sẻ nằm một chỗ trong `web/src/lib/share.ts`: `ZALO_OA_ID` (để trống là dùng bảng chia sẻ của máy hoặc sao chép link). Điền mã OA thì nút Zalo chuyển sang nút chia sẻ chính thức của Zalo và chỉ lúc đó mới tải script Zalo, chỉ trên trang bài. Mã OA không phải bí mật. Unit test có cả hai trường hợp. Khi bật, chạy lại Lighthouse và xem Privacy có cần thêm Zalo không.
+  - Copy link: sao chép địa chỉ bài, báo "Link copied" (bản Việt "Đã sao chép link") trong 3 giây, có `aria-live` cho trình đọc màn hình.
+- Link chia sẻ gắn UTM (Urchin Tracking Module, mã nguồn trên link) theo bảng mẫu R12: `utm_source=facebook|linkedin|zalo`, `utm_medium=social`, `utm_campaign=blog-share`. Lead đến từ bài được chia sẻ sẽ hiện nguồn trong sheet Leads. Copy link giữ địa chỉ gọn, không UTM.
+- Sự kiện mới `blog_share`, kèm `network` (facebook, linkedin, zalo, copy), `place` (top, bottom) và `slug`. Thêm vào bảng sự kiện R12 và test "chỉ có khóa trong bảng".
+
+### 6. Bài trước, bài sau
+
+- Cuối bài, sau phần chia sẻ, trước Related posts: hai link **"Previous post"** (bài cũ hơn liền trước) và **"Next post"** (bài mới hơn liền sau), mỗi link hiện tiêu đề bài. Bản Việt: "Bài trước", "Bài tiếp theo".
+- Xếp theo ngày đăng, trong **toàn bộ bài cùng ngôn ngữ**, không theo chủ đề. Bài mới nhất không có "Bài tiếp theo", bài cũ nhất không có "Bài trước".
+- Là link thường, có `rel="prev"` / `rel="next"`. Hàm tìm bài trước và sau có unit test.
+
+### 7. Ngày cập nhật (`updatedAt`)
+
+- Ô mới **không bắt buộc** trong loại Bài viết: **Ngày cập nhật**, tên ô `updatedAt`, dạng ngày `YYYY-MM-DD`. Trong `post.md` và `post.vi.md` cũng viết `updatedAt: 2026-12-22`.
+- Mỗi bản ngôn ngữ có ngày cập nhật riêng (sửa bản Anh chưa chắc đã sửa bản Việt).
+- `post:check` báo lỗi nếu ngày cập nhật sớm hơn ngày đăng hoặc sau hôm nay. Studio dùng cùng luật trong `packages/blog`.
+- Khi có và khác ngày đăng: dòng thông tin đầu bài thêm **"Updated 22 Dec 2026"** (bản Việt **"Cập nhật 22/12/2026"**), định dạng ngày lấy từ `lib/i18n/format.ts`.
+- SEO (Search Engine Optimization, tối ưu cho công cụ tìm kiếm): `dateModified` trong JSON-LD Article và `lastmod` trong sitemap dùng ngày cập nhật, không có thì dùng ngày đăng.
+- Sắp xếp "Mới nhất" vẫn theo **ngày đăng**, cập nhật bài cũ không đẩy bài lên đầu.
+- Báo phiên nội dung blog tên ô `updatedAt` sau khi PR gộp.
+
+### 8. Khung "Follow WingX" ở cột phải
+
+- Khung cố định trong cột phải của `/blog/`, trang chủ đề và trang bài (dưới khung báo giá). Trên điện thoại khung nằm cuối trang như cột phải hiện nay.
+- Nội dung (bản Anh và Việt):
+  - Tiêu đề: "Follow WingX Logistics" / "Theo dõi WingX Logistics".
+  - Một câu: "Get new posts and market updates on LinkedIn and Facebook." / "Nhận bài mới và tin thị trường trên LinkedIn và Facebook."
+  - Hai link chữ **LinkedIn**, **Facebook**, lấy địa chỉ từ cài đặt chung trong Sanity (chỗ chân trang đang dùng). Ô nào trống thì ẩn link đó; cả hai trống thì ẩn khung.
+  - Không logo, không nói "mỗi ngày" hay hứa tần suất đăng.
+- Bấm link gửi sự kiện `contact_click` sẵn có (`type`: linkedin, facebook), không thêm sự kiện mới.
+- Khi khung đã lên web thật, phiên nội dung blog bỏ mục "Stay in the loop" khỏi 7 bài (cả bản Việt nếu có) bằng `post:publish --update`.
+
+### 9. Thanh tiến độ đọc
+
+- Thanh mảnh (3 px) nằm sát mép dưới đầu trang (header đang dính trên cùng khi cuộn), chỉ ở trang bài. Chạy từ 0 đến 100% theo **phần thân bài** (từ đầu bài tới hết mục Nguồn), không tính Related posts và chân trang.
+- Màu cam #F24405 làm điểm nhấn, đúng quy tắc màu.
+- Chỉ là hình trang trí: `aria-hidden="true"`. Tắt JavaScript thì không có thanh.
+- Khách bật "giảm chuyển động" (`prefers-reduced-motion`) thì thanh vẫn hiện nhưng không có hiệu ứng trượt.
+- Dùng chung một lần lắng nghe cuộn với `ReadTracker`. Hàm tính phần trăm là hàm thuần, có unit test. Mốc 75% của `blog_read` giữ nguyên cách tính cũ để số liệu R12 không bị gãy.
+
+### 10. Loạt bài (series)
+
+- Danh sách loạt bài để **một chỗ trong `packages/blog`**, giống danh sách chủ đề: slug, tên tiếng Anh, tên tiếng Việt. Ví dụ đầu tiên:
+
+| Slug | Tiếng Anh | Tiếng Việt |
+|---|---|---|
+| `customs-rules-2027` | Customs rules 2027 | Quy định hải quan 2027 |
+
+- Bài viết thêm 2 ô không bắt buộc: `series` (chọn trong danh sách) và `seriesPart` (thứ tự trong loạt, số nguyên từ 1). Trong `post.md`: `series: customs-rules-2027`, `seriesPart: 1`. Bản Việt lấy theo bản Anh, như chủ đề.
+- `post:check` báo lỗi khi: loạt không có trong danh sách; có `series` mà thiếu `seriesPart` hoặc ngược lại; hai bài cùng loạt trùng số thứ tự.
+- Trên trang bài có loạt: khung ngay dưới dòng thông tin đầu bài, "Part 1 of 2 · Customs rules 2027" (bản Việt "Phần 1/2 · Quy định hải quan 2027"), kèm danh sách các phần theo thứ tự, bài đang đọc được đánh dấu, không phải link. Loạt chỉ có 1 bài đã đăng thì không hiện khung.
+- Loạt đầu tiên: phần 1 `cross-border-ecommerce-customs-rules-march-2027`, phần 2 `bonded-warehouse-cfs-new-time-limits`. Phiên nội dung blog gắn bằng `post:publish --update` sau khi PR gộp.
+- Thêm loạt mới là sửa một dòng trong `packages/blog`, Claude làm bằng một PR nhỏ khi phiên nội dung cần.
+
+### 11. Trang chủ: khối "Latest insights" (Nhi yêu cầu 20/12/2026)
+
+- Khối mới trên trang chủ, tiêu đề **"Latest insights"** (bản Việt **"Bài viết mới"**), hiện **4 bài mới nhất** theo ngày đăng.
+- Mỗi thẻ: **ảnh bìa ở trên, chữ ở dưới** (ảnh bìa đã có chữ nên không đặt chữ đè lên ảnh), chủ đề, ngày đăng, tiêu đề bài. Cả thẻ dẫn tới bài.
+- Ảnh bìa giữ nguyên tỉ lệ 1200×630 của bìa, không cắt mất chữ trên bìa. Dùng hàm `coverImage` sẵn có trong `lib/blog.ts`, ảnh tải trễ (`loading="lazy"`).
+- Cuối khối có link **"All posts"** (bản Việt **"Xem tất cả bài"**) tới `/blog/` (bản Việt `/vi/blog/`).
+- Desktop 4 thẻ một hàng; tablet 2 cột; điện thoại 1 cột (hoặc vuốt ngang, chọn khi dựng theo mẫu B2).
+- Vị trí: gần cuối trang chủ, trước khối kêu gọi báo giá cuối trang.
+- `/` lấy bài tiếng Anh, `/vi/` lấy bài tiếng Việt. Ngôn ngữ đó chưa có bài nào thì ẩn khối (trước khi R14 (e) đăng bài tiếng Việt, `/vi/` chưa có khối này). Ít hơn 4 bài thì hiện số bài đang có.
+- Chữ mới nằm trong `content/home.ts` dạng `{ en, vi }`. Hàm chọn 4 bài là hàm thuần trong `lib/blog.ts`, có unit test.
+- Web chỉ dựng lại khi Publish hoặc lúc 6:00, nên khối tự cập nhật theo bài mới như trang blog.
+
+### Chữ mới (bản Anh và bản Việt)
+
+Mọi chữ mới nằm trong `web/src/content/blog.ts` dạng `{ en, vi }` theo khung R14. Thiếu bản nào thì TypeScript báo lỗi, CI (Continuous Integration, kiểm tra tự động khi mở PR) đỏ.
+
+| Chỗ | Tiếng Anh | Tiếng Việt |
+|---|---|---|
+| Nút xếp | Newest / Most read | Mới nhất / Đọc nhiều |
+| Nhãn nhóm nút xếp (trình đọc màn hình) | Sort posts | Sắp xếp bài |
+| Xem thêm | Load more posts (n left) | Xem thêm bài (còn n bài) |
+| Chủ đề, nút đầu | All posts | Tất cả bài |
+| Chia sẻ | Share this post | Chia sẻ bài này |
+| Sao chép | Copy link / Link copied | Sao chép link / Đã sao chép link |
+| Zalo không có bảng chia sẻ | Link copied. Paste it into Zalo. | Đã sao chép link. Dán vào Zalo để gửi. |
+| Bài trước, sau | Previous post / Next post | Bài trước / Bài tiếp theo |
+| Cập nhật | Updated 22 Dec 2026 | Cập nhật 22/12/2026 |
+| Loạt bài | Part 1 of 2 | Phần 1/2 |
+| Trang chủ | Latest insights / All posts | Bài viết mới / Xem tất cả bài |
+| Theo dõi | Follow WingX Logistics / Get new posts and market updates on LinkedIn and Facebook. | Theo dõi WingX Logistics / Nhận bài mới và tin thị trường trên LinkedIn và Facebook. |
+
+Tên chủ đề và tên loạt bài tiếng Việt nằm trong `packages/blog`, không lặp trong `content/blog.ts`.
+
+### Chồng lấn với R14 và thứ tự làm
+
+R14 đang làm (đã gộp a, b1, b2; c1 đang mở PR). Phần blog tiếng Việt là **R14 (e)**: route `/vi/blog/`, chữ blog hai ngôn ngữ, `post:check` kiểm thuật ngữ. R16 chạm đúng các file đó:
+
+| File | R14 | R16 |
+|---|---|---|
+| `components/blog/BlogBrowser.tsx`, `BlogSidebar.tsx`, `BlogPage.tsx` | (e) nhận ngôn ngữ | (c) xếp, xem thêm, nút chủ đề, khung theo dõi |
+| `app/(en)/blog/[slug]/page.tsx` và bản `/vi/` | (e) tạo bản `/vi/` | (d) chia sẻ, bài trước/sau, cập nhật, loạt bài, thanh tiến độ |
+| `content/blog.ts` | (e) đổi sang `{ en, vi }` | (c), (d) thêm chữ |
+| `packages/blog/src/validate.ts`, đọc `post.md` | (e) kiểm thuật ngữ | (a) `updatedAt`, `series` |
+| `lib/sanity.ts` (truy vấn theo ngôn ngữ) | (d) Sanity hai ngôn ngữ | (a) đọc thêm ô mới |
+| `lib/analytics.ts` (bảng sự kiện) | không | (d) `blog_share` |
+
+Vì vậy:
+
+- **R16 (b)** không chạm file của R14, làm được ngay sau khi Nhi duyệt và đã có khóa Umami.
+- **R16 (e)** (khối trang chủ) chạm `content/home.ts` và component trang chủ. Phần trang chủ tiếng Việt của R14 (b1, b2) đã gộp, nên làm được ngay sau khi Nhi duyệt. Trên `/vi/` khối tự ẩn cho tới khi R14 (e) đăng bài tiếng Việt.
+- **R16 (a), (c), (d)** chỉ bắt đầu **sau khi R14 (e) gộp** vào `main` (R14 (d) gộp trước (e) theo thứ tự R14). Làm trước thì hai bên sửa cùng chỗ, dễ ghi đè nhau.
+- Mọi phần R16 làm cho cả `/blog/` và `/vi/blog/` cùng lúc, không làm bản Anh trước rồi để bản Việt sau.
+
+### Cách làm
+
+5 PR, test viết trước, mỗi PR dưới khoảng 400 dòng:
+
+- **(a) Dữ liệu bài:** 3 chủ đề mới, ô `updatedAt`, danh sách loạt bài và ô `series`/`seriesPart` (`packages/blog`, Studio, `post:check`, `post:publish`, truy vấn Sanity), `dateModified` và `lastmod`. Test: luật mới trong `validate.ts` có ca đạt và ca lỗi; đọc front matter; sitemap. Gộp xong: báo phiên nội dung blog tên ô và để gắn lại chủ đề bài 08 đến 12 cùng loạt bài đầu tiên.
+- **(b) Lượt đọc từ Umami lúc build:** file gọi API chỉ chạy lúc build, hàm xếp hạng, ngưỡng đủ dữ liệu, `deploy.yml` truyền `UMAMI_API_KEY`, `.env.example`. Chưa có giao diện. Test: xếp hạng, bằng lượt, ngưỡng, không có khóa, API lỗi hoặc chậm thì quay về Mới nhất; build không có khóa vẫn xanh.
+- **(c) Trang danh sách:** nút Mới nhất / Đọc nhiều, 5 bài và "Xem thêm", nút chủ đề trên điện thoại, khung "Follow WingX". Playwright: tắt JavaScript thấy đủ bài; bật JavaScript thấy 5, bấm thêm thấy 10; tìm kiếm ra bài thứ 12; đổi cách xếp; nút chủ đề ở 390 px; axe không lỗi mức serious.
+- **(d) Trang bài:** chia sẻ, bài trước/sau, dòng "Cập nhật", khung loạt bài, thanh tiến độ, khung "Follow WingX", sự kiện `blog_share`. Playwright: hàng chia sẻ có ở cả đầu bài và cuối bài, link chia sẻ có UTM đúng ở cả hai chỗ, Copy link báo đã sao chép, `ZALO_OA_ID` trống thì không tải script Zalo, bài trước/sau đúng thứ tự, không tải script của bên thứ ba, axe không lỗi mức serious.
+- **(e) Trang chủ "Latest insights":** khối 4 bài mới nhất ở `/` và `/vi/`. Test: unit cho hàm chọn bài (đủ 4, ít hơn 4, không có bài); Playwright ở 1440 px và 390 px, ảnh bìa ở trên chữ, link "All posts" đúng ngôn ngữ, axe không lỗi mức serious.
+- CHANGELOG mỗi PR. Phát hành khi hosting vào được từ nước ngoài (lỗi AZDIGI từ 19/12/2026). Trước đó gộp vào `main` và xem trên staging khi staging chạy được.
+
+### Ngoài R16
+
+- Hiện số lượt đọc trên trang.
+- Trang riêng cho từng loạt bài (`/blog/series/<slug>/`).
+- Đăng ký nhận bài qua email (cần form mới và sửa Privacy).
+- Bật nút chia sẻ chính thức của Zalo và link Zalo trong khung "Follow WingX": làm khi WingX Logistics có OA (chỉ điền `ZALO_OA_ID` và thêm ô link Zalo trong cài đặt chung).
+- Đổi cách tính 75% của `blog_read`.
+
+### Việc Nhi làm
+
+- Tạo khóa API trong Umami Cloud (chỉ đọc nếu Umami cho chọn) và tự dán vào GitHub Secret `UMAMI_API_KEY` ở mức repo. Báo Claude "đã dán", không gửi khóa qua chat.
+- Duyệt chữ mới trong bảng "Chữ mới" (hoặc để Claude dùng như trên, theo cách R14 "không duyệt từng trang").
+
+### Nhi đã chốt (20/12/2026, qua phiên nội dung blog)
+
+1. Thẻ lớn tính là 1 trong 5 bài đầu (thẻ lớn và 4 thẻ nhỏ).
+2. Mặc định xếp theo "Mới nhất". Nút "Đọc nhiều" chỉ xuất hiện khi đã có khóa API Umami.
+3. "Đọc nhiều" tính theo **lượt xem trang bài trong 90 ngày**, không dùng `blog_read`.
+4. Đã có khóa nhưng chưa đủ dữ liệu (dưới 100 lượt xem hoặc dưới 5 bài có lượt xem): **ẩn nút "Đọc nhiều"**. Nhi không trả lời câu này nên dùng mặc định Claude đề xuất.
+5. Zalo OA đang xin, chưa có. Trước mắt nút Zalo mở bảng chia sẻ của điện thoại hoặc sao chép link. Có OA thì đổi bằng một dòng cấu hình `ZALO_OA_ID` (mục 5).
+6. Nút chia sẻ có **ở cả đầu bài và cuối bài** (mục 5).
+7. Danh sách loạt bài nằm **trong code** (`packages/blog`), như chủ đề, để Nhi không phải quản lý gì thêm.
+
+Không còn câu hỏi mở.
+
+Mặc định Claude đề xuất, Nhi không cần chốt nếu đồng ý: tên và slug 3 chủ đề mới, thứ tự chủ đề ở mục 3, 5 bài mỗi lần "Xem thêm", UTM `blog-share`, thanh tiến độ 3 px màu cam, "Mới nhất" xếp theo ngày đăng.
+
+### Xong khi (R16)
+
+- [ ] `/blog/`, trang chủ đề và bản `/vi/` hiện 5 bài, "Xem thêm" thêm 5; tắt JavaScript vẫn đủ bài trong HTML; tìm kiếm ra được cả bài chưa hiện.
+- [ ] Có khóa Umami và đủ dữ liệu thì có nút "Đọc nhiều" xếp đúng; không có khóa thì build vẫn xanh và trang xếp Mới nhất. HTML không chứa số lượt xem, file gửi cho trình duyệt không chứa khóa.
+- [ ] 3 chủ đề mới có trong Studio và trên web; bài 08 đến 12 đã được gắn lại chủ đề.
+- [ ] Ở 390 px có hàng nút chủ đề ngay dưới ô tìm kiếm.
+- [ ] Trang bài có hàng chia sẻ ở đầu bài và cuối bài: Facebook, LinkedIn, Zalo, Copy link bằng chữ, không tải script bên thứ ba khi chưa có `ZALO_OA_ID`; sự kiện `blog_share` ghi trong Umami.
+- [ ] Trang bài có bài trước/bài sau, dòng "Cập nhật" khi có `updatedAt`, khung loạt bài cho 2 bài "Customs rules 2027", thanh tiến độ đọc.
+- [ ] Khung "Follow WingX" có ở cột phải; mục "Stay in the loop" đã bỏ khỏi các bài.
+- [ ] Trang chủ có khối "Latest insights" với 4 bài mới nhất, ảnh bìa ở trên, chữ ở dưới, link tới `/blog/`; `/vi/` hiện bài tiếng Việt khi đã có.
+- [ ] Playwright + axe cho trang danh sách và trang bài, cả bản Anh và bản Việt, không lỗi mức serious.
