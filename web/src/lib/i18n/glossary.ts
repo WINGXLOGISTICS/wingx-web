@@ -19,6 +19,10 @@ export const GLOSSARY: Readonly<Record<string, string>> = {
   MSDS: 'MSDS (Material Safety Data Sheet, phiếu an toàn hóa chất)',
   PCCC: 'PCCC (phòng cháy chữa cháy)',
   KCN: 'KCN (khu công nghiệp)',
+  B2B: 'B2B (Business to Business, doanh nghiệp với doanh nghiệp)',
+  CRM: 'CRM (Customer Relationship Management, hệ thống quản lý khách hàng)',
+  KPI: 'KPI (Key Performance Indicator, chỉ số đo hiệu quả công việc)',
+  SEO: 'SEO (Search Engine Optimization, tối ưu hóa công cụ tìm kiếm)',
 };
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
