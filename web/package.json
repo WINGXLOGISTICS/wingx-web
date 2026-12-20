@@ -11,6 +11,7 @@
   "dependencies": {
     "@sanity/client": "^8.18.0",
     "@wingx/blog": "0.1.0",
+    "@wingx/careers": "0.1.0",
     "@wingx/pricing": "0.1.0",
     "@wingx/quote": "0.1.0",
     "@wingx/ui": "0.1.0",

@@ -151,7 +151,7 @@ export interface OrgSettings {
   gbpUrl: string | null;
 }
 
-const orgId = (root: string) => `${root}/#organization`;
+export const orgId = (root: string) => `${root}/#organization`;
 
 /** Chữ một dòng, bỏ khoảng trắng thừa; rỗng thì undefined để JSON bỏ ô đó. */
 const clean = (v: string | null | undefined) => v?.replace(/\s+/g, ' ').trim() || undefined;
