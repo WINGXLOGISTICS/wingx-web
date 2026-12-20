@@ -45,7 +45,7 @@ const vi: typeof blog = {
   },
   minRead: (n: number) => `${n} phút đọc`,
   topics: 'Chủ đề',
-  allPosts: 'Tất cả bài viết',
+  allPosts: 'Tất cả bài',
   recommended: 'Nên đọc',
   cta: {
     title: 'Cần kho hoặc xe cho lô hàng sắp tới?',
