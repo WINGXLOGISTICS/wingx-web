@@ -14,7 +14,7 @@ test('đầu trang: popup mở bước chọn dịch vụ, Esc đóng và trả 
   page,
   isMobile,
 }) => {
-  await page.goto('/about/');
+  await page.goto('/en/about/');
   if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   const cta = page
     .locator('header')
@@ -49,7 +49,7 @@ test('đầu trang: popup mở bước chọn dịch vụ, Esc đóng và trả 
 });
 
 test('trang kho: form Kho, chọn sẵn kho đang xem; nút Close đóng', async ({ page }) => {
-  await page.goto('/warehouse/an-suong/');
+  await page.goto('/en/warehouse/an-suong/');
   await page.getByRole('link', { name: 'Get a quote for this warehouse' }).first().click();
   await ready(page);
   await expect(checked(page)).toHaveValue('warehouse');
@@ -61,7 +61,7 @@ test('trang kho: form Kho, chọn sẵn kho đang xem; nút Close đóng', async
 });
 
 test('trang Vận tải: form Vận tải với dịch vụ của tab đang xem', async ({ page }) => {
-  await page.goto('/transport/');
+  await page.goto('/en/transport/');
   await page.getByRole('link', { name: 'Get a full container quote' }).click();
   await ready(page);
   await expect(checked(page)).toHaveValue('transport');
@@ -77,7 +77,7 @@ test('gửi trong popup: lời cảm ơn hiện trong popup', async ({ page }) =
       body: '{"ok":true,"ref":"WX-2026-0042"}',
     }),
   );
-  await page.goto('/warehouse/an-suong/');
+  await page.goto('/en/warehouse/an-suong/');
   await page.getByRole('link', { name: 'Get a quote for this warehouse' }).first().click();
   await ready(page);
   const d = dialog(page);
@@ -94,7 +94,7 @@ test('gửi trong popup: lời cảm ơn hiện trong popup', async ({ page }) =
 });
 
 test('bản Việt: popup tiếng Việt, nút Đóng', async ({ page }) => {
-  await page.goto('/vi/van-tai/');
+  await page.goto('/van-tai/');
   await page.locator('main a[href*="service=transport"]').first().click();
   const d = page.getByRole('dialog', { name: 'Nhận báo giá' });
   await expect(d).toBeVisible();
@@ -108,7 +108,7 @@ test.describe('tắt JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('nút vẫn là link tới trang báo giá có ?service=', async ({ page }) => {
-    await page.goto('/all-in-one/');
+    await page.goto('/en/all-in-one/');
     const plan = page.locator('article', {
       has: page.getByRole('heading', { name: 'Warehouse + transport' }),
     });
@@ -119,7 +119,7 @@ test.describe('tắt JavaScript', () => {
 
 test.describe('trang báo giá', () => {
   test('?service= vào thẳng form, có link Đổi dịch vụ; không mở popup', async ({ page }) => {
-    await page.goto('/quote/?service=transport');
+    await page.goto('/en/quote/?service=transport');
     await expect(page.locator('form')).toHaveAttribute('novalidate', '');
     await expect(page.getByRole('group', { name: 'What do you need?' })).toBeHidden();
     await expect(page.getByText('Service: Transport only')).toBeVisible();
@@ -135,8 +135,8 @@ test.describe('trang báo giá', () => {
 // SPEC R18 mục 9a (Nhi thêm 20/12/2026): thẻ chọn dịch vụ dạng danh sách, 3 thẻ cao bằng nhau.
 const LISTS = {
   en: {
-    page: '/quote/',
-    from: '/about/',
+    page: '/en/quote/',
+    from: '/en/about/',
     group: 'What do you need?',
     cards: {
       'Warehouse only': ['Rent by m²', 'Rent by pallet'],
@@ -155,8 +155,8 @@ const LISTS = {
     },
   },
   vi: {
-    page: '/vi/bao-gia/',
-    from: '/vi/gioi-thieu/',
+    page: '/bao-gia/',
+    from: '/gioi-thieu/',
     group: 'Bạn cần dịch vụ nào?',
     cards: {
       'Chỉ thuê kho': ['Thuê theo m²', 'Thuê theo pallet'],
