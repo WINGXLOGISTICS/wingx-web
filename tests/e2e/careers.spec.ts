@@ -52,7 +52,7 @@ test.describe('/careers/', () => {
   });
 
   test('dải 5 bước', async ({ page }) => {
-    await expect(page.locator('ol li')).toHaveCount(5);
+    await expect(page.locator('section:has(#steps) ol li')).toHaveCount(5);
   });
 
   test('không lỗi truy cập nặng', async ({ page }) => {
@@ -146,13 +146,22 @@ test('dải 5 bước nền sáng, tách khỏi chân trang tối', async ({ pag
   await expect(page.locator('footer')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('khung Working at WingX: điểm nổi bật và hybrid; 5 bước có phone screen', async ({ page }) => {
-  // Nhi đổi 20/12/2026.
+test('khối Why WingX sau Open roles, nền sáng; 5 bước có phone screen', async ({ page }) => {
+  // Nhi chọn phương án B nền sáng 20/12/2026: điểm mạnh và quyền lợi tách khỏi khung đầu trang.
   await page.goto('/careers/');
   const card = page.getByRole('region', { name: 'Working at WingX' });
-  await expect(card).toContainText('Work directly with the CEO');
-  await expect(card).toContainText('Own your full scope from day one');
   await expect(card).toContainText('Hybrid, 2 days a week from home, flexible hours');
+  await expect(card).not.toContainText('Work with the CEO');
+  const why = page.getByRole('region', { name: 'Small team, big scope, and room to grow fast.' });
+  await expect(why).not.toHaveAttribute('data-theme', 'dark');
+  await expect(why.getByRole('listitem')).toHaveCount(5);
+  await expect(why).toContainText('Work with the CEO');
+  await expect(why).toContainText('12 days');
+  // Thứ tự: Open roles → Why WingX → 5 bước.
+  const order = await page.evaluate(() =>
+    ['jobs', 'why', 'steps'].map((id) => document.getElementById(id)!.getBoundingClientRect().top),
+  );
+  expect(order).toEqual([...order].sort((a, b) => a - b));
   const steps = page.locator('section', { has: page.locator('#steps') });
   await expect(steps).toContainText('Phone screen');
   await expect(steps).toContainText('Online or at our office');

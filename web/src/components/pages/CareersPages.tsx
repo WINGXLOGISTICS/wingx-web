@@ -58,11 +58,6 @@ export async function CareersPage({ locale }: { locale: Locale }) {
           </div>
           <section className={`glass ${styles.working}`} aria-labelledby="working-at-wingx">
             <h2 id="working-at-wingx">{t.working.title}</h2>
-            <ul className={`${styles.lines} ${styles.highlights}`}>
-              {t.working.highlights.map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
             <dl className={styles.facts}>
               {office && (
                 <>
@@ -138,6 +133,37 @@ export async function CareersPage({ locale }: { locale: Locale }) {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      <section id="why" className={`section ${styles.why}`} aria-labelledby="why-title">
+        <div className={`wrap ${styles.whyGrid}`}>
+          <div>
+            <p className="eb">{t.why.eyebrow}</p>
+            <h2 id="why-title" className="h2">
+              {t.why.title}
+            </h2>
+            <p className={`lead ${styles.whyLead}`}>{t.why.lead}</p>
+            <dl className={styles.perks}>
+              {t.why.perks.map((p) => (
+                <div key={p.title}>
+                  <dt>{p.title}</dt>
+                  <dd>{p.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <ol className={styles.points}>
+            {t.why.points.map((p, i) => (
+              <li key={p.title}>
+                <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
