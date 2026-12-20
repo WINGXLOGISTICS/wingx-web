@@ -57,7 +57,7 @@ async function mockLead(page: Page, replies: object[]) {
 }
 
 async function open(page: Page) {
-  await page.goto('/quote/');
+  await page.goto('/en/quote/');
   await page.waitForLoadState('networkidle');
   await expect(page.locator('form')).toHaveAttribute('novalidate', '');
 }
