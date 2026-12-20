@@ -6,7 +6,7 @@ export const EVENTS = {
   lead_submitted: ['service'],
   quote_start: ['service'],
   form_error: ['fields'],
-  contact_click: ['type'],
+  contact_click: ['channel', 'place'],
   estimate_used: [],
   blog_read: ['slug'],
   blog_share: ['network', 'place', 'slug'],
@@ -59,8 +59,10 @@ export function track<N extends EventName>(name: N, props?: Props<N>): void {
 
 const isHost = (host: string, domain: string) => host === domain || host.endsWith(`.${domain}`);
 
-/** Loại liên hệ của một link, null nếu không phải link liên hệ. */
-export function contactType(href: string): 'hotline' | 'email' | 'linkedin' | 'facebook' | null {
+export type ContactChannel = 'hotline' | 'email' | 'zalo' | 'linkedin' | 'facebook';
+
+/** Kênh liên hệ của một link (khóa `channel` của contact_click), null nếu không phải link liên hệ. */
+export function contactType(href: string): ContactChannel | null {
   if (href.startsWith('tel:')) return 'hotline';
   if (href.startsWith('mailto:')) return 'email';
   let host: string;
@@ -69,9 +71,17 @@ export function contactType(href: string): 'hotline' | 'email' | 'linkedin' | 'f
   } catch {
     return null;
   }
+  if (isHost(host, 'zalo.me')) return 'zalo';
   if (isHost(host, 'linkedin.com')) return 'linkedin';
   if (isHost(host, 'facebook.com')) return 'facebook';
   return null;
+}
+
+const PLACES = ['float', 'footer', 'contact'] as const;
+
+/** Chỗ đặt link liên hệ (khóa `place` của contact_click, SPEC R18 mục 4); chỗ khác thì bỏ. */
+export function contactPlace(v: string | undefined): (typeof PLACES)[number] | undefined {
+  return PLACES.find((p) => p === v);
 }
 
 /** Đã đọc tới 75% trang chưa. Trang ngắn hơn màn hình thì không tính. */

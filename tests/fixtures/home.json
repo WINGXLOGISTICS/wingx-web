@@ -380,11 +380,17 @@
   "settings": {
     "email": "info@wingx-logistics.vn",
     "hotline": "0389001004",
-    "legalName": null,
-    "taxCode": null,
-    "address": null,
-    "headOffice": null,
-    "transportLicence": null,
+    "legalName": "WINGX INVESTMENT JOINT STOCK COMPANY",
+    "taxCode": "0319776319",
+    "address": {
+      "en": "22C Dong Xoai, Tan Binh Ward, Ho Chi Minh City, Vietnam",
+      "vi": "22C Đồng Xoài, Phường Tân Bình, Thành phố Hồ Chí Minh, Việt Nam"
+    },
+    "headOffice": {
+      "en": "0993/3D An Phu Dong 27 Street, An Phu Dong Ward, Ho Chi Minh City, Vietnam",
+      "vi": "0993/3D đường An Phú Đông 27, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam"
+    },
+    "transportLicence": "792665629/GPKDVT",
     "linkedinUrl": "https://www.linkedin.com/company/wingx-logistics/",
     "facebookUrl": "https://www.facebook.com/wingxlogistics/",
     "gbpUrl": null

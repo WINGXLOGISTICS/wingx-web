@@ -10,7 +10,7 @@ const ALLOWED: Record<string, string[]> = {
   lead_submitted: ['service'],
   quote_start: ['service'],
   form_error: ['fields'],
-  contact_click: ['type'],
+  contact_click: ['channel', 'place'],
   estimate_used: [],
   blog_read: ['slug'],
 };
@@ -58,7 +58,10 @@ test('bấm email ở chân trang: contact_click', async ({ page }) => {
       a.addEventListener('click', (e) => e.preventDefault());
       (a as HTMLElement).click();
     });
-  expect(await calls(page)).toContainEqual(['contact_click', { type: 'email' }]);
+  expect(await calls(page)).toContainEqual([
+    'contact_click',
+    { channel: 'email', place: 'footer' },
+  ]);
 });
 
 test('form báo giá: quote_start, form_error, lead_submitted, không dữ liệu cá nhân', async ({

@@ -1,7 +1,8 @@
+/* Chân trang gọn (SPEC R18 mục 5): hàng logo, link, mạng xã hội; hàng chữ nhỏ thông tin công ty. */
 .footer {
   position: relative;
   overflow: hidden;
-  padding: var(--wx-space-64) 0;
+  padding: var(--wx-space-32) 0 var(--wx-space-24);
   background: var(--wx-surface);
   color: var(--wx-text-secondary);
   font-size: 14px;
@@ -11,91 +12,35 @@
   position: absolute;
   right: -20px;
   bottom: -60px;
-  width: 260px;
+  width: 220px;
   opacity: var(--wx-ghost-x-opacity);
   filter: invert(1);
   pointer-events: none;
 }
 
-.row {
+.top,
+.bottom {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: var(--wx-space-24);
+  gap: var(--wx-space-8) var(--wx-space-24);
 }
 
 .logo {
-  height: 30px;
+  height: 40px;
 }
 
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--wx-space-12);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Nút liên hệ có icon (SPEC R8, chân trang). Icon lấy màu chữ qua mask. */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--wx-space-8);
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--wx-line);
-  border-radius: var(--wx-radius-small);
-  color: var(--wx-text-secondary);
-  text-decoration: none;
-  transition:
-    color 0.15s,
-    border-color 0.15s;
-}
-
-.chip:hover,
-.chip:focus-visible {
-  border-color: var(--wx-text-secondary);
-  color: var(--wx-text);
-}
-
-.chip:focus-visible {
-  outline: 2px solid var(--wx-focus);
-  outline-offset: 2px;
-}
-
-.icon {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  background: currentColor;
-  mask: var(--icon) center / contain no-repeat;
-}
-
-.legal {
-  flex: 1 1 360px;
-  min-width: 0;
-}
-
-.legal p {
-  margin: 0;
-  line-height: 1.6;
-}
-
-/* Hàng link điều hướng (SPEC R8 Đợt 3, mục 4). Điện thoại: 2 cột. */
 .nav {
-  flex: 1 1 100%;
-  order: 3;
-  padding-top: var(--wx-space-24);
-  border-top: 1px solid var(--wx-line);
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--wx-space-8) var(--wx-space-32);
+  justify-content: center;
+  gap: 0 var(--wx-space-24);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -109,19 +54,132 @@
 }
 
 .nav a:hover,
-.nav a:focus-visible {
+.nav a:focus-visible,
+.details a:hover,
+.details a:focus-visible {
   color: var(--wx-text);
 }
 
-.nav a:focus-visible {
+.nav a:focus-visible,
+.details a:focus-visible,
+.iconLink:focus-visible {
   outline: 2px solid var(--wx-focus);
   outline-offset: 2px;
 }
 
+.social {
+  display: flex;
+  gap: var(--wx-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Logo LinkedIn, Facebook (SPEC R8, chân trang). Icon lấy màu chữ qua mask. */
+.iconLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-small);
+  color: var(--wx-text-secondary);
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.iconLink:hover,
+.iconLink:focus-visible {
+  border-color: var(--wx-text-secondary);
+  color: var(--wx-text);
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.bottom {
+  justify-content: space-between;
+  margin-top: var(--wx-space-16);
+  padding-top: var(--wx-space-16);
+  border-top: 1px solid var(--wx-line);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.details {
+  flex: 1 1 420px;
+  min-width: 0;
+  font-style: normal;
+}
+
+.details ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--wx-space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.details a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+  color: var(--wx-text-secondary);
+}
+
+.parent {
+  display: flex;
+  align-items: center;
+  gap: var(--wx-space-12);
+  margin: 0;
+}
+
+.holdings {
+  display: block;
+  width: auto;
+  height: 32px;
+}
+
+@media (max-width: 1080px) {
+  .nav {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  .nav ul {
+    justify-content: flex-start;
+  }
+
+  .social {
+    margin-left: auto;
+  }
+}
+
+/* Điện thoại: link 2 cột, mỗi thông tin một dòng; chừa chỗ cho nút liên hệ nổi ở góc dưới. */
 @media (max-width: 767px) {
+  .footer {
+    padding-bottom: 96px;
+  }
+
+  .logo {
+    height: 34px;
+  }
+
   .nav ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 var(--wx-space-16);
+  }
+
+  .details ul {
+    flex-direction: column;
   }
 }

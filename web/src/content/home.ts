@@ -226,6 +226,9 @@ const chrome = {
   privacy: 'Privacy policy',
   footer: 'Footer',
   contact: 'Contact',
+  social: 'WingX on social media',
+  // Nút liên hệ nổi (SPEC R18 mục 4).
+  float: 'Contact WingX',
   servicesFrom: (price: string) => `From ${price} VND/m²/month`,
 };
 
@@ -453,6 +456,8 @@ const vi: HomeText = {
     privacy: 'Chính sách bảo mật',
     footer: 'Chân trang',
     contact: 'Liên hệ',
+    social: 'WingX trên mạng xã hội',
+    float: 'Liên hệ WingX',
     servicesFrom: (price: string) => `Từ ${price} đồng/m²/tháng`,
   },
 };

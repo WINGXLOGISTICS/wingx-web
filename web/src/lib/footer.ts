@@ -1,5 +1,7 @@
 import type { SiteSettings } from './sanity';
 import type { Locale } from './i18n/locales';
+import type { ContactChannel } from './analytics';
+import { site } from './site';
 
 const LABELS = {
   en: {
@@ -16,7 +18,7 @@ const LABELS = {
   },
 } as const;
 
-/** Các dòng thông tin pháp lý ở chân trang (SPEC "Yêu cầu chung"). Ô trống thì bỏ. */
+/** Các dòng thông tin pháp lý đầy đủ (trang Privacy). Chân trang dùng footerDetails (SPEC R18). */
 export function footerLines(s: SiteSettings | null, l: Locale = 'en'): string[] {
   if (!s) return [];
   const t = LABELS[l];
@@ -51,4 +53,90 @@ export function socialLinks(s: SiteSettings | null): { label: string; href: stri
       return [];
     }
   });
+}
+
+// SPEC R18 mục 5: chân trang gọn. Tên công ty mẹ khi Sanity chưa có ô (bản Việt: legalNameVi).
+const PARENT = {
+  en: {
+    name: 'WingX Investment Joint Stock Company',
+    line: (name: string) => `WingX Logistics is part of ${name}`,
+    office: 'Office',
+    tax: 'Tax code',
+  },
+  vi: {
+    name: 'Công ty Cổ phần Đầu tư WingX',
+    line: (name: string) => `WingX Logistics là thương hiệu thuộc ${name}`,
+    office: 'Văn phòng',
+    tax: 'Mã số thuế',
+  },
+} as const;
+
+const oneLine = (v: string | null | undefined) =>
+  v
+    ?.replace(/\s*,?\s*\n\s*/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim() || null;
+
+/** Tên viết hoa toàn bộ thì đổi sang viết hoa chữ đầu ("WINGX INVESTMENT" → "WingX Investment"). */
+function titleCase(v: string): string {
+  if (v !== v.toUpperCase()) return v;
+  return v
+    .toLowerCase()
+    .replace(/(^|\s)(\S)/g, (_, sp: string, c: string) => sp + c.toUpperCase())
+    .replace(/\bWingx\b/g, 'WingX');
+}
+
+/** Dòng "WingX Logistics thuộc Công ty Cổ phần Đầu tư WingX" (SPEC R18 mục 5). */
+export function footerParent(s: SiteSettings | null, l: Locale = 'en'): string {
+  const t = PARENT[l];
+  const raw = l === 'vi' ? oneLine(s?.legalNameVi) : oneLine(s?.legalName);
+  return t.line(raw ? (l === 'en' ? titleCase(raw) : raw) : t.name);
+}
+
+export interface FooterDetail {
+  key: 'office' | 'tax' | 'phone' | 'email';
+  text: string;
+  href?: string;
+}
+
+/**
+ * Cụm chữ nhỏ ở chân trang: văn phòng, mã số thuế, điện thoại, email (SPEC R18 mục 5).
+ * Không có trụ sở chính và giấy phép vận tải (ô trong Sanity giữ nguyên). Ô trống thì bỏ.
+ */
+export function footerDetails(s: SiteSettings | null, l: Locale = 'en'): FooterDetail[] {
+  const t = PARENT[l];
+  const office = oneLine(s?.address);
+  const tax = s?.taxCode?.trim();
+  const phone = s?.hotline?.trim();
+  const email = s?.email?.trim() || site.email;
+  const out: (FooterDetail | null)[] = [
+    office ? { key: 'office', text: `${t.office}: ${office}` } : null,
+    tax ? { key: 'tax', text: `${t.tax}: ${tax}` } : null,
+    phone
+      ? { key: 'phone', text: `Hotline: ${phone}`, href: `tel:${phone.replace(/\s+/g, '')}` }
+      : null,
+    { key: 'email', text: email, href: `mailto:${email}` },
+  ];
+  return out.filter((x): x is FooterDetail => x !== null);
+}
+
+/**
+ * Kênh của nút liên hệ nổi (SPEC R18 mục 4): Zalo theo số hotline cho tới khi có OA
+ * (ZALO_OA_ID trong share.ts giữ nguyên), email, LinkedIn, Facebook như chân trang.
+ */
+export function contactChannels(
+  s: SiteSettings | null,
+): { channel: Exclude<ContactChannel, 'hotline'>; label: string; href: string }[] {
+  const digits = s?.hotline?.replace(/\D/g, '');
+  const email = s?.email?.trim() || site.email;
+  return [
+    ...(digits
+      ? [{ channel: 'zalo' as const, label: 'Zalo', href: `https://zalo.me/${digits}` }]
+      : []),
+    { channel: 'email' as const, label: 'Email', href: `mailto:${email}` },
+    ...socialLinks(s).map((l) => ({
+      channel: l.label === 'LinkedIn' ? ('linkedin' as const) : ('facebook' as const),
+      ...l,
+    })),
+  ];
 }

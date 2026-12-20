@@ -400,7 +400,7 @@ Sự kiện web gửi (xem `web/src/lib/analytics.ts`):
 | `lead_submitted` | Máy chủ đã lưu lead. Khách tắt JavaScript thì xem lượt xem trang `/quote/sent/` | `service` |
 | `quote_start` | Lần đầu điền một ô sau khi chọn dịch vụ | `service` |
 | `form_error` | Bấm gửi mà form báo lỗi | `fields`: tên ô lỗi |
-| `contact_click` | Bấm hotline, email, LinkedIn, Facebook | `type` |
+| `contact_click` | Bấm hotline, email, Zalo, LinkedIn, Facebook (SPEC R18 mục 4; trước R18 khóa là `type`) | `channel` (hotline, email, zalo, linkedin, facebook), `place` (float, footer, contact; link ở chỗ khác thì không có) |
 | `estimate_used` | Đổi số trong bảng giá ước tính ở trang chủ (1 lần mỗi lần tải trang) | không |
 | `blog_read` | Đọc tới 75% bài | `slug` |
 | `blog_share` | Bấm nút chia sẻ trong bài (SPEC R16 mục 5) | `network` (facebook, linkedin, zalo, copy), `place` (top, bottom), `slug` |
