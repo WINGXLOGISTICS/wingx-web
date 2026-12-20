@@ -37,7 +37,10 @@ test.describe('HTML (một lần)', () => {
 
   test('sitemap có trang tiếng Việt', async ({ request }) => {
     const xml = await (await request.get('/sitemap.xml')).text();
-    for (const [, vi] of PAIRS) expect(xml).toContain(`${vi}</loc>`);
+    // Trang tra cứu không nằm trong sitemap ở cả hai ngôn ngữ (không có nội dung để lập chỉ mục).
+    for (const [en, vi] of PAIRS) {
+      if (en !== '/tracking/') expect(xml).toContain(`${vi}</loc>`);
+    }
   });
 });
 

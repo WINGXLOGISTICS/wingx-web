@@ -1,5 +1,6 @@
 // Chữ trang Báo giá (Quote.dc.html, TransportForm.dc.html). Lựa chọn của form nằm trong packages/quote/options.json.
 import type { QuoteField } from '@wingx/quote';
+import type { Locale } from '../lib/i18n/locales';
 
 export const quote = {
   eyebrow: 'Get a quote',
@@ -120,7 +121,14 @@ export const quote = {
     lead: 'Go back to the form, check the marked answers and send again. Or email info@wingx-logistics.vn.',
     back: 'Back to the form',
   },
-} as const;
+  meta: {
+    title: 'Get a quote',
+    description:
+      'Tell WingX Logistics what to store or move. We reply by email with every fee written out.',
+    sentTitle: 'Request sent',
+    errorTitle: 'Check your answers',
+  },
+};
 
 export const fieldErrors: Record<QuoteField, string> = {
   service: 'Pick one service.',
@@ -158,3 +166,275 @@ export const fieldErrors: Record<QuoteField, string> = {
   channel: 'Pick from the list.',
   consent: 'Tick this box to send your request.',
 };
+
+type QuoteText = typeof quote;
+
+const vi: QuoteText = {
+  eyebrow: 'Nhận báo giá',
+  title: 'Cho WingX biết bạn cần gì. WingX trả lời qua email.',
+  pick: {
+    title: 'Bạn cần dịch vụ nào?',
+    lead: 'Cần kho, cần xe, hay cả hai? WingX lo trọn, với một đội, một đầu mối và một hóa đơn. Bạn chỉ cần chọn dịch vụ phù hợp, phần còn lại để WingX lo.',
+    options: [
+      {
+        value: 'warehouse',
+        name: 'Chỉ thuê kho',
+        desc: 'Thuê theo m² hoặc theo pallet tại một trong các kho của WingX.',
+        icon: 'warehouse',
+      },
+      {
+        value: 'transport',
+        name: 'Chỉ vận tải',
+        desc: 'FCL (Full Container Load, hàng nguyên container), LCL (Less than Container Load, hàng lẻ ghép container), FTL (Full Truckload, thuê nguyên xe) hoặc LTL (Less than Truckload, hàng lẻ ghép xe).',
+        icon: 'trucking',
+      },
+      {
+        value: 'all-in-one',
+        name: 'Trọn gói',
+        desc: 'Lưu kho và vận tải trong một hợp đồng, một hóa đơn.',
+        icon: 'one-invoice',
+      },
+    ],
+  },
+  cargo: {
+    title: 'Hàng hóa',
+    leadBoth:
+      'Một câu trả lời cho cả kho và vận tải. Chọn loại chiếm phần lớn hàng của bạn. Hàng nhiều loại thì chọn nhiều ô. WingX chỉ nhận hàng khô ở nhiệt độ thường.',
+    leadTransport:
+      'Chọn loại chiếm phần lớn lô hàng. Hàng nhiều loại thì chọn nhiều ô, rồi đánh dấu hàng cần chú ý đặc biệt. WingX chỉ chở hàng khô ở nhiệt độ thường.',
+    special: 'Hàng có gì đặc biệt không?',
+    specialNote:
+      'Hàng đặc biệt: đội WingX có thể kiểm tra hàng trước khi báo giá, nên báo giá có thể lâu hơn.',
+    otherPlaceholder: 'Mô tả hàng hóa',
+  },
+  warehouse: {
+    titleOnly: 'Diện tích và hàng hóa',
+    titleBoth: 'Diện tích kho',
+    lead: 'Điền những gì bạn biết. Số ước chừng cũng được.',
+    units: { m2: 'm²', pallet: 'Pallet' },
+    qtyLabel: { m2: 'Diện tích (m²)', pallet: 'Số pallet' },
+    anyWarehouse: 'Chưa chắc, nhờ WingX tư vấn',
+    notesPlaceholder: 'Kệ, dán nhãn, đóng gói, khung giờ giao hàng',
+  },
+  transport: {
+    title: 'Dịch vụ vận tải',
+    lead: 'Chọn một hoặc nhiều dịch vụ. Đội vận tải WingX tính giá từng tuyến và gửi email cho bạn sớm nhất có thể.',
+    services: {
+      FCL: 'Nguyên container 20 feet hoặc 40 feet giữa TP.HCM, Hà Nội và Hải Phòng.',
+      LCL: 'Ghép container, trả tiền theo m³.',
+      FTL: 'Thuê nguyên xe từ TP.HCM, trong bán kính 200 km.',
+      LTL: 'Ghép xe, tính theo kg hoặc m³. Tuyến TP.HCM và Cần Thơ.',
+      'Last mile': 'Giao hàng chặng cuối (last-mile) tới tận tay khách của bạn.',
+      Express: 'Chuyển phát nhanh toàn quốc.',
+    },
+    soon: 'SẮP CÓ',
+    icons: quote.transport.icons,
+  },
+  route: {
+    title: 'Tuyến đường và khối lượng',
+    lead: 'Điền những gì bạn biết. Số ước chừng cũng được.',
+    FCL: 'HÀNG NGUYÊN CONTAINER (FCL)',
+    LCL: 'HÀNG LẺ GHÉP CONTAINER (LCL)',
+    FTL: 'THUÊ NGUYÊN XE, ĐI TỪ TP.HCM',
+    LTL: 'HÀNG LẺ GHÉP XE',
+  },
+  need: {
+    title: 'Chi tiết lô hàng',
+    lead: 'Cho WingX biết bạn cần chở gì và bao lâu một lần.',
+    label: 'Mô tả lô hàng',
+    placeholder: 'Ví dụ: hàng điện tử, khoảng 20 tấn mỗi tuần từ TP.HCM ra Hà Nội, bắt đầu từ tháng 1',
+  },
+  contact: {
+    title: 'Thông tin liên hệ',
+    lead: 'Chỉ dùng để gửi báo giá và trao đổi tiếp với bạn.',
+    consent:
+      'Tôi đồng ý để WingX Logistics lưu thông tin này để gửi báo giá và liên hệ với tôi về báo giá.',
+    privacy: 'Xem cách WingX xử lý dữ liệu của bạn (mở trong thẻ mới)',
+  },
+  submit: {
+    warehouse: 'Gửi yêu cầu',
+    transport: 'Gửi yêu cầu vận tải',
+    both: 'Gửi yêu cầu kho và vận tải',
+    sending: 'Đang gửi…',
+    pickFirst: 'Chọn một dịch vụ ở trên để xem các câu hỏi.',
+    hasErrors: 'Một vài câu trả lời cần sửa, đã đánh dấu màu đỏ ở trên.',
+    tooFast: 'Bạn gửi hơi nhanh. Đợi vài giây rồi gửi lại nhé.',
+    rate: 'Có quá nhiều yêu cầu từ kết nối này. Bạn thử lại sau một giờ, hoặc gửi email tới info@wingx-logistics.vn.',
+    server:
+      'WingX chưa nhận được yêu cầu của bạn. Bạn thử lại, hoặc gửi email tới info@wingx-logistics.vn.',
+  },
+  sent: {
+    ref: 'MÃ YÊU CẦU',
+    title: (name: string) =>
+      name ? `Cảm ơn ${name}. WingX đã nhận yêu cầu của bạn.` : 'Cảm ơn bạn. WingX đã nhận yêu cầu.',
+    lead: (email: string) =>
+      email
+        ? `Báo giá sẽ được gửi tới ${email} sớm nhất có thể.`
+        : 'Báo giá sẽ được gửi qua email sớm nhất có thể.',
+    sooner: (hotline: string) => `Cần gấp? Gọi ${hotline}.`,
+    steps: ['WingX kiểm tra thông tin', 'Bạn nhận báo giá qua email', 'Xem kho hoặc đặt chỗ'],
+    browse: 'Xem các kho',
+    again: 'Gửi yêu cầu khác',
+  },
+  errorPage: {
+    title: 'Một vài câu trả lời cần sửa.',
+    lead: 'Quay lại form, kiểm tra các ô được đánh dấu rồi gửi lại. Hoặc gửi email tới info@wingx-logistics.vn.',
+    back: 'Quay lại form',
+  },
+  meta: {
+    title: 'Nhận báo giá',
+    description:
+      'Cho WingX Logistics biết bạn cần lưu kho hay vận chuyển gì. WingX trả lời qua email, ghi rõ từng khoản phí.',
+    sentTitle: 'Đã gửi yêu cầu',
+    errorTitle: 'Kiểm tra lại câu trả lời',
+  },
+};
+
+const viFieldErrors: Record<QuoteField, string> = {
+  service: 'Chọn một dịch vụ.',
+  wh_unit: 'Chọn cách thuê.',
+  wh_qty: 'Nhập số nguyên lớn hơn 0.',
+  wh_months: 'Nhập số tháng, từ 1 đến 120.',
+  wh_cargo: 'Chọn loại hàng.',
+  wh_services: 'Chọn dịch vụ bạn cần.',
+  wh_movein: 'Chọn ngày.',
+  wh_warehouse: 'Chọn một kho trong danh sách.',
+  wh_notes: 'Viết dưới 1.500 ký tự.',
+  tr: 'Chọn ít nhất một dịch vụ.',
+  fcl_route: 'Điểm đi và điểm đến phải là hai thành phố khác nhau.',
+  fcl_size: 'Chọn loại container.',
+  fcl_qty: 'Nhập số nguyên lớn hơn 0, hoặc để trống.',
+  lcl_route: 'Điểm đi và điểm đến phải là hai thành phố khác nhau.',
+  lcl_vol: 'Nhập thể tích theo m³.',
+  lcl_qty: 'Nhập số nguyên lớn hơn 0, hoặc để trống.',
+  ftl_to: 'Chọn điểm đến.',
+  ftl_truck: 'Chọn loại xe.',
+  ftl_trips: 'Nhập số nguyên lớn hơn 0, hoặc để trống.',
+  ltl_route: 'Chọn tuyến.',
+  ltl_load: 'Nhập khối lượng hoặc thể tích.',
+  tr_date: 'Chọn ngày.',
+  tr_start: 'Chọn một mục.',
+  tr_volume: 'Chọn một mục.',
+  cargo: 'Chọn loại hàng. Nếu chọn Khác, hãy mô tả hàng.',
+  special: 'Chọn trong danh sách.',
+  need: 'Viết ít nhất 10 ký tự và dưới 1.500 ký tự.',
+  name: 'Nhập họ tên.',
+  department: 'Chọn trong danh sách.',
+  company: 'Nhập tên công ty.',
+  phone: 'Nhập số di động Việt Nam, ví dụ 0901 234 567.',
+  email: 'Kiểm tra lại địa chỉ email. Báo giá sẽ gửi về đây.',
+  channel: 'Chọn trong danh sách.',
+  consent: 'Đánh dấu ô này để gửi yêu cầu.',
+};
+
+/**
+ * Chữ tiếng Việt cho nhãn ô, gợi ý nhập và lựa chọn của form (SPEC R14 mục 6).
+ * Giá trị gửi lên vẫn là chữ tiếng Anh trong packages/quote/options.json, để PHP kiểm tra
+ * và sheet Leads giữ một kiểu chữ; chỉ chữ hiển thị đổi theo ngôn ngữ.
+ */
+export const VI_UI: Readonly<Record<string, string>> = {
+  // Nhãn ô
+  'Rent by': 'Thuê theo',
+  'Duration (months)': 'Thời gian thuê (tháng)',
+  'Cargo type': 'Loại hàng',
+  'Services needed': 'Dịch vụ cần',
+  'Expected move-in date': 'Ngày dự kiến nhập kho',
+  'Preferred warehouse': 'Kho mong muốn',
+  'Special requirements': 'Yêu cầu đặc biệt',
+  From: 'Điểm đi',
+  To: 'Điểm đến',
+  'Container size': 'Loại container',
+  'Containers per month': 'Số container mỗi tháng',
+  'Volume per shipment (m³)': 'Thể tích mỗi lô (m³)',
+  'Shipments per month': 'Số lô mỗi tháng',
+  Destination: 'Điểm đến',
+  'Truck size': 'Loại xe',
+  'Trips per month': 'Số chuyến mỗi tháng',
+  Route: 'Tuyến',
+  'Weight (kg) or volume (m³) per shipment': 'Khối lượng (kg) hoặc thể tích (m³) mỗi lô',
+  'First pickup date': 'Ngày lấy hàng đầu tiên',
+  'When do you need to start?': 'Khi nào bạn cần bắt đầu?',
+  'Total volume per month': 'Tổng khối lượng mỗi tháng',
+  'Full name': 'Họ tên',
+  Department: 'Bộ phận',
+  Company: 'Công ty',
+  Phone: 'Điện thoại',
+  'Work email': 'Email công việc',
+  'Best way to reach you': 'Cách liên hệ thuận tiện nhất',
+  'How did you find WingX?': 'Bạn biết WingX qua đâu?',
+  Choose: 'Chọn',
+  // Gợi ý nhập
+  'e.g. 200': 'ví dụ 200',
+  'e.g. 6': 'ví dụ 6',
+  'e.g. 4': 'ví dụ 4',
+  'e.g. 6 m³': 'ví dụ 6 m³',
+  'e.g. 2': 'ví dụ 2',
+  'e.g. 10': 'ví dụ 10',
+  'e.g. 800 kg or 3 m³': 'ví dụ 800 kg hoặc 3 m³',
+  'Nguyen Van A': 'Nguyễn Văn A',
+  'Company name': 'Tên công ty',
+  // Lựa chọn (packages/quote/options.json)
+  'General cargo': 'Hàng thông thường',
+  'Dry food': 'Thực phẩm khô',
+  'Chemicals or dangerous goods (MSDS needed)':
+    'Hóa chất hoặc hàng nguy hiểm, cần MSDS (Material Safety Data Sheet, phiếu an toàn hóa chất)',
+  'Other, describe below': 'Khác, mô tả bên dưới',
+  'Storage only': 'Chỉ lưu kho',
+  'Storage + handling': 'Lưu kho và bốc xếp',
+  Fulfillment: 'Xử lý đơn hàng (fulfillment)',
+  'Consumer goods (FMCG)': 'Hàng tiêu dùng nhanh',
+  'Electronics or parts': 'Điện tử hoặc linh kiện',
+  'Documents or e-commerce parcels': 'Chứng từ hoặc bưu kiện thương mại điện tử',
+  'Dry food or F&B': 'Thực phẩm khô hoặc đồ ăn uống',
+  Other: 'Khác',
+  Fragile: 'Dễ vỡ',
+  'High value, over 100 million VND per load': 'Giá trị cao, trên 100 triệu đồng mỗi chuyến',
+  Oversized: 'Quá khổ',
+  'Last mile': 'Giao chặng cuối',
+  Express: 'Chuyển phát nhanh',
+  'Ho Chi Minh City': 'TP.HCM',
+  Hanoi: 'Hà Nội',
+  'Hai Phong': 'Hải Phòng',
+  Both: 'Cả hai',
+  'Binh Duong': 'Bình Dương',
+  'Dong Nai': 'Đồng Nai',
+  'Vung Tau': 'Vũng Tàu',
+  'Other, within 200 km': 'Nơi khác, trong bán kính 200 km',
+  'Advise me': 'Nhờ WingX tư vấn',
+  '2 tonnes': '2 tấn',
+  '5 tonnes': '5 tấn',
+  '8 tonnes': '8 tấn',
+  '15 tonnes': '15 tấn',
+  'Ho Chi Minh City to Can Tho': 'TP.HCM đi Cần Thơ',
+  'Can Tho to Ho Chi Minh City': 'Cần Thơ đi TP.HCM',
+  'Other, tell us below': 'Tuyến khác, ghi bên dưới',
+  'This week': 'Trong tuần này',
+  'This month': 'Trong tháng này',
+  'In 1 to 3 months': 'Trong 1 đến 3 tháng',
+  'Just comparing prices': 'Đang so sánh giá',
+  'Not sure yet': 'Chưa rõ',
+  'Under 10 tonnes': 'Dưới 10 tấn',
+  '10 to 50 tonnes': '10 đến 50 tấn',
+  '50 to 200 tonnes': '50 đến 200 tấn',
+  'Over 200 tonnes': 'Trên 200 tấn',
+  Logistics: 'Logistics',
+  Purchasing: 'Mua hàng',
+  Accounting: 'Kế toán',
+  Email: 'Email',
+  'Phone call': 'Gọi điện',
+  Zalo: 'Zalo',
+  'Google search': 'Tìm trên Google',
+  'ChatGPT or another AI assistant': 'ChatGPT hoặc trợ lý AI khác',
+  LinkedIn: 'LinkedIn',
+  Facebook: 'Facebook',
+  'Someone recommended us': 'Được người quen giới thiệu',
+};
+
+export const quoteText: Record<Locale, { quote: QuoteText; fieldErrors: Record<QuoteField, string> }> =
+  {
+    en: { quote, fieldErrors },
+    vi: { quote: vi, fieldErrors: viFieldErrors },
+  };
+
+/** Chữ hiển thị của một nhãn hoặc lựa chọn theo ngôn ngữ; thiếu bản dịch thì giữ chữ gốc. */
+export const uiText = (l: Locale, s: string) => (l === 'vi' ? (VI_UI[s] ?? s) : s);
