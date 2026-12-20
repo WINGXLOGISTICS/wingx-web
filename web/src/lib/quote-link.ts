@@ -2,7 +2,8 @@
 // Chỉ chứa lựa chọn dịch vụ, không có thông tin cá nhân. Test: quote-link.test.ts.
 import { isValidArea, isValidMonths, MAX_AREA, MAX_MONTHS } from '@wingx/pricing';
 import { quoteOptions } from '@wingx/quote';
-import { routes } from '../content/home';
+import type { Locale } from './i18n/locales';
+import { localizedPath } from './i18n/routes';
 
 type Service = (typeof quoteOptions.service)[number];
 
@@ -23,7 +24,8 @@ const isTr = (v: string) => (quoteOptions.tr as readonly string[]).includes(v);
 const okArea = (n: number) => isValidArea(n) && n <= MAX_AREA;
 const okMonths = (n: number) => isValidMonths(n) && n <= MAX_MONTHS;
 
-export function quoteHref(input: QuoteLinkInput = {}): string {
+export function quoteHref(input: QuoteLinkInput = {}, l: Locale = 'en'): string {
+  const base = localizedPath('quote', l);
   const q = new URLSearchParams();
   if (input.service) q.set('service', input.service);
   if (input.warehouse) q.set('warehouse', input.warehouse);
@@ -34,7 +36,7 @@ export function quoteHref(input: QuoteLinkInput = {}): string {
   if (input.months !== undefined && okMonths(input.months)) q.set('months', String(input.months));
   if (input.tr && isTr(input.tr)) q.set('tr', input.tr);
   const s = q.toString();
-  return s ? `${routes.quote}?${s}` : routes.quote;
+  return s ? `${base}?${s}` : base;
 }
 
 export interface QuotePrefill {

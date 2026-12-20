@@ -31,6 +31,18 @@ export const warehousePath = (slug: string, l: Locale) => `${PAGE_PATHS.warehous
 export const topicPath = (slug: string, l: Locale) => `${TOPIC[l]}${slug}/`;
 export const postPath = (slug: string, l: Locale) => `${PAGE_PATHS.blog[l]}${slug}/`;
 
+/** Ngôn ngữ dùng cho link tới trang `key`: trang chưa có bản tiếng Việt thì dẫn bản tiếng Anh. */
+export const linkLocale = (key: PageKey, l: Locale, vi: ReadonlySet<PageKey> = VI_PAGES): Locale =>
+  l === 'vi' && vi.has(key) ? 'vi' : 'en';
+
+/** Địa chỉ trang `key` để đặt link từ trang ngôn ngữ `l`. */
+export const localizedPath = (key: PageKey, l: Locale, vi: ReadonlySet<PageKey> = VI_PAGES) =>
+  PAGE_PATHS[key][linkLocale(key, l, vi)];
+
+/** Link tới trang một kho từ trang ngôn ngữ `l`. */
+export const localizedWarehousePath = (slug: string, l: Locale) =>
+  warehousePath(slug, linkLocale('warehouse', l));
+
 export const localeOfPath = (path: string): Locale =>
   path === '/vi' || path.startsWith('/vi/') ? 'vi' : 'en';
 
