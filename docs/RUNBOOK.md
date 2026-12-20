@@ -223,7 +223,7 @@ Phiên nội dung (Claude Code, thư mục WINGX) soạn bài, Nhi duyệt trong
 **Thư mục bài:** `WINGX/blog/<slug>/`, cạnh repo, không đưa lên GitHub. Mẫu đầy đủ: `tests/fixtures/blog-post/` (bài mẫu chỉ dùng cho test, không đăng).
 
 - `post.md`: phần đầu giữa hai dòng `---` (YAML) với các ô `title`, `slug`, `description`, `publishedAt` (YYYY-MM-DD), `topic`, `outline`, `coverImage` (`file`, `alt`, `credit`), `sources` (3 đến 5 mục: `title`, `publisher`, `date`, `url`), `recommended` (slug bài tiếng Anh đã đăng, tối đa 3). Không bắt buộc: `updatedAt` (YYYY-MM-DD, khi sửa nội dung bài đã đăng; không sớm hơn ngày đăng, không sau hôm nay), `series` và `seriesPart` (loạt bài trong `packages/blog/src/taxonomy.ts` và thứ tự từ 1, phải đi cùng nhau, hai bài cùng loạt không trùng số). Sau đó là thân bài tiếng Anh.
-- `post.vi.md`: chỉ có `title`, `description`, `coverImage.alt`, có thể có `sources` (không có thì dùng nguồn bản Anh) và `updatedAt` riêng của bản Việt. Slug, chủ đề, sườn, ngày đăng, ảnh bìa, loạt bài lấy từ bản Anh.
+- `post.vi.md`: chỉ có `title`, `description`, `coverImage.alt`, có thể có `sources` (không có thì dùng nguồn bản Anh) và `updatedAt` riêng của bản Việt. Ảnh bìa có chữ tiếng Việt: thêm `coverImage.file` (ví dụ `cover-vi.png` trong thư mục bài, rộng ít nhất 1200px) và `coverImage.credit` nếu khác bản Anh; không có thì bản Việt dùng ảnh bìa bản Anh. Slug, chủ đề, sườn, ngày đăng, loạt bài lấy từ bản Anh.
 - Ảnh .jpg, .png, .webp nằm ngay trong thư mục, tối đa 5 MB. Ảnh bìa rộng ít nhất 1200px.
 
 **Thân bài:** đoạn văn (ngăn bằng dòng trống), `##` H2, `###` H3, `- ` hoặc `1. ` danh sách, `**đậm**`, `*nghiêng*`, `[chữ](https://...)`. Ba khối riêng:

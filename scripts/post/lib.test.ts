@@ -49,6 +49,41 @@ describe('readPostDir', () => {
     expect(vi.recommended).toEqual([]);
   });
 
+  it('post.vi.md có ảnh bìa riêng (file, credit) thì bản Việt dùng ảnh đó', () => {
+    const dir = variant('post.vi.md', (t) =>
+      t.replace(
+        '  alt: Logo WingX trên nền tối',
+        '  file: cover-vi.png\n  alt: Logo WingX trên nền tối\n  credit: WingX, bản Việt',
+      ),
+    );
+    cpSync(join(dir, 'cover.png'), join(dir, 'cover-vi.png'));
+    const { en, vi, errors } = readPostDir(dir);
+    expect(errors).toEqual([]);
+    expect(en.coverImage.file).toBe('cover.png');
+    expect(vi.coverImage).toEqual({
+      file: 'cover-vi.png',
+      alt: 'Logo WingX trên nền tối',
+      credit: 'WingX, bản Việt',
+    });
+    const [, viDoc] = toDocuments(checkPost(dir, { bannedNames: [], existing: [] }), dir);
+    expect(viDoc!.coverImage).toMatchObject({
+      _sanityAsset: `image@${pathToFileURL(join(dir, 'cover-vi.png')).href}`,
+      credit: 'WingX, bản Việt',
+    });
+  });
+
+  it('ảnh bìa riêng của bản Việt cũng được kiểm tra', () => {
+    const dir = variant('post.vi.md', (t) =>
+      t.replace(
+        '  alt: Logo WingX trên nền tối',
+        '  file: cover-vi.png\n  alt: Logo WingX trên nền tối',
+      ),
+    );
+    expect(checkPost(dir, { bannedNames: [], existing: [] }).errors).toEqual([
+      expect.stringContaining('cover-vi.png'),
+    ]);
+  });
+
   it('ô lạ trong phần đầu (gõ sai tên ô) thì báo lỗi', () => {
     const dir = variant('post.md', (s) => s.replace('description:', 'desciption:'));
     expect(readPostDir(dir).errors).toEqual([expect.stringMatching(/post\.md.*desciption/)]);

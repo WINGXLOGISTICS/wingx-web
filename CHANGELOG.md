@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- `post:check` / `post:publish`: `post.vi.md` có thể ghi ảnh bìa riêng (`coverImage.file`, `coverImage.credit`) để bài tiếng Việt có ảnh bìa và ảnh chia sẻ chữ tiếng Việt; không ghi thì dùng ảnh bản Anh như trước (R14 h).
 - Bản Việt: tên kho và khu vực ngắn có bản tiếng Việt (Sóng Thần 3, Dĩ An; Kho hàng nguy hiểm), cả ở ô chọn kho của ước tính giá và form báo giá, tiêu đề trang kho, bản đồ, email báo giá tiếng Việt. Studio: "Tên kho" và "Khu vực ngắn" thành ô hai ngôn ngữ (R14 g).
 - Bản Việt: chữ trên bản đồ trang chủ (quận, cảng Cát Lái, vùng) và nhãn "Loại hàng" trong form báo giá bằng tiếng Việt (R14 g).
 - Bài blog tiếng Việt: chú thích ghi "Hình n." và "Nguồn:", không còn "Figure 2. Hình 2." (cả ảnh và khối số liệu) (R14 g).
