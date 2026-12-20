@@ -21,6 +21,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Hồ sơ ứng tuyển tự xóa sau 12 tháng từ ngày nộp (R15 d): bảng `applications` và file CV trên hosting (cron hằng ngày), tab Applicants và CV trong Drive (trigger hằng tuần).
 - Trang Senior Marketing Executive: câu dưới tên vị trí bỏ "Your title depends on your experience." (Nhi, 20/12/2026); dòng phụ "Title depends on experience" giữ nguyên. Đã sửa trong Sanity.
 - Thư mục CV ứng viên tự tạo khi deploy (`cv/` cạnh `wingx-config.php`, quyền 700); không cần thêm `cv_dir` vào file cấu hình.
+- Apps Script tự tạo thư mục Drive "Applicants" và tự lưu `APPLICANTS_FOLDER_ID` ở lần chạy đầu; không cần tạo thư mục và nhập id bằng tay.
 
 ## v1.11.0 (19/12/2026)
 

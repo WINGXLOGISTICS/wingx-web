@@ -4,7 +4,8 @@
  *   SECRET    trùng apps_script_secret trong wingx-config.php
  *   SHEET_ID  id Google Sheet (staging dùng sheet thử)
  *   SANITY_URL  https://zr3zhc01.apicdn.sanity.io/v2024-01-01/data/query/production
- *   APPLICANTS_FOLDER_ID  id thư mục Drive "Applicants" (SPEC R15; staging dùng thư mục thử)
+ *   APPLICANTS_FOLDER_ID  id thư mục Drive "Applicants" (SPEC R15). Không cần nhập: lần chạy đầu
+ *     script tìm hoặc tạo thư mục "Applicants" (sheet staging: "Applicants (staging)") trong My Drive và tự lưu id.
  * api/apply.php gửi {secret, application, cv} (cv là PDF dạng base64): ghi sheet "Applicants",
  * cất CV vào thư mục con của vị trí, trả về link CV và link sheet để PHP gửi email người tuyển.
  */
@@ -13,6 +14,7 @@ import {
   APPLICANT_SHEET,
   applicantRow,
   cvFileName,
+  applicantsFolderName,
   applicantCutoff,
   expiredApplicantRows,
   isRef,
@@ -83,11 +85,25 @@ function roleFolder(root: GasFolder, name: string): GasFolder {
   return found.hasNext() ? found.next() : root.createFolder(name);
 }
 
+/** Thư mục gốc chứa CV: theo APPLICANTS_FOLDER_ID, chưa có thì tìm hoặc tạo trong My Drive rồi lưu id. */
+function applicantsRoot(
+  props: ReturnType<typeof PropertiesService.getScriptProperties>,
+): GasFolder {
+  const id = props.getProperty('APPLICANTS_FOLDER_ID');
+  if (id) return DriveApp.getFolderById(id);
+  const name = applicantsFolderName(
+    SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getName(),
+  );
+  const folder = roleFolder(DriveApp.getRootFolder(), name);
+  props.setProperty('APPLICANTS_FOLDER_ID', folder.getId());
+  return folder;
+}
+
 /** Cất CV vào Drive, ghi 1 dòng sheet "Applicants" (SPEC R15 mục 6, bước 3). */
 function saveApplicant(app: Application, cv: string) {
   if (!isRef(app.ref) || cv === '') return { ok: false, error: 'bad_application' };
   const props = PropertiesService.getScriptProperties();
-  const root = DriveApp.getFolderById(props.getProperty('APPLICANTS_FOLDER_ID'));
+  const root = applicantsRoot(props);
   const blob = Utilities.newBlob(Utilities.base64Decode(cv), 'application/pdf', cvFileName(app));
   const file = roleFolder(root, roleFolderName(app)).createFile(blob);
   const lock = LockService.getScriptLock();
@@ -135,15 +151,15 @@ export function purgeOld() {
   } finally {
     lock.releaseLock();
   }
-  return done + purgeCvFiles(props.getProperty('APPLICANTS_FOLDER_ID'), now);
+  // Lần chạy tay đầu tiên (cho phép quyền Drive) cũng tạo sẵn thư mục Applicants.
+  return done + purgeCvFiles(applicantsRoot(props), now);
 }
 
 /** Bỏ vào thùng rác file CV tạo trước mốc 12 tháng, trong các thư mục vị trí của "Applicants". */
-function purgeCvFiles(folderId: string | null, now: Date): number {
-  if (!folderId) return 0;
+function purgeCvFiles(root: GasFolder, now: Date): number {
   const limit = applicantCutoff(now).getTime();
   let n = 0;
-  const roles = DriveApp.getFolderById(folderId).getFolders();
+  const roles = root.getFolders();
   while (roles.hasNext()) {
     const files = roles.next().getFiles();
     while (files.hasNext()) {
