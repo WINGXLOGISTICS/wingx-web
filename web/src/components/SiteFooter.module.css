@@ -148,7 +148,12 @@
   height: 32px;
 }
 
+/* Tới 1080 px: chừa chỗ ở cuối trang để link chân trang cuộn lên khỏi nút liên hệ nổi. */
 @media (max-width: 1080px) {
+  .footer {
+    padding-bottom: var(--wx-space-96);
+  }
+
   .nav {
     flex-basis: 100%;
     order: 3;
@@ -163,12 +168,8 @@
   }
 }
 
-/* Điện thoại: link 2 cột, mỗi thông tin một dòng; chừa chỗ cho nút liên hệ nổi ở góc dưới. */
+/* Điện thoại: link 2 cột, mỗi thông tin một dòng. */
 @media (max-width: 767px) {
-  .footer {
-    padding-bottom: 96px;
-  }
-
   .logo {
     height: 34px;
   }

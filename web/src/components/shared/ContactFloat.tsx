@@ -16,24 +16,27 @@ const MODAL = 'dialog[open], [aria-modal="true"]';
 const isModalOpen = () =>
   document.documentElement.hasAttribute('data-modal-open') || !!document.querySelector(MODAL);
 
-/** Nút gửi form nào đang nằm dưới nút nổi thì ẩn nút nổi, để không che (SPEC R18 mục 4). */
-function coversSubmit(box: DOMRect): boolean {
-  const pad = 8;
-  return Array.from(document.querySelectorAll('form [type="submit"]')).some((b) => {
-    const r = b.getBoundingClientRect();
+// Thứ không được che (SPEC R18 mục 4): bảng, ô form, nút, nút chính; trang tự đánh dấu thêm
+// bằng data-float-avoid.
+const AVOID =
+  'table, input, select, textarea, button, a.btn, [role="radio"], label, iframe, [data-float-avoid]';
+
+/** Có phần tử cần tránh (đang hiện, ngoài chính nút nổi) nằm dưới hộp của nút nổi không. */
+function coversContent(box: DOMRect, self: HTMLElement): boolean {
+  return Array.from(document.querySelectorAll<HTMLElement>(AVOID)).some((el) => {
+    if (self.contains(el)) return false;
+    const r = el.getBoundingClientRect();
     if (!r.width || !r.height) return false;
-    return (
-      r.left < box.right + pad &&
-      r.right > box.left - pad &&
-      r.top < box.bottom + pad &&
-      r.bottom > box.top - pad
-    );
+    if (r.left >= box.right || r.right <= box.left || r.top >= box.bottom || r.bottom <= box.top)
+      return false;
+    return getComputedStyle(el).visibility !== 'hidden';
   });
 }
 
 /**
  * Nút liên hệ nổi ở cạnh phải (SPEC R18 mục 4): bấm thì xổ dọc Zalo, Email, LinkedIn, Facebook;
- * Esc, bấm ra ngoài hoặc Tab ra ngoài thì đóng. Ẩn khi có popup hoặc khi đè lên nút gửi form.
+ * Esc, bấm ra ngoài hoặc Tab ra ngoài thì đóng. Ẩn khi có popup; mờ đi khi đè lên bảng, form, nút
+ * (trừ lúc menu đang mở hoặc nút đang có focus).
  * Chỉ hiện khi có JavaScript (không có thì chân trang vẫn đủ kênh liên hệ).
  * Lượt bấm được ContactClicks đếm thành contact_click với place=float.
  */
@@ -44,13 +47,24 @@ export function ContactFloat({ links, label }: { links: FloatLink[]; label: stri
   const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const listId = useId();
+  const openRef = useRef(open);
 
   const check = useCallback(() => {
+    if (isModalOpen()) {
+      setHidden(true);
+      setOpen(false);
+      return;
+    }
+    const el = root.current;
     const box = toggle.current?.getBoundingClientRect();
-    const hide = isModalOpen() || (!!box && coversSubmit(box));
-    setHidden(hide);
-    if (hide) setOpen(false);
+    const keep = openRef.current || !el || el.contains(document.activeElement);
+    setHidden(!keep && !!box && coversContent(box, el));
   }, []);
+
+  useEffect(() => {
+    openRef.current = open;
+    check();
+  }, [open, check]);
 
   useEffect(() => {
     if (!ready) return;
@@ -65,15 +79,19 @@ export function ContactFloat({ links, label }: { links: FloatLink[]; label: stri
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ['open', 'aria-modal', 'data-modal-open'],
+      attributeFilter: ['open', 'aria-modal', 'data-modal-open', 'hidden'],
     });
     window.addEventListener('scroll', later, { passive: true });
-    window.addEventListener('resize', later);
+    window.addEventListener('resize', later, { passive: true });
+    document.addEventListener('focusin', later);
+    document.addEventListener('focusout', later);
     return () => {
       cancelAnimationFrame(frame);
       mo.disconnect();
       window.removeEventListener('scroll', later);
       window.removeEventListener('resize', later);
+      document.removeEventListener('focusin', later);
+      document.removeEventListener('focusout', later);
     };
   }, [ready, check]);
 
