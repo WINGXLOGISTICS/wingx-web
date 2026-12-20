@@ -84,6 +84,6 @@ describe('isQuotePath', () => {
   it('trang khác, trang đã gửi, trang lỗi thì không', () => {
     expect(isQuotePath('/')).toBe(false);
     expect(isQuotePath(`${quoteHref({}, 'en')}sent/`)).toBe(false);
-    expect(isQuotePath('/warehouse/')).toBe(false);
+    expect(isQuotePath('/en/warehouse/')).toBe(false);
   });
 });
