@@ -1,6 +1,15 @@
 // Nội dung bài blog (Portable Text từ Sanity, SPEC R9): mục lục, chữ thuần, gom danh sách, đánh số hình.
 // Test: post-body.test.ts.
 
+import {
+  isDataKind,
+  type DraftBars,
+  type DraftChecklist,
+  type DraftStats,
+  type DraftTable,
+  type DraftTimeline,
+} from '@wingx/blog';
+
 export interface Span {
   _type: 'span';
   text: string;
@@ -52,7 +61,29 @@ export interface CalloutBlock {
   text: string;
 }
 
-export type BodyBlock = TextBlock | FigureBlock | PullQuoteBlock | CalloutBlock;
+/** Khối số liệu dạng chữ (SPEC R17), dữ liệu như @wingx/blog thêm _key. */
+type Keyed<T> = T & { _key: string };
+export type StatsBlock = Keyed<DraftStats>;
+export type ChecklistBlock = Keyed<DraftChecklist>;
+export type TimelineBlock = Keyed<DraftTimeline>;
+export type BarsBlock = Keyed<DraftBars>;
+export type TableBlock = Keyed<DraftTable>;
+/** Thẻ có ảnh chụp: GROQ đổi ô image thành url và kích thước như hình. */
+export interface CardBlock {
+  _type: 'card';
+  _key: string;
+  image: BodyImage | null;
+  alt: string;
+  imageCredit: string;
+  title: string;
+  rows: { _key?: string; label: string; text: string }[];
+  caption: string;
+  credit: string;
+}
+export type DataBlock =
+  StatsBlock | ChecklistBlock | TimelineBlock | BarsBlock | CardBlock | TableBlock;
+
+export type BodyBlock = TextBlock | FigureBlock | PullQuoteBlock | CalloutBlock | DataBlock;
 
 export interface ListGroup {
   _type: 'list';
@@ -109,10 +140,11 @@ export function groupLists(body: BodyBlock[]): (BodyBlock | ListGroup)[] {
   return out;
 }
 
-/** Số thứ tự của từng hình, theo vị trí trong bài. */
+/** Số thứ tự của từng hình, theo vị trí trong bài. Khối số liệu (SPEC R17) đánh số chung với ảnh. */
 export function figureNumbers(body: BodyBlock[]): Map<string, number> {
   const map = new Map<string, number>();
-  for (const b of body) if (b._type === 'figure') map.set(b._key, map.size + 1);
+  for (const b of body)
+    if (b._type === 'figure' || isDataKind(b._type)) map.set(b._key, map.size + 1);
   return map;
 }
 

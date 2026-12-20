@@ -160,7 +160,11 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
           {tocItems.length > 0 && <PostToc label={blog.contents} items={tocItems} />}
         </div>
         <article className={styles.article} id={BODY_ID}>
-          <PostBody body={post.body} headingIds={new Map(toc.map((t) => [t.key, t.id]))} />
+          <PostBody
+            body={post.body}
+            headingIds={new Map(toc.map((t) => [t.key, t.id]))}
+            locale={locale}
+          />
           {post.sources.length > 0 && (
             <section className={styles.sources} aria-labelledby={SOURCES_ID}>
               <h2 id={SOURCES_ID}>{blog.sources}</h2>
