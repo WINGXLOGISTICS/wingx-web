@@ -1830,6 +1830,9 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
    - Bản đồ: ảnh tĩnh và nút "Mở Google Maps"; chỉ tải khung Google Maps khi khách bấm (giữ tốc độ trang và không tải cookie bên thứ ba trước khi khách chọn).
    - Form: họ tên, công ty (không bắt buộc), email, số điện thoại (không bắt buộc), chủ đề (Báo giá, Hỗ trợ đơn hàng, Hợp tác, Khác), nội dung. Gửi tới `api/contact.php`: kiểm tra captcha, lưu MySQL bảng mới `contact_messages` (migration mới), gửi email tới info@wingx-logistics.vn, xóa sau 12 tháng như lead. Email trả lời khách: "WingX sẽ liên hệ lại sớm nhất có thể". Trang Privacy thêm một đoạn về form liên hệ (Claude viết, Nhi duyệt trong Studio).
    - **Trước khi làm, Claude dựng 3 demo bố cục** (ảnh chụp 1440 px và 390 px, cả hai ngôn ngữ), Nhi chọn 1. Ghi lựa chọn vào đây rồi mới làm.
+   - **Nhi chọn mẫu A (hai cột: thông tin + bản đồ bên trái, form bên phải), 20/12/2026.** Nhi sửa thêm cùng ngày:
+     - Hotline và Zalo gộp một dòng vì dùng chung một số: nhãn "Hotline · Zalo", giá trị là số (lấy từ Sanity như chân trang), hai nút nhỏ "Gọi hotline" / "Call hotline" (`tel:`) và "Nhắn Zalo" / "Chat on Zalo" (link Zalo, kèm icon Zalo).
+     - Bố cục đều: desktop hai cột bằng nhau (1fr 1fr); đáy cột trái (thẻ thông tin rồi bản đồ) thẳng hàng với đáy thẻ form, bản đồ giãn ra lấp phần còn lại (có chiều cao tối thiểu). Từ 390 px xếp dọc: thông tin, bản đồ, form.
 4. **Nút liên hệ nổi** ở cạnh phải, luôn hiện khi cuộn. Bấm thì xổ dọc 4 nút: Zalo, Email, LinkedIn, Facebook; Esc hoặc bấm ra ngoài thì đóng.
    - Zalo mở `https://zalo.me/<hotline>` (số lấy từ Sanity, bỏ khoảng trắng) cho tới khi có OA; `ZALO_OA_ID` trong `web/src/lib/share.ts` giữ nguyên. LinkedIn, Facebook, email lấy từ Sanity như chân trang.
    - Mobile: nút tròn góc dưới phải, không che nút gửi của form và popup báo giá (ẩn khi popup đang mở). Tôn trọng `prefers-reduced-motion`.
