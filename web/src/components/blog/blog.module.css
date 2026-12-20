@@ -292,6 +292,102 @@
   }
 }
 
+/* SPEC R16 mục 1: nút xếp Newest | Most read, ngay trên danh sách bài */
+.sort {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: var(--wx-space-24);
+  padding: 4px;
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-small);
+}
+
+.sort button {
+  min-height: 36px;
+  padding: 0 var(--wx-space-16);
+  border: 0;
+  border-radius: var(--wx-radius-label);
+  background: none;
+  color: var(--wx-text-secondary);
+  font: 500 14px var(--font-sans);
+  cursor: pointer;
+}
+
+.sort button[aria-pressed='true'] {
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e1);
+  color: var(--wx-text);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+}
+
+/* SPEC R16 mục 2: nút "Load more posts" */
+.more {
+  align-self: center;
+  margin-top: var(--wx-space-32);
+}
+
+/* SPEC R16 mục 4: hàng nút chủ đề, chỉ dưới 900 px, vuốt ngang */
+.chips {
+  display: none;
+}
+
+.chips ul {
+  display: flex;
+  gap: var(--wx-space-8);
+  margin: 0;
+  padding: 0 0 var(--wx-space-4);
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--wx-space-16);
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-small);
+  background: var(--wx-surface-raised);
+  color: var(--wx-text);
+  font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.chips a[aria-current='page'] {
+  border-color: var(--wx-cta);
+  color: var(--wx-cta);
+  font-weight: 600;
+}
+
+/* SPEC R16 mục 8: khung Follow, link chữ */
+.followLinks {
+  display: flex;
+  gap: var(--wx-space-16);
+  font-weight: 600;
+}
+
+.followLinks a {
+  color: var(--wx-cta);
+}
+
+@media (max-width: 900px) {
+  .chips {
+    display: block;
+    margin-top: var(--wx-space-16);
+  }
+
+  /* Dưới 900 px hàng nút đã có đủ chủ đề, cột Topics không lặp lại. */
+  .topicsBox {
+    display: none;
+  }
+}
+
 /* Recommended: số thứ tự cam, như mẫu B2 */
 .picks {
   margin: 0;

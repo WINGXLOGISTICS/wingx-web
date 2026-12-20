@@ -8,6 +8,8 @@ import { BreadcrumbLd } from '@/components/shared/JsonLd';
 import { blogRecommended, postsInTopic, sortPosts, topicCounts, topicPath } from '@/lib/blog';
 import type { Locale } from '@/lib/i18n/locales';
 import { counterpartPath, pagePath } from '@/lib/i18n/routes';
+import { socialLinks } from '@/lib/footer';
+import { getMostReadOrder } from '@/lib/most-read';
 import { getPostTranslations, getSiteData } from '@/lib/sanity';
 import { pageMeta } from '@/lib/seo';
 
@@ -22,7 +24,8 @@ export const blogMeta = (locale: Locale): Metadata =>
 
 /** Chưa có bài nào ở ngôn ngữ này thì chưa có trang. */
 export async function BlogIndexPage({ locale }: { locale: Locale }) {
-  const posts = sortPosts((await getSiteData(locale)).posts);
+  const { posts: raw, settings } = await getSiteData(locale);
+  const posts = sortPosts(raw);
   if (posts.length === 0) notFound();
   return (
     <>
@@ -37,6 +40,8 @@ export async function BlogIndexPage({ locale }: { locale: Locale }) {
         topics={topicCounts(posts)}
         total={posts.length}
         recommended={blogRecommended(posts)}
+        mostRead={await getMostReadOrder(posts, locale)}
+        social={socialLinks(settings)}
       />
     </>
   );
@@ -71,7 +76,8 @@ export async function topicMeta({ params }: TopicProps, locale: Locale): Promise
 export async function TopicPage({ params, locale }: TopicProps & { locale: Locale }) {
   const { slug } = await params;
   const topic = topicBySlug(slug);
-  const all = sortPosts((await getSiteData(locale)).posts);
+  const { posts: raw, settings } = await getSiteData(locale);
+  const all = sortPosts(raw);
   const posts = postsInTopic(all, slug);
   if (!topic || posts.length === 0) notFound();
   return (
@@ -91,6 +97,9 @@ export async function TopicPage({ params, locale }: TopicProps & { locale: Local
         current={slug}
         total={all.length}
         recommended={blogRecommended(all)}
+        // Ngưỡng đủ dữ liệu tính trên mọi bài của ngôn ngữ, trang chủ đề dùng cùng thứ tự.
+        mostRead={await getMostReadOrder(all, locale)}
+        social={socialLinks(settings)}
       />
     </>
   );

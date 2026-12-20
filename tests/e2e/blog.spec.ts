@@ -81,10 +81,12 @@ test.describe('/blog/', () => {
 test.describe('tắt JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('vẫn hiện đủ danh sách bài', async ({ page }) => {
+  test('vẫn hiện đủ danh sách bài, không có nút xếp và nút xem thêm', async ({ page }) => {
     await page.goto('/blog/');
     await expect(page.getByRole('link', { name: TITLE })).toBeVisible();
     await expect(page.locator('main article')).toHaveCount(12);
+    await expect(page.getByRole('button', { name: /Load more posts/ })).toHaveCount(0);
+    await expect(page.getByRole('group', { name: 'Sort posts' })).toHaveCount(0);
   });
 });
 
@@ -142,5 +144,114 @@ test.describe('link tới blog', () => {
     for (const path of ['/blog/', '/blog/topic/costs-and-tips/', '/blog/sample-post-for-tests/']) {
       expect(xml).toContain(`${path}</loc>`);
     }
+  });
+});
+
+// SPEC R16 mục 1, 2, 4, 8.
+test.describe('/blog/: xếp bài, xem thêm, nút chủ đề, khung Follow (R16)', () => {
+  const titles = (page: import('@playwright/test').Page) =>
+    page.locator('main article h2').allInnerTexts();
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/blog/');
+    await page.waitForLoadState('networkidle');
+  });
+
+  test('hiện 5 bài, bấm Load more thấy 10, con trỏ tới bài thứ 6, hết bài thì ẩn nút', async ({
+    page,
+  }) => {
+    await expect(page.locator('main article')).toHaveCount(5);
+    const more = page.getByRole('button', { name: 'Load more posts (7 left)' });
+    await more.click();
+    await expect(page.locator('main article')).toHaveCount(10);
+    await expect(page.locator('main article').nth(5).locator('h2 a')).toBeFocused();
+    await page.getByRole('button', { name: 'Load more posts (2 left)' }).click();
+    await expect(page.locator('main article')).toHaveCount(12);
+    await expect(page.getByRole('button', { name: /Load more posts/ })).toHaveCount(0);
+  });
+
+  test('tìm kiếm trong mọi bài: ra bài thứ 12; xóa từ khóa thì về 5 bài', async ({ page }) => {
+    const box = page.getByRole('searchbox', { name: 'Search posts' });
+    await box.fill('zebra');
+    await expect(page.locator('main article')).toHaveCount(1);
+    await expect(page.getByRole('link', { name: /Fixture post 12/ })).toBeVisible();
+    await box.fill('');
+    await expect(page.locator('main article')).toHaveCount(5);
+  });
+
+  test('Newest | Most read: mặc định Mới nhất, bấm Most read thì xếp lại, thẻ lớn đổi theo', async ({
+    page,
+  }) => {
+    const group = page.getByRole('group', { name: 'Sort posts' });
+    await expect(group.getByRole('button', { name: 'Newest' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect((await titles(page))[0]).toBe(TITLE);
+    await group.getByRole('button', { name: 'Most read' }).click();
+    await expect(group.getByRole('button', { name: 'Most read' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect((await titles(page)).slice(0, 5)).toEqual([
+      'Fixture post 07: insurance for stored goods',
+      'Fixture post 03: pallet sizes in Vietnam',
+      'Fixture post 11: choosing a 3PL partner',
+      'Fixture post 05: bonded warehouse basics',
+      TITLE,
+    ]);
+    await expect(page.locator('main article').first()).toHaveClass(/featured/);
+    // HTML không chứa số lượt xem.
+    expect(await page.content()).not.toMatch(/"y":\s*90/);
+  });
+
+  test('khung Follow: LinkedIn, Facebook lấy từ cài đặt chung', async ({ page }) => {
+    const box = page.getByRole('region', { name: 'Follow WingX Logistics' });
+    await expect(box).toContainText('Get new posts and market updates on LinkedIn and Facebook.');
+    await expect(box.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/company/wingx-logistics/',
+    );
+    await expect(box.getByRole('link', { name: 'Facebook' })).toHaveAttribute(
+      'href',
+      'https://www.facebook.com/wingxlogistics/',
+    );
+    await expect(box.locator('img, svg')).toHaveCount(0);
+  });
+
+  test('axe không có lỗi serious, critical sau khi bấm Load more', async ({ page }) => {
+    await page.getByRole('button', { name: /Load more posts/ }).click();
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(bad.map((v) => v.id)).toEqual([]);
+  });
+});
+
+test.describe('nút chủ đề ở 390 px (SPEC R16 mục 4)', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('hàng nút dưới ô tìm kiếm, All posts trước, chủ đề đang xem được đánh dấu', async ({
+    page,
+  }) => {
+    await page.goto('/blog/topic/market-news/');
+    const chips = page.getByRole('navigation', { name: 'Topics' });
+    await expect(chips).toBeVisible();
+    const box = await page.getByRole('searchbox', { name: 'Search posts' }).boundingBox();
+    const row = await chips.boundingBox();
+    expect(box && row && row.y >= box.y + box.height).toBe(true);
+    const links = chips.getByRole('link');
+    await expect(links.first()).toHaveText('All posts');
+    await expect(links.first()).toHaveAttribute('href', '/blog/');
+    await expect(chips.getByRole('link', { name: 'Market news' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  test('màn hình rộng không có hàng nút', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/blog/');
+    await expect(page.getByRole('navigation', { name: 'Topics' })).toHaveCount(1);
+    await expect(page.getByRole('navigation', { name: 'Topics' })).toContainText('Costs and tips');
   });
 });

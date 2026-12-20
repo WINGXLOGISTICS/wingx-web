@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { blogText } from '@/content/blog';
+import { useHydrated } from '@/components/shared/useHydrated';
 import type { Locale } from '@/lib/i18n/locales';
-import { matchesQuery } from '@/lib/blog';
+import { matchesQuery, PAGE_SIZE, pagePosts, sortByOrder } from '@/lib/blog';
 import type { PostCard } from './cards';
 import styles from './blog.module.css';
 
@@ -14,8 +15,14 @@ interface Props {
   /** Bài mới nhất trước; bài đầu là thẻ lớn khi ô tìm kiếm trống. */
   cards: PostCard[];
   sidebar: ReactNode;
+  /** Hàng nút chủ đề dưới ô tìm kiếm, chỉ hiện dưới 900 px (SPEC R16 mục 4). */
+  chips?: ReactNode;
+  /** Thứ tự slug "Most read" (SPEC R16 mục 1); null thì không có nút xếp. Không chứa số lượt. */
+  mostRead?: string[] | null;
   locale?: Locale;
 }
+
+type Sort = 'newest' | 'mostRead';
 
 function Meta({ card }: { card: PostCard }) {
   return (
@@ -52,12 +59,43 @@ function Card({ card, featured }: { card: PostCard; featured: boolean }) {
   );
 }
 
-/** Phần đầu trang có ô tìm kiếm, và danh sách bài lọc ngay trên trang. Tắt JavaScript vẫn đủ bài. */
-export function BlogBrowser({ title, decor, cards, sidebar, locale = 'en' }: Props) {
+/**
+ * Phần đầu trang có ô tìm kiếm, và danh sách bài lọc ngay trên trang. HTML dựng sẵn có đủ bài,
+ * xếp Mới nhất; JavaScript chạy xong mới ẩn từ bài thứ 6 và hiện nút xếp (SPEC R16 mục 1, 2).
+ */
+export function BlogBrowser({
+  title,
+  decor,
+  cards,
+  sidebar,
+  chips,
+  mostRead = null,
+  locale = 'en',
+}: Props) {
   const blog = blogText[locale];
+  const hydrated = useHydrated();
   const [query, setQuery] = useState('');
-  const shown = cards.filter((c) => matchesQuery(c, query));
+  const [sort, setSort] = useState<Sort>('newest');
+  const [count, setCount] = useState(PAGE_SIZE);
+  const [focusAt, setFocusAt] = useState<number | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const ordered = sort === 'mostRead' && mostRead ? sortByOrder(cards, mostRead) : cards;
+  const matched = ordered.filter((c) => matchesQuery(c, query));
+  const { shown, left } = hydrated ? pagePosts(matched, count) : { shown: matched, left: 0 };
   const searching = query.trim() !== '';
+
+  // Bấm "Xem thêm": con trỏ bàn phím tới bài đầu tiên vừa hiện.
+  useEffect(() => {
+    if (focusAt === null) return;
+    const card = listRef.current?.querySelectorAll('article')[focusAt];
+    card?.querySelector<HTMLAnchorElement>('h2 a')?.focus();
+  }, [focusAt]);
+
+  const reset = () => {
+    setCount(PAGE_SIZE);
+    setFocusAt(null);
+  };
 
   return (
     <>
@@ -74,27 +112,69 @@ export function BlogBrowser({ title, decor, cards, sidebar, locale = 'en' }: Pro
               id="blog-search"
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                reset();
+              }}
               placeholder={blog.search.placeholder}
               autoComplete="off"
             />
           </form>
+          {chips}
         </div>
       </section>
 
       <div className={`wrap ${styles.layout}`}>
-        <div className={styles.list} aria-live="polite">
-          {shown.length === 0 ? (
-            <div className={styles.empty}>
-              <p>{blog.search.empty}</p>
-              <button type="button" className="btn btn-o" onClick={() => setQuery('')}>
-                {blog.search.clear}
-              </button>
+        <div className={styles.list} ref={listRef}>
+          {hydrated && mostRead && (
+            <div className={styles.sort} role="group" aria-label={blog.sort.label}>
+              {(['newest', 'mostRead'] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  aria-pressed={sort === s}
+                  onClick={() => {
+                    setSort(s);
+                    reset();
+                  }}
+                >
+                  {blog.sort[s]}
+                </button>
+              ))}
             </div>
-          ) : (
-            shown.map((card, i) => (
-              <Card key={card.slug} card={card} featured={i === 0 && !searching} />
-            ))
+          )}
+          <div className={styles.cards} aria-live="polite">
+            {shown.length === 0 ? (
+              <div className={styles.empty}>
+                <p>{blog.search.empty}</p>
+                <button
+                  type="button"
+                  className="btn btn-o"
+                  onClick={() => {
+                    setQuery('');
+                    reset();
+                  }}
+                >
+                  {blog.search.clear}
+                </button>
+              </div>
+            ) : (
+              shown.map((card, i) => (
+                <Card key={card.slug} card={card} featured={i === 0 && !searching} />
+              ))
+            )}
+          </div>
+          {left > 0 && (
+            <button
+              type="button"
+              className={`btn btn-o ${styles.more}`}
+              onClick={() => {
+                setFocusAt(count);
+                setCount(count + PAGE_SIZE);
+              }}
+            >
+              {blog.more(left)}
+            </button>
           )}
         </div>
         <aside className={styles.side}>{sidebar}</aside>
