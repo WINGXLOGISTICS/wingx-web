@@ -55,13 +55,17 @@ test('4 thẻ dùng chung một dải nền', async ({ page }) => {
   expect(bg.map((b) => Math.round(parseFloat(b.x)))).toEqual([0, 33, 67, 100]);
 });
 
-// SPEC R8 Đợt 4, mục 5: gợi ý lật thẻ, thẻ thấp hơn trên mobile.
-test('có dòng gợi ý lật thẻ theo loại màn hình', async ({ page, isMobile }) => {
-  await page.goto('/');
-  const hint = isMobile ? 'Tap a card to see the proof' : 'Click a card to see the proof';
-  const other = isMobile ? 'Click a card to see the proof' : 'Tap a card to see the proof';
-  await expect(page.getByText(hint, { exact: true })).toBeVisible();
-  await expect(page.getByText(other, { exact: true })).toBeHidden();
+// SPEC R8 Đợt 4, mục 5: dòng gợi ý lật thẻ đã bỏ ở cả hai ngôn ngữ (Nhi duyệt 20/12/2026).
+test('không còn dòng gợi ý lật thẻ dưới 4 thẻ', async ({ page }) => {
+  for (const [path, title] of [
+    ['/', 'Every promise has proof on the back.'],
+    ['/vi/', 'Mỗi lời hứa đều có bằng chứng ở mặt sau.'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    await expect(page.getByText(/(Tap|Click) a card to see the proof/)).toHaveCount(0);
+    await expect(page.getByText(/(Chạm|Bấm) vào thẻ để xem bằng chứng/)).toHaveCount(0);
+  }
 });
 
 test('mobile: thẻ cao khoảng 1/3 màn hình, mặt sau không tràn chữ', async ({ page, isMobile }) => {

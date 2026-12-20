@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang chủ, khối "What you can hold us to" / "Những điều WingX cam kết": bỏ dòng gợi ý "Click a card to see the proof" (trên điện thoại là "Tap a card…") dưới 4 thẻ ở cả hai ngôn ngữ. Thẻ vẫn lật khi bấm hoặc rê chuột (Nhi duyệt 20/12/2026).
 - Trang bài blog hiện khối biểu đồ thanh (một cột, nhóm, chồng, khoảng) và thẻ có ảnh chụp. Biểu đồ là bảng số HTML, thanh vẽ bằng CSS theo số, không phải ảnh (SPEC R17 b2).
 - Trang bài blog hiện khối số liệu dạng chữ: thẻ số liệu, checklist, mốc thời gian, bảng. Số và chữ là chữ HTML thật (Google và công cụ AI đọc được), đánh số chung với hình ("Figure n."), có dòng Source. Bảng rộng cuộn ngang trong khung riêng trên điện thoại (SPEC R17 b1).
 - Studio: thân bài có thêm 6 loại khối số liệu dạng chữ (Thẻ số liệu, Checklist, Mốc thời gian, Biểu đồ thanh, Thẻ có ảnh chụp, Bảng) để sửa bài sau khi đăng, cùng luật kiểm tra với `post:check` (SPEC R17 a3).

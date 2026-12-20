@@ -61,10 +61,6 @@ export function Values({ locale }: { locale: Locale }) {
             </button>
           ))}
         </div>
-        <p className={`muted ${styles.hint}`}>
-          <span className={styles.hintTouch}>{values.hintTouch}</span>
-          <span className={styles.hintPointer}>{values.hintPointer}</span>
-        </p>
       </div>
     </section>
   );
