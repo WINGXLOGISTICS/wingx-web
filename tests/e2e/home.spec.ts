@@ -143,8 +143,17 @@ test('khối Latest insights: bài mới nhất, ảnh trên chữ dưới, link
   );
 });
 
-test('/vi/ chưa có bài tiếng Việt thì ẩn khối bài viết mới', async ({ page }) => {
+// SPEC R14 (e): /vi/ hiện bài tiếng Việt, link sang /vi/blog/.
+test('/vi/: khối bài viết mới chỉ có bài tiếng Việt, link tới /vi/blog/', async ({ page }) => {
   await page.goto('/vi/');
-  await expect(page.getByRole('heading', { name: 'Bài viết mới' })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Latest insights' })).toHaveCount(0);
+  const block = page.getByRole('region', { name: 'Bài viết mới' });
+  await expect(block.getByRole('link', { name: 'Bài mẫu để chạy test' })).toHaveAttribute(
+    'href',
+    '/vi/blog/bai-mau-de-test/',
+  );
+  await expect(block.getByText('Sample post', { exact: false })).toHaveCount(0);
+  await expect(block.getByRole('link', { name: 'Xem tất cả bài' })).toHaveAttribute(
+    'href',
+    '/vi/blog/',
+  );
 });
