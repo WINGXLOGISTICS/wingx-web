@@ -7,6 +7,7 @@ import { warehouseLead, warehousesDescription } from '../page-lead';
 import { quoteHref } from '../quote-link';
 import { breadcrumbJsonLd, serviceJsonLd } from '../seo';
 import { serviceCta, serviceRows } from '../transport-view';
+import { trackingFields, trackingMailto } from '../tracking';
 import { matchLine } from '../warehouse-view';
 import { localizedPath } from './routes';
 
@@ -153,5 +154,16 @@ describe('khác', () => {
       serviceJsonLd({ name: 'a', serviceType: 'b', path: '/', description: 'c' }, 'https://x.vn')
         .inLanguage,
     ).toBe('en');
+  });
+});
+
+describe('tra cứu', () => {
+  it('ô nhập và tiêu đề thư bằng tiếng Việt', () => {
+    expect(trackingFields('transport', 'vi').label).toBe('Mã đơn hàng hoặc số container');
+    expect(trackingFields('warehouse', 'vi').label).toBe('Mã đơn hàng hoặc số phiếu nhập kho');
+    expect(trackingMailto('a@b.vn', 'WX-2026-0142', 'vi')).toBe(
+      `mailto:a@b.vn?subject=${encodeURIComponent('Đơn hàng WX-2026-0142 đang ở đâu?')}`,
+    );
+    expect(trackingMailto('a@b.vn', 'WX-2026-0142')).toContain('Where%20is%20my%20order');
   });
 });

@@ -54,6 +54,11 @@ describe('pageMeta: hai ngôn ngữ (SPEC R14 mục 5)', () => {
   it('không truyền counterpart thì tự tìm trong bảng địa chỉ; chưa có bản vi thì không có hreflang', () => {
     expect(pageMeta({ title: 'A', description: 'd', path: '/about/' }).alternates).toEqual({
       canonical: '/about/',
+      languages: { en: '/about/', vi: '/vi/gioi-thieu/', 'x-default': '/about/' },
+    });
+    // Blog chưa có bản tiếng Việt (PR e).
+    expect(pageMeta({ title: 'A', description: 'd', path: '/blog/' }).alternates).toEqual({
+      canonical: '/blog/',
     });
   });
 });
@@ -63,7 +68,10 @@ describe('pageMeta', () => {
     const m = pageMeta({ title: 'About us', description: 'We run the service.', path: '/about/' });
     expect(m.title).toBe('About us');
     expect(m.description).toBe('We run the service.');
-    expect(m.alternates).toEqual({ canonical: '/about/' });
+    expect(m.alternates).toEqual({
+      canonical: '/about/',
+      languages: { en: '/about/', vi: '/vi/gioi-thieu/', 'x-default': '/about/' },
+    });
     expect(m.openGraph).toEqual({
       title: 'About us | WingX Logistics',
       description: 'We run the service.',

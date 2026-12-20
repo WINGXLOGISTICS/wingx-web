@@ -1,9 +1,28 @@
 // Trang Tracking. WingX chưa có tracking trực tuyến (CLAUDE.md, quy tắc nội dung; SPEC R8 Đợt 1, mục 4):
 // không tra cứu, không gửi mã đi đâu. Mã chỉ dùng để chọn câu trả lời và điền tiêu đề thư trên máy khách.
 
+import type { Locale } from './i18n/locales';
+
 export type BookingType = 'transport' | 'warehouse';
 
-export function trackingFields(type: BookingType) {
+const VI_FIELDS = {
+  transport: {
+    label: 'Mã đơn hàng hoặc số container',
+    placeholder: 'ví dụ WX-2026-0142 hoặc MSKU1234567',
+    help: [
+      'Mã đơn hàng có dạng WX-2026-0142.',
+      'Số container gồm 4 chữ cái và 7 chữ số, ví dụ MSKU1234567.',
+    ],
+  },
+  warehouse: {
+    label: 'Mã đơn hàng hoặc số phiếu nhập kho',
+    placeholder: 'ví dụ WX-2026-0142',
+    help: ['Mã đơn hàng có dạng WX-2026-0142, ghi trong email xác nhận WingX gửi bạn.'],
+  },
+};
+
+export function trackingFields(type: BookingType, l: Locale = 'en') {
+  if (l === 'vi') return VI_FIELDS[type];
   return type === 'transport'
     ? {
         label: 'Order or container number',
@@ -35,6 +54,7 @@ export function track(type: BookingType, input: string): TrackResult {
   return { kind: 'invalid' };
 }
 
-export function trackingMailto(email: string, code: string): string {
-  return `mailto:${email}?subject=${encodeURIComponent(`Where is my order ${code}?`)}`;
+export function trackingMailto(email: string, code: string, l: Locale = 'en'): string {
+  const subject = l === 'vi' ? `Đơn hàng ${code} đang ở đâu?` : `Where is my order ${code}?`;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 }
