@@ -33,6 +33,11 @@ export const extraPosts = TITLES.map((title, i) => {
     cover: null,
     text: 'fixture '.repeat(200).trim(),
     recommended: [],
+    // Bài 03 và 05: loạt bài 2 phần; bài 03 có ngày cập nhật (SPEC R16 mục 7, 10).
+    ...(n === 3 || n === 5
+      ? { series: 'customs-rules-2027', seriesPart: n === 3 ? 1 : 2 }
+      : { series: null, seriesPart: null }),
+    updatedAt: n === 3 ? '2026-12-19' : null,
     body: [
       {
         _type: 'block',

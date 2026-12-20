@@ -9,11 +9,20 @@ import { PostBody } from '@/components/blog/PostBody';
 import { PostToc } from '@/components/blog/PostToc';
 import { ReadTracker } from '@/components/blog/ReadTracker';
 import { ShareButtons } from '@/components/blog/ShareButtons';
+import { FollowBox } from '@/components/blog/FollowBox';
 import { BreadcrumbLd } from '@/components/shared/JsonLd';
 import { toCard } from '@/components/blog/cards';
 import list from '@/components/blog/blog.module.css';
 import styles from '@/components/blog/post.module.css';
-import { postPath, readingMinutes, relatedPosts, topicPath } from '@/lib/blog';
+import {
+  adjacentPosts,
+  postPath,
+  readingMinutes,
+  relatedPosts,
+  seriesOf,
+  topicPath,
+} from '@/lib/blog';
+import { socialLinks } from '@/lib/footer';
 import { formatDate } from '@/lib/i18n/format';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedPath, pagePath } from '@/lib/i18n/routes';
@@ -29,6 +38,8 @@ export interface PostProps {
 
 // Neo "Sources" ở cuối mục lục, như mẫu.
 const SOURCES_ID = 'sources';
+// Thân bài (tới hết Nguồn) cho thanh tiến độ đọc (SPEC R16 mục 9).
+const BODY_ID = 'post-body';
 
 export async function postParams(locale: Locale) {
   const { posts } = await getSiteData(locale);
@@ -59,6 +70,9 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
   const topic = topicBySlug(post.topic);
   const toc = tableOfContents(post.body);
   const related = relatedPosts(posts, post).map((p) => toCard(p, false, locale));
+  const { prev, next } = adjacentPosts(posts, post.slug);
+  const series = seriesOf(posts, post);
+  const updated = post.updatedAt && post.updatedAt !== post.publishedAt ? post.updatedAt : null;
   const ghost = await readFile(path.join(process.cwd(), 'public/ghost-x.svg'), 'utf8');
   const share = {
     url: site.url.replace(/\/+$/, '') + postPath(post.slug, locale),
@@ -77,7 +91,7 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(articleJsonLd(post, site.url, locale)) }}
       />
-      <ReadTracker slug={post.slug} />
+      <ReadTracker slug={post.slug} bodyId={BODY_ID} endId={SOURCES_ID} />
       <BreadcrumbLd
         trail={[
           { name: homeText[locale].pageNames.blog, path: pagePath('blog', locale) },
@@ -112,8 +126,32 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
           <p className={`tag ${styles.meta}`}>
             <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time> ·{' '}
             {blog.minRead(readingMinutes(post.text))} · {blog.byline}
+            {updated && (
+              <>
+                {' · '}
+                <time dateTime={updated}>{blog.updated(formatDate(updated, locale))}</time>
+              </>
+            )}
           </p>
           <ShareButtons {...share} place="top" />
+          {series && (
+            <nav className={styles.series} aria-labelledby="post-series">
+              <p id="post-series">
+                {blog.part(series.index + 1, series.parts.length)} · {series.series[locale]}
+              </p>
+              <ol>
+                {series.parts.map((p) => (
+                  <li key={p.slug}>
+                    {p.slug === post.slug ? (
+                      <span aria-current="page">{p.title}</span>
+                    ) : (
+                      <a href={postPath(p.slug, locale)}>{p.title}</a>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
         </div>
       </section>
 
@@ -121,7 +159,7 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
         <div className={styles.tocCol}>
           {tocItems.length > 0 && <PostToc label={blog.contents} items={tocItems} />}
         </div>
-        <article className={styles.article}>
+        <article className={styles.article} id={BODY_ID}>
           <PostBody body={post.body} headingIds={new Map(toc.map((t) => [t.key, t.id]))} />
           {post.sources.length > 0 && (
             <section className={styles.sources} aria-labelledby={SOURCES_ID}>
@@ -144,6 +182,22 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
             </section>
           )}
           <ShareButtons {...share} place="bottom" />
+          {(prev || next) && (
+            <nav className={styles.adjacent} aria-label={blog.adjacent.label}>
+              {prev && (
+                <a href={postPath(prev.slug, locale)} rel="prev">
+                  <span className="tag">{blog.adjacent.prev}</span>
+                  {prev.title}
+                </a>
+              )}
+              {next && (
+                <a href={postPath(next.slug, locale)} rel="next" className={styles.next}>
+                  <span className="tag">{blog.adjacent.next}</span>
+                  {next.title}
+                </a>
+              )}
+            </nav>
+          )}
         </article>
         <aside className={styles.ctaCol}>
           <div className={`${list.box} ${list.cta} ${styles.cta}`}>
@@ -153,6 +207,7 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
               {blog.cta.button}
             </a>
           </div>
+          <FollowBox links={socialLinks(settings)} locale={locale} />
         </aside>
       </div>
 

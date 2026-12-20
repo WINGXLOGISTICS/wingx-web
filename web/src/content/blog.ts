@@ -32,6 +32,10 @@ export const blog = {
     copied: 'Link copied',
     zaloCopied: 'Link copied. Paste it into Zalo.',
   },
+  // SPEC R16 mục 6, 7, 10.
+  updated: (date: string) => `Updated ${date}`,
+  part: (n: number, total: number) => `Part ${n} of ${total}`,
+  adjacent: { label: 'Previous and next post', prev: 'Previous post', next: 'Next post' },
   cta: {
     title: 'Need a warehouse or truck for your next shipment?',
     body: 'Tell WingX your cargo type, volume and delivery point.',
@@ -75,6 +79,9 @@ const vi: typeof blog = {
     copied: 'Đã sao chép link',
     zaloCopied: 'Đã sao chép link. Dán vào Zalo để gửi.',
   },
+  updated: (date: string) => `Cập nhật ${date}`,
+  part: (n: number, total: number) => `Phần ${n}/${total}`,
+  adjacent: { label: 'Bài trước và bài tiếp theo', prev: 'Bài trước', next: 'Bài tiếp theo' },
   cta: {
     title: 'Cần kho hoặc xe cho lô hàng sắp tới?',
     body: 'Cho WingX biết loại hàng, khối lượng và nơi giao.',

@@ -1,6 +1,6 @@
 // Logic trang blog (SPEC R9). Danh sách chủ đề nằm ở @wingx/blog, dùng chung với Studio.
 // Test: blog.test.ts.
-import { RECOMMENDED_MAX, TOPICS } from '@wingx/blog';
+import { RECOMMENDED_MAX, seriesBySlug, TOPICS } from '@wingx/blog';
 import { SANITY_CDN } from './warehouse-view';
 import type { Locale } from './i18n/locales';
 import {
@@ -171,6 +171,37 @@ export function pagePosts<T>(items: T[], count: number): { shown: T[]; left: num
 export function sortByOrder<T extends { slug: string }>(items: T[], order: string[]): T[] {
   const rank = new Map(order.map((s, i) => [s, i]));
   return [...items].sort((a, b) => (rank.get(a.slug) ?? Infinity) - (rank.get(b.slug) ?? Infinity));
+}
+
+/** Bài trước (cũ hơn liền trước) và bài sau (mới hơn liền sau) theo ngày đăng (SPEC R16 mục 6). */
+export function adjacentPosts<T extends PostSummary>(
+  posts: T[],
+  slug: string,
+): { prev: T | null; next: T | null } {
+  const sorted = sortPosts(posts);
+  const i = sorted.findIndex((p) => p.slug === slug);
+  if (i < 0) return { prev: null, next: null };
+  return { prev: sorted[i + 1] ?? null, next: sorted[i - 1] ?? null };
+}
+
+/** Khung loạt bài (SPEC R16 mục 10): null khi bài không thuộc loạt hoặc loạt chưa có 2 bài. */
+export function seriesOf<T extends PostSummary>(posts: T[], post: PostSummary) {
+  const series = post.series ? seriesBySlug(post.series) : null;
+  if (!series) return null;
+  const parts = posts
+    .filter((p) => p.series === series.slug && p.seriesPart != null)
+    .sort((a, b) => a.seriesPart! - b.seriesPart!);
+  if (parts.length < 2) return null;
+  return { series, parts, index: parts.findIndex((p) => p.slug === post.slug) };
+}
+
+/**
+ * Phần trăm đã đọc của thân bài (0 tới 1) cho thanh tiến độ (SPEC R16 mục 9): 0 khi đáy màn hình
+ * ở đầu thân bài, 1 khi đáy màn hình qua hết mục Nguồn. top, bottom tính từ đầu trang.
+ */
+export function readProgress(scrollY: number, viewport: number, top: number, bottom: number) {
+  if (bottom <= top) return 0;
+  return Math.min(1, Math.max(0, (scrollY + viewport - top) / (bottom - top)));
 }
 
 export const LATEST_MAX = 4;

@@ -12,6 +12,9 @@ import {
   postsInTopic,
   readingMinutes,
   relatedPosts,
+  adjacentPosts,
+  readProgress,
+  seriesOf,
   recommendedPosts,
   sortPosts,
   topicCounts,
@@ -242,5 +245,53 @@ describe('postTranslations: chủ đề có bài', () => {
     expect(map['topic:en:warehousing']).toBe('warehousing');
     expect(map['topic:vi:market-news']).toBe('market-news');
     expect(map['topic:vi:warehousing']).toBeUndefined();
+  });
+});
+
+describe('adjacentPosts (SPEC R16 mục 6)', () => {
+  const all = [
+    post({ slug: 'c', publishedAt: '2026-12-03', topic: 'glossary' }),
+    post({ slug: 'a', publishedAt: '2026-12-01' }),
+    post({ slug: 'b', publishedAt: '2026-12-02', topic: 'market-news' }),
+  ];
+  it('bài trước là bài cũ hơn liền trước, bài sau là bài mới hơn liền sau, mọi chủ đề', () => {
+    const r = adjacentPosts(all, 'b');
+    expect([r.prev?.slug, r.next?.slug]).toEqual(['a', 'c']);
+  });
+  it('bài mới nhất không có bài sau, bài cũ nhất không có bài trước', () => {
+    expect(adjacentPosts(all, 'c').next).toBeNull();
+    expect(adjacentPosts(all, 'a').prev).toBeNull();
+    expect(adjacentPosts(all, 'x')).toEqual({ prev: null, next: null });
+  });
+});
+
+describe('seriesOf (SPEC R16 mục 10)', () => {
+  const s = 'customs-rules-2027';
+  const p1 = post({ slug: 'p1', series: s, seriesPart: 1 });
+  const p2 = post({ slug: 'p2', series: s, seriesPart: 2 });
+  it('các phần theo thứ tự, vị trí bài đang đọc, tên loạt hai ngôn ngữ', () => {
+    const r = seriesOf([p2, post({ slug: 'x' }), p1], p2);
+    expect(r?.series.en).toBe('Customs rules 2027');
+    expect(r?.parts.map((p) => p.slug)).toEqual(['p1', 'p2']);
+    expect(r?.index).toBe(1);
+  });
+  it('loạt chỉ có 1 bài đã đăng, bài không thuộc loạt, loạt lạ: không có khung', () => {
+    expect(seriesOf([p1], p1)).toBeNull();
+    expect(seriesOf([p1, p2], post({ slug: 'x' }))).toBeNull();
+    const odd = post({ slug: 'o', series: 'nope', seriesPart: 1 });
+    expect(seriesOf([odd, { ...odd, slug: 'o2', seriesPart: 2 }], odd)).toBeNull();
+  });
+});
+
+describe('readProgress (SPEC R16 mục 9)', () => {
+  // Thân bài từ 1000 px tới 3000 px, màn hình cao 800 px.
+  it('0 khi chưa tới thân bài, 1 khi đáy màn hình qua hết mục Nguồn', () => {
+    expect(readProgress(0, 800, 1000, 3000)).toBe(0);
+    expect(readProgress(1200, 800, 1000, 3000)).toBe(0.5);
+    expect(readProgress(2200, 800, 1000, 3000)).toBe(1);
+    expect(readProgress(5000, 800, 1000, 3000)).toBe(1);
+  });
+  it('thân bài rỗng thì 0', () => {
+    expect(readProgress(0, 800, 1000, 1000)).toBe(0);
   });
 });
