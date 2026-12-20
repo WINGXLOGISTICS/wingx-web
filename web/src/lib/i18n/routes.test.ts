@@ -35,6 +35,9 @@ describe('bảng địa chỉ', () => {
       '/en/careers/',
       '/en/careers/sent/',
       '/en/careers/error/',
+      '/en/contact/',
+      '/en/contact/sent/',
+      '/en/contact/error/',
     ]);
   });
 
