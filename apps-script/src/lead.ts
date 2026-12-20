@@ -4,7 +4,9 @@
  */
 import { estimateWarehouse, type WarehousePriceTable } from '@wingx/pricing';
 import { needsTransport, needsWarehouse } from '@wingx/quote';
-import { buildEmail, quoteFromLead } from './quote';
+import { aioNeeds, buildEmail, quoteFromLead } from './quote';
+
+export { aioNeeds };
 
 export type Lead = Record<string, string | string[] | undefined>;
 
@@ -164,7 +166,9 @@ function transportSummary(lead: Lead): string {
   const when = [str(lead.tr_date), str(lead.tr_start), str(lead.tr_volume)]
     .filter(Boolean)
     .join(', ');
-  return [...parts, when].filter(Boolean).join('\n');
+  const extras = aioNeeds(lead, 'vi');
+  const also = extras.length ? `Cần thêm: ${extras.join('; ')}` : '';
+  return [...parts, when, also].filter(Boolean).join('\n');
 }
 
 /** "source / medium / campaign", phần thiếu ghi "-"; không có UTM thì trống. */

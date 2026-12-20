@@ -17,7 +17,8 @@ final class LeadHandler
         'service', 'wh_unit', 'wh_qty', 'wh_months', 'wh_cargo', 'wh_services', 'wh_movein',
         'wh_warehouse', 'wh_notes', 'tr', 'fcl_from', 'fcl_to', 'fcl_size', 'fcl_qty', 'lcl_from',
         'lcl_to', 'lcl_vol', 'lcl_qty', 'ftl_to', 'ftl_truck', 'ftl_trips', 'ltl_route', 'ltl_load',
-        'tr_date', 'tr_start', 'tr_volume', 'cargo', 'cargo_other', 'special', 'need', 'name',
+        'tr_date', 'tr_start', 'tr_volume', 'cargo', 'cargo_other', 'special', 'need', 'aio_customs',
+        'aio_haulage', 'aio_port', 'name',
         'department', 'company', 'phone', 'email', 'channel', 'found_via',
     ];
 
@@ -168,6 +169,15 @@ final class LeadHandler
             }
         } elseif (!in_array('Other', (array) ($lead['cargo'] ?? []), true)) {
             unset($lead['cargo_other']);
+        }
+        // SPEC R18 mục 9b: chỉ trọn gói. Client cũ không gửi thì rỗng; bỏ tick kéo container thì bỏ cảng.
+        if ($this->rules->needsAio($service)) {
+            $lead['aio_customs'] = ($lead['aio_customs'] ?? '') === 'yes' ? 'yes' : '';
+            $lead['aio_haulage'] = ($lead['aio_haulage'] ?? '') === 'yes' ? 'yes' : '';
+            $port = $lead['aio_port'] ?? '';
+            $lead['aio_port'] = $lead['aio_haulage'] === 'yes' && is_string($port) ? $port : '';
+        } else {
+            unset($lead['aio_customs'], $lead['aio_haulage'], $lead['aio_port']);
         }
         return $lead;
     }

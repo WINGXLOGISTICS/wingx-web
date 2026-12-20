@@ -46,6 +46,20 @@ final class PdoLeadStoreTest extends TestCase
         self::assertNotNull($this->db->query("SELECT forwarded_at FROM leads WHERE ref = '$ref'")->fetchColumn());
     }
 
+    /** SPEC R18 mục 9b: cột hải quan, kéo container, cảng; lead cũ (thiếu ô) lưu giá trị mặc định. */
+    public function testAllInOneColumns(): void
+    {
+        $store = new PdoLeadStore($this->db);
+        $now = new \DateTimeImmutable('2026-12-20 03:00:00');
+        $a = $store->insert('all-in-one', 'a@a.vn', ['aio_customs' => 'yes', 'aio_haulage' => 'yes', 'aio_port' => 'Cát Lái'], 'h', null, $now);
+        $b = $store->insert('warehouse', 'b@b.vn', ['name' => 'B'], 'h', null, $now);
+        $row = fn (string $ref) => $this->db
+            ->query("SELECT aio_customs, aio_haulage, aio_port FROM leads WHERE ref = '$ref'")
+            ->fetch(\PDO::FETCH_ASSOC);
+        self::assertEquals(['aio_customs' => 1, 'aio_haulage' => 1, 'aio_port' => 'Cát Lái'], $row($a));
+        self::assertEquals(['aio_customs' => 0, 'aio_haulage' => 0, 'aio_port' => null], $row($b));
+    }
+
     public function testQuoteSends(): void
     {
         $now = new \DateTimeImmutable('2026-12-18 03:00:00');

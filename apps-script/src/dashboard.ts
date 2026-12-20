@@ -2,7 +2,14 @@
  * Logic của dashboard duyệt báo giá (SPEC R5b), không gọi dịch vụ Google để test được bằng Vitest.
  * Đọc sheet Leads theo tên cột, nên thêm cột mới không làm lệch dữ liệu cũ.
  */
-import { STATUS, utmLabel, warehouseQuoteInput, type Lead, type SanityData } from './lead';
+import {
+  STATUS,
+  aioNeeds,
+  utmLabel,
+  warehouseQuoteInput,
+  type Lead,
+  type SanityData,
+} from './lead';
 import { quoteFromLead, type Quote } from './quote';
 
 /** Cột dashboard ghi thêm vào sheet Leads (thêm vào cuối nếu chưa có). */
@@ -99,6 +106,8 @@ export function customerFields(lead: Lead): { k: string; v: string }[] {
         `${str(lead.ftl_truck)} đi ${str(lead.ftl_to)}, ${str(lead.ftl_trips) || '?'} chuyến/tháng`,
     ],
     ['LTL', str(lead.ltl_route) && `${str(lead.ltl_route)}, ${str(lead.ltl_load)}`],
+    // SPEC R18 mục 9b: trọn gói cần thêm hải quan, kéo container.
+    ['Cần thêm', aioNeeds(lead, 'vi').join('; ')],
     ['Ngày lấy hàng', str(lead.tr_date)],
     ['Bắt đầu', str(lead.tr_start)],
     ['Khối lượng', str(lead.tr_volume)],

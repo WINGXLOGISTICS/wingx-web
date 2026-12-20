@@ -14,7 +14,7 @@ final class QuoteRules
         'service', 'cargo', 'special', 'wh_unit', 'wh_qty', 'wh_months', 'wh_cargo', 'wh_services', 'wh_movein',
         'wh_warehouse', 'wh_notes', 'tr', 'fcl_route', 'fcl_size', 'fcl_qty', 'lcl_route',
         'lcl_vol', 'lcl_qty', 'ftl_to', 'ftl_truck', 'ftl_trips', 'ltl_route', 'ltl_load',
-        'tr_date', 'tr_start', 'tr_volume', 'need', 'name', 'department',
+        'tr_date', 'tr_start', 'tr_volume', 'need', 'aio_customs', 'aio_haulage', 'aio_port', 'name', 'department',
         'company', 'phone', 'email', 'channel', 'consent',
     ];
 
@@ -53,6 +53,12 @@ final class QuoteRules
     public function needsTransport(string $service): bool
     {
         return $this->isOption('service_transport', $service);
+    }
+
+    /** Dịch vụ hỏi thêm hải quan, kéo container từ cảng (service_aio, SPEC R18 mục 9b). */
+    public function needsAio(string $service): bool
+    {
+        return $this->isOption('service_aio', $service);
     }
 
     /**
@@ -129,6 +135,13 @@ final class QuoteRules
             if (array_diff($list('special'), $this->options['special']) !== []) $bad[] = 'special';
             $n = self::len($s('need'));
             if ($n < 10 || $n > self::MAX_TEXT) $bad[] = 'need';
+        }
+
+        if ($this->needsAio($service)) {
+            // Ô tick: không gửi (client cũ) hoặc rỗng là không cần, "yes" là cần.
+            if (!in_array($s('aio_customs'), ['', 'yes'], true)) $bad[] = 'aio_customs';
+            if (!in_array($s('aio_haulage'), ['', 'yes'], true)) $bad[] = 'aio_haulage';
+            if ($s('aio_port') !== '' && !$oneOf($s('aio_port'), 'aio_port')) $bad[] = 'aio_port';
         }
 
         $n = self::len($s('name'));

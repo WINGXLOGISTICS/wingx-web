@@ -119,6 +119,25 @@ describe('customerFields', () => {
     ]);
   });
 
+  it('trọn gói: hải quan, kéo container ngay sau dòng vận tải (SPEC R18 mục 9b)', () => {
+    const f = customerFields({
+      service: 'all-in-one',
+      tr: ['FTL'],
+      ftl_truck: '5 tonnes',
+      ftl_to: 'Dong Nai',
+      aio_customs: 'yes',
+      aio_haulage: 'yes',
+      aio_port: 'Cái Mép – Thị Vải',
+    });
+    const i = f.findIndex((x) => x.k === 'Cần thêm');
+    expect(f[i]).toEqual({
+      k: 'Cần thêm',
+      v: 'Thủ tục hải quan; Kéo container từ cảng Cái Mép – Thị Vải về kho',
+    });
+    expect(f[i - 1]!.k).toBe('FTL');
+    expect(customerFields({ service: 'all-in-one' }).map((x) => x.k)).not.toContain('Cần thêm');
+  });
+
   it('tên dịch vụ tiếng Việt, có Kho + vận tải (SPEC R18 mục 11)', () => {
     const name = (service: string) => customerFields({ service })[0];
     expect(name('warehouse-transport')).toEqual({ k: 'Dịch vụ', v: 'Kho + vận tải' });

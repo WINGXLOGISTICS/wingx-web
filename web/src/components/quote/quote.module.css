@@ -40,6 +40,9 @@
     :has(input[name='service']:is([value='all-in-one'], [value='warehouse-transport']):checked)
   )
   .onlyBoth,
+/* Hải quan, kéo container: chỉ trọn gói; ô cảng chỉ khi tick kéo container (SPEC R18 mục 9b). */
+.form:not(:has(input[name='service'][value='all-in-one']:checked)) .onlyAio,
+.form:not(:has(input[name='aio_haulage']:checked)) .forHaulage,
 /* Thẻ "Kho + vận tải" chỉ hiện khi đã được chọn từ gói (SPEC R18 mục 11). */
 .form:not(:has(input[name='service'][value='warehouse-transport']:checked)) .cardExtra,
 .form:has(input[name='service']:checked) .pickNote,
