@@ -1619,7 +1619,7 @@ Mặc định Claude đề xuất, Nhi không cần chốt nếu đồng ý: tê
 - [ ] Trang chủ có khối "Latest insights" với 4 bài mới nhất, ảnh bìa ở trên, chữ ở dưới, link tới `/blog/`; `/vi/` hiện bài tiếng Việt khi đã có.
 - [ ] Playwright + axe cho trang danh sách và trang bài, cả bản Anh và bản Việt, không lỗi mức serious.
 
-## R17: Biểu đồ và thẻ số liệu dạng chữ trong blog (nháp, chờ Nhi duyệt)
+## R17: Biểu đồ và thẻ số liệu dạng chữ trong blog (Nhi duyệt 20/12/2026)
 
 Nhi hỏi ngày 20/12/2026: các biểu đồ trong blog có đổi sang dạng chữ, giữ nguyên kiểu dáng được không, vì hình làm mất SEO (Search Engine Optimization, tối ưu cho công cụ tìm kiếm).
 
@@ -1765,11 +1765,11 @@ Vì vậy R17 bắt đầu **sau khi R14 (e) và R16 (a) gộp**. Làm cùng lú
 - Dữ liệu có cấu trúc riêng cho bảng số (Dataset).
 - Cho khách tải số liệu về (CSV).
 
-### Nhi cần chốt
+### Nhi đã chốt (20/12/2026, "Duyệt, theo mặc định")
 
-1. **Chuyển cả 12 bài cũ** hay chỉ áp dụng cho bài mới? Mặc định: chuyển cả 12 bài, làm bài mẫu trước.
-2. **Giữ 3 sơ đồ là hình** (đồng hồ phí DEM/DET, mặt cắt kho, bản đồ loại hàng và loại kho)? Mặc định: giữ.
-3. **Kiểu dáng:** dựng theo kiểu hình PNG hiện nay như ảnh Nhi gửi? Mặc định: có.
+1. Chuyển cả 12 bài cũ, làm bài mẫu "HCMC logistics hub" trước.
+2. Giữ 3 sơ đồ là hình: đồng hồ phí DEM/DET, mặt cắt kho, bản đồ loại hàng và loại kho.
+3. Dựng khối chữ theo kiểu các hình PNG hiện nay.
 
 ### Xong khi (R17)
 
