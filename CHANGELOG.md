@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Kiểu hover của link: thẻ bấm được (thẻ bài blog, bài nổi bật, Latest insights, bài liên quan, thẻ kho) không còn gạch chân, tiêu đề đổi sang màu CTA và ảnh phóng nhẹ (không phóng khi khách bật giảm chuyển động). Link trong bài và ở chân trang có gạch chân mảnh màu cam nhạt, hover thì đậm lên. Không thêm mũi tên.
 - Trang bài blog: link "Previous post" / "Next post" theo ngày đăng (có rel prev, next); dòng "Updated <ngày>" khi có ngày cập nhật; khung loạt bài "Part 1 of 2 · <tên loạt>" khi loạt có từ 2 bài; thanh tiến độ đọc màu cam dưới đầu trang (theo thân bài tới hết Nguồn); khung "Follow WingX Logistics" ở cột phải (SPEC R16 d).
 - Trang bài blog có nút chia sẻ chữ ở đầu bài và cuối bài (sau Nguồn): Facebook, LinkedIn (link có UTM blog-share), Zalo (bảng chia sẻ của máy, hoặc sao chép link khi máy không có), Copy link. Không tải script của Facebook, LinkedIn, Zalo. Sự kiện mới `blog_share` (SPEC R16 d).
 - Trang /blog/, trang chủ đề và bản /vi/: hiện 5 bài, nút "Load more posts (n left)" hiện thêm 5 bài mỗi lần; tìm kiếm trong mọi bài. Nút Newest | Most read xếp theo lượt xem 90 ngày khi đủ dữ liệu, mặc định Newest. Trên điện thoại có hàng nút chủ đề dưới ô tìm kiếm. Cột phải có khung "Follow WingX Logistics" với link LinkedIn, Facebook. Tắt JavaScript vẫn thấy đủ bài (SPEC R16 c).

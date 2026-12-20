@@ -68,7 +68,9 @@ export function SiteFooter({
           <ul>
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <a className="inline-link" href={l.href}>
+                  {l.label}
+                </a>
               </li>
             ))}
           </ul>

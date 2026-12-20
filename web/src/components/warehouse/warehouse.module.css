@@ -368,6 +368,24 @@
   color: var(--wx-text);
 }
 
+.other:hover .otherName {
+  color: var(--wx-cta);
+}
+
+.other img {
+  transition: transform 0.2s ease;
+}
+
+.other:hover img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .other:hover img {
+    transform: none;
+  }
+}
+
 .other img {
   display: block;
   width: 100%;

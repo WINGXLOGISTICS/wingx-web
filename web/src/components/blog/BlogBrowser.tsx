@@ -36,7 +36,7 @@ function Card({ card, featured }: { card: PostCard; featured: boolean }) {
   return (
     <article className={featured ? styles.featured : styles.item}>
       {card.cover && (
-        <a href={card.href} tabIndex={-1} aria-hidden="true" className={styles.cover}>
+        <a href={card.href} tabIndex={-1} aria-hidden="true" className={`zoom ${styles.cover}`}>
           <img
             src={card.cover.src}
             srcSet={card.cover.srcSet}

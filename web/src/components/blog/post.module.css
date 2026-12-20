@@ -22,7 +22,8 @@
 
 .crumbs a:hover {
   color: var(--wx-text);
-  text-decoration: underline;
+  text-decoration: underline 1px;
+  text-underline-offset: 3px;
 }
 
 .h1 {
@@ -117,7 +118,6 @@
 
 .article a {
   color: var(--wx-link);
-  text-underline-offset: 3px;
 }
 
 .h2 {
@@ -404,14 +404,15 @@
   gap: var(--wx-space-8);
 }
 
+.relatedCard .zoom {
+  margin-bottom: var(--wx-space-8);
+}
+
 .relatedCard img {
-  display: block;
   width: 100%;
   /* = THUMB trong lib/blog.ts, để ảnh không bị cắt hai lần. */
   aspect-ratio: 14 / 9;
   object-fit: cover;
-  border-radius: var(--wx-radius-small);
-  margin-bottom: var(--wx-space-8);
 }
 
 .relatedCard p {
@@ -430,8 +431,8 @@
   text-decoration: none;
 }
 
-.relatedCard h3 a:hover {
-  text-decoration: underline;
+.relatedCard:hover h3 a {
+  color: var(--wx-cta);
 }
 
 @media (max-width: 1100px) {

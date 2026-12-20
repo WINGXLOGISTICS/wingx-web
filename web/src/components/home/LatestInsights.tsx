@@ -31,14 +31,16 @@ export function LatestInsights({ posts, locale }: { posts: PostSummary[]; locale
             return (
               <article key={p.slug} className={styles.latestCard}>
                 {cover && (
-                  <img
-                    src={cover.src}
-                    srcSet={cover.srcSet}
-                    sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <span className={`zoom ${styles.latestCover}`}>
+                    <img
+                      src={cover.src}
+                      srcSet={cover.srcSet}
+                      sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
                 )}
                 <p className={`tag ${styles.latestMeta}`}>
                   {topicBySlug(p.topic)?.[locale] ?? ''}
