@@ -10,9 +10,14 @@ namespace Wingx;
  */
 final class JobDirectory
 {
-    /** @param array<string, string> $titles slug => tên vị trí */
-    public function __construct(private readonly array $titles)
-    {
+    /**
+     * @param array<string, string> $titles slug => tên vị trí
+     * @param array{legalName: string, address: string} $org pháp nhân cho chân email
+     */
+    public function __construct(
+        private readonly array $titles,
+        private readonly array $org = ['legalName' => '', 'address' => ''],
+    ) {
     }
 
     public static function fromFile(string $path): self
@@ -24,12 +29,22 @@ final class JobDirectory
                 $titles[$job['slug']] = $job['title'];
             }
         }
-        return new self($titles);
+        $org = is_array($data['org'] ?? null) ? $data['org'] : [];
+        return new self($titles, [
+            'legalName' => is_string($org['legalName'] ?? null) ? $org['legalName'] : '',
+            'address' => is_string($org['address'] ?? null) ? $org['address'] : '',
+        ]);
     }
 
     /** Tên vị trí nếu đang mở, null nếu không có. */
     public function title(string $slug): ?string
     {
         return $this->titles[$slug] ?? null;
+    }
+
+    /** Dòng pháp nhân và địa chỉ, ví dụ "WINGX Investment JSC · 22C Dong Xoai, …"; rỗng nếu Sanity chưa có. */
+    public function orgLine(): string
+    {
+        return implode(' · ', array_filter([$this->org['legalName'], $this->org['address']], static fn ($v) => $v !== ''));
     }
 }

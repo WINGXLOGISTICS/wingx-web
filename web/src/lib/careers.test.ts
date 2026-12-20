@@ -116,12 +116,18 @@ describe('JobPosting', () => {
 });
 
 describe('jobsIndex', () => {
-  it('chỉ có slug và tên, để apply.php kiểm tra vị trí còn mở', () => {
-    expect(jobsIndex([job(), job({ slug: 'x', title: 'X' })])).toEqual({
+  it('slug, tên vị trí và thông tin pháp nhân cho apply.php', () => {
+    const out = jobsIndex([job(), job({ slug: 'x', title: 'X' })], {
+      legalName: 'WINGX Investment JSC',
+      address: '22C Dong Xoai\nTan Binh Ward',
+    });
+    expect(out).toEqual({
       jobs: [
         { slug: 'marketing-intern', title: 'Marketing Intern' },
         { slug: 'x', title: 'X' },
       ],
+      org: { legalName: 'WINGX Investment JSC', address: '22C Dong Xoai, Tan Binh Ward' },
     });
+    expect(jobsIndex([]).org).toEqual({ legalName: '', address: '' });
   });
 });

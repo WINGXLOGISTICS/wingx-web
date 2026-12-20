@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wingx\Tests;
 
 use PHPUnit\Framework\TestCase;
+use Wingx\ApplicantForwarder;
 use Wingx\ApplicationStore;
 use Wingx\ApplyHandler;
 use Wingx\ApplyRules;
@@ -41,17 +42,37 @@ final class MemoryApplicationStore implements ApplicationStore
     }
 }
 
+final class FakeApplicantForwarder implements ApplicantForwarder
+{
+    /** @var list<array{array<string, mixed>, string}> */
+    public array $sent = [];
+
+    public function __construct(private readonly bool $ok = true)
+    {
+    }
+
+    public function send(array $application, string $cvPath): ?array
+    {
+        $this->sent[] = [$application, (string) file_get_contents($cvPath)];
+        return $this->ok ? ['cvUrl' => 'https://drive.google.com/file/d/1/view', 'sheetUrl' => 'https://docs.google.com/spreadsheets/d/2'] : null;
+    }
+}
+
 final class ApplyHandlerTest extends TestCase
 {
     private const ORIGIN = 'https://staging.wingx-logistics.vn';
 
     private MemoryApplicationStore $store;
+    private FakeApplicantForwarder $forwarder;
+    private FakeMailer $mailer;
     private string $dir;
     private \DateTimeImmutable $now;
 
     protected function setUp(): void
     {
         $this->store = new MemoryApplicationStore();
+        $this->forwarder = new FakeApplicantForwarder();
+        $this->mailer = new FakeMailer();
         $this->dir = sys_get_temp_dir() . '/wingx-cv-' . bin2hex(random_bytes(4));
         mkdir($this->dir);
         $this->now = new \DateTimeImmutable('2026-12-20T02:12:00Z');
@@ -63,16 +84,19 @@ final class ApplyHandlerTest extends TestCase
         rmdir($this->dir);
     }
 
-    private function handler(string $cvDir = ''): ApplyHandler
+    private function handler(string $cvDir = '', string $env = 'staging'): ApplyHandler
     {
         return new ApplyHandler(
             ApplyRules::fromFile(__DIR__ . '/../../packages/careers/apply.json'),
             new JobDirectory(['marketing-intern' => 'Marketing Intern']),
             $this->store,
             new CvStorage($cvDir === '' ? $this->dir : $cvDir),
+            $this->forwarder,
+            $this->mailer,
+            'info@wingx-logistics.vn',
             self::ORIGIN,
             'salt',
-            'staging',
+            $env,
         );
     }
 
@@ -110,6 +134,27 @@ final class ApplyHandlerTest extends TestCase
         self::assertSame('2026-12-20T09:12:00+07:00', $row['consent_at']);
         self::assertSame("%PDF-1.7\n1 0 obj\n", file_get_contents($this->dir . '/UV-2612-0001.pdf'));
         self::assertArrayNotHasKey('website', $row);
+    }
+
+    public function testForwardsAndMailsOnStagingToInfoOnly(): void
+    {
+        $this->handler()->handle(self::post(), self::upload(), self::server(), $this->now);
+        [$app, $cv] = $this->forwarder->sent[0];
+        self::assertSame('UV-2612-0001', $app['ref']);
+        self::assertSame("%PDF-1.7\n1 0 obj\n", $cv);
+        self::assertSame([
+            ['info@wingx-logistics.vn', '[STAGING] We received your application for Marketing Intern'],
+            ['info@wingx-logistics.vn', '[STAGING] [New applicant] Marketing Intern · Nguyen Van A'],
+        ], $this->mailer->sent);
+    }
+
+    public function testProductionMailsApplicantAndSurvivesForwardFailure(): void
+    {
+        $this->forwarder = new FakeApplicantForwarder(false);
+        $r = $this->handler('', 'production')->handle(self::post(), self::upload(), self::server(), $this->now);
+        self::assertTrue($r['body']['ok']);
+        self::assertSame('a@example.com', $this->mailer->sent[0][0]);
+        self::assertSame('[New applicant] Marketing Intern · Nguyen Van A', $this->mailer->sent[1][1]);
     }
 
     public function testRejectsRenamedFileAndClosedJob(): void
@@ -157,6 +202,20 @@ final class ApplyHandlerTest extends TestCase
         self::assertSame('/careers/sent/?id=UV-2612-0001', ApplyHandler::redirectPath(true, 'UV-2612-0001'));
         self::assertSame('/careers/sent/', ApplyHandler::redirectPath(true, null));
         self::assertSame('/careers/error/', ApplyHandler::redirectPath(false, null));
+    }
+
+    public function testJobDirectoryFromBuildFile(): void
+    {
+        $path = $this->dir . '/jobs.json';
+        file_put_contents($path, json_encode([
+            'jobs' => [['slug' => 'marketing-intern', 'title' => 'Marketing Intern']],
+            'org' => ['legalName' => 'WINGX Investment JSC', 'address' => '22C Dong Xoai'],
+        ]));
+        $jobs = JobDirectory::fromFile($path);
+        self::assertSame('Marketing Intern', $jobs->title('marketing-intern'));
+        self::assertNull($jobs->title('senior'));
+        self::assertSame('WINGX Investment JSC · 22C Dong Xoai', $jobs->orgLine());
+        self::assertNull(JobDirectory::fromFile($this->dir . '/khong-co.json')->title('marketing-intern'));
     }
 
     public function testCvPathOnlyForRefs(): void

@@ -7,7 +7,8 @@ namespace Wingx;
 /**
  * Xử lý 1 lần gửi form ứng tuyển (SPEC R15 mục 5, 6). Không đọc biến toàn cục: apply.php truyền
  * $_POST, file CV đã kiểm tra is_uploaded_file, $_SERVER và giờ hiện tại vào.
- * Chuyển sang Apps Script và gửi email làm ở R15 (c).
+ * Sau khi lưu: chuyển sang Apps Script (sheet Applicants, Drive) và gửi 2 email (SPEC R15 mục 6).
+ * Hai bước này lỗi thì hồ sơ vẫn nằm trong MySQL và thư mục CV, ứng viên vẫn nhận "đã gửi".
  */
 final class ApplyHandler
 {
@@ -19,6 +20,9 @@ final class ApplyHandler
         private readonly JobDirectory $jobs,
         private readonly ApplicationStore $store,
         private readonly CvStorage $cvs,
+        private readonly ApplicantForwarder $forwarder,
+        private readonly Mailer $mailer,
+        private readonly string $internalEmail,
         private readonly string $origin,
         private readonly string $ipSalt,
         private readonly string $env,
@@ -97,7 +101,45 @@ final class ApplyHandler
             throw $e;
         }
 
+        $application['ref'] = $ref;
+        $links = null;
+        try {
+            $links = $this->forwarder->send($application, $this->cvs->path($ref));
+            if ($links !== null) {
+                $this->store->markForwarded($ref, $now);
+            }
+        } catch (\Throwable $e) {
+            error_log('wingx apply forward failed for ' . $ref . ': ' . $e->getMessage());
+        }
+        $this->notify($application, $links);
+
         return ['status' => 200, 'body' => ['ok' => true, 'ref' => $ref]];
+    }
+
+    /**
+     * Email xác nhận cho ứng viên và email báo người tuyển (info@).
+     * Ngoài production: cả hai về info@, tiêu đề có [STAGING]; không gửi tới địa chỉ ứng viên thật.
+     *
+     * @param array<string, string> $application
+     * @param ?array{cvUrl: string, sheetUrl: string} $links
+     */
+    private function notify(array $application, ?array $links): void
+    {
+        $live = $this->env === 'production';
+        $tag = $live ? '' : '[' . strtoupper($this->env) . '] ';
+        $mails = [
+            [$live ? $application['email'] : $this->internalEmail, ApplicationMails::applicant($application, $this->jobs->orgLine())],
+            [$this->internalEmail, ApplicationMails::recruiter($application, $links['cvUrl'] ?? '', $links['sheetUrl'] ?? '')],
+        ];
+        foreach ($mails as [$to, $m]) {
+            try {
+                if (!$this->mailer->send($to, $tag . $m['subject'], $m['text'], $m['html'])) {
+                    error_log('wingx apply mail not sent for ' . $application['ref']);
+                }
+            } catch (\Throwable $e) {
+                error_log('wingx apply mail failed for ' . $application['ref'] . ': ' . $e->getMessage());
+            }
+        }
     }
 
     /** Trang chuyển tới khi form gửi không có JavaScript. */
