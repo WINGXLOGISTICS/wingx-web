@@ -9,6 +9,7 @@ use Wingx\Forwarder;
 use Wingx\LeadHandler;
 use Wingx\LeadStore;
 use Wingx\QuoteRules;
+use Wingx\TurnstileVerifier;
 
 final class MemoryStore implements LeadStore
 {
@@ -72,7 +73,7 @@ final class LeadHandlerTest extends TestCase
         $this->now = new \DateTimeImmutable('2026-12-18T03:00:00Z');
     }
 
-    private function handler(?FakeForwarder $f = null): LeadHandler
+    private function handler(?FakeForwarder $f = null, ?TurnstileVerifier $captcha = null): LeadHandler
     {
         return new LeadHandler(
             QuoteRules::fromFile(__DIR__ . '/../../packages/quote/options.json'),
@@ -81,6 +82,7 @@ final class LeadHandlerTest extends TestCase
             self::ORIGIN,
             'salt',
             'staging',
+            $captcha,
         );
     }
 
@@ -296,5 +298,52 @@ final class LeadHandlerTest extends TestCase
         // Không gửi ô nào (tắt JavaScript): vẫn nhận, các ô rỗng.
         $this->handler()->handle($this->post(), $this->server(['REMOTE_ADDR' => '8.8.8.8']), $this->now);
         self::assertSame('', $this->store->leads['WX-2026-0003']['referrer_host']);
+    }
+
+    // SPEC R18 mục 10: có khóa bí mật thì bắt buộc mã Turnstile đúng.
+    public function testCaptchaRequiredWhenSecretConfigured(): void
+    {
+        $http = new FakeSiteverify('{"success":false}');
+        $h = $this->handler(null, new TurnstileVerifier('0x-secret', $http));
+
+        $missing = $h->handle($this->post(), $this->server(), $this->now);
+        self::assertSame(400, $missing['status']);
+        self::assertSame(['ok' => false, 'error' => 'captcha'], $missing['body']);
+
+        $wrong = $h->handle($this->post(['cf-turnstile-response' => 'bad']), $this->server(), $this->now);
+        self::assertSame(400, $wrong['status']);
+        self::assertSame('1.2.3.4', $http->calls[0][1]['remoteip']);
+        self::assertSame([], $this->store->leads);
+        self::assertSame([], $this->forwarder->sent);
+    }
+
+    public function testValidCaptchaIsAcceptedAndNotStored(): void
+    {
+        $h = $this->handler(null, new TurnstileVerifier('0x-secret', new FakeSiteverify('{"success":true}')));
+        $r = $h->handle($this->post(['cf-turnstile-response' => 'tok']), $this->server(), $this->now);
+
+        self::assertSame(200, $r['status']);
+        self::assertArrayNotHasKey('cf-turnstile-response', $this->store->leads['WX-2026-0001']);
+    }
+
+    public function testNoSecretSkipsCaptcha(): void
+    {
+        $http = new FakeSiteverify('{"success":false}');
+        $r = $this->handler(null, new TurnstileVerifier('', $http))->handle($this->post(), $this->server(), $this->now);
+        self::assertSame(200, $r['status']);
+        self::assertSame([], $http->calls);
+    }
+
+    public function testHoneypotAndTooFastStillApplyWithCaptcha(): void
+    {
+        $http = new FakeSiteverify('{"success":true}');
+        $h = $this->handler(null, new TurnstileVerifier('0x-secret', $http));
+        $trap = $h->handle($this->post(['website' => 'x', 'cf-turnstile-response' => 'tok']), $this->server(), $this->now);
+        self::assertSame(['ok' => true, 'ref' => null], $trap['body']);
+        $fast = $this->post(['cf-turnstile-response' => 'tok', 'started_at' => (string) ((int) $this->now->format('Uv') - 500)]);
+        self::assertSame('too_fast', $h->handle($fast, $this->server(), $this->now)['body']['error']);
+        // Bẫy chặn trước, không tốn lượt gọi Cloudflare.
+        self::assertSame([], $http->calls);
+        self::assertSame([], $this->store->leads);
     }
 }

@@ -29,6 +29,7 @@ Mật khẩu và khóa: Bitwarden. Không ghi vào file này.
 | `SSH_PRIVATE_KEY` | Secret (repo) | Khóa `github_actions_deploy` (ed25519), tạo 17/12/2026 | Khóa công khai đã authorize trong cPanel → SSH Access |
 | `BASIC_AUTH` | Secret (environment staging, production) | `user:mật khẩu` của từng môi trường | Dùng cho bước kiểm tra sau khi tải lên. Production: xóa ngày ra mắt |
 | `SITE_INDEXABLE` | Variable (environment production) | Trống hoặc `true` | `true` = đã ra mắt: bỏ mật khẩu, cho index. Xem "Ngày ra mắt" |
+| `TURNSTILE_SITE_KEY` | Variable (environment staging, production) | Site Key của widget Cloudflare Turnstile | Công khai. Xem "Cloudflare Turnstile" |
 
 Đổi khóa deploy: tạo khóa mới, import và authorize trong cPanel, thay `SSH_PRIVATE_KEY`, rồi deauthorize và xóa khóa cũ.
 
@@ -429,6 +430,65 @@ Actions → server-setup → Run workflow, chọn môi trường. Workflow:
 - sinh mật khẩu database, `ip_salt`, `apps_script_secret` ngay trên server, ghi vào `~/<tên miền>/wingx-config.php` (quyền 600), không in ra log;
 - chạy migration; với staging gửi thêm 1 lead thử.
 Đã có file cấu hình thì không tạo lại. Cần xem hay đổi giá trị: mở file trong cPanel File Manager. Đổi mật khẩu database trong cPanel thì sửa `db_pass` trong file theo.
+
+## Cloudflare Turnstile: captcha cho form báo giá (SPEC R18 mục 10, Nhi làm 1 lần)
+
+Form báo giá (và form liên hệ sau này) có ô kiểm tra của Cloudflare. Chế độ Managed: phần lớn khách không phải bấm gì. Không cần chuyển DNS sang Cloudflare, tên miền vẫn ở Mắt Bão. Gói miễn phí đủ dùng.
+
+Có 2 khóa:
+
+- **Site Key** (công khai): nằm trong trang web. Lưu ở GitHub variable `TURNSTILE_SITE_KEY`. Gửi Claude qua chat cũng được.
+- **Secret Key** (bí mật): chỉ nằm trong `wingx-config.php` trên hosting, Nhi tự dán. Không gửi qua chat, không ghi vào repo. Claude không đọc file này.
+
+**Bước 1. Tạo tài khoản Cloudflare**
+
+1. Mở `https://dash.cloudflare.com/sign-up`, đăng ký bằng info@wingx-logistics.vn. Mật khẩu lưu Bitwarden, mục "Cloudflare".
+2. Mở email xác nhận của Cloudflare, bấm link xác nhận.
+3. Góc phải trên → My Profile → Authentication → bật Two-Factor Authentication (ứng dụng xác thực). Mã khôi phục lưu Bitwarden cùng mục.
+4. Cloudflare hỏi thêm tên miền (Add a domain) thì bỏ qua: Turnstile không cần.
+
+**Bước 2. Tạo widget**
+
+1. Menu trái → **Turnstile** (nếu không thấy: Application security → Turnstile) → **Add widget**.
+2. Widget name: `wingx-web`.
+3. Hostname management → Add hostnames, thêm lần lượt 3 tên: `wingx-logistics.vn`, `staging.wingx-logistics.vn`, `localhost`.
+4. Widget Mode: **Managed**.
+5. Pre-clearance: **No**. Bấm **Create**.
+6. Màn hình hiện **Site Key** và **Secret Key**. Lưu cả hai vào Bitwarden, mục "wingx-web: Turnstile". Mở lại được sau ở Turnstile → `wingx-web` → Settings.
+
+**Bước 3. Đặt Site Key vào GitHub** (làm trước bước 4)
+
+1. GitHub → repo `wingx-web` → Settings → Environments → `staging` → Environment variables → **Add environment variable**: Name `TURNSTILE_SITE_KEY`, Value = Site Key → Add variable.
+2. Làm lại y hệt với environment `production` (cùng một Site Key).
+3. Actions → deploy → Run workflow → target `staging` → Run. Đợi xanh.
+4. Mở trang báo giá trên staging, chọn một dịch vụ: thấy ô Cloudflare phía trên nút gửi (thường tự hiện dấu tích).
+
+**Bước 4. Dán Secret Key vào hosting** (staging trước, web thật sau)
+
+Thứ tự quan trọng: có Secret Key mà trang chưa có Site Key thì máy chủ từ chối mọi yêu cầu báo giá. Vì vậy chỉ dán khi bước 3 đã xong cho đúng môi trường đó.
+
+1. cPanel → **File Manager** → thư mục `/home/khvobsfh/staging.wingx-logistics.vn/` (nằm ngoài `public_html`; bật Settings → Show Hidden Files nếu cần).
+2. Chuột phải `wingx-config.php` → **Edit** → Edit.
+3. Tìm dòng `'turnstile_secret' => '',`. Có rồi thì dán Secret Key vào giữa hai dấu nháy. Chưa có thì thêm một dòng ngay trên dòng `];` cuối file:
+   `    'turnstile_secret' => 'DÁN_SECRET_KEY_VÀO_ĐÂY',`
+4. **Save Changes**. Không cần deploy lại: máy chủ đọc file ở mỗi lần gửi form.
+5. Kiểm tra staging (mục "Kiểm tra" dưới đây). Xanh thì làm lại bước 1–4 với `/home/khvobsfh/wingx-logistics.vn/wingx-config.php`, **sau khi** web thật đã chạy bản phát hành có Turnstile (tag đầu tiên sau R18 f) và thấy ô Cloudflare trên trang báo giá thật.
+
+**Kiểm tra**
+
+- Gửi form báo giá thật trên staging: nhận mã yêu cầu, có dòng mới trong sheet Leads thử.
+- Gửi thiếu mã phải bị từ chối. Trong Terminal (thay `user:mật-khẩu` bằng mật khẩu staging trong Bitwarden):
+  `curl -s -u 'user:mật-khẩu' -H 'Origin: https://staging.wingx-logistics.vn' -H 'Accept: application/json' -d service=warehouse https://staging.wingx-logistics.vn/api/lead.php`
+  Kết quả đúng: `{"ok":false,"error":"captcha"}`. Ra `"error":"invalid"` nghĩa là chưa có Secret Key (máy chủ bỏ qua bước captcha).
+
+**Lưu ý và sự cố**
+
+- Khách tắt JavaScript không qua được captcha: form chuyển sang trang lỗi có email info@wingx-logistics.vn.
+- Cloudflare không trả lời được (mạng lỗi, câu trả lời hỏng) thì máy chủ vẫn nhận lead, ghi dòng `wingx turnstile: unreachable` vào error_log của PHP (cPanel → Errors hoặc file `error_log` trong thư mục `api/`). Honeypot và thời gian điền tối thiểu vẫn chặn bot. Thấy nhiều dòng này liền nhau thì xem trang trạng thái Cloudflare.
+- Cần tắt captcha gấp (Cloudflare sự cố): sửa thành `'turnstile_secret' => '',` trong `wingx-config.php` của môi trường đó, lưu. Có hiệu lực ngay. Dán lại khóa khi Cloudflare ổn.
+- Lộ Secret Key: Turnstile → `wingx-web` → Settings → **Rotate Secret Key**, dán khóa mới vào cả hai file `wingx-config.php`, cập nhật Bitwarden.
+- Thêm tên miền mới (ví dụ `www.wingx-logistics.vn` nếu sau này không chuyển hướng về tên miền chính): Turnstile → `wingx-web` → Settings → Hostname management.
+- Máy dev và test e2e: để trống `NEXT_PUBLIC_TURNSTILE_SITE_KEY` và `turnstile_secret`, form chạy không có captcha. Muốn thử widget ở máy: dùng khóa thử của Cloudflare `1x00000000000000000000AA` (luôn qua), xem đầu file `tests/e2e/quote-turnstile.spec.ts`.
 
 ## Form ứng tuyển: thư mục CV (R15, làm 1 lần cho mỗi môi trường)
 
