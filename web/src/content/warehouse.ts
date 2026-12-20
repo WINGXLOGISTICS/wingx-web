@@ -2,6 +2,7 @@
 // Dữ liệu từng kho nằm trong Sanity, không ở đây.
 import { formatNumber } from '../lib/i18n/format';
 import type { Locale } from '../lib/i18n/locales';
+import { khoName } from '../lib/warehouse-label';
 
 export const detail = {
   crumb: 'Warehouse',
@@ -90,16 +91,16 @@ const vi: WarehouseText = {
     crumb: 'Kho bãi',
     pickLabel: 'Chọn kho',
     quoteBar: { label: 'Báo giá cho kho này', cta: 'Nhận báo giá' },
-    title: (name: string) => `Kho ${name}`,
+    title: (name: string) => khoName(name),
     photos: {
-      label: (name: string) => `Ảnh kho ${name}`,
+      label: (name: string) => `Ảnh ${khoName(name, true)}`,
       prev: 'Ảnh trước',
       next: 'Ảnh sau',
       thumb: (n: number, total: number) => `Ảnh ${n} trên ${total}`,
       map: 'Mở trên Google Maps',
     },
     estimate: {
-      title: (name: string) => `Ước tính giá kho ${name}`,
+      title: (name: string) => `Ước tính giá ${khoName(name, true)}`,
       area: 'Diện tích (m²)',
       months: 'Thời gian thuê (tháng)',
       defaults: { area: 200, months: 6 },

@@ -11,6 +11,8 @@ export interface WarehouseInfo {
   slug: string;
   code: string;
   name: string;
+  /** Tên kho bản Việt (R14 g); thiếu thì dùng name. */
+  nameVi?: string | null;
   dangerousGoods: boolean;
 }
 
@@ -124,7 +126,8 @@ function warehousePart(lead: Lead, data: SanityData): WarehouseResult {
 export function warehouseDraft(lead: Lead, data: SanityData, r: WarehouseResult) {
   if (r.monthly === undefined || r.rate === undefined) return { subject: '', body: '' };
   const wh = data.warehouses.find((w) => w.slug === str(lead.wh_warehouse));
-  const q = quoteFromLead(lead, { name: wh ? `${wh.code} ${wh.name}` : '', rate: r.rate });
+  const whName = wh && (str(lead.lang) === 'vi' ? wh.nameVi || wh.name : wh.name);
+  const q = quoteFromLead(lead, { name: wh ? `${wh.code} ${whName}` : '', rate: r.rate });
   const email = buildEmail(q, [r.rate], data.settings);
   return email ? { subject: email.subject, body: email.text } : { subject: '', body: '' };
 }

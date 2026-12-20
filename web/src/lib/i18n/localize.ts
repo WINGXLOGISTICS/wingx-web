@@ -46,6 +46,8 @@ type Raw<T, K extends keyof T> = Omit<T, K> & { [P in K]: Localized<NonNullable<
 
 export type RawWarehouse = Raw<
   Omit<Warehouse, 'photos' | 'services'>,
+  | 'name'
+  | 'locality'
   | 'region'
   | 'area'
   | 'short'
@@ -113,6 +115,8 @@ export function localizeSiteData(
     void _id;
     return {
       ...rest,
+      name: t(w.name, f('name')) ?? '',
+      locality: t(w.locality, f('locality')),
       region: t(w.region, f('region')) ?? '',
       area: t(w.area, f('area')),
       short: t(w.short, f('short')),

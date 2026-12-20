@@ -16,10 +16,15 @@ export async function Network({
 }) {
   const { network } = homeText[locale];
   // Hình lấy từ gói hand-off (npm run sync:design). Đọc lúc build, trang vẫn là HTML tĩnh.
-  const art = (await readFile(path.join(process.cwd(), 'public/home-map.svg'), 'utf8')).replace(
-    /aria-label="[^"]*"/,
-    `aria-label="${network.mapLabel}"`,
-  );
+  const map: Record<string, string> = network.mapText;
+  const art = (await readFile(path.join(process.cwd(), 'public/home-map.svg'), 'utf8'))
+    .replace(/aria-label="[^"]*"/, `aria-label="${network.mapLabel}"`)
+    // Chữ trên bản đồ theo ngôn ngữ trang (tên quận, cảng, vùng); chữ không có trong bảng giữ nguyên.
+    .replace(
+      /(<text\b[^>]*>)([^<]*)(<\/text>)/g,
+      (all, open: string, label: string, close: string) =>
+        map[label.trim()] ? `${open}${map[label.trim()]}${close}` : all,
+    );
   return (
     <section className={`section ${styles.white}`}>
       <div className={`wrap g2 ${styles.networkGrid}`}>

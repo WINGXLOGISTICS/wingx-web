@@ -5,6 +5,7 @@ import { formatDate } from '@/lib/i18n/format';
 import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
 import {
   cleanCaption,
+  FIGURE_TEXT,
   type BarsBlock,
   type CardBlock,
   type ChecklistBlock,
@@ -20,17 +21,25 @@ import styles from './datablocks.module.css';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/** Khung chung: thẻ trắng, rồi "Figure n." và "Source:" như hình ảnh. */
-function Frame(props: { block: DataBlock; n: number | undefined; children: ReactNode }) {
-  const { block, n, children } = props;
+/** Khung chung: thẻ trắng, rồi "Figure n." / "Hình n." và nguồn như hình ảnh. */
+function Frame(props: {
+  block: DataBlock;
+  n: number | undefined;
+  locale: Locale;
+  children: ReactNode;
+}) {
+  const { block, n, locale, children } = props;
+  const t = FIGURE_TEXT[locale];
   return (
     <figure className={styles.data}>
       {children}
       <figcaption>
         <b>
-          Figure {n}. {cleanCaption(block.caption)}
+          {t.figure} {n}. {cleanCaption(block.caption)}
         </b>
-        <span>Source: {block.credit}</span>
+        <span>
+          {t.source} {block.credit}
+        </span>
       </figcaption>
     </figure>
   );
@@ -259,7 +268,7 @@ export function DataBlockView({
   else if (b._type === 'bars') inner = <Bars b={b} />;
   else inner = <Card b={b} />;
   return (
-    <Frame block={b} n={n}>
+    <Frame block={b} n={n} locale={locale}>
       {inner}
     </Frame>
   );
