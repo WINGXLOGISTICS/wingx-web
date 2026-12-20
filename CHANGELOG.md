@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.14.1 (20/12/2026)
+
 - Nút liên hệ nổi dùng icon chat (bóng thoại có 3 chấm) thay icon điện thoại.
 - Chân trang bố cục 4 cột (mẫu 1, Nhi chọn 20/12/2026): logo và LinkedIn, Facebook; cột "Dịch vụ", "Công ty", "Liên hệ" (hotline, email, văn phòng, mã số thuế); hàng dưới có logo WingX Holdings, dòng thuộc Công ty Cổ phần Đầu tư WingX và "Chính sách bảo mật". Điện thoại: Dịch vụ và Công ty cạnh nhau, các phần khác trải hết chiều ngang; vùng bấm hotline và email không còn chồng nhau, logo WingX Holdings không bị bóp méo.
 
