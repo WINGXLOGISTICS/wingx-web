@@ -30,6 +30,8 @@ const enPlans = (count: number): Plan[] => [
     points: [
       'Everything in Warehouse + transport',
       'Customs clearance for imports',
+      // SPEC R18 mục 21.
+      'Container haulage from port to warehouse',
       'One coordinator end to end',
     ],
   },
@@ -61,7 +63,8 @@ const viPlans = (count: number): Plan[] => [
     text: 'Từ lúc hàng về kho tới tận tay khách của bạn.',
     points: [
       'Mọi thứ trong gói Kho + vận tải',
-      'Thông quan hàng nhập khẩu',
+      'Thủ tục hải quan hàng nhập khẩu',
+      'Kéo container từ cảng về kho',
       'Một điều phối viên lo từ đầu tới cuối',
     ],
   },

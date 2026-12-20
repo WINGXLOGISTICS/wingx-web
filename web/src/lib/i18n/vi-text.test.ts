@@ -125,11 +125,11 @@ describe('khác', () => {
 
 describe('tra cứu', () => {
   it('ô nhập và tiêu đề thư bằng tiếng Việt', () => {
-    expect(trackingFields('transport', 'vi').label).toBe('Mã đơn hàng hoặc số container');
-    expect(trackingFields('warehouse', 'vi').label).toBe('Mã đơn hàng hoặc số phiếu nhập kho');
+    expect(trackingFields('transport', 'vi').label).toBe('Số vận đơn hoặc số container');
+    expect(trackingFields('warehouse', 'vi').label).toBe('Số vận đơn');
     expect(trackingMailto('a@b.vn', 'WX-2026-0142', 'vi')).toBe(
-      `mailto:a@b.vn?subject=${encodeURIComponent('Đơn hàng WX-2026-0142 đang ở đâu?')}`,
+      `mailto:a@b.vn?subject=${encodeURIComponent('Lô hàng có số vận đơn WX-2026-0142 đang ở đâu?')}`,
     );
-    expect(trackingMailto('a@b.vn', 'WX-2026-0142')).toContain('Where%20is%20my%20order');
+    expect(trackingMailto('a@b.vn', 'WX-2026-0142')).toContain('Where%20is%20my%20shipment');
   });
 });

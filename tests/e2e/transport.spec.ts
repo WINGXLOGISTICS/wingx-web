@@ -16,7 +16,7 @@ test('đủ khối, số liệu từ Sanity, không có chữ giữ chỗ', asyn
     'Pick a service to see the details',
     'From request to delivery in 4 steps.',
     'Clear rules on cargo, so there are no surprises at pickup.',
-    'Moving goods next week?',
+    'Delivering goods next week?',
   ]) {
     await expect(page.getByRole('heading', { name: h })).toBeVisible();
   }

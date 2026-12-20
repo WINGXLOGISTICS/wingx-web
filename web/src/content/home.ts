@@ -54,30 +54,37 @@ export const nav = {
 
 export const hero = {
   eyebrow: 'One-stop logistics for SMEs',
-  title: 'Your goods arrive. We handle the rest.',
-  lead: 'Warehousing and transport for SMEs in Ho Chi Minh City (including former Binh Duong) and Dong Nai. Tell us what you need and a real person sends your quote.',
+  // SPEC R18 mục 12: tiêu đề và dòng dưới đúng nguyên văn.
+  title: 'Omni-channel Delivery – Tailored for you, run on one platform',
+  lead: 'One warehouse. One inventory. Every sales channel.',
   cta: 'Get a quote',
 };
 
 export const whyOne = {
   eyebrow: 'Why one partner',
-  title: 'Three vendors, three contracts, three calls when something goes wrong.',
-  lead: 'Most SMEs juggle a warehouse, a trucking company and a broker. We bring it into one contact and one invoice.',
+  // SPEC R18 mục 13: mọi dịch vụ về một đầu mối, một hóa đơn; không giới hạn số dịch vụ.
+  title: 'All services – One invoice',
+  lead: 'Warehousing, transport, customs clearance, container haulage and delivery come together under one contact and one invoice. Add a service whenever your business needs it.',
   points: [
     { title: 'One contact.', text: 'Who handles your order, by name.' },
-    { title: 'One invoice.', text: 'Storage and transport together.' },
+    { title: 'One invoice.', text: 'Every service you use, on one bill each month.' },
     { title: 'Clear quotes.', text: 'Every fee written out, by email.' },
   ],
   papers: ['INVOICE · WAREHOUSE', 'INVOICE · TRUCKING', 'INVOICE · BROKER'],
   invoiceTitle: 'One invoice, every month',
-  invoiceLines: ['Storage, 200 m²', 'Transport, FTL', 'Handling'],
+  invoiceLines: [
+    'Storage, 200 m²',
+    'Container haulage, port to warehouse',
+    'Customs clearance',
+    'Delivery, FTL',
+  ],
   coordinatorReply: 'Replies as soon as possible',
   coordinator: 'Your coordinator',
 };
 
 export const services = {
   eyebrow: 'Services',
-  title: 'Store it, move it, with one team.',
+  title: 'Store it, deliver it, with one team.',
   cards: [
     {
       key: 'warehouse',
@@ -100,8 +107,8 @@ export const services = {
     {
       key: 'all-in-one',
       title: 'All in one',
-      text: 'Warehouse, Transport & Express and customs clearance for imports. One contract, one invoice and one contact from inbound to delivery.',
-      note: 'One quote for storage, transport and customs',
+      text: 'Warehouse, Transport & Express, customs clearance and container haulage from port to warehouse. One contract, one invoice and one contact from inbound to delivery.',
+      note: 'One quote for every service',
       link: 'Get a bundled quote',
       href: routes.allInOne as string,
       icons: ['wingx-warehouse-light.svg', 'wingx-trucking-light.svg'],
@@ -179,18 +186,18 @@ export const steps = {
       text: 'Space, cargo, route and dates. Two minutes on our form.',
     },
     { title: 'Get a quote by email', text: 'By email, with every fee written out.' },
-    { title: 'We store and move it', text: 'One contact the whole way, from inbound to delivery.' },
+    { title: 'We store and deliver', text: 'One contact the whole way, from inbound to delivery.' },
   ],
 };
 
 export const values = {
   eyebrow: 'What you can hold us to',
   title: 'Every promise has proof on the back.',
-  lead: 'Fair, accountable, caring and transparent. Four values behind how we store, move and report on your goods, whatever your size.',
+  lead: 'Fair, accountable, caring and transparent. Four values behind how we store, deliver and report on your goods, whatever your size.',
   cards: [
     {
       word: 'Fair',
-      title: 'Know the price before the pallet moves.',
+      title: 'Know the price before your goods ship.',
       text: 'Your quote lists every fee for the service you actually use. No surprise lines on the invoice.',
       tag: 'EVERY FEE WRITTEN OUT',
       icon: 'wingx-instant-quote-light.svg',
@@ -212,7 +219,7 @@ export const values = {
     {
       word: 'Transparent',
       title: 'See it all before you sign.',
-      text: 'Real warehouse photos, free space with the date we checked it, and a clear list of what we cannot do yet.',
+      text: 'Real warehouse photos, free space with the date we checked it, and a clear scope for every service.',
       tag: 'REAL PHOTOS, REAL SPACE',
       icon: 'wingx-location-light.svg',
     },
@@ -293,28 +300,33 @@ const vi: HomeText = {
   },
   hero: {
     eyebrow: 'Logistics trọn gói cho doanh nghiệp vừa và nhỏ',
-    title: 'Hàng của bạn về tới nơi, phần còn lại để WingX lo.',
-    lead: 'Kho bãi và vận tải cho doanh nghiệp vừa và nhỏ tại TP.HCM (gồm cả Bình Dương cũ) và Đồng Nai. Cho WingX biết bạn cần gì, nhân viên WingX sẽ gửi báo giá cho bạn.',
+    title: 'Giao hàng đa kênh – Thiết kế riêng cho bạn, quản lý trên một nền tảng',
+    lead: 'Một kho, một tồn kho, giao cho mọi kênh bán',
     cta: 'Nhận báo giá',
   },
   whyOne: {
     eyebrow: 'Vì sao chỉ cần một đối tác',
-    title: 'Ba nhà cung cấp, ba hợp đồng, ba cuộc gọi mỗi khi có sự cố.',
-    lead: 'Nhiều doanh nghiệp vừa và nhỏ phải làm việc cùng lúc với chủ kho, nhà xe và đơn vị khai báo hải quan. WingX gom tất cả về một đầu mối và một hóa đơn.',
+    title: 'Mọi dịch vụ – Một hóa đơn',
+    lead: 'Kho bãi, vận tải, thông quan, kéo container và giao hàng gom về một đầu mối, một hóa đơn. Doanh nghiệp cần thêm dịch vụ nào, chỉ cần báo WingX.',
     points: [
       { title: 'Một đầu mối.', text: 'Bạn biết rõ ai đang lo đơn hàng của mình.' },
-      { title: 'Một hóa đơn.', text: 'Lưu kho và vận chuyển chung một hóa đơn.' },
+      { title: 'Một hóa đơn.', text: 'Mọi dịch vụ bạn dùng gộp chung một hóa đơn mỗi tháng.' },
       { title: 'Báo giá rõ ràng.', text: 'Ghi rõ từng khoản phí, gửi qua email.' },
     ],
     papers: ['HÓA ĐƠN · KHO', 'HÓA ĐƠN · NHÀ XE', 'HÓA ĐƠN · HẢI QUAN'],
     invoiceTitle: 'Một hóa đơn mỗi tháng',
-    invoiceLines: ['Lưu kho, 200 m²', 'Vận tải, thuê nguyên xe', 'Bốc xếp'],
+    invoiceLines: [
+      'Lưu kho, 200 m²',
+      'Kéo container từ cảng về kho',
+      'Thông quan',
+      'Giao hàng, thuê nguyên xe',
+    ],
     coordinatorReply: 'Trả lời sớm nhất có thể',
     coordinator: 'Điều phối viên của bạn',
   },
   services: {
     eyebrow: 'Dịch vụ',
-    title: 'Lưu kho và vận chuyển, chỉ với một đội.',
+    title: 'Lưu kho và giao hàng, chỉ với một đội.',
     cards: [
       {
         key: 'warehouse',
@@ -330,15 +342,15 @@ const vi: HomeText = {
         title: 'Vận tải',
         text: 'Hàng nguyên container và hàng lẻ ghép container giữa TP.HCM, Hà Nội và Hải Phòng. Thuê nguyên xe hoặc ghép xe trong khu vực phía Nam.',
         note: 'Giao hàng chặng cuối (last-mile) và chuyển phát nhanh: sắp ra mắt',
-        link: 'Xem tuyến vận chuyển',
+        link: 'Xem tuyến vận tải',
         href: vp('transport'),
         icons: ['wingx-trucking-light.svg'],
       },
       {
         key: 'all-in-one',
         title: 'Trọn gói',
-        text: 'Kho bãi, vận tải và thông quan hàng nhập khẩu. Một hợp đồng, một hóa đơn và một đầu mối từ lúc hàng về kho tới khi giao cho khách.',
-        note: 'Một báo giá cho lưu kho, vận tải và hải quan',
+        text: 'Kho bãi, vận tải, thông quan và kéo container từ cảng về kho. Một hợp đồng, một hóa đơn và một đầu mối từ lúc hàng về kho tới khi giao cho khách.',
+        note: 'Một báo giá cho mọi dịch vụ',
         link: 'Nhận báo giá trọn gói',
         href: vp('allInOne'),
         icons: ['wingx-warehouse-light.svg', 'wingx-trucking-light.svg'],
@@ -424,7 +436,7 @@ const vi: HomeText = {
       },
       { title: 'Nhận báo giá qua email', text: 'Báo giá gửi qua email, ghi rõ từng khoản phí.' },
       {
-        title: 'WingX lưu kho và vận chuyển',
+        title: 'Chúng tôi lưu kho và giao hàng',
         text: 'Một đầu mối theo bạn suốt hành trình, từ lúc nhập kho tới khi giao hàng.',
       },
     ],
@@ -440,7 +452,7 @@ const vi: HomeText = {
   values: {
     eyebrow: 'Những điều WingX cam kết',
     title: 'Mỗi lời hứa đều có bằng chứng ở mặt sau.',
-    lead: 'Công bằng, có trách nhiệm, tận tâm và minh bạch. Bốn giá trị này quyết định cách WingX lưu kho, vận chuyển và báo cáo hàng hóa cho bạn, dù doanh nghiệp lớn hay nhỏ.',
+    lead: 'Công bằng, có trách nhiệm, tận tâm và minh bạch. Bốn giá trị này quyết định cách WingX lưu kho, giao hàng và báo cáo hàng hóa cho bạn, dù doanh nghiệp lớn hay nhỏ.',
     cards: [
       {
         word: 'Công bằng',
@@ -466,7 +478,7 @@ const vi: HomeText = {
       {
         word: 'Minh bạch',
         title: 'Thấy rõ mọi thứ trước khi ký.',
-        text: 'Ảnh kho thật, diện tích trống kèm ngày kiểm tra, và danh sách rõ ràng những việc WingX chưa làm được.',
+        text: 'Ảnh kho thật, diện tích trống kèm ngày kiểm tra, và phạm vi rõ ràng cho từng dịch vụ.',
         tag: 'ẢNH THẬT, DIỆN TÍCH THẬT',
         icon: 'wingx-location-light.svg',
       },
