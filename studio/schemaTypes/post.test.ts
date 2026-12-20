@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OUTLINES, REQUIRED, TOPICS } from '@wingx/blog';
+import { OUTLINES, REQUIRED, SERIES, TOPICS } from '@wingx/blog';
 import { post } from './post';
 
 // SPEC R9: loại "Bài viết" (post). Ô có dấu * là bắt buộc; thiếu thì Studio không cho Publish.
@@ -145,6 +145,33 @@ describe('post: giới hạn', () => {
     expect(block.styles.map((s) => s.value)).toEqual(['normal', 'h2', 'h3']);
     expect(block.lists.map((l) => l.value)).toEqual(['bullet', 'number']);
     for (const n of ['figure', 'pullQuote', 'callout']) expect(member(n)).toBeTruthy();
+  });
+});
+
+describe('post: ngày cập nhật và loạt bài (SPEC R16 mục 7, 10)', () => {
+  it('ba ô mới không bắt buộc', () => {
+    for (const n of ['updatedAt', 'series', 'seriesPart'])
+      expect(rules(field(n).validation).required, n).toBe(false);
+  });
+
+  it('ngày cập nhật: không sớm hơn ngày đăng, không sau hôm nay', () => {
+    const check = rules(field('updatedAt').validation).custom[0]!;
+    const ctx = { document: { publishedAt: '2026-12-19' } };
+    expect(check(undefined, ctx)).toBe(true);
+    expect(check('2026-12-19', ctx)).toBe(true);
+    expect(check('2026-12-18', ctx)).toMatch(/sớm hơn ngày đăng/);
+    expect(check('2999-01-01', ctx)).toMatch(/sau hôm nay/);
+  });
+
+  it('loạt bài lấy đúng danh sách; có loạt thì phải có số phần và ngược lại', () => {
+    expect(field('series').options?.list?.map((o) => o.value)).toEqual(SERIES.map((x) => x.slug));
+    const series = rules(field('series').validation).custom[0]!;
+    const part = rules(field('seriesPart').validation).custom[0]!;
+    expect(series(undefined, { document: {} })).toBe(true);
+    expect(series('customs-rules-2027', { document: { seriesPart: 1 } })).toBe(true);
+    expect(part(undefined, { document: { series: 'customs-rules-2027' } })).toMatch(/số phần/);
+    expect(series(undefined, { document: { seriesPart: 2 } })).toMatch(/chọn loạt/);
+    expect(part(0, { document: { series: 'customs-rules-2027' } })).toMatch(/số nguyên từ 1/);
   });
 });
 

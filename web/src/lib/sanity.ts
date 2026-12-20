@@ -112,6 +112,7 @@ export interface SiteData {
 const POST_FILTER =
   '_type == "post" && language in ["en", "vi"] && defined(slug.current) && defined(publishedAt)';
 const POST_SUMMARY = `title, "slug": slug.current, description, publishedAt, topic, language,
+    updatedAt, series, seriesPart,
     "translation": translation->slug.current,
     "cover": select(defined(coverImage.asset) => {
       "url": coverImage.asset->url, "alt": coverImage.alt, "credit": coverImage.credit,

@@ -3,15 +3,27 @@ import {
   LANGUAGES,
   OUTLINES,
   RECOMMENDED_MAX,
+  SERIES,
   SOURCES_MAX,
   SOURCES_MIN,
   TOPICS,
+  seriesIssues,
+  updatedAtIssue,
 } from '@wingx/blog';
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
 // Bài viết blog (SPEC R9). Ô bắt buộc dùng validation required: thiếu thì Studio không cho Publish.
 // Tên ô (name) là hợp đồng với lệnh post:publish (SPEC R9b): đổi tên thì báo Nhi.
 // Ô bắt buộc phải khớp REQUIRED trong @wingx/blog (có test).
+
+type PostDoc = { publishedAt?: string; series?: string; seriesPart?: number };
+
+/** Lỗi loạt bài của một ô, cùng luật với post:check (SPEC R16 mục 10). */
+const seriesCheck = (name: 'series' | 'seriesPart') => (value: unknown, doc: PostDoc) => {
+  const d = { ...doc, [name]: value ?? undefined };
+  const own = seriesIssues(d.series, d.seriesPart).find((e) => e.startsWith(`${name}:`));
+  return own ? own.slice(name.length + 2) : true;
+};
 
 const credit = (description: string) =>
   defineField({
@@ -90,12 +102,44 @@ export const post = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
+      name: 'updatedAt',
+      title: 'Ngày cập nhật',
+      description:
+        'Không bắt buộc. Điền khi sửa nội dung bài đã đăng. Riêng từng bản ngôn ngữ. Không đổi thứ tự bài trên /blog/.',
+      type: 'date',
+      group: 'main',
+      validation: (r) =>
+        r.custom((value, ctx) => {
+          const doc = (ctx.document ?? {}) as PostDoc;
+          return updatedAtIssue(value as string | undefined, doc.publishedAt) ?? true;
+        }),
+    }),
+    defineField({
       name: 'topic',
       title: 'Chủ đề',
       type: 'string',
       options: { list: TOPICS.map((t) => ({ value: t.slug, title: `${t.en} (${t.vi})` })) },
       group: 'main',
       validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'series',
+      title: 'Loạt bài',
+      description: 'Không bắt buộc. Chọn loạt thì điền cả ô "Phần thứ".',
+      type: 'string',
+      options: { list: SERIES.map((x) => ({ value: x.slug, title: `${x.en} (${x.vi})` })) },
+      group: 'main',
+      validation: (r) =>
+        r.custom((value, ctx) => seriesCheck('series')(value, (ctx.document ?? {}) as PostDoc)),
+    }),
+    defineField({
+      name: 'seriesPart',
+      title: 'Phần thứ',
+      description: 'Thứ tự bài trong loạt: 1, 2, 3... Hai bài cùng loạt không trùng số.',
+      type: 'number',
+      group: 'main',
+      validation: (r) =>
+        r.custom((value, ctx) => seriesCheck('seriesPart')(value, (ctx.document ?? {}) as PostDoc)),
     }),
     defineField({
       name: 'outline',

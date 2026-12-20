@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getPostTranslations, getSiteData } from '@/lib/sanity';
 import { site } from '@/lib/site';
 import { privacyState } from '@/lib/privacy';
-import { sitemapUrls, withLanguages } from '@/lib/sitemap';
+import { postLastmod, sitemapUrls, withLanguages, withLastmod } from '@/lib/sitemap';
 import { topicCounts } from '@/lib/blog';
 
 // Xuất tĩnh thành /sitemap.xml lúc build (SPEC R7).
@@ -18,5 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     jobs.map((j) => j.slug),
   );
   // SPEC R14: có bản tiếng Việt thì thêm URL /vi/ và xhtml:link hai chiều.
-  return withLanguages(urls, site.url, { posts: await getPostTranslations() });
+  const entries = withLanguages(urls, site.url, { posts: await getPostTranslations() });
+  // SPEC R16 mục 7: trang bài có lastmod theo ngày cập nhật của từng bản.
+  const { posts: viPosts } = await getSiteData('vi');
+  return withLastmod(entries, postLastmod(site.url, { en: posts, vi: viPosts }));
 }

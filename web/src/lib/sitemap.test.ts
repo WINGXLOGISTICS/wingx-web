@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sitemapUrls, withLanguages } from './sitemap';
+import { postLastmod, sitemapUrls, withLanguages, withLastmod } from './sitemap';
 
 describe('sitemapUrls', () => {
   it('7 trang chính + trang kho, có dấu / cuối, không có Tracking', () => {
@@ -55,6 +55,35 @@ describe('sitemapUrls: blog', () => {
   it('chưa có bài: không có link blog nào', () => {
     const urls = sitemapUrls('https://wingx-logistics.vn', [], false, { topics: [], posts: [] });
     expect(urls.some((u) => u.includes('/blog/'))).toBe(false);
+  });
+});
+
+describe('withLastmod (SPEC R16 mục 7)', () => {
+  const root = 'https://wingx-logistics.vn';
+  const en = [
+    { slug: 'a', publishedAt: '2026-12-18', updatedAt: '2026-12-22' },
+    { slug: 'b', publishedAt: '2026-12-19' },
+  ];
+  const vi = [{ slug: 'a-vi', publishedAt: '2026-12-18', updatedAt: null }];
+
+  it('trang bài có lastmod: ngày cập nhật, không có thì ngày đăng; mỗi bản ngôn ngữ riêng', () => {
+    const dates = postLastmod(root, { en, vi });
+    expect(dates).toEqual({
+      [`${root}/blog/a/`]: '2026-12-22',
+      [`${root}/blog/b/`]: '2026-12-19',
+      [`${root}/vi/blog/a-vi/`]: '2026-12-18',
+    });
+  });
+
+  it('chỉ gắn lastmod cho URL có ngày, URL khác giữ nguyên', () => {
+    const entries = withLastmod(
+      [{ url: `${root}/blog/a/` }, { url: `${root}/about/` }],
+      postLastmod(root, { en, vi }),
+    );
+    expect(entries).toEqual([
+      { url: `${root}/blog/a/`, lastModified: '2026-12-22' },
+      { url: `${root}/about/` },
+    ]);
   });
 });
 

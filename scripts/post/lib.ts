@@ -30,8 +30,11 @@ const EN_KEYS = [
   'coverImage',
   'sources',
   'recommended',
+  'updatedAt',
+  'series',
+  'seriesPart',
 ];
-const VI_KEYS = ['title', 'description', 'coverImage', 'sources'];
+const VI_KEYS = ['title', 'description', 'coverImage', 'sources', 'updatedAt'];
 const COVER_KEYS = ['file', 'alt', 'credit'];
 const SOURCE_KEYS = ['title', 'publisher', 'date', 'url'];
 
@@ -76,6 +79,15 @@ function unknownKeys(file: string, where: string, value: unknown, allowed: strin
     .filter((k) => !allowed.includes(k))
     .map((k) => `${file}: ô "${k}" không có trong ${where}${hint}`);
 }
+
+/** Ô không bắt buộc: không ghi thì không có trong bài (không thành chuỗi rỗng). */
+const optional = <T>(key: string, v: T | undefined) =>
+  v === undefined ? {} : ({ [key]: v } as Record<string, T>);
+
+const optStr = (v: unknown) => (v == null ? undefined : str(v));
+/** Số phần trong loạt: số trong YAML, hoặc chữ số; khác đi thì NaN để luật báo lỗi. */
+const optPart = (v: unknown) =>
+  v == null ? undefined : typeof v === 'number' ? v : /^\d+$/.test(String(v)) ? Number(v) : NaN;
 
 function readSources(v: unknown): DraftSource[] {
   return (Array.isArray(v) ? v : []).map((s) => {
@@ -132,9 +144,16 @@ export function readPostDir(dir: string): { en: PostDraft; vi: PostDraft; errors
     body: enFile?.blocks ?? [],
     sources: readSources(m.sources),
     recommended: (Array.isArray(m.recommended) ? m.recommended : []).map(str),
+    ...optional('updatedAt', optStr(m.updatedAt)),
+    ...optional('series', optStr(m.series)),
+    ...optional('seriesPart', optPart(m.seriesPart)),
   };
+  // Ngày cập nhật riêng từng bản (SPEC R16 mục 7); loạt bài lấy theo bản Anh như chủ đề.
+  const shared: PostDraft = { ...en };
+  delete shared.updatedAt;
   const vi: PostDraft = {
-    ...en,
+    ...shared,
+    ...optional('updatedAt', optStr(v.updatedAt)),
     language: 'vi',
     title: str(v.title),
     description: str(v.description),
@@ -221,7 +240,12 @@ function checkImages(dir: string, post: PostDraft): string[] {
   return errors;
 }
 
-export type ExistingPost = { _id: string; slug: string };
+export type ExistingPost = {
+  _id: string;
+  slug: string;
+  series?: string | null;
+  seriesPart?: number | null;
+};
 export type CheckOptions = {
   bannedNames: readonly string[];
   /** Bài tiếng Anh đã đăng trên Sanity. */
@@ -272,6 +296,16 @@ export function checkPost(dir: string, opts: CheckOptions): CheckResult {
   else if (en.slug && !current && opts.update)
     errors.push(`slug "${en.slug}": bài chưa có trên Sanity, bỏ --update để đăng mới.`);
 
+  // SPEC R16 mục 10: hai bài cùng loạt không trùng số phần.
+  const clash = opts.existing.find(
+    (p) =>
+      p.slug !== en.slug && en.series && p.series === en.series && p.seriesPart === en.seriesPart,
+  );
+  if (clash)
+    errors.push(
+      `seriesPart: loạt "${en.series}" đã có phần ${en.seriesPart} là bài "${clash.slug}". Đổi số phần.`,
+    );
+
   for (const slug of en.recommended)
     if (slug !== en.slug && !idBySlug[slug])
       errors.push(`recommended: "${slug}" chưa có bài tiếng Anh đã đăng`);
@@ -321,6 +355,9 @@ export function toDocuments(r: CheckResult, dir: string): Record<string, unknown
         alt: p.coverImage.alt,
         credit: p.coverImage.credit,
       },
+      ...optional('updatedAt', p.updatedAt),
+      ...optional('series', p.series),
+      ...optional('seriesPart', p.seriesPart),
       body: withKeys(p.body, dir),
       sources: p.sources.map((s, i) => ({ _key: `s${i}`, _type: 'source', ...s })),
       recommended: p.recommended.map((slug, i) => ({

@@ -35,6 +35,11 @@ export interface PostSummary {
   language?: Locale | undefined;
   /** Slug bản dịch (ô "Bản dịch" trong Studio), không có thì null. */
   translation?: string | null | undefined;
+  /** Ngày cập nhật của bản này, dạng 2026-12-22; không có thì null (SPEC R16 mục 7). */
+  updatedAt?: string | null | undefined;
+  /** Loạt bài (slug trong @wingx/blog SERIES) và thứ tự trong loạt (SPEC R16 mục 10). */
+  series?: string | null | undefined;
+  seriesPart?: number | null | undefined;
 }
 
 /** Slug bài → slug bản dịch, khóa có ngôn ngữ ("en:slug", "vi:slug") vì hai bản có thể trùng slug. */

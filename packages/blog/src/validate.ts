@@ -8,6 +8,7 @@ import {
   LANGUAGES,
   OUTLINES,
   RECOMMENDED_MAX,
+  SERIES,
   SOURCES_MAX,
   SOURCES_MIN,
   TOPICS,
@@ -72,12 +73,23 @@ export type PostDraft = {
   sources: DraftSource[];
   /** Slug các bài tiếng Anh đã đăng. */
   recommended: string[];
+  /** Ngày cập nhật, riêng từng bản ngôn ngữ, không bắt buộc (SPEC R16 mục 7). */
+  updatedAt?: string;
+  /** Loạt bài và thứ tự trong loạt, đi cùng nhau, không bắt buộc (SPEC R16 mục 10). */
+  series?: string;
+  seriesPart?: number;
 };
 
 export type ValidateOptions = {
   /** Tên chủ kho (đọc từ file ngoài repo). Lỗi không in lại tên. */
   bannedNames?: readonly string[];
+  /** Hôm nay dạng YYYY-MM-DD; không có thì lấy ngày hiện tại theo giờ Việt Nam. */
+  today?: string;
 };
+
+/** Hôm nay theo giờ Việt Nam, dạng YYYY-MM-DD. */
+export const todayVN = (now = new Date()) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(now);
 
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const BANNED_WORDS = ['cheapest', 'rẻ nhất'];
@@ -110,6 +122,43 @@ function fold(s: string) {
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
   return ` ${plain} `;
+}
+
+/**
+ * Luật ngày cập nhật, dùng chung cho post:check và Studio (SPEC R16 mục 7). Trống thì đạt.
+ * Trả về câu lỗi (không có tên ô) hoặc null.
+ */
+export function updatedAtIssue(
+  updatedAt: string | undefined | null,
+  publishedAt: string | undefined | null,
+  today: string = todayVN(),
+): string | null {
+  if (!updatedAt) return null;
+  if (!validDate(updatedAt)) return 'phải là ngày có thật, dạng YYYY-MM-DD';
+  if (publishedAt && updatedAt < publishedAt)
+    return `ngày ${updatedAt} sớm hơn ngày đăng ${publishedAt}`;
+  if (updatedAt > today) return `ngày ${updatedAt} sau hôm nay (${today})`;
+  return null;
+}
+
+/**
+ * Luật loạt bài, dùng chung cho post:check và Studio (SPEC R16 mục 10): loạt phải có trong
+ * SERIES, có loạt thì phải có số phần (số nguyên từ 1) và ngược lại. Trả về lỗi có tên ô.
+ */
+export function seriesIssues(
+  series: string | undefined | null,
+  part: number | undefined | null,
+): string[] {
+  const errors: string[] = [];
+  const hasSeries = !blank(series);
+  const hasPart = part != null;
+  if (hasSeries && !SERIES.some((x) => x.slug === series))
+    errors.push(`series: phải là một trong ${SERIES.map((x) => x.slug).join(', ')}`);
+  if (hasPart && (!Number.isInteger(part) || part < 1))
+    errors.push('seriesPart: số nguyên từ 1 (1, 2, 3...)');
+  if (hasSeries && !hasPart) errors.push('seriesPart: có series thì phải có số phần');
+  if (hasPart && !hasSeries) errors.push('series: có seriesPart thì phải chọn loạt');
+  return errors;
 }
 
 /** Mọi chữ của bài hiện trên trang (và tên file ảnh), để rà quy tắc nội dung. */
@@ -160,6 +209,13 @@ export function validatePost(p: PostDraft, opts: ValidateOptions = {}): string[]
     errors.push(`description: dài ${p.description.length} ký tự, tối đa ${DESCRIPTION_MAX} ký tự`);
   if (need('publishedAt', p.publishedAt) && !validDate(p.publishedAt))
     errors.push('publishedAt: phải là ngày có thật, dạng YYYY-MM-DD');
+  const updated = updatedAtIssue(
+    p.updatedAt,
+    validDate(p.publishedAt) ? p.publishedAt : null,
+    opts.today,
+  );
+  if (updated) errors.push(`updatedAt: ${updated}`);
+  errors.push(...seriesIssues(p.series, p.seriesPart));
   if (need('topic', p.topic) && !TOPICS.some((t) => t.slug === p.topic))
     errors.push(`topic: phải là một trong ${TOPICS.map((t) => t.slug).join(', ')}`);
   if (need('outline', p.outline) && !OUTLINES.some((o) => o.value === p.outline))

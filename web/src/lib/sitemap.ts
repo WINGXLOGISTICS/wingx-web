@@ -1,4 +1,5 @@
-import { counterpartPath, type CounterpartOptions } from './i18n/routes';
+import { counterpartPath, postPath, type CounterpartOptions } from './i18n/routes';
+import type { Locale } from './i18n/locales';
 /** Trang chính đưa vào sitemap (SPEC R7). Tracking không có: trang đó chỉ báo mã không hợp lệ. */
 const PAGES = [
   '/',
@@ -65,4 +66,29 @@ export function withLanguages(
     vi.push({ url: languages.vi, alternates: { languages } });
   }
   return [...en, ...vi];
+}
+
+type DatedPost = { slug: string; publishedAt: string; updatedAt?: string | null | undefined };
+
+/**
+ * Ngày lastmod cho trang bài, theo URL tuyệt đối (SPEC R16 mục 7): ngày cập nhật của đúng bản
+ * ngôn ngữ đó, không có thì ngày đăng.
+ */
+export function postLastmod(
+  base: string,
+  posts: Partial<Record<Locale, DatedPost[]>>,
+): Record<string, string> {
+  const root = base.replace(/\/+$/, '');
+  const out: Record<string, string> = {};
+  for (const [l, list] of Object.entries(posts) as [Locale, DatedPost[]][])
+    for (const p of list) out[root + postPath(p.slug, l)] = p.updatedAt || p.publishedAt;
+  return out;
+}
+
+/** Gắn lastModified (Next xuất thành lastmod) cho URL có ngày; URL khác giữ nguyên. */
+export function withLastmod<T extends { url: string }>(
+  entries: T[],
+  dates: Record<string, string>,
+): (T & { lastModified?: string })[] {
+  return entries.map((e) => (dates[e.url] ? { ...e, lastModified: dates[e.url] } : e));
 }
