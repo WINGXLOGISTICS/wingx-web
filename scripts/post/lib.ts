@@ -12,6 +12,7 @@ import {
   type PostDraft,
 } from '@wingx/blog';
 import { parse as parseYaml } from 'yaml';
+import { GLOSSARY, firstUseIssues } from '../../web/src/lib/i18n/glossary';
 
 export const EN_FILE = 'post.md';
 export const VI_FILE = 'post.vi.md';
@@ -237,6 +238,18 @@ export type CheckResult = {
 
 export const postId = (slug: string, lang: string) => `post-${slug}-${lang}`;
 
+/** Chữ phần thân bài theo thứ tự đọc (đoạn văn, chú thích ảnh, trích dẫn, khung). */
+function bodyText(p: PostDraft): string {
+  return (p.body ?? [])
+    .map((b) => {
+      if (b._type === 'block') return b.children.map((c) => c.text).join('');
+      if (b._type === 'figure') return [b.caption].filter(Boolean).join('\n');
+      if (b._type === 'pullQuote') return b.text;
+      return [b.title, b.text].filter(Boolean).join('\n');
+    })
+    .join('\n');
+}
+
 /** Đọc và kiểm tra cả thư mục bài. errors rỗng nghĩa là đăng được. */
 export function checkPost(dir: string, opts: CheckOptions): CheckResult {
   const { en, vi, errors } = readPostDir(dir);
@@ -245,6 +258,11 @@ export function checkPost(dir: string, opts: CheckOptions): CheckResult {
   errors.push(...validatePost(en, banned).map((e) => `en: ${e}`));
   errors.push(...validatePost(vi, banned).map((e) => `vi: ${e}`));
   errors.push(...new Set([...checkImages(dir, en), ...checkImages(dir, vi)]));
+  errors.push(
+    ...firstUseIssues(bodyText(vi)).map(
+      (t) => `vi: thuật ngữ "${t}" lần đầu trong bài phải viết đủ: ${GLOSSARY[t]}`,
+    ),
+  );
 
   const current = idBySlug[en.slug];
   if (en.slug && current && current !== postId(en.slug, 'en'))
