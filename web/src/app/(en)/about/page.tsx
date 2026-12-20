@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { about } from '@/content/about';
+import { careers } from '@/content/careers';
 import { pageNames, routes } from '@/content/home';
 import styles from '@/components/about/about.module.css';
 import { CtaBand } from '@/components/shared/CtaBand';
@@ -18,7 +19,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function AboutPage() {
-  const { warehouses, stats } = await getSiteData();
+  const { warehouses, stats, jobs } = await getSiteData();
   const pageStats = statsFor(stats, 'about');
   // Ghost X nhúng lúc build, chỉ hiện cùng dải số liệu (tối đa 1 Ghost X mỗi màn hình).
   const ghost = pageStats.length
@@ -33,6 +34,12 @@ export default async function AboutPage() {
           <p className="eb eb-live">{about.hero.eyebrow}</p>
           <h1 className={styles.h1}>{about.hero.title}</h1>
           <p className={`lead ${styles.lead}`}>{about.hero.lead}</p>
+          {/* SPEC R15 mục 8: chỉ khi có vị trí đang mở. */}
+          {jobs.length > 0 && (
+            <a className="lk" href={routes.careers}>
+              {careers.aboutHiring}
+            </a>
+          )}
         </section>
 
         {pageStats.length > 0 && (

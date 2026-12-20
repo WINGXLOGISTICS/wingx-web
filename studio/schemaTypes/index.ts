@@ -1,3 +1,4 @@
+import { jobOpening } from './jobOpening';
 import { post } from './post';
 import { privacyPolicy } from './privacyPolicy';
 import { siteSettings } from './siteSettings';
@@ -14,5 +15,6 @@ export const schemaTypes = [
   stat,
   privacyPolicy,
   post,
+  jobOpening,
 ];
 export const singletonTypes = new Set(['siteSettings', 'warehousePriceTable', 'privacyPolicy']);

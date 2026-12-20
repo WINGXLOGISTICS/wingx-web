@@ -14,6 +14,9 @@ export const PAGE_PATHS = {
   tracking: { en: '/tracking/', vi: '/vi/tra-cuu/' },
   privacy: { en: '/privacy/', vi: '/vi/chinh-sach-bao-mat/' },
   blog: { en: '/blog/', vi: '/vi/blog/' },
+  careers: { en: '/careers/', vi: '/vi/tuyen-dung/' },
+  careersSent: { en: '/careers/sent/', vi: '/vi/tuyen-dung/da-gui/' },
+  careersError: { en: '/careers/error/', vi: '/vi/tuyen-dung/loi/' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type PageKey = keyof typeof PAGE_PATHS;
@@ -30,6 +33,8 @@ export const pagePath = (key: PageKey, l: Locale): string => PAGE_PATHS[key][l];
 export const warehousePath = (slug: string, l: Locale) => `${PAGE_PATHS.warehouse[l]}${slug}/`;
 export const topicPath = (slug: string, l: Locale) => `${TOPIC[l]}${slug}/`;
 export const postPath = (slug: string, l: Locale) => `${PAGE_PATHS.blog[l]}${slug}/`;
+/** Trang một vị trí tuyển dụng (SPEC R15 mục 1). */
+export const jobPath = (slug: string, l: Locale) => `${PAGE_PATHS.careers[l]}${slug}/`;
 
 /** Ngôn ngữ dùng cho link tới trang `key`: trang chưa có bản tiếng Việt thì dẫn bản tiếng Anh. */
 export const linkLocale = (key: PageKey, l: Locale, vi: ReadonlySet<PageKey> = VI_PAGES): Locale =>
@@ -82,6 +87,8 @@ export function counterpartPath(path: string, opts: CounterpartOptions = {}): st
   if (topic) return vi.has('blog') ? topicPath(topic, to) : null;
   const warehouse = slugAfter(p, PAGE_PATHS.warehouse[from]);
   if (warehouse) return vi.has('warehouse') ? warehousePath(warehouse, to) : null;
+  const job = slugAfter(p, PAGE_PATHS.careers[from]);
+  if (job) return vi.has('careers') ? jobPath(job, to) : null;
   const post = slugAfter(p, PAGE_PATHS.blog[from]);
   if (post) {
     if (!vi.has('blog')) return null;
