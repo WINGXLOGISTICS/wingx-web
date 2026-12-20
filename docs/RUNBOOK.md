@@ -382,6 +382,15 @@ Cột "Trạng thái" trong sheet:
 - "Chờ báo giá": có vận tải.
 - "Đã gửi", "Từ chối": do dashboard ghi (kèm cột Người xử lý, Xử lý lúc).
 
+## Apps Script: sheet Applicants và thư mục CV trên Drive (R15, làm 1 lần cho mỗi môi trường)
+
+Hồ sơ ứng tuyển đi: `api/apply.php` → MySQL và thư mục CV trên hosting → Apps Script (cùng project nhận lead) → sheet "Applicants" (tab mới trong cùng Google Sheet, tự tạo ở hồ sơ đầu tiên) và CV trong thư mục Drive của vị trí.
+
+1. Bằng tài khoản Google của WingX: tạo thư mục Drive "Applicants" (staging: "Applicants (staging)"). Mỗi vị trí có thư mục con đặt theo tên vị trí; script tự tạo nếu chưa có. Chia sẻ thư mục cho người tuyển. Id thư mục là đoạn cuối địa chỉ, sau `/folders/`.
+2. Project Apps Script nhận lead → Project Settings → Script properties: thêm `APPLICANTS_FOLDER_ID` = id ở bước 1.
+3. Từ R15 (c), script cần quyền Google Drive. Sau lần đẩy code đầu tiên có quyền này: mở project trong trình soạn Apps Script, chọn hàm `purgeOld`, bấm Run, đăng nhập và cho phép. Chưa cho phép thì web app báo lỗi với mọi yêu cầu (cả lead báo giá): lead vẫn nằm trong MySQL, gửi lại sau; nên làm ngay sau khi gộp PR.
+4. Thử trên staging: gửi form ứng tuyển với PDF khoảng 1 MB. Sheet có dòng ở tab Applicants, CV nằm trong thư mục con của vị trí.
+
 ## Apps Script: dashboard duyệt báo giá (R5b, làm 1 lần cho mỗi môi trường)
 
 Dashboard là project Apps Script thứ hai, chạy dưới tài khoản người mở. Chỉ email trong `SALES_EMAILS` vào được.
