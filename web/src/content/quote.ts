@@ -4,6 +4,8 @@ import type { Locale } from '../lib/i18n/locales';
 
 export const quote = {
   eyebrow: 'Get a quote',
+  /** Nút đóng popup báo giá (SPEC R18 mục 8). */
+  close: 'Close',
   title: 'Tell us what you need. We reply by email.',
   pick: {
     title: 'What do you need?',
@@ -28,6 +30,8 @@ export const quote = {
         icon: 'one-invoice',
       },
     ],
+    chosen: 'Service:',
+    change: 'Change service',
     /** Chỉ hiện khi vào từ gói "Warehouse + transport" (SPEC R18 mục 11), không nằm trong 3 lựa chọn. */
     extra: {
       value: 'warehouse-transport',
@@ -177,6 +181,7 @@ type QuoteText = typeof quote;
 
 const vi: QuoteText = {
   eyebrow: 'Nhận báo giá',
+  close: 'Đóng',
   title: 'Cho WingX biết bạn cần gì. WingX trả lời qua email.',
   pick: {
     title: 'Bạn cần dịch vụ nào?',
@@ -201,6 +206,8 @@ const vi: QuoteText = {
         icon: 'one-invoice',
       },
     ],
+    chosen: 'Dịch vụ:',
+    change: 'Đổi dịch vụ',
     extra: {
       value: 'warehouse-transport',
       name: 'Kho + vận tải',

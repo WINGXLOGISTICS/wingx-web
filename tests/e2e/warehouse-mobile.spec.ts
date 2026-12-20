@@ -43,7 +43,10 @@ test.describe('điện thoại', () => {
     await page.getByLabel('Area (m²)').fill('400');
     await page.evaluate(() => window.scrollTo(0, 0));
     await bar(page).getByRole('link', { name: 'Get a quote' }).click();
-    await expect(page).toHaveURL(/warehouse=song-than-3&unit=m2&qty=400/);
+    // SPEC R18 mục 8: mở popup báo giá với kho và diện tích đang xem.
+    const dialog = page.getByRole('dialog', { name: 'Get a quote' });
+    await expect(dialog.locator('[name="wh_warehouse"]')).toHaveValue('song-than-3');
+    await expect(dialog.locator('[name="wh_qty"]')).toHaveValue('400');
   });
 });
 

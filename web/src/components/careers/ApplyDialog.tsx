@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
-import styles from './apply.module.css';
+import styles from '@/components/shared/dialog.module.css';
 
 // SPEC R15 mục 4: form ứng tuyển mở trong popup khi bấm nút Apply (Nhi đổi 20/12/2026).
 // Mọi link "#apply" trên trang mở popup; địa chỉ có #apply mở sẵn. Không có JavaScript thì

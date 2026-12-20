@@ -68,12 +68,15 @@ export function QuoteForm({
   hotline,
   privacyHref = null,
   locale = 'en',
+  search,
 }: {
   locale?: Locale;
   warehouses: WarehouseOption[];
   hotline: string | null;
   /** Link trang Privacy, khi trang có trên bản dựng này (SPEC R8 Đợt 3, mục 3). */
   privacyHref?: string | null;
+  /** Lựa chọn điền sẵn dạng "?service=…" (popup báo giá); mặc định lấy từ địa chỉ trang. */
+  search?: string;
 }) {
   const { quote, fieldErrors } = quoteText[locale];
   const L = (text: string) => uiText(locale, text);
@@ -83,13 +86,17 @@ export function QuoteForm({
   const [message, setMessage] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState<Sent | null>(null);
+  // SPEC R18 mục 9: đã chọn dịch vụ thì ẩn khối chọn, chỉ còn form và link "Đổi dịch vụ".
+  const [chosen, setChosen] = useState('');
+  const [changing, setChanging] = useState(false);
+  const changeBar = useRef<HTMLDivElement>(null);
 
   // Điền sẵn lựa chọn từ link (SPEC R8 Đợt 2, mục 1; lib/quote-link.ts), ghi thời điểm mở form.
   useEffect(() => {
     const el = form.current;
     if (!el) return;
     const pre = readQuoteLink(
-      window.location.search,
+      search ?? window.location.search,
       warehouses.map((w) => w.slug),
     );
     const pick = (sel: string) => el.querySelector<HTMLInputElement>(sel);
@@ -114,7 +121,10 @@ export function QuoteForm({
     const source = readSource(window.sessionStorage);
     for (const f of SOURCE_FIELDS) set(f, source[f]);
     el.noValidate = true;
-  }, [sent]);
+    // Cả khi trình duyệt tự khôi phục lựa chọn cũ (không có sự kiện change).
+    setChosen(pick('input[name="service"]:checked')?.value ?? '');
+    setChanging(false);
+  }, [sent, search, warehouses]);
 
   const has = (f: QuoteField) => errors.includes(f);
   const err = (f: QuoteField) =>
@@ -133,6 +143,12 @@ export function QuoteForm({
   function onChange(e: FormEvent<HTMLFormElement>) {
     // quote_start: lần đầu khách điền một ô sau khi chọn dịch vụ (SPEC R12 Đợt 2).
     const name = (e.target as HTMLInputElement).name;
+    if (name === 'service') {
+      const first = !chosen;
+      setChosen((e.target as HTMLInputElement).value);
+      // Khối chọn vừa ẩn: đưa con trỏ tới dòng "Dịch vụ: … Đổi dịch vụ" để không mất vị trí.
+      if (first) requestAnimationFrame(() => changeBar.current?.focus());
+    }
     if (!quoteStarted.current && name && name !== 'service' && service()) {
       quoteStarted.current = true;
       track('quote_start', { service: service() });
@@ -226,12 +242,38 @@ export function QuoteForm({
           <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       </div>
-      <input type="hidden" name="started_at" defaultValue="" />
+      {/* Không đặt defaultValue: React ghi lại defaultValue mỗi lần vẽ lại, mà với ô hidden
+          thì đó cũng là value, nên giá trị JavaScript điền vào sẽ mất. */}
+      <input type="hidden" name="started_at" />
       {SOURCE_FIELDS.map((f) => (
-        <input key={f} type="hidden" name={f} defaultValue="" />
+        <input key={f} type="hidden" name={f} />
       ))}
 
-      <fieldset className={styles.pick}>
+      {chosen && !changing && (
+        <div ref={changeBar} tabIndex={-1} className={styles.change}>
+          <span>
+            {quote.pick.chosen}{' '}
+            <strong>
+              {[...quote.pick.options, quote.pick.extra].find((o) => o.value === chosen)?.name}
+            </strong>
+          </span>
+          <button
+            type="button"
+            className={styles.linkButton}
+            onClick={() => {
+              setChanging(true);
+              requestAnimationFrame(() =>
+                form.current
+                  ?.querySelector<HTMLInputElement>('input[name="service"]:checked')
+                  ?.focus(),
+              );
+            }}
+          >
+            {quote.pick.change}
+          </button>
+        </div>
+      )}
+      <fieldset className={styles.pick} hidden={Boolean(chosen) && !changing}>
         <legend className={styles.pickTitle}>{quote.pick.title}</legend>
         <p className="muted">{quote.pick.lead}</p>
         <div className={styles.cards}>

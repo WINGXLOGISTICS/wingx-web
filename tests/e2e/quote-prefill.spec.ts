@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 // SPEC R8 Đợt 2, mục 1: nút báo giá mang theo lựa chọn, form tự điền.
 
+// SPEC R18 mục 8: các nút này mở popup báo giá, form nằm trong popup.
 const form = (page: Page) => page.locator('form').filter({ has: page.getByLabel('Rent by') });
 const value = (page: Page, name: string) => form(page).locator(`[name="${name}"]`).inputValue();
 
@@ -13,7 +14,7 @@ test('máy tính giá trang chủ: form có sẵn Warehouse, kho, diện tích, 
   await page.getByLabel('Area (m²)').fill('300');
   await page.getByLabel('Duration (months)').fill('12');
   await page.getByRole('link', { name: 'Get the full quote by email' }).click();
-  await expect(page).toHaveURL(/\/en\/quote\/\?service=warehouse&warehouse=song-than-3/);
+  await expect(page.getByRole('dialog', { name: 'Get a quote' })).toBeVisible();
   await expect(page.locator('#q-service-warehouse')).toBeChecked();
   expect(await value(page, 'wh_warehouse')).toBe('song-than-3');
   expect(await value(page, 'wh_unit')).toBe('m2');
