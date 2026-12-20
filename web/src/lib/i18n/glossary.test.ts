@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { aboutText } from '../../content/about';
+import { blogText } from '../../content/blog';
+import { careersText } from '../../content/careers';
 import { allInOneText } from '../../content/all-in-one';
 import { notFoundText } from '../../content/not-found';
 import { trackingText } from '../../content/tracking';
@@ -45,6 +47,8 @@ describe('chữ tiếng Việt trên các trang đúng quy tắc viết tắt', 
     about: aboutText.vi,
     tracking: trackingText.vi,
     notFound: notFoundText.vi,
+    careers: careersText.vi,
+    blog: blogText.vi,
   };
   for (const [name, text] of Object.entries(pages)) {
     it(name, () => {
