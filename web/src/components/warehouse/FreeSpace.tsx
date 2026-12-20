@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { landing } from '@/content/warehouse';
 import { checkedLabel, freshArea } from '@/lib/free-space';
+import { formatNumber } from '@/lib/i18n/format';
 import { warehouseLead, type LeadInput } from '@/lib/page-lead';
 
 /**
@@ -41,7 +42,7 @@ export function FreeSpaceFact({
   return (
     <div className={classes.fact}>
       <dt className="muted">{label}</dt>
-      <dd className={`mono ${classes.big}`}>{shown.toLocaleString('en-US')} m²</dd>
+      <dd className={`mono ${classes.big}`}>{formatNumber(shown)} m²</dd>
       <dd className={`muted ${classes.small}`}>
         {checkedLabel(asOf)}, {note}
       </dd>

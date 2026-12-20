@@ -1,13 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { SiteFooter } from '@/components/SiteFooter';
-import { SiteHeader } from '@/components/SiteHeader';
-import { RevealOnScroll } from '@/components/shared/RevealOnScroll';
-import { ContactClicks } from '@/components/shared/ContactClicks';
-import { SourceCapture } from '@/components/shared/SourceCapture';
 import { umamiScript } from '@/lib/analytics';
-import { privacyState } from '@/lib/privacy';
-import { getSiteData } from '@/lib/sanity';
 import { OG_IMAGE, SITE_NAME, siteDescription } from '@/lib/seo';
 import { site } from '@/lib/site';
 import './globals.css';
@@ -28,11 +21,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  const { settings, privacy, posts } = await getSiteData();
-  const showPrivacy = privacyState(privacy, site.env) !== 'hidden';
-  // Mục Blog chỉ hiện khi đã có bài tiếng Anh (SPEC R9).
-  const showBlog = posts.length > 0;
+// Layout gốc chỉ có <html>, <head>, <body>. Đầu trang và chân trang nằm ở layout từng ngôn ngữ
+// (app/(en)/layout.tsx, SPEC R14). <html lang> của trang /vi/ do scripts/html-lang.mjs ghi lúc build.
+export default function RootLayout({ children }: { children: ReactNode }) {
   // Umami chỉ chạy trên web thật (SPEC R12 Đợt 2).
   const umami = umamiScript(site.env, process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID, site.url);
   return (
@@ -54,17 +45,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           />
         )}
       </head>
-      <body>
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
-        <SiteHeader showBlog={showBlog} />
-        <main id="main">{children}</main>
-        <RevealOnScroll />
-        <SourceCapture />
-        <ContactClicks />
-        <SiteFooter settings={settings} showPrivacy={showPrivacy} showBlog={showBlog} />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

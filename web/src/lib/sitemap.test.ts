@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sitemapUrls } from './sitemap';
+import { sitemapUrls, withLanguages } from './sitemap';
 
 describe('sitemapUrls', () => {
   it('6 trang chính + trang kho, có dấu / cuối, không có Tracking', () => {
@@ -46,5 +46,35 @@ describe('sitemapUrls: blog', () => {
   it('chưa có bài: không có link blog nào', () => {
     const urls = sitemapUrls('https://wingx-logistics.vn', [], false, { topics: [], posts: [] });
     expect(urls.some((u) => u.includes('/blog/'))).toBe(false);
+  });
+});
+
+describe('withLanguages (SPEC R14 mục 5)', () => {
+  const base = 'https://wingx-logistics.vn';
+  const urls = [`${base}/`, `${base}/about/`, `${base}/warehouse/an-suong/`];
+
+  it('chưa có bản tiếng Việt: giữ nguyên, không có alternates', () => {
+    expect(withLanguages(urls, base, { viPages: new Set() })).toEqual(urls.map((url) => ({ url })));
+  });
+
+  it('có bản tiếng Việt: thêm URL /vi/, mỗi URL kèm đủ en, vi', () => {
+    const out = withLanguages(urls, base, { viPages: new Set(['home', 'warehouse'] as const) });
+    expect(out).toEqual([
+      { url: `${base}/`, alternates: { languages: { en: `${base}/`, vi: `${base}/vi/` } } },
+      { url: `${base}/about/` },
+      {
+        url: `${base}/warehouse/an-suong/`,
+        alternates: {
+          languages: { en: `${base}/warehouse/an-suong/`, vi: `${base}/vi/kho-bai/an-suong/` },
+        },
+      },
+      { url: `${base}/vi/`, alternates: { languages: { en: `${base}/`, vi: `${base}/vi/` } } },
+      {
+        url: `${base}/vi/kho-bai/an-suong/`,
+        alternates: {
+          languages: { en: `${base}/warehouse/an-suong/`, vi: `${base}/vi/kho-bai/an-suong/` },
+        },
+      },
+    ]);
   });
 });

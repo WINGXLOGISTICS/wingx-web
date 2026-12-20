@@ -122,6 +122,8 @@
   display: none;
 }
 
+/* Nút EN | VI: desktop nằm cạnh nút báo giá, mobile nằm trong menu (SPEC R14 mục 2). */
+
 .mobile summary {
   display: flex;
   align-items: center;
@@ -172,5 +174,9 @@
 
   .mobile {
     display: block;
+  }
+
+  .lang {
+    display: none;
   }
 }

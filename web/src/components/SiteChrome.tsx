@@ -1,0 +1,34 @@
+import type { ReactNode } from 'react';
+import { SiteFooter } from '@/components/SiteFooter';
+import { SiteHeader } from '@/components/SiteHeader';
+import { HtmlLang } from '@/components/i18n/HtmlLang';
+import { RevealOnScroll } from '@/components/shared/RevealOnScroll';
+import { ContactClicks } from '@/components/shared/ContactClicks';
+import { SourceCapture } from '@/components/shared/SourceCapture';
+import type { Locale } from '@/lib/i18n/locales';
+import { privacyState } from '@/lib/privacy';
+import { getSiteData } from '@/lib/sanity';
+import { site } from '@/lib/site';
+
+// Khung chung của mọi trang: đầu trang, chân trang, script đo lường (SPEC R14: mỗi ngôn ngữ
+// có layout riêng gọi khung này, nên đổi cấu trúc một lần là cả hai ngôn ngữ đổi theo).
+export async function SiteChrome({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const { settings, privacy, posts } = await getSiteData();
+  const showPrivacy = privacyState(privacy, site.env) !== 'hidden';
+  // Mục Blog chỉ hiện khi đã có bài tiếng Anh (SPEC R9).
+  const showBlog = posts.length > 0;
+  return (
+    <>
+      <HtmlLang locale={locale} />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <SiteHeader showBlog={showBlog} />
+      <main id="main">{children}</main>
+      <RevealOnScroll />
+      <SourceCapture />
+      <ContactClicks />
+      <SiteFooter settings={settings} showPrivacy={showPrivacy} showBlog={showBlog} />
+    </>
+  );
+}

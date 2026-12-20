@@ -4,9 +4,17 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { nav, routes } from '@/content/home';
 import { withBlogLink } from '@/lib/blog';
+import { LanguageSwitch } from '@/components/i18n/LanguageSwitch';
 import styles from './SiteHeader.module.css';
 
-export function SiteHeader({ showBlog = false }: { showBlog?: boolean }) {
+export function SiteHeader({
+  showBlog = false,
+  posts = {},
+}: {
+  showBlog?: boolean;
+  /** Slug bài → slug bản dịch, cho nút EN | VI (SPEC R14). */
+  posts?: Readonly<Record<string, string>>;
+}) {
   const links = withBlogLink(nav.links, showBlog);
   // Menu "Our services" (desktop): mở bằng nút, Esc đóng và trả focus. SPEC R8 Đợt 4, mục 4.
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -100,6 +108,7 @@ export function SiteHeader({ showBlog = false }: { showBlog?: boolean }) {
             ))}
           </div>
           <div className={styles.right}>
+            <LanguageSwitch posts={posts} className={styles.lang} />
             <a className={`btn ${styles.cta}`} href={routes.quote}>
               {nav.cta}
             </a>
@@ -117,6 +126,7 @@ export function SiteHeader({ showBlog = false }: { showBlog?: boolean }) {
                     {l.label}
                   </a>
                 ))}
+                <LanguageSwitch posts={posts} />
               </div>
             </details>
           </div>

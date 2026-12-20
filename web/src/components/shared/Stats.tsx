@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Stat } from '@/lib/sanity';
+import { formatNumber } from '@/lib/i18n/format';
 import styles from './shared.module.css';
 
 /**
@@ -15,7 +16,7 @@ export function Stats({ stats, className }: { stats: Stat[]; className?: string 
           <dt className={styles.statLabel}>{s.label}</dt>
           <dd className={`mono ${styles.statValue}`}>
             <span className="cnt" style={{ '--to': s.value } as CSSProperties}>
-              <span className="cnt-t">{s.value.toLocaleString('en-US')}</span>
+              <span className="cnt-t">{formatNumber(s.value)}</span>
             </span>
             {s.unit}
           </dd>

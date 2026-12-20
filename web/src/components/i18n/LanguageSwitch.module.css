@@ -1,0 +1,21 @@
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--wx-space-8);
+  color: var(--wx-midnight-70);
+  font: 500 14px var(--font-mono, var(--font-sans));
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.switch:hover span:not([aria-current]),
+.switch:focus-visible span:not([aria-current]) {
+  color: var(--wx-text);
+}
+
+.switch [aria-current] {
+  color: var(--wx-text);
+  font-weight: 700;
+}
