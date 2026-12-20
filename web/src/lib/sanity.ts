@@ -1,5 +1,6 @@
 import { createClient } from '@sanity/client';
 import type { PostSummary } from './blog';
+import type { JobOpening } from './careers';
 import type { BodyBlock } from './post-body';
 import type { PrivacyPolicy } from './privacy';
 import type { WarehousePriceTable } from '@wingx/pricing';
@@ -101,6 +102,8 @@ export interface SiteData {
   privacy: PrivacyPolicy | null;
   /** Bài blog tiếng Anh đã Publish, mới nhất trước (SPEC R9). */
   posts: PostSummary[];
+  /** Vị trí tuyển dụng đang "Open", mới đăng trước (SPEC R15). */
+  jobs: JobOpening[];
 }
 
 // Bài blog tiếng Anh đã Publish (SPEC R9). Bài tiếng Việt lưu trong Studio, chưa lên web.
@@ -142,6 +145,11 @@ const query = `{
   "privacy": *[_id == "privacyPolicy"][0]{ updatedAt, approvedAt, "sections": coalesce(sections[]{ heading, body }, []) },
   "posts": *[${POST_FILTER}] | order(publishedAt desc) {
     ${POST_SUMMARY}
+  },
+  "jobs": *[_type == "jobOpening" && status == "open" && defined(slug.current) && defined(postedAt)] | order(postedAt desc, title asc) {
+    title, subtitle, "slug": slug.current, team, employmentType, experience, pay, hours, summary, about,
+    "duties": coalesce(duties, []), "requirements": coalesce(requirements, []),
+    "niceToHave": coalesce(niceToHave, []), "benefits": coalesce(benefits, []), postedAt
   },
   "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address, headOffice, transportLicence, linkedinUrl, facebookUrl, gbpUrl }
 }`;

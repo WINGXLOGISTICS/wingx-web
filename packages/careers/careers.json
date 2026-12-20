@@ -1,0 +1,11 @@
+{
+  "employmentTypes": [
+    { "value": "full-time", "en": "Full-time", "schema": "FULL_TIME" },
+    { "value": "part-time", "en": "Part-time", "schema": "PART_TIME" },
+    { "value": "internship", "en": "Internship", "schema": "INTERN" }
+  ],
+  "statuses": [
+    { "value": "open", "title": "Open (hiện trên web)" },
+    { "value": "closed", "title": "Closed (gỡ khỏi web ở lần build sau)" }
+  ]
+}

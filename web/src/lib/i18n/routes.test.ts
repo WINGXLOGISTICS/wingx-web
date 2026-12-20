@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   counterpartPath,
+  jobPath,
   localeOfPath,
   localizedPath,
   PAGE_PATHS,
@@ -29,6 +30,9 @@ describe('bảng địa chỉ', () => {
       '/tracking/',
       '/privacy/',
       '/blog/',
+      '/careers/',
+      '/careers/sent/',
+      '/careers/error/',
     ]);
   });
 
@@ -67,6 +71,16 @@ describe('counterpartPath', () => {
     expect(counterpartPath('/transport', o)).toBe('/vi/van-tai/');
     expect(counterpartPath('/vi/bao-gia/da-gui/', o)).toBe('/quote/sent/');
     expect(counterpartPath('/quote/?service=warehouse', o)).toBe('/vi/bao-gia/');
+  });
+
+  it('trang một vị trí tuyển dụng (SPEC R15)', () => {
+    const o = { viPages: ALL };
+    expect(jobPath('marketing-intern', 'en')).toBe('/careers/marketing-intern/');
+    expect(counterpartPath('/careers/marketing-intern/', o)).toBe(
+      '/vi/tuyen-dung/marketing-intern/',
+    );
+    expect(counterpartPath('/careers/sent/', o)).toBe('/vi/tuyen-dung/da-gui/');
+    expect(counterpartPath('/careers/marketing-intern/', { viPages: new Set() })).toBeNull();
   });
 
   it('trang kho sang đúng kho đó', () => {
