@@ -4,6 +4,9 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Bản Việt: tên kho và khu vực ngắn có bản tiếng Việt (Sóng Thần 3, Dĩ An; Kho hàng nguy hiểm), cả ở ô chọn kho của ước tính giá và form báo giá, tiêu đề trang kho, bản đồ, email báo giá tiếng Việt. Studio: "Tên kho" và "Khu vực ngắn" thành ô hai ngôn ngữ (R14 g).
+- Bản Việt: chữ trên bản đồ trang chủ (quận, cảng Cát Lái, vùng) và nhãn "Loại hàng" trong form báo giá bằng tiếng Việt (R14 g).
+- Bài blog tiếng Việt: chú thích ghi "Hình n." và "Nguồn:", không còn "Figure 2. Hình 2." (cả ảnh và khối số liệu) (R14 g).
 - Trang bài blog: khung chia sẻ đầu bài và cuối bài có câu mời "Share this article" / "Chia sẻ bài viết này" và icon Facebook, LinkedIn, Zalo, sao chép link thay cho 4 nút chữ. Bấm icon mở popup xem trước: ảnh chia sẻ (og:image) của bài, tiêu đề, mô tả, link bài và nút sao chép link, rồi mới tới nút "Share on <kênh>" / "Chia sẻ lên <kênh>". Đóng popup bằng Esc hoặc nút Close / Đóng. Vẫn không tải script của Facebook, LinkedIn, Zalo; sự kiện `blog_share` giữ nguyên (Nhi duyệt 20/12/2026).
 - Trang tiếng Việt không tự khai thẻ chia sẻ (404, đã gửi báo giá, lỗi báo giá) có mô tả và og:locale tiếng Việt thay cho bản tiếng Anh. Mọi loại trang đã kiểm có đủ og:image, og:title, og:description, twitter:card.
 - Trang chủ, khối "What you can hold us to" / "Những điều WingX cam kết": bỏ dòng gợi ý "Click a card to see the proof" (trên điện thoại là "Tap a card…") dưới 4 thẻ ở cả hai ngôn ngữ. Thẻ vẫn lật khi bấm hoặc rê chuột (Nhi duyệt 20/12/2026).

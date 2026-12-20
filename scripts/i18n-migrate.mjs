@@ -17,6 +17,8 @@ const L = 'localeStringList';
 /** Ô cần chuyển theo loại document. Ô trong mảng: "mảng[].ô". */
 export const FIELDS = {
   warehouse: {
+    name: S,
+    locality: S,
     region: S,
     area: S,
     short: S,

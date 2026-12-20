@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import {
   cleanCaption,
+  FIGURE_TEXT,
   figureNumbers,
   groupLists,
   type BodyBlock,
@@ -97,9 +98,11 @@ export function PostBody({ body, headingIds, locale }: Props) {
             )}
             <figcaption>
               <b>
-                Figure {numbers.get(b._key)}. {cleanCaption(b.caption)}
+                {FIGURE_TEXT[locale].figure} {numbers.get(b._key)}. {cleanCaption(b.caption)}
               </b>
-              <span>Source: {b.credit}</span>
+              <span>
+                {FIGURE_TEXT[locale].source} {b.credit}
+              </span>
             </figcaption>
           </figure>
         );

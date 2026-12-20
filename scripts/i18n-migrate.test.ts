@@ -27,7 +27,7 @@ const warehouse = {
 };
 
 describe('i18n-migrate', () => {
-  it('chữ cũ thành { en, vi }; số, mã, ảnh, tên kho giữ nguyên', () => {
+  it('chữ cũ thành { en, vi }, kể cả tên kho (R14 g); số, mã, ảnh giữ nguyên', () => {
     const { set, missing } = migrateDoc(warehouse, VI);
     expect(set.region).toEqual({ _type: 'localeString', en: 'Ho Chi Minh City', vi: 'TP.HCM' });
     expect(set.fire).toEqual({
@@ -54,7 +54,8 @@ describe('i18n-migrate', () => {
     ]);
     expect(set.services[0].name.vi).toBe('Trung tâm phân phối');
     expect(set.services[0].code).toBe('DC');
-    for (const k of ['name', 'code', 'availableArea', 'note']) expect(set).not.toHaveProperty(k);
+    expect(set.name).toEqual({ _type: 'localeString', en: 'An Suong', vi: 'An Sương' });
+    for (const k of ['code', 'availableArea', 'note']) expect(set).not.toHaveProperty(k);
     expect(missing).toEqual(['warehouse-as.loading']);
     expect(set.loading).toEqual({ _type: 'localeString', en: 'Something new nobody translated' });
   });

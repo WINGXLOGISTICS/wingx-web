@@ -1,4 +1,5 @@
 import { localizedPath } from '../lib/i18n/routes';
+import { khoName } from '../lib/warehouse-label';
 
 /**
  * Chữ quảng cáo của trang Home, lấy nguyên văn từ mockup Main.dc.html.
@@ -147,6 +148,8 @@ export const network = {
     LD: { x: 402, y: 262, chip: 'Dong Nai' },
   } as Record<string, { x: number; y: number; chip: string }>,
   legend: ['Warehouse', 'Port', 'Route from port', 'Road', 'River', 'Province'],
+  /** Chữ trên hình /home-map.svg đổi theo ngôn ngữ (khóa là chữ trong hình). Bản tiếng Anh giữ nguyên hình. */
+  mapText: {} as Record<string, string>,
   zoomTo: (name: string, region: string) => `Zoom to ${name}, ${region}`,
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
@@ -356,7 +359,25 @@ const vi: HomeText = {
       LD: { x: 402, y: 262, chip: 'Đồng Nai' },
     },
     legend: ['Kho', 'Cảng', 'Tuyến từ cảng', 'Đường bộ', 'Sông', 'Ranh giới tỉnh'],
-    zoomTo: (name: string, region: string) => `Phóng to kho ${name}, ${region}`,
+    mapText: {
+      'TAN SON NHAT': 'TÂN SƠN NHẤT',
+      'Cu Chi': 'Củ Chi',
+      'Go Vap': 'Gò Vấp',
+      'District 1': 'Quận 1',
+      'Nha Be': 'Nhà Bè',
+      'Thu Dau Mot': 'Thủ Dầu Một',
+      'Tan Uyen': 'Tân Uyên',
+      'Bien Hoa': 'Biên Hòa',
+      'Long Thanh': 'Long Thành',
+      'Thu Duc': 'Thủ Đức',
+      'Nhon Trach': 'Nhơn Trạch',
+      'CAT LAI PORT': 'CẢNG CÁT LÁI',
+      'Ho Chi Minh City': 'TP.HCM',
+      'Former Binh Duong': 'Bình Dương cũ',
+      'Dong Nai': 'Đồng Nai',
+      N: 'B',
+    },
+    zoomTo: (name: string, region: string) => `Phóng to ${khoName(name, true)}, ${region}`,
     zoomIn: 'Phóng to',
     zoomOut: 'Thu nhỏ',
     zoomAll: 'Xem toàn bộ bản đồ',

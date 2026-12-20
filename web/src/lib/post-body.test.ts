@@ -90,6 +90,8 @@ describe('figureNumbers và cleanCaption', () => {
 
   it('bỏ "Figure n." người viết tự gõ ở đầu chú thích', () => {
     expect(cleanCaption('Figure 9. Chart')).toBe('Chart');
+    expect(cleanCaption('Hình 2. Kể cả theo mục tiêu 2027')).toBe('Kể cả theo mục tiêu 2027');
+    expect(cleanCaption('hình 3: Biểu đồ')).toBe('Biểu đồ');
     expect(cleanCaption('Fig. 2: Chart')).toBe('Chart');
     expect(cleanCaption('Chart of figures')).toBe('Chart of figures');
   });

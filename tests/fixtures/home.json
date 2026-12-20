@@ -57,7 +57,11 @@
     },
     {
       "code": "DG",
-      "name": "Dangerous goods",
+      "name": {
+        "_type": "localeString",
+        "en": "Dangerous goods",
+        "vi": "Kho hàng nguy hiểm"
+      },
       "slug": "dangerous-goods",
       "region": "Ho Chi Minh City",
       "locality": "HCMC",
@@ -218,10 +222,18 @@
     },
     {
       "code": "ST3",
-      "name": "Song Than 3",
+      "name": {
+        "_type": "localeString",
+        "en": "Song Than 3",
+        "vi": "Sóng Thần 3"
+      },
       "slug": "song-than-3",
       "region": "Ho Chi Minh City (former Binh Duong)",
-      "locality": "Di An",
+      "locality": {
+        "_type": "localeString",
+        "en": "Di An",
+        "vi": "Dĩ An"
+      },
       "short": "Fulfillment and distribution",
       "dangerousGoods": false,
       "area": {

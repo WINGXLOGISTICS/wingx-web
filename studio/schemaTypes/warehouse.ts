@@ -8,17 +8,24 @@ export const warehouse = defineType({
   title: 'Kho',
   type: 'document',
   fields: [
-    defineField({
+    localeField({
       name: 'name',
       title: 'Tên kho',
-      type: 'string',
-      validation: (r) => r.required(),
+      description:
+        'Ví dụ "Song Than 3" / "Sóng Thần 3". Web tự thêm chữ "kho" phía trước ở tiêu đề tiếng Việt, trừ khi tên đã bắt đầu bằng "Kho".',
+      kind: 'string',
+      required: true,
     }),
     defineField({
       name: 'slug',
       title: 'Đường dẫn',
       type: 'slug',
-      options: { source: 'name' },
+      options: {
+        source: (doc) => {
+          const n = (doc as { name?: string | { en?: string } }).name;
+          return typeof n === 'string' ? n : (n?.en ?? '');
+        },
+      },
       validation: (r) => r.required(),
     }),
     defineField({ name: 'code', title: 'Mã kho', type: 'string', validation: (r) => r.required() }),
@@ -30,13 +37,12 @@ export const warehouse = defineType({
         'Dòng dưới tên kho, ví dụ "Song Than 3 Industrial Park, Di An" / "KCN Sóng Thần 3, Dĩ An".',
       kind: 'string',
     }),
-    defineField({
+    localeField({
       name: 'locality',
       title: 'Khu vực ngắn',
       description:
-        'Tên quận/thành phố cũ quen gọi, ví dụ "Di An". Hiện trong ô chọn kho: "Song Than 3 (Di An)".',
-      type: 'string',
-      validation: (r) => r.max(20),
+        'Tên quận/thành phố cũ quen gọi, tối đa 20 ký tự, ví dụ "Di An" / "Dĩ An". Hiện trong ô chọn kho: "Song Than 3 (Di An)".',
+      kind: 'string',
     }),
     defineField({ name: 'mapUrl', title: 'Link Google Maps', type: 'url' }),
     localeField({
@@ -128,5 +134,5 @@ export const warehouse = defineType({
     defineField({ name: 'order', title: 'Thứ tự hiển thị', type: 'number' }),
   ],
   orderings: [{ title: 'Thứ tự', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
-  preview: { select: { title: 'name', subtitle: 'region.en', media: 'photos.0' } },
+  preview: { select: { title: 'name.en', subtitle: 'region.en', media: 'photos.0' } },
 });

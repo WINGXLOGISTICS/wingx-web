@@ -134,6 +134,24 @@ test('dữ liệu Sanity theo ngôn ngữ: trang kho tiếng Việt và tiếng 
   await expect(page.getByText('Trung tâm phân phối')).toHaveCount(0);
 });
 
+// R14 (g): tên kho, khu vực ngắn và chữ trên bản đồ theo ngôn ngữ; không lặp chữ "Kho".
+test('tên kho và bản đồ tiếng Việt', async ({ page }) => {
+  await page.goto('/vi/kho-bai/song-than-3/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kho Sóng Thần 3');
+  await page.goto('/vi/kho-bai/dangerous-goods/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kho hàng nguy hiểm');
+  await page.goto('/vi/');
+  await expect(
+    page.locator('#estimate select option', { hasText: 'Sóng Thần 3 (Dĩ An)' }),
+  ).toHaveCount(1);
+  await expect(page.locator('svg text', { hasText: 'CẢNG CÁT LÁI' })).toHaveCount(1);
+  await expect(page.locator('svg text', { hasText: 'CAT LAI PORT' })).toHaveCount(0);
+  await page.goto('/warehouse/song-than-3/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Song Than 3 warehouse');
+  await page.goto('/');
+  await expect(page.locator('svg text', { hasText: 'CAT LAI PORT' })).toHaveCount(1);
+});
+
 test('chính sách bảo mật tiếng Việt (bản nháp ở máy)', async ({ page }) => {
   await page.goto('/vi/chinh-sach-bao-mat/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
