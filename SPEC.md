@@ -1082,7 +1082,7 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 - [ ] Trang kho và `/warehouse/` có câu đầu trang và mô tả trang có số, lấy từ Sanity.
 - [ ] `/about/`, `/transport/`, `/all-in-one/` có mô tả mới, dài 70 đến 160 ký tự.
 
-## R14: Bản tiếng Việt cho toàn bộ web (viết 20/12/2026, chờ Nhi duyệt)
+## R14: Bản tiếng Việt cho toàn bộ web (Nhi duyệt 20/12/2026)
 
 ### Mục tiêu
 
@@ -1247,10 +1247,7 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 - Làm bản tiếng Việt cho toàn bộ web.
 - **Không duyệt từng trang.** Claude viết theo quy tắc ở mục 8 và đưa lên. Nhi xem trên web, thấy chỗ nào chưa ổn thì báo sửa.
 - Thuật ngữ viết tắt mở ngoặc ghi tên tiếng Anh và nghĩa tiếng Việt theo cách viết chuẩn, vì không phải ai cũng hiểu thuật ngữ tiếng Anh.
-
-### Câu hỏi cho Nhi
-
-1. **Privacy tiếng Việt** là văn bản pháp lý. Bản tiếng Anh có ô "Người duyệt" và "Ngày duyệt" (R8 Đợt 3). Đề xuất: bản tiếng Việt dịch sát bản tiếng Anh đã duyệt, đưa lên theo quyết định "không duyệt từng trang", ghi Nhi là người duyệt với ngày 20/12/2026. Nếu Nhi muốn tự đọc bản này trước thì báo, các trang khác vẫn lên bình thường.
+- Privacy tiếng Việt dịch sát bản tiếng Anh đã duyệt, đưa lên luôn, ghi Nhi là người duyệt, ngày 20/12/2026.
 
 ### Xong khi (R14)
 
