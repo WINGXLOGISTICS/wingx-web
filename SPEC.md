@@ -1081,3 +1081,185 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 - [ ] Trang chủ, `/warehouse/`, trang kho, bài blog qua validator.schema.org không lỗi; Rich Results Test nhận Breadcrumb.
 - [ ] Trang kho và `/warehouse/` có câu đầu trang và mô tả trang có số, lấy từ Sanity.
 - [ ] `/about/`, `/transport/`, `/all-in-one/` có mô tả mới, dài 70 đến 160 ký tự.
+
+## R14: Bản tiếng Việt cho toàn bộ web (viết 20/12/2026, chờ Nhi duyệt)
+
+### Mục tiêu
+
+- Khách trong nước tìm bằng tiếng Việt ("cho thuê kho TP.HCM", "vận chuyển hàng lẻ", "phí lưu container") thì Google có trang tiếng Việt của WingX để hiện ra. Hiện web chỉ có tiếng Anh.
+- Hai ngôn ngữ dùng **chung một khung**: bố cục, khối, nút, form chỉ có một bản. Đổi cấu trúc một lần, cả hai ngôn ngữ đổi theo. Chỉ phần chữ tách theo ngôn ngữ.
+- Không làm lệch hai bản: thiếu chữ ở một ngôn ngữ thì kiểm tra tự động báo lỗi, không phát hành được.
+
+### Hiện trạng (20/12/2026)
+
+- Chữ cố định của các trang đã nằm riêng trong `web/src/content/*.ts` (khoảng 750 dòng). Component gần như không có chữ viết cứng.
+- Blog đã có ô "Ngôn ngữ" (en/vi) và ô "Bản dịch" từ R9. Cả 7 bài đều có sẵn bản tiếng Việt (`post.vi.md`, hình `-vi`) trong thư mục `WINGX/blog/`.
+- Dữ liệu trong Sanity (kho, dịch vụ vận tải, số liệu, Privacy) mỗi ô chỉ có một bản tiếng Anh.
+- Số và ngày đang định dạng kiểu Mỹ (`toLocaleString('en-US')`) rải ở 6 chỗ.
+- Thẻ `<html lang="en">` và `og:locale en_US` viết cứng trong layout gốc.
+
+### 1. Địa chỉ trang
+
+- **Địa chỉ tiếng Anh giữ nguyên** (Google đã lập chỉ mục trang chủ và /about/). Không chuyển hướng, không đổi slug.
+- Bản tiếng Việt nằm dưới `/vi/`, slug tiếng Việt không dấu:
+
+| Tiếng Anh | Tiếng Việt |
+|---|---|
+| `/` | `/vi/` |
+| `/warehouse/` | `/vi/kho-bai/` |
+| `/warehouse/<kho>/` | `/vi/kho-bai/<kho>/` (slug kho giữ nguyên, ví dụ `song-than-3`) |
+| `/transport/` | `/vi/van-tai/` |
+| `/all-in-one/` | `/vi/tron-goi/` |
+| `/about/` | `/vi/gioi-thieu/` |
+| `/quote/`, `/quote/sent/`, `/quote/error/` | `/vi/bao-gia/`, `/vi/bao-gia/da-gui/`, `/vi/bao-gia/loi/` |
+| `/tracking/` | `/vi/tra-cuu/` |
+| `/privacy/` | `/vi/chinh-sach-bao-mat/` |
+| `/blog/`, `/blog/topic/<chủ đề>/`, `/blog/<bài>/` | `/vi/blog/`, `/vi/blog/chu-de/<chủ đề>/`, `/vi/blog/<slug bài tiếng Việt>/` |
+
+- Bảng đối chiếu này nằm **một chỗ** (`web/src/lib/i18n/routes.ts`). Menu, nút chuyển ngôn ngữ, breadcrumb, sitemap, hreflang đều lấy từ đây.
+- Trang 404 có bản tiếng Việt cho địa chỉ bắt đầu bằng `/vi/` (`.htaccess` trỏ đúng file).
+
+### 2. Nút chuyển ngôn ngữ
+
+- Đầu trang có nút **EN | VI**. Desktop nằm cạnh menu, mobile nằm trong menu mở ra.
+- Bấm là sang **đúng trang tương ứng** ở ngôn ngữ kia, không nhảy về trang chủ.
+  - Trang kho sang đúng kho đó.
+  - Bài blog sang bài ở ô "Bản dịch". Bài chưa có bản dịch thì sang trang blog của ngôn ngữ kia.
+  - Trang báo giá giữ nguyên tham số trên địa chỉ (dịch vụ, kho đã chọn).
+- **Không tự chuyển theo ngôn ngữ trình duyệt.** Lý do: Google đọc web từ Mỹ, tự chuyển dễ làm Google không thấy bản tiếng Việt; người dùng cũng khó chịu khi bị đổi trang.
+- Nút là link thường (`<a hreflang>`), chạy cả khi không có JavaScript.
+
+### 3. Chữ cố định trên trang
+
+- Mỗi file `content/*.ts` xuất `{ en, vi }`. Bản `vi` khai kiểu theo bản `en`, nên **thiếu hoặc thừa một đoạn là TypeScript báo lỗi**, CI đỏ.
+- Hàm dựng câu từ dữ liệu (câu đầu trang R13, diện tích trống, giá từ, ước tính giá) nhận thêm ngôn ngữ.
+- Định dạng số, tiền, ngày gom về **một chỗ** (`lib/i18n/format.ts`):
+
+| | Tiếng Anh | Tiếng Việt |
+|---|---|---|
+| Số | 1,000 m² | 1.000 m² |
+| Giá | 150,000 VND/m² a month | 150.000 đồng/m²/tháng |
+| Ngày | 17 Dec 2026 | 17/12/2026 |
+
+- Chữ cho trình đọc màn hình (`aria-label`, "Skip to content", alt ảnh cố định) cũng có bản tiếng Việt.
+
+### 4. Dữ liệu trong Sanity
+
+- Ô chữ đổi thành ô hai ngôn ngữ `{ en, vi }`, hiện **cạnh nhau** trong Studio. Ô tiếng Việt để trống thì Studio cảnh báo (không chặn Publish).
+  - **Kho:** khu vực, mô tả ngắn, khoảng cách, PCCC, an ninh, bốc xếp, loại hàng, hệ thống, tên dịch vụ, ghi chú, alt ảnh.
+  - **Dịch vụ vận tải:** tên, mô tả 1 dòng, phạm vi, phương tiện, cách tính giá, phù hợp cho.
+  - **Số liệu (stat):** nhãn, đơn vị.
+  - **Thông tin chung:** địa chỉ hiện trên web.
+  - **Privacy:** tiêu đề và nội dung từng mục.
+- **Dùng chung, không tách:** số (diện tích, giá, ngày kiểm tra, thứ tự), ảnh, link bản đồ, mã kho, email, hotline, mã số thuế.
+- Script chuyển dữ liệu (`scripts/i18n-migrate.mjs`, có test): chép giá trị hiện có sang ô `en`, điền ô `vi` theo bản Claude viết. Chạy thử trên bản sao dataset trước, không mất dữ liệu cũ.
+- Web thiếu chữ `vi` của một ô thì dùng tạm chữ `en`. Lúc build có danh sách các ô còn thiếu để bổ sung.
+
+### 5. SEO
+
+- Mỗi trang có `hreflang` trỏ cả hai bản, cộng `x-default` là bản tiếng Anh. Google hiểu đây là hai bản dịch, **không phải nội dung trùng lặp**.
+- Mỗi bản có canonical riêng (trỏ về chính nó), không trỏ chéo.
+- `<html lang="vi">` và `og:locale vi_VN` cho trang tiếng Việt. Layout gốc tách theo ngôn ngữ (nhóm route `(en)` và `vi`); địa chỉ tiếng Anh không đổi.
+- Tiêu đề và mô tả trang tiếng Việt viết riêng theo cách khách Việt tìm, không dịch từng chữ. Mô tả dài 70 đến 160 ký tự (test như R13).
+- JSON-LD (R11, R13) có `inLanguage`, tên breadcrumb tiếng Việt. Organization giữ một `@id` cho cả hai bản.
+- Sitemap có cả hai bản, mỗi URL kèm `xhtml:link` trỏ bản kia.
+- Ảnh chia sẻ (OG) bản tiếng Việt: `og-vi.png`, sinh bằng `scripts/og-image.mjs`.
+
+### 6. Form báo giá và email
+
+- Form, thông báo lỗi, trang "đã gửi" có bản tiếng Việt.
+- Lead ghi thêm `lang` (en/vi) trong `payload`. Bảng `leads` lưu JSON nên **không cần migration**. Sheet Leads thêm cột "Ngôn ngữ".
+- Email báo giá gửi khách (Apps Script) dùng **ngôn ngữ của trang khách đã gửi form**. Email báo cho team giữ như cũ.
+
+### 7. Blog tiếng Việt
+
+- Đăng 7 bài tiếng Việt có sẵn bằng `post:publish`: `language: vi`, ô "Bản dịch" nối hai chiều với bài tiếng Anh, hình `-vi`.
+- Trước khi đăng, rà lại 7 bài theo quy tắc viết ở mục 8, nhất là mục thuật ngữ viết tắt.
+- `post:check` thêm kiểm tra cho bài tiếng Việt: thuật ngữ viết tắt trong bảng ở mục 8 có giải thích ở lần đầu xuất hiện.
+- `/vi/blog/` chỉ hiện bài tiếng Việt, `/blog/` chỉ hiện bài tiếng Anh. Bỏ dòng "R9 chỉ hiện bài English" trong mô tả ô Ngôn ngữ.
+
+### 8. Quy tắc viết tiếng Việt (Nhi chốt 20/12/2026)
+
+- **Tự nhiên, gần gũi, viết như người Việt nói với khách,** không dịch từng câu từ tiếng Anh. Câu ngắn, xưng "WingX" và "bạn" hoặc "doanh nghiệp", tránh văn hành chính.
+- **Tham khảo cách dùng từ của báo chính thống về logistics và kinh tế:** VnExpress, VnEconomy, Báo Đầu tư, Thời báo Kinh tế Sài Gòn, Báo Hải quan. Mục đích là chọn đúng từ ngành mà doanh nghiệp quen đọc. Chỉ học cách dùng từ, không chép câu.
+- **Thuật ngữ viết tắt: lần đầu xuất hiện trên mỗi trang hoặc bài, viết theo mẫu `Viết tắt (Tên tiếng Anh đầy đủ, nghĩa tiếng Việt)`.** Từ lần sau chỉ viết tắt. Bảng thuật ngữ nằm một chỗ (`packages/blog` hoặc `lib/i18n/glossary.ts`), dùng chung cho web và `post:check`:
+
+| Viết tắt | Lần đầu viết |
+|---|---|
+| FCL | FCL (Full Container Load, hàng nguyên container) |
+| LCL | LCL (Less than Container Load, hàng lẻ ghép container) |
+| FTL | FTL (Full Truckload, thuê nguyên xe) |
+| LTL | LTL (Less than Truckload, hàng lẻ ghép xe) |
+| DEM | DEM (Demurrage, phí lưu container tại bãi cảng) |
+| DET | DET (Detention, phí lưu giữ container ngoài cảng) |
+| CFS | CFS (Container Freight Station, kho gom và tách hàng lẻ) |
+| ICD | ICD (Inland Container Depot, cảng cạn) |
+| 3PL | 3PL (Third-Party Logistics, dịch vụ logistics thuê ngoài) |
+| C/O | C/O (Certificate of Origin, giấy chứng nhận xuất xứ) |
+| B/L | B/L (Bill of Lading, vận đơn đường biển) |
+| HS | mã HS (Harmonized System, mã phân loại hàng hóa) |
+| VAT | VAT (Value Added Tax, thuế giá trị gia tăng) |
+
+  - Từ viết tắt tiếng Việt cũng giải thích lần đầu: PCCC (phòng cháy chữa cháy), KCN (khu công nghiệp).
+  - Gặp thuật ngữ mới chưa có trong bảng thì thêm vào bảng trước khi dùng.
+  - Từ tiếng Anh không viết tắt mà người Việt chưa quen thì viết tiếng Việt trước, tiếng Anh trong ngoặc ở lần đầu. Ví dụ: "giao hàng chặng cuối (last-mile)", "kho ngoại quan (bonded warehouse)".
+- **Quy tắc thương hiệu giữ nguyên ở bản tiếng Việt:**
+  - không cam kết thời gian phản hồi, dùng "sớm nhất có thể";
+  - không nhắc tên chủ kho, viết "chủ kho đối tác";
+  - không hứa tra cứu trực tuyến;
+  - tên thương hiệu luôn là **WingX Logistics**, không dịch;
+  - số liệu có nguồn và ngày.
+  Thêm các quy tắc này vào CLAUDE.md, mục "Quy tắc nội dung".
+- Địa danh viết có dấu theo cách gọi hiện hành: TP.HCM, Bình Dương, Đồng Nai, cảng Cát Lái, sân bay Tân Sơn Nhất. Tên KCN viết đầy đủ ở lần đầu.
+
+### Cách làm
+
+6 PR, test viết trước, mỗi PR dưới khoảng 400 dòng (không tính chữ nội dung):
+
+- **(a) Khung hai ngôn ngữ.**
+  - Gồm:
+    - kiểu `Locale`;
+    - bảng địa chỉ `routes.ts`;
+    - `format.ts`;
+    - tách layout gốc theo ngôn ngữ;
+    - `pageMeta` có hreflang;
+    - sitemap có `xhtml:link`;
+    - nút EN | VI;
+    - quy tắc viết tiếng Việt vào CLAUDE.md.
+  - Trang `/vi/` chưa có trong bản build cho tới PR (b), nên nút chuyển chưa hiện.
+  - Test: unit cho `routes`, `format`, `pageMeta`, sitemap. Playwright: địa chỉ tiếng Anh không đổi.
+- **(b) Chữ tiếng Việt cho trang chủ, kho, vận tải, trọn gói** và các trang `/vi/` tương ứng. Bật nút chuyển. Playwright: mọi trang `/vi/` có `lang="vi"`, hreflang hai chiều, nút chuyển dẫn đúng trang.
+- **(c) Chữ tiếng Việt cho giới thiệu, báo giá, tra cứu, 404, Privacy (phần khung)**, cùng form báo giá ghi `lang` (PHP và Apps Script, có test).
+- **(d) Sanity hai ngôn ngữ:** schema, script chuyển dữ liệu, web đọc theo ngôn ngữ, cảnh báo ô thiếu. Chạy script trên dataset production sau khi PR gộp.
+- **(e) Blog tiếng Việt:** route `/vi/blog/`, `post:check` kiểm thuật ngữ, đăng 7 bài tiếng Việt.
+- **(f) Email báo giá tiếng Việt** (Apps Script), đẩy bằng clasp.
+- CHANGELOG mỗi PR. Phát hành một lần khi xong cả 6 PR **và hosting đã vào được từ nước ngoài** (lỗi AZDIGI từ 19/12). Phát hành xong thì gửi sitemap lại và yêu cầu lập chỉ mục các trang `/vi/` chính.
+
+### Ngoài R14
+
+- Tự chuyển ngôn ngữ theo trình duyệt (xem mục 2).
+- Ngôn ngữ thứ ba.
+- Dịch tên thương hiệu, logo, hình đồ họa trong `design/`.
+- Email báo cho team (giữ nguyên).
+
+### Nhi đã chốt (20/12/2026)
+
+- Làm bản tiếng Việt cho toàn bộ web.
+- **Không duyệt từng trang.** Claude viết theo quy tắc ở mục 8 và đưa lên. Nhi xem trên web, thấy chỗ nào chưa ổn thì báo sửa.
+- Thuật ngữ viết tắt mở ngoặc ghi tên tiếng Anh và nghĩa tiếng Việt theo cách viết chuẩn, vì không phải ai cũng hiểu thuật ngữ tiếng Anh.
+
+### Câu hỏi cho Nhi
+
+1. **Privacy tiếng Việt** là văn bản pháp lý. Bản tiếng Anh có ô "Người duyệt" và "Ngày duyệt" (R8 Đợt 3). Đề xuất: bản tiếng Việt dịch sát bản tiếng Anh đã duyệt, đưa lên theo quyết định "không duyệt từng trang", ghi Nhi là người duyệt với ngày 20/12/2026. Nếu Nhi muốn tự đọc bản này trước thì báo, các trang khác vẫn lên bình thường.
+
+### Xong khi (R14)
+
+- [ ] Mọi trang tiếng Anh có bản `/vi/` tương ứng. Địa chỉ tiếng Anh không đổi.
+- [ ] Nút EN | VI dẫn đúng trang tương ứng trên mọi trang, kể cả trang kho và bài blog.
+- [ ] Trang `/vi/` có `lang="vi"`, hreflang hai chiều và `x-default`, canonical riêng, mô tả 70 đến 160 ký tự.
+- [ ] Sitemap có cả hai bản. Rich Results Test và validator.schema.org không lỗi trên `/vi/`, `/vi/kho-bai/`, một trang kho, một bài blog tiếng Việt.
+- [ ] Bỏ một đoạn chữ tiếng Việt trong `content/*.ts` thì CI đỏ.
+- [ ] Studio hiện ô en và vi cạnh nhau. Số liệu sửa một lần, cả hai bản đổi theo.
+- [ ] 7 bài blog tiếng Việt lên web, nối hai chiều với bản tiếng Anh, thuật ngữ viết tắt có giải thích ở lần đầu.
+- [ ] Gửi form từ trang tiếng Việt: lead có `lang: vi`, khách nhận email báo giá tiếng Việt.
+- [ ] Search Console có các trang `/vi/` trong danh sách đã lập chỉ mục (kiểm tra sau phát hành khoảng 2 tuần).
