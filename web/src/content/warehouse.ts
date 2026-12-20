@@ -35,6 +35,8 @@ export const detail = {
     systems: 'Systems',
     area: 'Area',
     minLease: 'Minimum lease',
+    // SPEC R18 mục 19, mẫu A: tiêu đề nhỏ trong thẻ dịch vụ.
+    safety: 'Safety and systems',
   },
   // SPEC R18 mục 16: khoảng cách đường bộ tới 4 điểm, có ngày đo.
   distances: {
@@ -120,6 +122,7 @@ const vi: WarehouseText = {
       systems: 'Hệ thống',
       area: 'Diện tích',
       minLease: 'Thời gian thuê tối thiểu',
+      safety: 'An toàn và hệ thống',
     },
     distances: {
       title: 'Khoảng cách tới cảng và sân bay',

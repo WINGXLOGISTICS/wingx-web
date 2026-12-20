@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { warehouseText } from '@/content/warehouse';
 import type { Locale } from '@/lib/i18n/locales';
 import { checkedLabel, freshArea } from '@/lib/free-space';
@@ -31,6 +31,7 @@ export function FreeSpaceFact({
   label,
   note,
   classes,
+  style,
   locale = 'en',
 }: {
   locale?: Locale;
@@ -39,13 +40,15 @@ export function FreeSpaceFact({
   label: string;
   note: string;
   classes: { fact: string; big: string; small: string };
+  /** Biến CSS của ô (icon utility, SPEC R18 mục 19). */
+  style?: CSSProperties;
 }) {
   const shown = useFreshArea(area, asOf);
   if (shown == null || !asOf) return null;
   return (
-    <div className={classes.fact}>
+    <div className={classes.fact} style={style}>
       <dt className="muted">{label}</dt>
-      <dd className={`mono ${classes.big}`}>{formatNumber(shown, locale)} m²</dd>
+      <dd className={classes.big}>{formatNumber(shown, locale)} m²</dd>
       <dd className={`muted ${classes.small}`}>
         {checkedLabel(asOf, locale)}, {note}
       </dd>

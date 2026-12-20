@@ -16,10 +16,28 @@ describe('distanceView', () => {
   it('bản Anh: nhãn điểm, "about … km", chú thích có ngày', () => {
     expect(distanceView(withData, 'en')).toEqual({
       rows: [
-        { target: 'cat-lai', label: 'Cat Lai port', km: 'about 35 km' },
-        { target: 'tan-son-nhat', label: 'Tan Son Nhat airport', km: 'about 5 km' },
-        { target: 'long-thanh', label: 'Long Thanh airport', km: 'about 70 km' },
-        { target: 'cai-mep-thi-vai', label: 'Cai Mep – Thi Vai port cluster', km: 'about 85 km' },
+        { target: 'cat-lai', label: 'Cat Lai port', km: 'about 35 km', value: 35, share: 35 / 85 },
+        {
+          target: 'tan-son-nhat',
+          label: 'Tan Son Nhat airport',
+          km: 'about 5 km',
+          value: 5,
+          share: 5 / 85,
+        },
+        {
+          target: 'long-thanh',
+          label: 'Long Thanh airport',
+          km: 'about 70 km',
+          value: 70,
+          share: 70 / 85,
+        },
+        {
+          target: 'cai-mep-thi-vai',
+          label: 'Cai Mep – Thi Vai port cluster',
+          km: 'about 85 km',
+          value: 85,
+          share: 1,
+        },
       ],
       note: 'Estimated road distance, Google Maps, 20 Dec 2026',
     });
@@ -36,6 +54,18 @@ describe('distanceView', () => {
     expect(v.rows[3]!.label).toBe('cụm cảng Cái Mép – Thị Vải');
     expect(v.note).toBe('Khoảng cách đường bộ ước tính, Google Maps, 20/12/2026');
     for (const r of v.rows) expect(r.label).not.toMatch(/Đồng Nai|Dong Nai/);
+  });
+
+  // Mẫu A (R18 mục 19): thanh ngang dài theo km / km lớn nhất trong danh sách.
+  it('share: điểm xa nhất là 1, còn lại theo tỉ lệ, km 0 không chia cho 0', () => {
+    const shares = distanceView(withData, 'vi')!.rows.map((r) => r.share);
+    expect(Math.max(...shares)).toBe(1);
+    expect(shares[1]).toBeCloseTo(5 / 85);
+    const zero = distanceView(
+      { hubDistances: [{ target: 'cat-lai', km: 0 }], distancesAsOf: '2026-12-20' },
+      'en',
+    )!;
+    expect(zero.rows[0]!.share).toBe(0);
   });
 
   it('dữ liệu cũ: không có ngày hoặc không có số thì ẩn khối', () => {
