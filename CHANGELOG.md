@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.14.0 (20/12/2026)
+
 - Nút liên hệ nổi trên điện thoại và máy tính bảng (tới 1080 px) gọn hơn, 48 × 48 px, sát góc hơn; chân trang chừa chỗ ở cuối để link không bị che. Khi cuộn mà nút đè lên bảng, ô form, nút chọn, nút gửi hay nút chính thì nút mờ đi, cuộn qua thì hiện lại; menu của nút đang mở hoặc nút đang có focus thì không ẩn (R18 m).
 - Tra cứu: ô số vận đơn nhận chữ, số và dấu gạch ngang, 6–20 ký tự; sai định dạng thì báo ngay dưới ô.
 - Nội dung mới, cả hai ngôn ngữ (R18 e): hero trang chủ "Omni-channel Delivery – Tailored for you, run on one platform" / "Giao hàng đa kênh – Thiết kế riêng cho bạn, quản lý trên một nền tảng"; khối "Why one partner" viết lại quanh "All services – One invoice" / "Mọi dịch vụ – Một hóa đơn"; "move" đổi thành "deliver" (bước 3 "We store and deliver" / "Chúng tôi lưu kho và giao hàng"); trang Trọn gói có hero mới và khối thủ tục hải quan, kéo container từ cảng về kho (gói "Trọn gói" ở trang Kho cũng có thêm); About nói về đối tác chiến lược, bỏ "We do not own warehouses", khối cam kết "We commit to what we do best" / "Chúng tôi cam kết những gì chúng tôi làm tốt nhất"; trang Tra cứu đổi sang tra theo số vận đơn, có nhãn "Coming soon" / "Sắp ra mắt", cách kiểm tra mã giữ nguyên và không gửi mã đi đâu; bỏ các câu "chưa làm được" kiểu tiêu cực.
