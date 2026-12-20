@@ -116,7 +116,7 @@ test.describe('/blog/topic/[slug]/', () => {
 test.describe('link tới blog', () => {
   test('menu và chân trang có Blog ngay sau Tracking', async ({ page, isMobile }) => {
     await page.goto('/');
-    if (isMobile) await page.getByText('Menu', { exact: true }).click();
+    if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
     const header = page.locator('header');
     const labels = await header.getByRole('link').allInnerTexts();
     const visible = labels.map((l) => l.trim()).filter(Boolean);

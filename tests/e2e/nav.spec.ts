@@ -8,30 +8,79 @@ test.describe('menu mobile', () => {
     await page.goto('/about/');
   });
 
-  test('mở: chữ đổi Close, có Home đầu danh sách', async ({ page }) => {
+  test('nút ba gạch có tên Menu, 44 px; mở thì thành Close, có Home đầu danh sách', async ({
+    page,
+  }) => {
     const header = page.locator('header');
-    await header.getByText('Menu', { exact: true }).click();
-    await expect(header.getByText('Close', { exact: true })).toBeVisible();
-    const links = header.locator('details a');
+    const btn = header.getByRole('button', { name: 'Menu' });
+    await expect(btn).toHaveAttribute('aria-expanded', 'false');
+    await expect(btn).toHaveAttribute('aria-controls', 'mobile-menu');
+    await expect(btn).not.toContainText('Menu');
+    await expect(btn.locator('svg')).toBeVisible();
+    const box = await btn.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    await btn.click();
+    const close = header.getByRole('button', { name: 'Close' });
+    await expect(close).toHaveAttribute('aria-expanded', 'true');
+    const links = header.locator('#mobile-menu a');
     await expect(links.first()).toHaveText('Home');
     await expect(links.first()).toHaveAttribute('href', '/');
   });
 
-  test('chạm ra ngoài thì đóng', async ({ page }) => {
+  test('đầu trang chỉ có logo và nút menu; Get a quote nằm trong menu', async ({ page }) => {
     const header = page.locator('header');
-    await header.getByText('Menu', { exact: true }).click();
-    await expect(header.getByText('Close', { exact: true })).toBeVisible();
-    await page.mouse.click(200, 600);
-    await expect(header.getByRole('link', { name: 'Tracking' })).toBeHidden();
-    await expect(header.getByText('Menu', { exact: true })).toBeVisible();
+    await expect(header.getByRole('link', { name: 'Get a quote' })).toBeHidden();
+    await header.getByRole('button', { name: 'Menu' }).click();
+    const cta = header.locator('#mobile-menu').getByRole('link', { name: 'Get a quote' });
+    await expect(cta).toBeVisible();
+    await expect(cta).toHaveAttribute('href', '/quote/');
+    await expect(cta).toHaveCSS('background-color', 'rgb(196, 58, 14)');
+    const [panel, link] = await Promise.all([
+      header.locator('#mobile-menu').boundingBox(),
+      cta.boundingBox(),
+    ]);
+    // Rộng hết khung menu (trừ lề trong).
+    expect(link!.width).toBeGreaterThan(panel!.width - 24);
   });
 
-  test('Esc thì đóng', async ({ page }) => {
+  test('chạm ra ngoài thì đóng', async ({ page }) => {
     const header = page.locator('header');
-    await header.getByText('Menu', { exact: true }).click();
-    await expect(header.getByText('Close', { exact: true })).toBeVisible();
+    await header.getByRole('button', { name: 'Menu' }).click();
+    await expect(header.getByRole('button', { name: 'Close' })).toBeVisible();
+    await page.mouse.click(200, 600);
+    await expect(header.getByRole('link', { name: 'Tracking' })).toBeHidden();
+    await expect(header.getByRole('button', { name: 'Menu' })).toBeVisible();
+  });
+
+  test('Esc thì đóng và trả focus về nút', async ({ page }) => {
+    const header = page.locator('header');
+    await header.getByRole('button', { name: 'Menu' }).click();
+    await expect(header.getByRole('button', { name: 'Close' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(header.getByRole('link', { name: 'Tracking' })).toBeHidden();
+    await expect(header.getByRole('button', { name: 'Menu' })).toBeFocused();
+  });
+
+  test('bản Việt: nút Menu, đóng là Đóng, có Nhận báo giá trong menu', async ({ page }) => {
+    await page.goto('/vi/');
+    const header = page.locator('header');
+    await expect(header.getByRole('link', { name: 'Nhận báo giá' })).toBeHidden();
+    await header.getByRole('button', { name: 'Menu' }).click();
+    await expect(header.getByRole('button', { name: 'Đóng' })).toBeVisible();
+    await expect(
+      header.locator('#mobile-menu').getByRole('link', { name: 'Nhận báo giá' }),
+    ).toBeVisible();
+  });
+});
+
+test.describe('đầu trang desktop giữ nguyên', () => {
+  test('có Get a quote, không có nút menu', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'chỉ desktop');
+    await page.goto('/about/');
+    const header = page.locator('header');
+    await expect(header.getByRole('link', { name: 'Get a quote' })).toBeVisible();
+    await expect(header.getByRole('button', { name: 'Menu' })).toBeHidden();
   });
 });
 

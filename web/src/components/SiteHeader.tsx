@@ -28,7 +28,8 @@ export function SiteHeader({
   const ddBtnRef = useRef<HTMLButtonElement>(null);
   // Menu mobile: chạm ra ngoài hoặc Esc thì đóng.
   const [mobileOpen, setMobileOpen] = useState(false);
-  const mobileRef = useRef<HTMLDetailsElement>(null);
+  const mobileRef = useRef<HTMLDivElement>(null);
+  const mobileBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!servicesOpen && !mobileOpen) return;
@@ -40,7 +41,7 @@ export function SiteHeader({
       }
       if (mobileOpen) {
         setMobileOpen(false);
-        mobileRef.current?.querySelector('summary')?.focus();
+        mobileBtnRef.current?.focus();
       }
     };
     const onPointer = (e: PointerEvent) => {
@@ -118,23 +119,47 @@ export function SiteHeader({
             <a className={`btn ${styles.cta}`} href={localizedPath('quote', locale)}>
               {nav.cta}
             </a>
-            {/* Màn hình nhỏ: menu thu gọn (Website-guidelines, 768–1023 và dưới 768) */}
-            <details
-              ref={mobileRef}
-              className={styles.mobile}
-              open={mobileOpen}
-              onToggle={(e) => setMobileOpen(e.currentTarget.open)}
-            >
-              <summary>{mobileOpen ? nav.close : nav.menu}</summary>
-              <div className={styles.mobilePanel}>
+            {/* Màn hình nhỏ: nút ba gạch, đầu trang chỉ còn logo và nút này; nút báo giá nằm
+                cuối menu (Nhi duyệt 20/12/2026). */}
+            <div ref={mobileRef} className={styles.mobile}>
+              <button
+                ref={mobileBtnRef}
+                type="button"
+                className={styles.burger}
+                aria-label={mobileOpen ? nav.close : nav.menu}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-menu"
+                onClick={() => setMobileOpen((o) => !o)}
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  {mobileOpen ? (
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  ) : (
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                  )}
+                </svg>
+              </button>
+              <div id="mobile-menu" className={styles.mobilePanel} hidden={!mobileOpen}>
                 {[{ label: nav.home, href: home }, ...nav.serviceLinks, ...links].map((l) => (
                   <a key={l.href} href={l.href}>
                     {l.label}
                   </a>
                 ))}
                 <LanguageSwitch posts={posts} />
+                <a className={`btn ${styles.mobileCta}`} href={localizedPath('quote', locale)}>
+                  {nav.cta}
+                </a>
               </div>
-            </details>
+            </div>
           </div>
         </nav>
       </div>
