@@ -4,6 +4,9 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.13.0 (20/12/2026)
+
+- Sửa: web thật dựng lại được sau khi dữ liệu vị trí tuyển dụng trong Sanity đổi sang dạng hai ngôn ngữ (v1.12.0 lỗi "a.replace is not a function" ở /careers/<slug>/ từ 20/12/2026 13:39).
 - Trang bài blog hiện khối biểu đồ thanh (một cột, nhóm, chồng, khoảng) và thẻ có ảnh chụp. Biểu đồ là bảng số HTML, thanh vẽ bằng CSS theo số, không phải ảnh (SPEC R17 b2).
 - Trang bài blog hiện khối số liệu dạng chữ: thẻ số liệu, checklist, mốc thời gian, bảng. Số và chữ là chữ HTML thật (Google và công cụ AI đọc được), đánh số chung với hình ("Figure n."), có dòng Source. Bảng rộng cuộn ngang trong khung riêng trên điện thoại (SPEC R17 b1).
 - Studio: thân bài có thêm 6 loại khối số liệu dạng chữ (Thẻ số liệu, Checklist, Mốc thời gian, Biểu đồ thanh, Thẻ có ảnh chụp, Bảng) để sửa bài sau khi đăng, cùng luật kiểm tra với `post:check` (SPEC R17 a3).
