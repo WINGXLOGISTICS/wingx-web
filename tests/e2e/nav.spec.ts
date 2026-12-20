@@ -84,6 +84,70 @@ test.describe('đầu trang desktop giữ nguyên', () => {
   });
 });
 
+// Lỗi 20/12/2026: bản Việt ở 901 đến 1050 px, "Tra cứu đơn hàng", "Tuyển dụng", "Giới thiệu",
+// "Nhận báo giá" xuống 2 dòng. Từ 1080 px trở xuống dùng nút ba gạch (cả hai ngôn ngữ).
+test.describe('đầu trang không xuống dòng (901 đến 1440 px)', () => {
+  test.skip(({ isMobile }) => isMobile, 'đổi khổ màn hình trên dự án desktop');
+
+  for (const path of ['/', '/vi/']) {
+    for (const width of [901, 960, 1024, 1050, 1080, 1081, 1100, 1280, 1440]) {
+      test(`${path} ở ${width} px: mỗi link và nút đầu trang một dòng, logo không bị co`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(path);
+        const r = await page.evaluate(() => {
+          const header = document.querySelector('header')!;
+          const wrapped: string[] = [];
+          for (const el of header.querySelectorAll<HTMLElement>('a, button')) {
+            if (!el.offsetParent || !el.innerText.trim()) continue;
+            // Đỉnh của từng dòng chữ (chỉ chữ, không tính icon): hai dòng thì có hai đỉnh khác nhau.
+            const tops: number[] = [];
+            const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+              if (!n.textContent?.trim()) continue;
+              // Chữ chỉ dành cho máy đọc màn hình (khung 1 px) không tính.
+              if ((n.parentElement?.getBoundingClientRect().width ?? 0) <= 1) continue;
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              for (const rect of range.getClientRects()) if (rect.width > 0) tops.push(rect.top);
+            }
+            if (tops.length && Math.max(...tops) - Math.min(...tops) > 4)
+              wrapped.push(el.innerText.replace(/\s+/g, ' ').trim());
+          }
+          const bar = header.querySelector('nav')!;
+          const logo = header.querySelector('nav a img, nav a svg') as Element;
+          return {
+            wrapped,
+            overflow: bar.scrollWidth - bar.clientWidth,
+            logoWidth: logo.getBoundingClientRect().width,
+          };
+        });
+        expect(r.wrapped).toEqual([]);
+        expect(r.overflow).toBeLessThanOrEqual(0);
+        expect(r.logoWidth).toBeGreaterThan(70); // logo cao 30 px, rộng khoảng 74 px
+      });
+    }
+  }
+
+  test('1024 px: nút ba gạch, menu có nút báo giá; 1081 px: link đầy đủ', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.goto('/vi/');
+    const header = page.locator('header');
+    const btn = header.getByRole('button', { name: 'Menu' });
+    await expect(btn).toBeVisible();
+    await expect(header.getByRole('link', { name: 'Tra cứu đơn hàng' })).toBeHidden();
+    await btn.click();
+    await expect(
+      page.locator('#mobile-menu').getByRole('link', { name: 'Nhận báo giá' }),
+    ).toBeVisible();
+    await page.setViewportSize({ width: 1081, height: 800 });
+    await expect(btn).toBeHidden();
+    await expect(header.getByRole('link', { name: 'Tra cứu đơn hàng' })).toBeVisible();
+    await expect(header.getByRole('link', { name: 'Nhận báo giá' })).toBeVisible();
+  });
+});
+
 test.describe('menu Our services (desktop)', () => {
   test.beforeEach(async ({ page, isMobile }) => {
     test.skip(isMobile, 'chỉ desktop');
