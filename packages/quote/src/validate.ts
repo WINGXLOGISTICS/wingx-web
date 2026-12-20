@@ -58,10 +58,9 @@ export const isVnMobile = (v: string) =>
   /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(v.replace(/[\s.\-()]/g, ''));
 export const isEmail = (v: string) => v.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
-export const needsWarehouse = (service: string) =>
-  service === 'warehouse' || service === 'all-in-one';
-export const needsTransport = (service: string) =>
-  service === 'transport' || service === 'all-in-one';
+/** Dịch vụ có phần kho / phần vận tải: danh sách trong options.json, chung với PHP và Apps Script. */
+export const needsWarehouse = (service: string) => oneOf(service, options.service_warehouse);
+export const needsTransport = (service: string) => oneOf(service, options.service_transport);
 
 /** Trả về các ô sai theo FIELD_ORDER; rỗng là hợp lệ. */
 export function validateQuote(input: QuoteInput): QuoteField[] {

@@ -2,7 +2,7 @@
  * Báo giá cho 1 lead: các dòng giá và email gửi khách (bản chữ + HTML).
  * Dùng chung cho email nháp trong sheet (R5a) và dashboard (R5b). Mẫu: artboard Dashboard trong demo.
  */
-import { optionLabel } from '@wingx/quote';
+import { needsTransport, needsWarehouse, optionLabel } from '@wingx/quote';
 import type { Lead, SiteSettings } from './lead';
 
 export type Kind = 'wh' | 'tr' | 'both';
@@ -52,7 +52,8 @@ const WORDS = {
     opt: (v: string) => v,
     service: 'Service',
     whOnly: 'Warehouse only',
-    whTr: 'Warehouse + Transport',
+    whTr: 'Warehouse + transport',
+    allInOne: 'All in one',
     trOnly: 'Transport only',
     rentBy: 'Rent by',
     pallet: 'Pallet',
@@ -94,7 +95,8 @@ const WORDS = {
     opt: (v: string) => optionLabel(v, 'vi'),
     service: 'Dịch vụ',
     whOnly: 'Chỉ thuê kho',
-    whTr: 'Kho và vận tải',
+    whTr: 'Kho + vận tải',
+    allInOne: 'Trọn gói',
     trOnly: 'Chỉ vận tải',
     rentBy: 'Thuê theo',
     pallet: 'Pallet',
@@ -150,7 +152,7 @@ export function quoteFromLead(lead: Lead, wh: WarehouseQuoteInput | null): Quote
   const w = WORDS[lang];
   const o = (v: Lead[string]) => list(v).map(w.opt).join(', ');
   const service = str(lead.service);
-  const kind: Kind = service === 'transport' ? 'tr' : service === 'all-in-one' ? 'both' : 'wh';
+  const kind: Kind = !needsWarehouse(service) ? 'tr' : needsTransport(service) ? 'both' : 'wh';
   const request: Quote['request'] = [];
   const lines: QuoteLine[] = [];
   const services = str(lead.wh_services);
@@ -160,7 +162,10 @@ export function quoteFromLead(lead: Lead, wh: WarehouseQuoteInput | null): Quote
     const qty = int(lead.wh_qty);
     const label = pallet ? w.palletQty(qty) : `${fmt(qty, lang)} m²`;
     request.push(
-      { k: w.service, v: kind === 'wh' ? w.whOnly : w.whTr },
+      {
+        k: w.service,
+        v: kind === 'wh' ? w.whOnly : service === 'all-in-one' ? w.allInOne : w.whTr,
+      },
       { k: w.rentBy, v: pallet ? w.pallet : 'm²' },
       { k: pallet ? w.pallets : w.area, v: label },
       { k: w.duration, v: w.months(str(lead.wh_months)) },

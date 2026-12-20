@@ -64,6 +64,32 @@
       "errors": []
     },
     {
+      "name": "kho + vận tải hợp lệ (SPEC R18 mục 11)",
+      "use": ["contact", "warehouse", "transport", "cargo"],
+      "set": {
+        "service": "warehouse-transport",
+        "wh_cargo": ""
+      },
+      "errors": []
+    },
+    {
+      "name": "kho + vận tải thiếu phần vận tải",
+      "use": ["contact", "warehouse"],
+      "set": {
+        "service": "warehouse-transport",
+        "wh_cargo": ""
+      },
+      "errors": ["cargo", "tr", "tr_start", "tr_volume", "need"]
+    },
+    {
+      "name": "kho + vận tải thiếu phần kho",
+      "use": ["contact", "transport", "cargo"],
+      "set": {
+        "service": "warehouse-transport"
+      },
+      "errors": ["wh_unit", "wh_qty", "wh_months", "wh_services"]
+    },
+    {
       "name": "thiếu dịch vụ",
       "use": ["contact"],
       "set": {},

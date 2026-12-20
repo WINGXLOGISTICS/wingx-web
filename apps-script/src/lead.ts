@@ -3,6 +3,7 @@
  * Không gọi dịch vụ Google ở đây để test được bằng Vitest.
  */
 import { estimateWarehouse, type WarehousePriceTable } from '@wingx/pricing';
+import { needsTransport, needsWarehouse } from '@wingx/quote';
 import { buildEmail, quoteFromLead } from './quote';
 
 export type Lead = Record<string, string | string[] | undefined>;
@@ -175,8 +176,8 @@ export function utmLabel(lead: Lead): string {
 /** Một dòng cho sheet Leads, theo đúng thứ tự HEADERS. */
 export function leadRow(lead: Lead, data: SanityData): string[] {
   const service = str(lead.service);
-  const hasWh = service === 'warehouse' || service === 'all-in-one';
-  const hasTr = service === 'transport' || service === 'all-in-one';
+  const hasWh = needsWarehouse(service);
+  const hasTr = needsTransport(service);
   const wh = hasWh ? warehousePart(lead, data) : undefined;
   const status = hasTr ? STATUS.transport : (wh?.status ?? STATUS.review);
   const draft =

@@ -213,6 +213,16 @@ final class LeadHandlerTest extends TestCase
         self::assertArrayNotHasKey('wh_cargo', $lead);
         self::assertArrayNotHasKey('cargo_other', $lead);
         self::assertSame('200', $lead['wh_qty']);
+
+        // SPEC R18 mục 11: Kho + vận tải giữ phần kho và phần vận tải như All in one.
+        $whTr = array_merge($both, ['service' => 'warehouse-transport']);
+        $r = $this->handler()->handle($whTr, $this->server(['REMOTE_ADDR' => '9.9.9.8']), $this->now);
+        self::assertSame(200, $r['status'], json_encode($r['body']));
+        $lead = $this->store->leads['WX-2026-0003'];
+        self::assertSame('warehouse-transport', $lead['service']);
+        self::assertSame('Hanoi', $lead['fcl_to']);
+        self::assertSame('200', $lead['wh_qty']);
+        self::assertArrayNotHasKey('wh_cargo', $lead);
     }
 
     public function testStoresLanguageOfTheForm(): void

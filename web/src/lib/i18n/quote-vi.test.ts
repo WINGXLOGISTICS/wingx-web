@@ -17,7 +17,17 @@ describe('form báo giá tiếng Việt', () => {
 
   it('mọi lựa chọn hiển thị có bản dịch (trừ mã dịch vụ vận tải)', () => {
     const shown = Object.entries(quoteOptions)
-      .filter(([k]) => !['service', 'wh_unit', 'tr', 'source_fields'].includes(k))
+      .filter(
+        ([k]) =>
+          ![
+            'service',
+            'service_warehouse',
+            'service_transport',
+            'wh_unit',
+            'tr',
+            'source_fields',
+          ].includes(k),
+      )
       .flatMap(([, v]) => (Array.isArray(v) ? (v as string[]) : []));
     expect(shown.filter((s) => !(s in VI_UI))).toEqual([]);
   });
@@ -27,6 +37,7 @@ describe('form báo giá tiếng Việt', () => {
     const text = [
       quote.title,
       ...quote.pick.options.map((o) => o.desc),
+      quote.pick.extra.desc,
       quote.cargo.leadBoth,
       ...Object.values(VI_UI),
     ].join('\n');

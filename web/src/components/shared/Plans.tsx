@@ -8,7 +8,7 @@ export interface Plan {
   text: string;
   points: readonly string[];
   /** Dịch vụ chọn sẵn trên form báo giá (SPEC R8 Đợt 2, mục 1). */
-  service: 'warehouse' | 'all-in-one';
+  service: 'warehouse' | 'warehouse-transport' | 'all-in-one';
 }
 
 /** 3 gói dịch vụ, không có giá (mockup để [PRICE]). Trang Kho và All in one. */

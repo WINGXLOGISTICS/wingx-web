@@ -50,6 +50,27 @@ describe('quoteFromLead', () => {
     expect(q.lines[0]).toMatchObject({ label: 'Storage, S1 Song Than 1', qty: 300, price: 120000 });
     expect(q.handlingIncluded).toBe(false);
   });
+
+  // SPEC R18 mục 11: Kho + vận tải tính như All in one nhưng ghi đúng tên dịch vụ.
+  it('kho + vận tải: dòng kho và dòng vận tải, tên dịch vụ riêng', () => {
+    const lead = {
+      ...transport,
+      tr: ['FTL'],
+      wh_unit: 'm2',
+      wh_qty: '300',
+      wh_months: '12',
+      wh_services: 'Storage only',
+    };
+    const whTr = quoteFromLead({ ...lead, service: 'warehouse-transport' }, null);
+    expect(whTr.kind).toBe('both');
+    expect(whTr.request).toContainEqual({ k: 'Service', v: 'Warehouse + transport' });
+    const vi = quoteFromLead({ ...lead, service: 'warehouse-transport', lang: 'vi' }, null);
+    expect(vi.request).toContainEqual({ k: 'Dịch vụ', v: 'Kho + vận tải' });
+    const all = quoteFromLead({ ...lead, service: 'all-in-one' }, null);
+    expect(all.request).toContainEqual({ k: 'Service', v: 'All in one' });
+    const allVi = quoteFromLead({ ...lead, service: 'all-in-one', lang: 'vi' }, null);
+    expect(allVi.request).toContainEqual({ k: 'Dịch vụ', v: 'Trọn gói' });
+  });
 });
 
 describe('buildEmail', () => {
