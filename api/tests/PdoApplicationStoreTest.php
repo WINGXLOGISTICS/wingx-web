@@ -20,7 +20,7 @@ final class PdoApplicationStoreTest extends TestCase
         }
         $this->db = new \PDO($dsn, (string) getenv('WINGX_TEST_USER'), (string) getenv('WINGX_TEST_PASS'));
         $this->db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-        $this->db->exec('DROP TABLE IF EXISTS leads, lead_attempts, quote_sends, applications');
+        $this->db->exec('DROP TABLE IF EXISTS leads, lead_attempts, quote_sends, applications, contact_messages');
         foreach (glob(__DIR__ . '/../../db/migrations/*.sql') ?: [] as $file) {
             $this->db->exec((string) file_get_contents($file));
         }

@@ -1,0 +1,49 @@
+{
+  "_note": "Bộ ca chung: packages/contact (Vitest) và api/tests (PHPUnit). 'errors' là các ô sai, đúng thứ tự. LONG<n> thành chuỗi n ký tự x; WIDE<n> thành n ký tự 'ệ' (đếm theo ký tự, không theo byte).",
+  "base": {
+    "name": "Nguyễn Văn A",
+    "company": "",
+    "email": "a@example.com",
+    "phone": "",
+    "topic": "quote",
+    "message": "Tôi cần thuê kho 200 m² ở Bình Dương từ tháng sau."
+  },
+  "cases": [
+    { "name": "hợp lệ, chỉ ô bắt buộc", "set": {}, "errors": [] },
+    {
+      "name": "hợp lệ, đủ ô",
+      "set": {
+        "company": "Công ty ABC",
+        "phone": "+84 903 456 218",
+        "topic": "partnership",
+        "message": "WIDE2000"
+      },
+      "errors": []
+    },
+    {
+      "name": "thiếu hết",
+      "set": { "name": "", "email": "", "topic": "", "message": "" },
+      "errors": ["name", "email", "topic", "message"]
+    },
+    { "name": "tên chỉ có khoảng trắng", "set": { "name": "   " }, "errors": ["name"] },
+    { "name": "tên quá dài", "set": { "name": "LONG101" }, "errors": ["name"] },
+    { "name": "tên 100 ký tự có dấu", "set": { "name": "WIDE100" }, "errors": [] },
+    { "name": "công ty quá dài", "set": { "company": "LONG201" }, "errors": ["company"] },
+    { "name": "email thiếu @", "set": { "email": "a.example.com" }, "errors": ["email"] },
+    { "name": "email thiếu tên miền", "set": { "email": "a@example" }, "errors": ["email"] },
+    { "name": "email có khoảng trắng", "set": { "email": "a b@example.com" }, "errors": ["email"] },
+    { "name": "email quá dài", "set": { "email": "LONG195@a.com" }, "errors": ["email"] },
+    { "name": "số điện thoại quá ngắn", "set": { "phone": "12345" }, "errors": ["phone"] },
+    { "name": "số điện thoại có chữ", "set": { "phone": "0903 ABC 218" }, "errors": ["phone"] },
+    { "name": "số điện thoại có dấu chấm", "set": { "phone": "0903.456.218" }, "errors": [] },
+    { "name": "chủ đề lạ", "set": { "topic": "spam" }, "errors": ["topic"] },
+    { "name": "chủ đề hỗ trợ đơn hàng", "set": { "topic": "order-support" }, "errors": [] },
+    { "name": "chủ đề khác", "set": { "topic": "other" }, "errors": [] },
+    {
+      "name": "nội dung chỉ có khoảng trắng",
+      "set": { "message": "  \n " },
+      "errors": ["message"]
+    },
+    { "name": "nội dung quá dài", "set": { "message": "WIDE2001" }, "errors": ["message"] }
+  ]
+}
