@@ -138,7 +138,7 @@ export function ContactFloat({ links, label }: { links: FloatLink[]; label: stri
         <span
           className={styles.mask}
           aria-hidden="true"
-          style={{ '--icon': 'url(/icons/wingx-hotline-white.svg)' } as CSSProperties}
+          style={{ '--icon': 'url(/icons/wingx-chat-white.svg)' } as CSSProperties}
         />
       </button>
       <ul id={listId} className={styles.list} aria-label={label}>
