@@ -6,7 +6,9 @@ import {
   type BodyBlock,
   type TextBlock,
 } from '@/lib/post-body';
+import type { Locale } from '@/lib/i18n/locales';
 import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
+import { DataBlockView } from './DataBlocks';
 import styles from './post.module.css';
 
 // Hiển thị nội dung bài (Portable Text) theo mẫu T2-v6. Chỉ các khối schema post cho phép.
@@ -40,9 +42,11 @@ interface Props {
   body: BodyBlock[];
   /** id neo của từng H2, theo _key (lấy từ tableOfContents). */
   headingIds: Map<string, string>;
+  /** Định dạng ngày trong khối mốc thời gian (SPEC R17). */
+  locale: Locale;
 }
 
-export function PostBody({ body, headingIds }: Props) {
+export function PostBody({ body, headingIds, locale }: Props) {
   const numbers = figureNumbers(body);
   return groupLists(body).map((b) => {
     switch (b._type) {
@@ -115,6 +119,8 @@ export function PostBody({ body, headingIds }: Props) {
             <p>{b.text}</p>
           </aside>
         );
+      default:
+        return <DataBlockView key={b._key} b={b} n={numbers.get(b._key)} locale={locale} />;
     }
   });
 }

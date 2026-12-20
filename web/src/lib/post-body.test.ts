@@ -73,6 +73,21 @@ describe('figureNumbers và cleanCaption', () => {
     ]);
   });
 
+  it('khối số liệu dạng chữ đánh số chung với ảnh (SPEC R17)', () => {
+    const tail = { caption: 'c', credit: 'x' };
+    const mixed: BodyBlock[] = [
+      { _type: 'checklist', _key: 'c1', title: 't', items: ['a', 'b'], ...tail },
+      { _type: 'figure', _key: 'f1', image: null, alt: 'a', ...tail },
+      block('p1', 'text'),
+      { _type: 'table', _key: 't1', head: ['a', 'b'], rows: [], ...tail },
+    ];
+    expect([...figureNumbers(mixed)]).toEqual([
+      ['c1', 1],
+      ['f1', 2],
+      ['t1', 3],
+    ]);
+  });
+
   it('bỏ "Figure n." người viết tự gõ ở đầu chú thích', () => {
     expect(cleanCaption('Figure 9. Chart')).toBe('Chart');
     expect(cleanCaption('Fig. 2: Chart')).toBe('Chart');

@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang bài blog hiện khối số liệu dạng chữ: thẻ số liệu, checklist, mốc thời gian, bảng. Số và chữ là chữ HTML thật (Google và công cụ AI đọc được), đánh số chung với hình ("Figure n."), có dòng Source. Bảng rộng cuộn ngang trong khung riêng trên điện thoại (SPEC R17 b1).
 - Studio: thân bài có thêm 6 loại khối số liệu dạng chữ (Thẻ số liệu, Checklist, Mốc thời gian, Biểu đồ thanh, Thẻ có ảnh chụp, Bảng) để sửa bài sau khi đăng, cùng luật kiểm tra với `post:check` (SPEC R17 a3).
 - `post:check` và `post:publish` nhận thêm khối `::: bars` (biểu đồ thanh: single, grouped, stacked, range) và `::: card` (thẻ có ảnh chụp). Số trên thanh phải là số, range thì số nhỏ không lớn hơn số lớn, ảnh của card phải có trong thư mục bài (SPEC R17 a2).
 - `post:check` và `post:publish` nhận 4 khối số liệu dạng chữ trong post.md: `::: stats`, `::: checklist`, `::: timeline`, `::: table`. Có kiểm tra ô bắt buộc, số mục, số phần mỗi dòng, thuật ngữ bản Việt, và bản Việt phải có cùng các khối như bản Anh. Trang bài chưa hiện các khối này (SPEC R17 a1).
