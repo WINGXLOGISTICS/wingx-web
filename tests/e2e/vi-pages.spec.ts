@@ -141,3 +141,32 @@ test('chính sách bảo mật tiếng Việt (bản nháp ở máy)', async ({ 
   await expect(page.getByRole('heading', { name: 'Phạm vi của chính sách' })).toBeVisible();
   await expect(page.getByText('Cập nhật ngày 18/12/2026')).toBeVisible();
 });
+
+// SPEC R14 mục 7: /vi/blog/ chỉ có bài tiếng Việt; bài nối hai chiều với bản tiếng Anh.
+test.describe('blog tiếng Việt', () => {
+  test('danh sách và chủ đề chỉ có bài tiếng Việt', async ({ page }) => {
+    await page.goto('/vi/blog/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
+    await expect(page.getByRole('link', { name: 'Bài mẫu để chạy test' }).first()).toBeVisible();
+    await expect(page.getByText('Sample post', { exact: false })).toHaveCount(0);
+    await page.goto('/vi/blog/chu-de/costs-and-tips/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chi phí và mẹo');
+    await page.goto('/blog/');
+    await expect(page.getByText('Bài mẫu để chạy test')).toHaveCount(0);
+  });
+
+  test('bài: hreflang hai chiều với bản tiếng Anh, nút EN | VI sang đúng bài', async ({
+    page,
+    request,
+    isMobile,
+  }) => {
+    const html = await (await request.get('/vi/blog/bai-mau-de-test/')).text();
+    expect(html).toMatch(/<html[^>]* lang="vi"/);
+    expect(html).toMatch(/hrefLang="en" href="https?:\/\/[^"]+\/blog\/sample-post-for-tests\/"/);
+    expect(html).toContain('"inLanguage":"vi"');
+    await page.goto('/blog/sample-post-for-tests/');
+    if (isMobile) await page.getByText('Menu', { exact: true }).click();
+    await page.locator('a[hreflang="vi"]:visible').first().click();
+    await expect(page).toHaveURL(/\/vi\/blog\/bai-mau-de-test\/$/);
+  });
+});

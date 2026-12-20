@@ -1,5 +1,6 @@
-import { blog } from '@/content/blog';
-import { routes } from '@/content/home';
+import { blogText } from '@/content/blog';
+import type { Locale } from '@/lib/i18n/locales';
+import { localizedPath } from '@/lib/i18n/routes';
 import { postPath, topicPath, type TopicCount } from '@/lib/blog';
 import styles from './blog.module.css';
 
@@ -10,9 +11,11 @@ interface Props {
   total: number;
   /** Bài gợi ý của bài mới nhất, tối đa 3. */
   recommended: { slug: string; title: string }[];
+  locale?: Locale;
 }
 
-export function BlogSidebar({ topics, current, total, recommended }: Props) {
+export function BlogSidebar({ topics, current, total, recommended, locale = 'en' }: Props) {
+  const blog = blogText[locale];
   return (
     <>
       <nav className={styles.box} aria-labelledby="blog-topics">
@@ -22,7 +25,7 @@ export function BlogSidebar({ topics, current, total, recommended }: Props) {
         <ul className={styles.topics}>
           {current && (
             <li>
-              <a href={routes.blog}>
+              <a href={localizedPath('blog', locale)}>
                 <span>{blog.allPosts}</span>
                 <span className="tag">{total}</span>
               </a>
@@ -30,8 +33,11 @@ export function BlogSidebar({ topics, current, total, recommended }: Props) {
           )}
           {topics.map((t) => (
             <li key={t.slug}>
-              <a href={topicPath(t.slug)} aria-current={t.slug === current ? 'page' : undefined}>
-                <span>{t.en}</span>
+              <a
+                href={topicPath(t.slug, locale)}
+                aria-current={t.slug === current ? 'page' : undefined}
+              >
+                <span>{t[locale]}</span>
                 <span className="tag">{t.count}</span>
               </a>
             </li>
@@ -41,7 +47,7 @@ export function BlogSidebar({ topics, current, total, recommended }: Props) {
       <div className={`${styles.box} ${styles.cta}`}>
         <h2 className={styles.boxTitle}>{blog.cta.title}</h2>
         <p className="muted">{blog.cta.body}</p>
-        <a className="btn" href={routes.quote}>
+        <a className="btn" href={localizedPath('quote', locale)}>
           {blog.cta.button}
         </a>
       </div>
@@ -56,7 +62,7 @@ export function BlogSidebar({ topics, current, total, recommended }: Props) {
                 <span className="tag" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <a href={postPath(p.slug)}>{p.title}</a>
+                <a href={postPath(p.slug, locale)}>{p.title}</a>
               </li>
             ))}
           </ol>
