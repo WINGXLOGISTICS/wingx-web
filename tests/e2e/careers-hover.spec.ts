@@ -16,7 +16,7 @@ test.describe('chuyển động bình thường', () => {
   test.use({ reducedMotion: 'no-preference' });
 
   test('rê chuột: thẻ nổi lên, ảnh phóng nhẹ, tên đổi màu CTA', async ({ page }) => {
-    await page.goto('/careers/');
+    await page.goto('/en/careers/');
     const card = firstCard(page);
     const title = card.getByRole('heading', { level: 3 });
     expect(await style(title, 'color')).not.toBe(CTA);
@@ -29,7 +29,7 @@ test.describe('chuyển động bình thường', () => {
   });
 
   test('focus bằng bàn phím: cùng hiệu ứng', async ({ page }) => {
-    await page.goto('/careers/');
+    await page.goto('/en/careers/');
     const card = firstCard(page);
     const title = card.getByRole('heading', { level: 3 });
     await card.getByRole('link').first().focus();
@@ -47,7 +47,7 @@ test.describe('giảm chuyển động', () => {
   test.use({ reducedMotion: 'reduce' });
 
   test('chỉ đổi màu, thẻ và ảnh không chuyển động', async ({ page }) => {
-    await page.goto('/careers/');
+    await page.goto('/en/careers/');
     const card = firstCard(page);
     const title = card.getByRole('heading', { level: 3 });
     await title.hover();
