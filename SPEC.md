@@ -1059,7 +1059,7 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
    - **Trang kho:** câu ở mục 4.
    - **`/about/`, `/transport/`, `/all-in-one/`:** câu viết tay, Nhi duyệt:
      - about: "WingX Logistics gives SMEs in Ho Chi Minh City and Dong Nai one contact for warehousing, transport and customs, with prices shown before you book."
-     - transport: "FCL, LCL, FTL and LTL transport across southern Vietnam and the north to south corridor. Send your route and get a price by email."
+     - transport: "FCL, LCL, FTL and LTL transport on NorthâSouth routes and across southern Vietnam. Send your route and get a price by email."
      - all-in-one: "Storage, transport and customs clearance from one team, on one monthly invoice, for SMEs in southern Vietnam."
    - Mô tả dài 70 đến 160 ký tự (có test).
 7. **Chưa làm trong R13: mục hỏi đáp (FAQ).** Làm khi sheet Leads có ít nhất 10 lead thật có ghi chú, để lấy câu hỏi thật. Không bịa câu hỏi.

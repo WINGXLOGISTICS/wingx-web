@@ -6,7 +6,7 @@ export const transport = {
   // Mô tả trang (meta description), Nhi duyệt 19/12/2026 (SPEC R13 mục 6).
   meta: {
     description:
-      'FCL, LCL, FTL and LTL transport across southern Vietnam and the north to south corridor. Send your route and get a price by email.',
+      'FCL, LCL, FTL and LTL transport on NorthâSouth routes and across southern Vietnam. Send your route and get a price by email.',
   },
   hero: {
     eyebrow: 'Transport',

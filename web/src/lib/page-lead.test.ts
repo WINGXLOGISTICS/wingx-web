@@ -75,7 +75,7 @@ describe('mô tả trang viết tay (Nhi duyệt 19/12/2026)', () => {
       'WingX Logistics gives SMEs in Ho Chi Minh City and Dong Nai one contact for warehousing, transport and customs, with prices shown before you book.',
     );
     expect(transport.meta.description).toBe(
-      'FCL, LCL, FTL and LTL transport across southern Vietnam and the north to south corridor. Send your route and get a price by email.',
+      'FCL, LCL, FTL and LTL transport on NorthâSouth routes and across southern Vietnam. Send your route and get a price by email.',
     );
     expect(allInOne.meta.description).toBe(
       'Storage, transport and customs clearance from one team, on one monthly invoice, for SMEs in southern Vietnam.',
