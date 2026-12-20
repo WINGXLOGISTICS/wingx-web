@@ -39,6 +39,10 @@ export const VI_PAGES: ReadonlySet<PageKey> = new Set<PageKey>([
   'quoteError',
   'privacy',
   'blog',
+  // SPEC R15 mục 10: 'careers' gồm cả trang từng vị trí.
+  'careers',
+  'careersSent',
+  'careersError',
 ]);
 
 export const pagePath = (key: PageKey, l: Locale): string => PAGE_PATHS[key][l];
