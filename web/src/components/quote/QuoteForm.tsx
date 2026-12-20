@@ -22,6 +22,7 @@ import { localizedPath } from '@/lib/i18n/routes';
 import { track } from '@/lib/analytics';
 import { readSource, rememberSource } from '@/lib/lead-source';
 import { readQuoteLink } from '@/lib/quote-link';
+import { Turnstile } from '@/components/shared/Turnstile';
 import styles from './quote.module.css';
 
 export interface WarehouseOption {
@@ -83,6 +84,10 @@ export function QuoteForm({
   const [message, setMessage] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState<Sent | null>(null);
+  // Mã Turnstile chỉ dùng 1 lần: gửi lỗi thì lấy mã mới.
+  const [captchaReset, setCaptchaReset] = useState(0);
+  // Script captcha chỉ tải khi phần câu hỏi hiện ra (đã chọn dịch vụ).
+  const [picked, setPicked] = useState(false);
 
   // Điền sẵn lựa chọn từ link (SPEC R8 Đợt 2, mục 1; lib/quote-link.ts), ghi thời điểm mở form.
   useEffect(() => {
@@ -95,6 +100,8 @@ export function QuoteForm({
     const pick = (sel: string) => el.querySelector<HTMLInputElement>(sel);
     const radio = pick(`input[name="service"][value="${CSS.escape(pre.service ?? '')}"]`);
     if (radio) radio.checked = true;
+    // Cả khi trình duyệt tự khôi phục lựa chọn cũ (không có sự kiện change).
+    setPicked(Boolean(pick('input[name="service"]:checked')));
     const set = (name: string, value: string | undefined) => {
       const f = el.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`);
       if (f && value !== undefined) f.value = value;
@@ -133,6 +140,7 @@ export function QuoteForm({
   function onChange(e: FormEvent<HTMLFormElement>) {
     // quote_start: lần đầu khách điền một ô sau khi chọn dịch vụ (SPEC R12 Đợt 2).
     const name = (e.target as HTMLInputElement).name;
+    if (name === 'service') setPicked(true);
     if (!quoteStarted.current && name && name !== 'service' && service()) {
       quoteStarted.current = true;
       track('quote_start', { service: service() });
@@ -177,14 +185,17 @@ export function QuoteForm({
         window.scrollTo({ top: 0 });
         return;
       }
+      setCaptchaReset((n) => n + 1);
       if (body.error === 'invalid' && body.fields?.length) {
         setErrors(body.fields);
         setMessage(quote.submit.hasErrors);
         document.getElementById(anchorId(body.fields[0]!))?.focus();
       } else if (body.error === 'too_fast') setMessage(quote.submit.tooFast);
       else if (body.error === 'rate') setMessage(quote.submit.rate);
+      else if (body.error === 'captcha') setMessage(quote.submit.captcha);
       else setMessage(quote.submit.server);
     } catch {
+      setCaptchaReset((n) => n + 1);
       setMessage(quote.submit.server);
     } finally {
       setSending(false);
@@ -226,9 +237,11 @@ export function QuoteForm({
           <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       </div>
-      <input type="hidden" name="started_at" defaultValue="" />
+      {/* Không đặt defaultValue: React ghi lại defaultValue mỗi lần vẽ lại, mà với ô hidden
+          thì đó cũng là value, nên giá trị JavaScript điền vào sẽ mất. */}
+      <input type="hidden" name="started_at" />
       {SOURCE_FIELDS.map((f) => (
-        <input key={f} type="hidden" name={f} defaultValue="" />
+        <input key={f} type="hidden" name={f} />
       ))}
 
       <fieldset className={styles.pick}>
@@ -681,6 +694,8 @@ export function QuoteForm({
         {err('consent')}
       </Step>
 
+      {/* Captcha (SPEC R18 mục 10): không có khóa site thì không hiện gì. */}
+      {picked && <Turnstile locale={locale} resetKey={captchaReset} />}
       <div className={`${styles.actions} ${styles.needsService}`}>
         <button type="submit" className="btn" disabled={sending}>
           {sending ? (
