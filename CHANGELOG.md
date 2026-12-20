@@ -29,6 +29,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Apps Script tự tạo thư mục Drive "Applicants" và tự lưu `APPLICANTS_FOLDER_ID` ở lần chạy đầu; không cần tạo thư mục và nhập id bằng tay.
 - Trang vị trí tuyển dụng: form ứng tuyển mở trong popup khi bấm Apply (không có JavaScript thì vẫn nằm cuối trang). Menu chính: Careers đứng trước About us (Nhi đổi 20/12/2026).
 - Trang vị trí tuyển dụng: thẻ thông tin có dòng "Work mode" (ô mới "Hình thức làm việc" trong Studio), hiện "Hybrid, 2 days a week from home".
+- Trang Careers: dải 5 bước tuyển dụng đổi sang nền sáng, không còn dính vào chân trang tối.
 
 ## v1.11.0 (19/12/2026)
 

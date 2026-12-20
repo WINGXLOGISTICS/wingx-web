@@ -113,7 +113,7 @@ export default async function CareersPage() {
         </div>
       </section>
 
-      <section data-theme="dark" className={`section ${styles.band}`} aria-labelledby="steps">
+      <section className={`section ${styles.band}`} aria-labelledby="steps">
         <div className="wrap">
           <h2 id="steps" className="h2">
             {t.steps.title}
