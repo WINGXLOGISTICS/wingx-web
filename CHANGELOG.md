@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Bỏ hiệu ứng vệt cam chạy ngang tiêu đề khối khi cuộn (Nhi, 20/12/2026); tiêu đề khối đứng yên ở mọi trang, cả bản Việt và bản Anh.
+
 ## v1.14.1 (20/12/2026)
 
 - Nút liên hệ nổi dùng icon chat (bóng thoại có 3 chấm) thay icon điện thoại.
