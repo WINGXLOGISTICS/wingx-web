@@ -484,7 +484,7 @@ Thứ tự quan trọng: có Secret Key mà trang chưa có Site Key thì máy c
 **Lưu ý và sự cố**
 
 - Khách tắt JavaScript không qua được captcha: form chuyển sang trang lỗi có email info@wingx-logistics.vn.
-- Cloudflare không trả lời được (mạng lỗi) thì máy chủ coi như sai mã; khách thấy lời nhắc tải lại trang hoặc gửi email.
+- Cloudflare không trả lời được (mạng lỗi, câu trả lời hỏng) thì máy chủ vẫn nhận lead, ghi dòng `wingx turnstile: unreachable` vào error_log của PHP (cPanel → Errors hoặc file `error_log` trong thư mục `api/`). Honeypot và thời gian điền tối thiểu vẫn chặn bot. Thấy nhiều dòng này liền nhau thì xem trang trạng thái Cloudflare.
 - Cần tắt captcha gấp (Cloudflare sự cố): sửa thành `'turnstile_secret' => '',` trong `wingx-config.php` của môi trường đó, lưu. Có hiệu lực ngay. Dán lại khóa khi Cloudflare ổn.
 - Lộ Secret Key: Turnstile → `wingx-web` → Settings → **Rotate Secret Key**, dán khóa mới vào cả hai file `wingx-config.php`, cập nhật Bitwarden.
 - Thêm tên miền mới (ví dụ `www.wingx-logistics.vn` nếu sau này không chuyển hướng về tên miền chính): Turnstile → `wingx-web` → Settings → Hostname management.
