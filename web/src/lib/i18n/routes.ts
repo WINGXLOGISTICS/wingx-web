@@ -143,9 +143,15 @@ const EN_ONLY_SEGMENTS = new Set([
  * - "/vi/..." → "/..." (bản Việt ở gốc).
  * - Trang chỉ có bản Anh trước R18 ("/quote/", "/blog/topic/...") → "/en/...".
  * - Trang tiếng Anh: "/" và "/blog/..." → "/en/..." (nay hai địa chỉ này là bản Việt).
+ * Link tuyệt đối tới wingx-logistics.vn (www, staging) đổi thành địa chỉ tương đối trước.
  * Link ngoài, mailto, tel, neo, file tĩnh và địa chỉ đã đúng giữ nguyên.
  */
-export function contentHref(href: string, l: Locale): string {
+const OWN_HOST = /^https?:\/\/(?:www\.|staging\.)?wingx-logistics\.vn(?=[/?#]|$)/i;
+
+export function contentHref(raw: string, l: Locale): string {
+  // Bài cũ có link tuyệt đối tới chính site: coi như link nội bộ.
+  const own = raw.match(OWN_HOST);
+  const href = own ? raw.slice(own[0].length).replace(/^(?=[?#]|$)/, '/') : raw;
   if (!href.startsWith('/') || href.startsWith('//')) return href;
   const cut = href.search(/[?#]/);
   const path = cut === -1 ? href : href.slice(0, cut);

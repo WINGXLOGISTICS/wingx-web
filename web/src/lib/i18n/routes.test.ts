@@ -163,6 +163,25 @@ describe('contentHref', () => {
     expect(contentHref('/vi/kho-bai/', 'en')).toBe('/kho-bai/');
   });
 
+  it('link tuyệt đối tới chính site (web thật, www, staging) đổi thành địa chỉ tương đối rồi sửa như trên', () => {
+    expect(contentHref('https://wingx-logistics.vn/blog/some-post/', 'en')).toBe(
+      '/en/blog/some-post/',
+    );
+    expect(contentHref('https://www.wingx-logistics.vn/quote/?service=warehouse', 'en')).toBe(
+      '/en/quote/?service=warehouse',
+    );
+    expect(contentHref('https://staging.wingx-logistics.vn/vi/kho-bai/', 'vi')).toBe('/kho-bai/');
+    expect(contentHref('http://wingx-logistics.vn', 'en')).toBe('/en/');
+    expect(contentHref('https://wingx-logistics.vn/#form', 'vi')).toBe('/#form');
+    expect(contentHref('https://wingx-logistics.vn/blog/bai-x/', 'vi')).toBe('/blog/bai-x/');
+    expect(contentHref('https://wingx-logistics.vn.evil.com/blog/x/', 'en')).toBe(
+      'https://wingx-logistics.vn.evil.com/blog/x/',
+    );
+    expect(contentHref('https://other.wingx-logistics.vn/blog/x/', 'en')).toBe(
+      'https://other.wingx-logistics.vn/blog/x/',
+    );
+  });
+
   it('giữ nguyên link ngoài, mailto, tel, neo, file tĩnh và địa chỉ đã đúng', () => {
     for (const l of ['en', 'vi'] as const) {
       for (const href of [
