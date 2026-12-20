@@ -72,11 +72,67 @@ export const careers = {
       text: 'Applying takes about 3 minutes. You get a confirmation email straight away.',
     },
     applyTitle: (title: string) => `Apply for ${title}`,
-    // Form ứng tuyển ở R15 (b). Đến lúc đó ứng viên gửi CV qua email.
-    applyByEmail: [
-      'Email your CV as a PDF to',
-      ', with the role in the subject line. We reply as soon as possible.',
+  },
+  // Form ứng tuyển (SPEC R15 mục 5), chữ từ canvas Apply.dc.html.
+  form: {
+    intro:
+      'Fill in your details and attach your CV. You get a confirmation email as soon as you send it.',
+    name: 'Full name',
+    phone: 'Phone',
+    email: 'Email',
+    emailHelp: 'We send your confirmation and interview details here.',
+    cv: 'CV',
+    cvChoose: 'Choose your CV',
+    cvHelp: 'PDF, up to 5 MB',
+    link: 'Portfolio or LinkedIn link',
+    why: 'Why are you a good fit?',
+    whyHelp: 'Up to 500 characters.',
+    optional: '(optional)',
+    foundVia: 'Where did you hear about this role?',
+    // Câu đồng ý có link Privacy ở cuối: [trước] Privacy policy [sau].
+    consent: [
+      'I agree that WingX Logistics may keep and use this application for hiring for 12 months, as set out in the',
+      'Privacy policy',
+      '.',
     ],
+    submit: 'Send application',
+    sending: 'Sending…',
+    hasErrors: 'Please check the highlighted fields.',
+    errors: {
+      name: 'Enter your full name.',
+      phone: 'Enter a phone number we can call, for example 0901 234 567.',
+      email: 'Enter an email address, for example name@example.com.',
+      cv: 'Attach your CV as a PDF.',
+      cvType: 'Your CV must be a PDF file.',
+      cvSize: 'Your CV is larger than 5 MB. Please make it smaller and try again.',
+      link: 'Enter a full link starting with https://.',
+      why: 'Keep it to 500 characters.',
+      found_via: 'Choose where you heard about this role.',
+      consent: 'Tick the box so we can keep your application.',
+    },
+  },
+  sent: {
+    metaTitle: 'Application sent',
+    title: 'We have your application',
+    // [trước] email [sau]; không có email (trang tĩnh) thì dùng noEmail.
+    lead: ['A confirmation is on its way to', '. If you cannot find it, check your spam folder.'],
+    noEmail:
+      'A confirmation is on its way to your email. If you cannot find it, check your spam folder.',
+    idLabel: 'Application ID',
+    next: 'We read every application and get back to you as soon as possible if it looks like a fit.',
+    others: 'See other roles',
+  },
+  failed: {
+    metaTitle: 'Application not sent',
+    title: 'If something goes wrong',
+    // [trước] email [sau]
+    body: [
+      'Your application did not go through. Please try again, or email your CV to',
+      'with the role in the subject line.',
+    ],
+    rate: 'You have sent several applications in a short time. Please wait an hour and try again.',
+    closed: 'This role is no longer open.',
+    back: 'See open roles',
   },
   // Dòng ở trang About khi có vị trí mở (SPEC R15 mục 8), theo ngôn ngữ của trang About.
   aboutHiring: { en: 'We are hiring', vi: 'WingX đang tuyển dụng' },
