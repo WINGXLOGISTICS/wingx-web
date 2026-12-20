@@ -13,8 +13,8 @@ for (const path of ['/en/warehouse/', '/en/all-in-one/']) {
   });
 }
 
-// SPEC R18 mục 11: mỗi gói luôn mở đúng form. Lỗi cũ: gói "Warehouse + transport" trỏ tới all-in-one.
-// Bấm mỗi gói 5 lần liên tiếp, quay lại bằng nút Back (trang có thể lấy từ bfcache) giữa các lần.
+// SPEC R18 mục 8, 11: mỗi gói luôn mở popup với đúng form. Lỗi cũ: gói "Warehouse + transport"
+// trỏ tới all-in-one. Bấm mỗi gói 5 lần liên tiếp, đóng popup giữa các lần (form dựng lại mỗi lần mở).
 const plans = [
   { name: 'Warehouse only', service: 'warehouse' },
   { name: 'Warehouse + transport', service: 'warehouse-transport' },
@@ -24,18 +24,20 @@ const plans = [
 for (const path of ['/en/warehouse/', '/en/all-in-one/']) {
   test(`${path}: mỗi gói bấm 5 lần đều ra đúng form`, async ({ page }) => {
     await page.goto(path);
-    for (const plan of plans) {
-      for (let i = 0; i < 5; i++) {
+    const dialog = page.getByRole('dialog', { name: 'Get a quote' });
+    for (let round = 0; round < 5; round++) {
+      for (const plan of plans) {
         const card = page.locator('article', {
           has: page.getByRole('heading', { name: plan.name }),
         });
         await card.getByRole('link', { name: 'Get a quote' }).click();
-        await expect(page).toHaveURL(new RegExp(`[?&]service=${plan.service}(&|$)`));
-        await expect(page.locator('form')).toHaveAttribute('novalidate', '');
-        await expect(page.locator('input[name="service"]:checked')).toHaveValue(plan.service);
-        await page.goBack();
-        await expect(page).toHaveURL(new RegExp(`${path}$`));
+        await expect(dialog.locator('form')).toHaveAttribute('novalidate', '');
+        await expect(dialog.locator('input[name="service"]:checked')).toHaveValue(plan.service);
+        await expect(dialog.getByText(`Service: ${plan.name}`)).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
       }
     }
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
   });
 }

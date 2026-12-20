@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { quoteHref, readQuoteLink } from './quote-link';
+import { isQuotePath, quoteHref, readQuoteLink } from './quote-link';
 
 // SPEC R8 Đợt 2, mục 1: nút báo giá mang theo lựa chọn, form tự điền giá trị hợp lệ.
 
@@ -71,5 +71,19 @@ describe('readQuoteLink', () => {
     ).toEqual({ tr: [] });
     expect(readQuoteLink('?qty=1000001&months=0', warehouses)).toEqual({ tr: [] });
     expect(readQuoteLink('', warehouses)).toEqual({ tr: [] });
+  });
+});
+
+// SPEC R18 mục 8: link tới trang báo giá (mọi ngôn ngữ) mở popup, trừ khi đang ở chính trang đó.
+describe('isQuotePath', () => {
+  it('nhận trang báo giá của cả hai ngôn ngữ', () => {
+    expect(isQuotePath(quoteHref({ service: 'warehouse' }, 'en').split('?')[0]!)).toBe(true);
+    expect(isQuotePath(quoteHref({}, 'vi'))).toBe(true);
+  });
+
+  it('trang khác, trang đã gửi, trang lỗi thì không', () => {
+    expect(isQuotePath('/')).toBe(false);
+    expect(isQuotePath(`${quoteHref({}, 'en')}sent/`)).toBe(false);
+    expect(isQuotePath('/en/warehouse/')).toBe(false);
   });
 });

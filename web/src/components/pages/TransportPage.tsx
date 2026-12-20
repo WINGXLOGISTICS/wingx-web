@@ -3,7 +3,8 @@ import { pageMeta } from '@/lib/seo';
 import { homeText } from '@/content/home';
 import { transportText } from '@/content/transport';
 import type { Locale } from '@/lib/i18n/locales';
-import { localizedPath, pagePath } from '@/lib/i18n/routes';
+import { pagePath } from '@/lib/i18n/routes';
+import { quoteHref } from '@/lib/quote-link';
 import { CtaBand } from '@/components/shared/CtaBand';
 import { ServicePicker } from '@/components/shared/ServicePicker';
 import { Stats } from '@/components/shared/Stats';
@@ -59,7 +60,8 @@ export async function TransportPage({ locale }: { locale: Locale }) {
             <h1 className={styles.h1}>{transport.hero.title}</h1>
             <p className={`lead ${styles.dark}`}>{transport.hero.lead}</p>
             <div className={styles.actions}>
-              <a className="btn" href={localizedPath('quote', locale)}>
+              {/* Popup mở thẳng form Vận tải (SPEC R18 mục 8). */}
+              <a className="btn" href={quoteHref({ service: 'transport' }, locale)}>
                 {transport.hero.cta}
               </a>
               {transportServices.length > 0 && (
@@ -157,7 +159,11 @@ export async function TransportPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <CtaBand {...transport.band} locale={locale} />
+        <CtaBand
+          {...transport.band}
+          locale={locale}
+          href={quoteHref({ service: 'transport' }, locale)}
+        />
       </>
     </>
   );

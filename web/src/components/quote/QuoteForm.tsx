@@ -18,6 +18,7 @@ import {
 } from '@wingx/quote';
 import { quoteText, uiText } from '@/content/quote';
 import type { Locale } from '@/lib/i18n/locales';
+import { glossaryEnglish } from '@/lib/i18n/glossary';
 import { localizedPath } from '@/lib/i18n/routes';
 import { track } from '@/lib/analytics';
 import { readSource, rememberSource } from '@/lib/lead-source';
@@ -69,12 +70,15 @@ export function QuoteForm({
   hotline,
   privacyHref = null,
   locale = 'en',
+  search,
 }: {
   locale?: Locale;
   warehouses: WarehouseOption[];
   hotline: string | null;
   /** Link trang Privacy, khi trang có trên bản dựng này (SPEC R8 Đợt 3, mục 3). */
   privacyHref?: string | null;
+  /** Lựa chọn điền sẵn dạng "?service=…" (popup báo giá); mặc định lấy từ địa chỉ trang. */
+  search?: string;
 }) {
   const { quote, fieldErrors } = quoteText[locale];
   const L = (text: string) => uiText(locale, text);
@@ -88,13 +92,17 @@ export function QuoteForm({
   const [captchaReset, setCaptchaReset] = useState(0);
   // Script captcha chỉ tải khi phần câu hỏi hiện ra (đã chọn dịch vụ).
   const [picked, setPicked] = useState(false);
+  // SPEC R18 mục 9: đã chọn dịch vụ thì ẩn khối chọn, chỉ còn form và link "Đổi dịch vụ".
+  const [chosen, setChosen] = useState('');
+  const [changing, setChanging] = useState(false);
+  const changeBar = useRef<HTMLDivElement>(null);
 
   // Điền sẵn lựa chọn từ link (SPEC R8 Đợt 2, mục 1; lib/quote-link.ts), ghi thời điểm mở form.
   useEffect(() => {
     const el = form.current;
     if (!el) return;
     const pre = readQuoteLink(
-      window.location.search,
+      search ?? window.location.search,
       warehouses.map((w) => w.slug),
     );
     const pick = (sel: string) => el.querySelector<HTMLInputElement>(sel);
@@ -121,7 +129,10 @@ export function QuoteForm({
     const source = readSource(window.sessionStorage);
     for (const f of SOURCE_FIELDS) set(f, source[f]);
     el.noValidate = true;
-  }, [sent]);
+    // Cả khi trình duyệt tự khôi phục lựa chọn cũ (không có sự kiện change).
+    setChosen(pick('input[name="service"]:checked')?.value ?? '');
+    setChanging(false);
+  }, [sent, search, warehouses]);
 
   const has = (f: QuoteField) => errors.includes(f);
   const err = (f: QuoteField) =>
@@ -140,7 +151,13 @@ export function QuoteForm({
   function onChange(e: FormEvent<HTMLFormElement>) {
     // quote_start: lần đầu khách điền một ô sau khi chọn dịch vụ (SPEC R12 Đợt 2).
     const name = (e.target as HTMLInputElement).name;
-    if (name === 'service') setPicked(true);
+    if (name === 'service') {
+      setPicked(true);
+      const first = !chosen;
+      setChosen((e.target as HTMLInputElement).value);
+      // Khối chọn vừa ẩn: đưa con trỏ tới dòng "Dịch vụ: … Đổi dịch vụ" để không mất vị trí.
+      if (first) requestAnimationFrame(() => changeBar.current?.focus());
+    }
     if (!quoteStarted.current && name && name !== 'service' && service()) {
       quoteStarted.current = true;
       track('quote_start', { service: service() });
@@ -244,7 +261,31 @@ export function QuoteForm({
         <input key={f} type="hidden" name={f} />
       ))}
 
-      <fieldset className={styles.pick}>
+      {chosen && !changing && (
+        <div ref={changeBar} tabIndex={-1} className={styles.change}>
+          <span>
+            {quote.pick.chosen}{' '}
+            <strong>
+              {[...quote.pick.options, quote.pick.extra].find((o) => o.value === chosen)?.name}
+            </strong>
+          </span>
+          <button
+            type="button"
+            className={styles.linkButton}
+            onClick={() => {
+              setChanging(true);
+              requestAnimationFrame(() =>
+                form.current
+                  ?.querySelector<HTMLInputElement>('input[name="service"]:checked')
+                  ?.focus(),
+              );
+            }}
+          >
+            {quote.pick.change}
+          </button>
+        </div>
+      )}
+      <fieldset className={styles.pick} hidden={Boolean(chosen) && !changing}>
         <legend className={styles.pickTitle}>{quote.pick.title}</legend>
         <p className="muted">{quote.pick.lead}</p>
         <div className={styles.cards}>
@@ -264,7 +305,22 @@ export function QuoteForm({
               />
               <img src={`/icons/wingx-${o.icon}-light.svg`} alt="" width={64} height={64} />
               <span className={styles.cardName}>{o.name}</span>
-              <span className={styles.cardDesc}>{o.desc}</span>
+              {'points' in o ? (
+                <ul className={styles.cardList}>
+                  {o.points.map((p) => (
+                    <li key={p.text}>
+                      {p.abbr && (
+                        <>
+                          <abbr title={glossaryEnglish(p.abbr) ?? undefined}>{p.abbr}</abbr> –{' '}
+                        </>
+                      )}
+                      {p.text}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <span className={styles.cardDesc}>{o.desc}</span>
+              )}
             </label>
           ))}
         </div>
