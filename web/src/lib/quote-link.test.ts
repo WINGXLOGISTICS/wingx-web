@@ -5,25 +5,29 @@ import { quoteHref, readQuoteLink } from './quote-link';
 
 describe('quoteHref', () => {
   it('không có lựa chọn thì là /quote/ trống', () => {
-    expect(quoteHref()).toBe('/quote/');
-    expect(quoteHref({})).toBe('/quote/');
+    expect(quoteHref()).toBe('/en/quote/');
+    expect(quoteHref({})).toBe('/en/quote/');
   });
 
   it('kho: dịch vụ, kho, đơn vị m², diện tích, số tháng', () => {
     expect(
       quoteHref({ service: 'warehouse', warehouse: 'song-than-3', area: 300, months: 12 }),
-    ).toBe('/quote/?service=warehouse&warehouse=song-than-3&unit=m2&qty=300&months=12');
+    ).toBe('/en/quote/?service=warehouse&warehouse=song-than-3&unit=m2&qty=300&months=12');
   });
 
   it('bỏ diện tích, số tháng không hợp lệ', () => {
     expect(quoteHref({ service: 'warehouse', warehouse: 'an-suong', area: 50.5, months: 0 })).toBe(
-      '/quote/?service=warehouse&warehouse=an-suong',
+      '/en/quote/?service=warehouse&warehouse=an-suong',
     );
   });
 
   it('vận tải: mã dịch vụ đang mở; dịch vụ "soon" thì không kèm mã', () => {
-    expect(quoteHref({ service: 'transport', tr: 'FCL' })).toBe('/quote/?service=transport&tr=FCL');
-    expect(quoteHref({ service: 'all-in-one', tr: 'EXPRESS' })).toBe('/quote/?service=all-in-one');
+    expect(quoteHref({ service: 'transport', tr: 'FCL' })).toBe(
+      '/en/quote/?service=transport&tr=FCL',
+    );
+    expect(quoteHref({ service: 'all-in-one', tr: 'EXPRESS' })).toBe(
+      '/en/quote/?service=all-in-one',
+    );
   });
 });
 

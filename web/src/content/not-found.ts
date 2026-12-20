@@ -1,5 +1,5 @@
 import type { Locale } from '../lib/i18n/locales';
-import { localizedPath } from '../lib/i18n/routes';
+import { localizedPath, PAGE_PATHS } from '../lib/i18n/routes';
 import { routes } from './home';
 
 /** Chữ trang 404. SPEC R8 Đợt 4, mục 2. */
@@ -8,7 +8,7 @@ export const notFoundPage = {
   title: "We can't find that page.",
   lead: 'The link may be old or mistyped. These pages are a good place to start.',
   links: [
-    { label: 'Home', href: '/' as string, primary: false },
+    { label: 'Home', href: PAGE_PATHS.home.en as string, primary: false },
     { label: 'View warehouses', href: routes.warehouse as string, primary: false },
     { label: 'Get a quote', href: routes.quote as string, primary: true },
   ],

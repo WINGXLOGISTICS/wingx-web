@@ -4,8 +4,8 @@ import { expect, test } from '@playwright/test';
 // Senior chỉ có chữ tiếng Anh (dùng tạm khi chưa dịch).
 
 const PAIRS = [
-  ['/careers/', '/vi/tuyen-dung/'],
-  ['/careers/marketing-intern/', '/vi/tuyen-dung/marketing-intern/'],
+  ['/en/careers/', '/tuyen-dung/'],
+  ['/en/careers/marketing-intern/', '/tuyen-dung/marketing-intern/'],
 ] as const;
 
 const alt = (html: string, lang: string) =>
@@ -34,23 +34,23 @@ test.describe('HTML (một lần)', () => {
   });
 
   test('JobPosting của trang tiếng Việt trỏ về địa chỉ tiếng Việt', async ({ request }) => {
-    const html = await (await request.get('/vi/tuyen-dung/marketing-intern/')).text();
+    const html = await (await request.get('/tuyen-dung/marketing-intern/')).text();
     expect(html).toContain('"@type":"JobPosting"');
-    expect(html).toMatch(/"url":"https?:\/\/[^"]+\/vi\/tuyen-dung\/marketing-intern\/"/);
+    expect(html).toMatch(/"url":"https?:\/\/[^"]+\/tuyen-dung\/marketing-intern\/"/);
   });
 });
 
 test('menu bản tiếng Việt dẫn tới /vi/tuyen-dung/', async ({ page, isMobile }) => {
-  await page.goto('/vi/');
+  await page.goto('/');
   if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await expect(page.getByRole('link', { name: 'Tuyển dụng' }).first()).toHaveAttribute(
     'href',
-    '/vi/tuyen-dung/',
+    '/tuyen-dung/',
   );
 });
 
 test('trang danh sách tiếng Việt: chữ, thẻ vị trí, 5 bước', async ({ page }) => {
-  await page.goto('/vi/tuyen-dung/');
+  await page.goto('/tuyen-dung/');
   await expect(page.locator('h1')).toHaveText(
     'Cùng WingX định hình tương lai logistics cho doanh nghiệp vừa và nhỏ.',
   );
@@ -61,7 +61,7 @@ test('trang danh sách tiếng Việt: chữ, thẻ vị trí, 5 bước', async
   await expect(intern.locator('[data-chip]').first()).toHaveText(/Toàn thời gian/i);
   await expect(intern.getByRole('link', { name: /Xem mô tả đầy đủ/ })).toHaveAttribute(
     'href',
-    '/vi/tuyen-dung/marketing-intern/',
+    '/tuyen-dung/marketing-intern/',
   );
   // Vị trí chưa dịch: dùng tạm chữ tiếng Anh, không mất khỏi trang.
   await expect(page.locator('article', { hasText: 'Senior Marketing Executive' })).toBeVisible();
@@ -71,18 +71,18 @@ test('trang danh sách tiếng Việt: chữ, thẻ vị trí, 5 bước', async
 });
 
 test('nút EN | VI chuyển đúng trang vị trí, hai chiều', async ({ page, isMobile }) => {
-  await page.goto('/careers/marketing-intern/');
+  await page.goto('/en/careers/marketing-intern/');
   if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await page.locator('a[hreflang="vi"]:visible').first().click();
-  await expect(page).toHaveURL(/\/vi\/tuyen-dung\/marketing-intern\/$/);
+  await expect(page).toHaveURL(/\/tuyen-dung\/marketing-intern\/$/);
   await expect(page.locator('h1')).toHaveText('Thực tập sinh Marketing');
   if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await page.locator('a[hreflang="en"]:visible').first().click();
-  await expect(page).toHaveURL(/\/careers\/marketing-intern\/$/);
+  await expect(page).toHaveURL(/\/en\/careers\/marketing-intern\/$/);
 });
 
 test('trang vị trí tiếng Việt: mục, form trong popup gửi lang=vi', async ({ page }) => {
-  await page.goto('/vi/tuyen-dung/marketing-intern/');
+  await page.goto('/tuyen-dung/marketing-intern/');
   await expect(page.getByRole('heading', { name: 'Bạn sẽ làm' })).toBeVisible();
   await page.getByRole('link', { name: 'Ứng tuyển vị trí này' }).click();
   const dialog = page.getByRole('dialog', { name: 'Ứng tuyển Thực tập sinh Marketing' });
@@ -95,15 +95,15 @@ test('trang vị trí tiếng Việt: mục, form trong popup gửi lang=vi', as
 });
 
 test('trang đã gửi và trang lỗi tiếng Việt', async ({ page }) => {
-  await page.goto('/vi/tuyen-dung/da-gui/?id=UV-2612-0001');
+  await page.goto('/tuyen-dung/da-gui/?id=UV-2612-0001');
   await expect(
     page.getByRole('heading', { name: 'Chúng tôi đã nhận hồ sơ của bạn' }),
   ).toBeVisible();
   await expect(page.getByText('UV-2612-0001')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Xem vị trí khác' })).toHaveAttribute(
     'href',
-    '/vi/tuyen-dung/',
+    '/tuyen-dung/',
   );
-  await page.goto('/vi/tuyen-dung/loi/');
+  await page.goto('/tuyen-dung/loi/');
   await expect(page.getByRole('heading', { name: 'Nếu có trục trặc' })).toBeVisible();
 });

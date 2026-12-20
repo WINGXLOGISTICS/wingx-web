@@ -203,12 +203,12 @@ final class ApplyHandlerTest extends TestCase
 
     public function testRedirectPath(): void
     {
-        self::assertSame('/careers/sent/?id=UV-2612-0001', ApplyHandler::redirectPath(true, 'UV-2612-0001'));
-        self::assertSame('/careers/sent/', ApplyHandler::redirectPath(true, null));
-        self::assertSame('/careers/error/', ApplyHandler::redirectPath(false, null));
+        self::assertSame('/en/careers/sent/?id=UV-2612-0001', ApplyHandler::redirectPath(true, 'UV-2612-0001'));
+        self::assertSame('/en/careers/sent/', ApplyHandler::redirectPath(true, null));
+        self::assertSame('/en/careers/error/', ApplyHandler::redirectPath(false, null));
         // SPEC R15 mục 10: form tiếng Việt quay về trang tiếng Việt.
-        self::assertSame('/vi/tuyen-dung/da-gui/?id=UV-2612-0001', ApplyHandler::redirectPath(true, 'UV-2612-0001', 'vi'));
-        self::assertSame('/vi/tuyen-dung/loi/', ApplyHandler::redirectPath(false, null, 'vi'));
+        self::assertSame('/tuyen-dung/da-gui/?id=UV-2612-0001', ApplyHandler::redirectPath(true, 'UV-2612-0001', 'vi'));
+        self::assertSame('/tuyen-dung/loi/', ApplyHandler::redirectPath(false, null, 'vi'));
         self::assertSame('vi', ApplyHandler::lang(['lang' => 'vi']));
         self::assertSame('en', ApplyHandler::lang(['lang' => 'fr']));
         self::assertSame('en', ApplyHandler::lang([]));

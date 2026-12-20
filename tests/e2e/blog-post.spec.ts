@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 // SPEC R9: trang bài theo mẫu T2-v6. Dữ liệu: bài mẫu trong tests/fixtures/home.json.
 
-const URL = '/blog/sample-post-for-tests/';
+const URL = '/en/blog/sample-post-for-tests/';
 
 test.beforeEach(async ({ page }) => {
   await page.goto(URL);
@@ -12,10 +12,10 @@ test.beforeEach(async ({ page }) => {
 
 test('phần đầu: đường dẫn, tiêu đề, mô tả, ngày, thời gian đọc', async ({ page }) => {
   const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
-  await expect(crumbs.getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog/');
+  await expect(crumbs.getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/en/blog/');
   await expect(crumbs.getByRole('link', { name: 'Costs and tips' })).toHaveAttribute(
     'href',
-    '/blog/topic/costs-and-tips/',
+    '/en/blog/topic/costs-and-tips/',
   );
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Sample post for tests: preparing warehouse space before Tet',
@@ -47,7 +47,7 @@ test('đủ các khối nội dung', async ({ page }) => {
   await expect(article.locator('strong', { hasText: 'automated tests' })).toBeVisible();
   await expect(article.getByRole('link', { name: 'link to the quote page' })).toHaveAttribute(
     'href',
-    '/quote/',
+    '/en/quote/',
   );
   await expect(article.locator('ul:not(section ul) > li')).toHaveCount(2);
   await expect(article.locator('ol:not(section ol) > li')).toHaveCount(2);
@@ -74,14 +74,14 @@ test('khung báo giá dẫn tới /quote/; Related posts tối đa 3 bài cùng 
   ).toBeVisible();
   await expect(page.locator('aside').getByRole('link', { name: 'Get a quote' })).toHaveAttribute(
     'href',
-    '/quote/',
+    '/en/quote/',
   );
   // Dữ liệu mẫu có 5 bài Costs and tips khác (tests/fixtures/blog-extra.ts).
   const related = page.getByRole('heading', { name: 'Related posts' });
   await expect(related).toHaveCount(1);
   const links = page
     .getByRole('region', { name: 'Related posts' })
-    .locator('h3 a[href^="/blog/fixture-post-"]');
+    .locator('h3 a[href^="/en/blog/fixture-post-"]');
   expect(await links.count()).toBeGreaterThan(0);
   expect(await links.count()).toBeLessThanOrEqual(3);
 });
@@ -96,7 +96,7 @@ test('SEO: tiêu đề, mô tả, canonical', async ({ page }) => {
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    /\/blog\/sample-post-for-tests\/$/,
+    /\/en\/blog\/sample-post-for-tests\/$/,
   );
 });
 
@@ -108,7 +108,7 @@ test('tối đa 1 Ghost X, không có lỗi axe serious hoặc critical', async 
 });
 
 test('bài không có thì không có trang', async ({ page }) => {
-  const res = await page.goto('/blog/no-such-post/');
+  const res = await page.goto('/en/blog/no-such-post/');
   expect(res?.status()).toBe(404);
 });
 
@@ -123,14 +123,14 @@ test('schema Article hợp lệ, trỏ về Organization (SPEC R11)', async ({ p
   expect(ld.publisher['@id']).toBe(org['@id']);
   expect(ld.headline).toBe('Sample post for tests: preparing warehouse space before Tet');
   expect(ld.datePublished).toBe('2026-12-18');
-  expect(ld.mainEntityOfPage).toMatch(/\/blog\/sample-post-for-tests\/$/);
+  expect(ld.mainEntityOfPage).toMatch(/\/en\/blog\/sample-post-for-tests\/$/);
   expect(ld.image[0]).toMatch(/^https?:\/\//);
 });
 
 test('tiêu đề chia dòng đều, đoạn văn không để một chữ lẻ ở dòng cuối (Nhi, 19/12/2026)', async ({
   page,
 }) => {
-  await page.goto('/blog/sample-post-for-tests/');
+  await page.goto('/en/blog/sample-post-for-tests/');
   const wrap = (sel: string) =>
     page
       .locator(sel)

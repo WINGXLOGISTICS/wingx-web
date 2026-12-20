@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 // SPEC R15 mục 4, 5: form ứng tuyển trong popup trên trang vị trí (địa chỉ có #apply mở sẵn popup). /api/apply.php được giả lập (máy chủ e2e chỉ có file tĩnh).
 
-const JOB = '/careers/marketing-intern/#apply';
+const JOB = '/en/careers/marketing-intern/#apply';
 const pdf = (size = 2048) => {
   const b = Buffer.alloc(size, 0x20);
   b.write('%PDF-1.7\n');
@@ -96,16 +96,16 @@ test('máy chủ lỗi: hiện khung lỗi kèm email info@', async ({ page }) =
 });
 
 test('trang /careers/sent/ đọc mã trên địa chỉ, bỏ mã lạ', async ({ page }) => {
-  await page.goto('/careers/sent/?id=UV-2612-0418');
+  await page.goto('/en/careers/sent/?id=UV-2612-0418');
   await expect(page.getByRole('heading', { name: 'We have your application' })).toBeVisible();
   await expect(page.getByText('UV-2612-0418')).toBeVisible();
-  await page.goto('/careers/sent/?id=%3Cb%3Ex');
+  await page.goto('/en/careers/sent/?id=%3Cb%3Ex');
   await expect(page.getByText('Application ID')).toHaveCount(0);
   await axe(page);
 });
 
 test('trang /careers/error/ mời thử lại hoặc gửi CV qua info@', async ({ page }) => {
-  await page.goto('/careers/error/');
+  await page.goto('/en/careers/error/');
   await expect(page.getByRole('heading', { name: 'If something goes wrong' })).toBeVisible();
   await expect(
     page.locator('#main').getByRole('link', { name: 'info@wingx-logistics.vn' }),
@@ -125,7 +125,7 @@ test.describe('popup', () => {
     page,
     isMobile,
   }) => {
-    await page.goto('/careers/marketing-intern/');
+    await page.goto('/en/careers/marketing-intern/');
     await expect(dialog(page)).toBeHidden();
     const open = page.getByRole('link', { name: 'Apply for this role' });
     await open.click();

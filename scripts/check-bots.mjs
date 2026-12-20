@@ -12,7 +12,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const BOTS = JSON.parse(readFileSync(join(ROOT, 'api', 'bots.json'), 'utf8')).bots;
 
 /** Trang chủ, 1 trang kho, 1 bài blog. */
-export const PATHS = ['/', '/warehouse/song-than-3/', '/blog/'];
+// SPEC R18 mục 2: bản Việt ở gốc, bản Anh dưới /en/.
+export const PATHS = ['/', '/kho-bai/song-than-3/', '/blog/', '/en/', '/en/warehouse/song-than-3/'];
 
 /**
  * @param {{ base: string, paths?: string[], bots?: typeof BOTS, fetchFn?: Function }} o

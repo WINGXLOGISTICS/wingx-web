@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 test.describe('menu mobile', () => {
   test.beforeEach(async ({ page, isMobile }) => {
     test.skip(!isMobile, 'chỉ mobile');
-    await page.goto('/about/');
+    await page.goto('/en/about/');
   });
 
   test('nút ba gạch có tên Menu, 44 px; mở thì thành Close, có Home đầu danh sách', async ({
@@ -25,7 +25,7 @@ test.describe('menu mobile', () => {
     await expect(close).toHaveAttribute('aria-expanded', 'true');
     const links = header.locator('#mobile-menu a');
     await expect(links.first()).toHaveText('Home');
-    await expect(links.first()).toHaveAttribute('href', '/');
+    await expect(links.first()).toHaveAttribute('href', '/en/');
   });
 
   test('đầu trang chỉ có logo và nút menu; Get a quote nằm trong menu', async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe('menu mobile', () => {
     await header.getByRole('button', { name: 'Menu' }).click();
     const cta = header.locator('#mobile-menu').getByRole('link', { name: 'Get a quote' });
     await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute('href', '/quote/');
+    await expect(cta).toHaveAttribute('href', '/en/quote/');
     await expect(cta).toHaveCSS('background-color', 'rgb(196, 58, 14)');
     const [panel, link] = await Promise.all([
       header.locator('#mobile-menu').boundingBox(),
@@ -63,7 +63,7 @@ test.describe('menu mobile', () => {
   });
 
   test('bản Việt: nút Menu, đóng là Đóng, có Nhận báo giá trong menu', async ({ page }) => {
-    await page.goto('/vi/');
+    await page.goto('/');
     const header = page.locator('header');
     await expect(header.getByRole('link', { name: 'Nhận báo giá' })).toBeHidden();
     await header.getByRole('button', { name: 'Menu' }).click();
@@ -77,7 +77,7 @@ test.describe('menu mobile', () => {
 test.describe('đầu trang desktop giữ nguyên', () => {
   test('có Get a quote, không có nút menu', async ({ page, isMobile }) => {
     test.skip(isMobile, 'chỉ desktop');
-    await page.goto('/about/');
+    await page.goto('/en/about/');
     const header = page.locator('header');
     await expect(header.getByRole('link', { name: 'Get a quote' })).toBeVisible();
     await expect(header.getByRole('button', { name: 'Menu' })).toBeHidden();
@@ -89,7 +89,7 @@ test.describe('đầu trang desktop giữ nguyên', () => {
 test.describe('đầu trang không xuống dòng (901 đến 1440 px)', () => {
   test.skip(({ isMobile }) => isMobile, 'đổi khổ màn hình trên dự án desktop');
 
-  for (const path of ['/', '/vi/']) {
+  for (const path of ['/en/', '/']) {
     for (const width of [901, 960, 1024, 1050, 1080, 1081, 1100, 1280, 1440]) {
       test(`${path} ở ${width} px: mỗi link và nút đầu trang một dòng, logo không bị co`, async ({
         page,
@@ -132,7 +132,7 @@ test.describe('đầu trang không xuống dòng (901 đến 1440 px)', () => {
 
   test('1024 px: nút ba gạch, menu có nút báo giá; 1081 px: link đầy đủ', async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 800 });
-    await page.goto('/vi/');
+    await page.goto('/');
     const header = page.locator('header');
     const btn = header.getByRole('button', { name: 'Menu' });
     await expect(btn).toBeVisible();
@@ -151,7 +151,7 @@ test.describe('đầu trang không xuống dòng (901 đến 1440 px)', () => {
 test.describe('menu Our services (desktop)', () => {
   test.beforeEach(async ({ page, isMobile }) => {
     test.skip(isMobile, 'chỉ desktop');
-    await page.goto('/about/');
+    await page.goto('/en/about/');
   });
 
   test('aria-expanded đổi khi mở, Esc đóng và trả focus', async ({ page }) => {
@@ -177,7 +177,7 @@ test.describe('dải ảnh Walk through every warehouse', () => {
     isMobile,
   }) => {
     test.skip(isMobile, 'chỉ desktop');
-    await page.goto('/warehouse/');
+    await page.goto('/en/warehouse/');
     const car = page.getByRole('region', { name: 'All warehouses' });
     const prev = page.getByRole('button', { name: 'Previous warehouse' });
     const next = page.getByRole('button', { name: 'Next warehouse' });
@@ -200,7 +200,7 @@ test.describe('dải ảnh Walk through every warehouse', () => {
 
   test('mobile: không có nút, giữ chữ SCROLL SIDEWAYS', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'chỉ mobile');
-    await page.goto('/warehouse/');
+    await page.goto('/en/warehouse/');
     await expect(page.getByText(/SCROLL SIDEWAYS/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Next warehouse' })).toBeHidden();
   });

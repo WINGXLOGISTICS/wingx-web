@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // SPEC R17: khối số liệu dạng chữ. Bài mẫu: fixture-post-02 (tests/fixtures/blog-extra.ts),
 // có 1 hình ảnh rồi các khối stats, checklist, timeline, table, bars (single, stacked, range), card.
 
-const PAGE = '/blog/fixture-post-02/';
+const PAGE = '/en/blog/fixture-post-02/';
 
 test.beforeEach(async ({ page }) => {
   await page.goto(PAGE);

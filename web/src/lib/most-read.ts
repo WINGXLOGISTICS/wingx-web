@@ -62,14 +62,21 @@ export async function fetchPathViews(
 
 const SLUG = /^[a-z0-9-]+$/;
 
+/**
+ * Địa chỉ blog trước R18 (bản Việt từng nằm dưới /vi/blog/), còn trong số liệu 90 ngày của Umami.
+ * Bản Anh cũ ở /blog/ nay trùng địa chỉ bản Việt nên không tách được; lượt xem đó tính cho bản Việt.
+ */
+const LEGACY_BLOG: Record<Locale, string[]> = { en: [], vi: ['/vi/blog/'] };
+
 /** Lượt xem từng bài của một ngôn ngữ. Bỏ trang danh sách, trang chủ đề và đường dẫn lạ. */
 export function viewsBySlug(rows: PathViews[], l: Locale): Map<string, number> {
-  const prefix = PAGE_PATHS.blog[l];
+  const prefixes = [PAGE_PATHS.blog[l], ...LEGACY_BLOG[l]];
   const out = new Map<string, number>();
   for (const { x, y } of rows) {
     if (!Number.isFinite(y) || y <= 0) continue;
     const path = x.split(/[?#]/)[0] ?? '';
-    if (!path.startsWith(prefix)) continue;
+    const prefix = prefixes.find((p) => path.startsWith(p));
+    if (!prefix) continue;
     const slug = path.slice(prefix.length).replace(/\/$/, '');
     if (!SLUG.test(slug)) continue;
     out.set(slug, (out.get(slug) ?? 0) + y);

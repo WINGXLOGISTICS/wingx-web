@@ -5,7 +5,7 @@ import { localeField } from './locale';
 // Vị trí tuyển dụng (SPEC R15 mục 2). Chỉ vị trí "Open" hiện trên /careers/.
 // Văn phòng và email lấy từ "Thông tin chung", không nhập ở đây.
 // Tên ô là hợp đồng với web (web/src/lib/sanity.ts): đổi tên thì sửa cả hai.
-// Chữ hiện trên trang có bản tiếng Anh và tiếng Việt (trang /vi/tuyen-dung/); thiếu bản tiếng Việt
+// Chữ hiện trên trang có bản tiếng Anh và tiếng Việt (trang /tuyen-dung/); thiếu bản tiếng Việt
 // thì Studio cảnh báo, web dùng tạm bản tiếng Anh.
 
 const lines = (name: string, title: string, description: string, required = false) =>

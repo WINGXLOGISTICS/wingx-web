@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Tiếng Việt là ngôn ngữ mặc định (R18 c): bản Việt chuyển từ `/vi/...` lên gốc (`/kho-bai/`, `/bao-gia/`...), bản Anh chuyển xuống `/en/` (`/en/warehouse/`...). Địa chỉ cũ chuyển 301 sang địa chỉ mới, giữ tham số; riêng trang chủ `/` và blog `/blog/...` nay là bản Việt. `/warehouse/dangerous-goods/` chuyển thẳng về `binh-chanh`. hreflang `x-default`, sitemap, trang 404 theo địa chỉ mới. Nút đổi ngôn ngữ dùng cờ Việt Nam và Vương quốc Anh thay chữ EN | VI. CI kiểm mọi link nội bộ sau build.
 - Đầu trang: nút ba gạch dùng đến 1080 px (trước là 900 px), cả hai ngôn ngữ. Từ 901 đến 1050 px, menu chữ bị xuống 2 dòng (bản Việt rõ nhất, bản Anh ở 901 đến 960 px). Từ 901 đến 1080 px, menu mở ra gọn ở bên phải, rộng 320 px. Máy tính từ 1081 px và điện thoại giữ nguyên.
 
 ## v1.13.1 (20/12/2026)

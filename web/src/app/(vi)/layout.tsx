@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', images: [OG_IMAGE] },
 };
 
-// Trang tiếng Việt (SPEC R14). <html lang="vi"> do scripts/html-lang.mjs ghi lúc build.
+// Trang tiếng Việt, ở gốc (SPEC R14, R18 mục 2). Nhóm route (vi) không thêm gì vào địa chỉ.
 export default function VietnameseLayout({ children }: { children: ReactNode }) {
   return <SiteChrome locale="vi">{children}</SiteChrome>;
 }

@@ -5,8 +5,8 @@ import { expect, test, type Page } from '@playwright/test';
 // popup xem trước (ảnh og:image, tiêu đề, mô tả, link, nút sao chép) rồi mới tới nút "Share on <kênh>".
 // Không tải script bên thứ ba.
 
-const PAGE = '/blog/sample-post-for-tests/';
-const POST = /\/blog\/sample-post-for-tests\/$/;
+const PAGE = '/en/blog/sample-post-for-tests/';
+const POST = /\/en\/blog\/sample-post-for-tests\/$/;
 const ICONS = ['Share on Facebook', 'Share on LinkedIn', 'Share on Zalo', 'Copy link'];
 
 const rows = (page: Page) => ({
@@ -208,15 +208,15 @@ test.describe('tắt JavaScript', () => {
 });
 
 // SPEC R14: bản Việt cùng component, chữ tiếng Việt.
-test('/vi/: câu mời, icon và popup có chữ tiếng Việt', async ({ page }) => {
-  await page.goto('/vi/blog/bai-mau-de-test/');
+test('/: câu mời, icon và popup có chữ tiếng Việt', async ({ page }) => {
+  await page.goto('/blog/bai-mau-de-test/');
   await page.waitForLoadState('networkidle');
   await expect(page.getByRole('region', { name: 'Chia sẻ bài viết này (đầu bài)' })).toBeVisible();
   const bottom = page.getByRole('region', { name: 'Chia sẻ bài viết này', exact: true });
   await bottom.getByRole('link', { name: 'Chia sẻ lên Facebook' }).click();
   const dialog = page.getByRole('dialog', { name: 'Chia sẻ lên Facebook' });
   await expect(dialog.getByRole('textbox', { name: 'Link bài viết' })).toHaveValue(
-    /\/vi\/blog\/bai-mau-de-test\/$/,
+    /[^n]\/blog\/bai-mau-de-test\/$/,
   );
   await expect(dialog.getByRole('button', { name: 'Sao chép link' })).toBeVisible();
   await expect(dialog.getByRole('link', { name: 'Chia sẻ lên Facebook' })).toBeVisible();

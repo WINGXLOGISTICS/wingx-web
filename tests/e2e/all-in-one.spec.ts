@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // SPEC R4: All in one. Dữ liệu từ tests/fixtures/home.json (WINGX_FIXTURE=home).
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/all-in-one/');
+  await page.goto('/en/all-in-one/');
   await page.waitForLoadState('networkidle');
 });
 
@@ -25,11 +25,11 @@ test('đủ khối, không có giá hay chữ giữ chỗ', async ({ page }) => 
 
 test('6 thẻ kho dẫn tới trang chi tiết, gói nói đúng số kho', async ({ page }) => {
   const cards = page
-    .locator('a[href^="/warehouse/"][href$="/"]')
+    .locator('a[href^="/en/warehouse/"][href$="/"]')
     .filter({ has: page.locator('b') });
   await expect(cards).toHaveCount(6);
   await cards.first().click();
-  await expect(page).toHaveURL(/\/warehouse\/[a-z0-9-]+\/$/);
+  await expect(page).toHaveURL(/\/en\/warehouse\/[a-z0-9-]+\/$/);
   await page.goBack();
   await expect(page.getByText('Storage in 1 of 6 warehouses')).toBeVisible();
 });

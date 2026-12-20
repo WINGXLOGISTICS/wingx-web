@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const URL = '/blog/sample-post-for-tests/';
+const URL = '/en/blog/sample-post-for-tests/';
 
 // SPEC R12 Đợt 2: sự kiện Umami. Bản e2e là môi trường local nên không tải script Umami;
 // test gắn một window.umami giả để ghi lại các lần gọi.
@@ -35,13 +35,13 @@ function expectClean(list: Call[]) {
 }
 
 test('web không phải production: không tải script Umami', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en/');
   await expect(page.locator('script[src*="umami"]')).toHaveCount(0);
 });
 
 test('bảng giá ước tính: estimate_used một lần mỗi lần tải trang', async ({ page }) => {
   await fakeUmami(page);
-  await page.goto('/');
+  await page.goto('/en/');
   const area = page.getByLabel('Area (m²)');
   await area.fill('300');
   await area.fill('400');
@@ -50,7 +50,7 @@ test('bảng giá ước tính: estimate_used một lần mỗi lần tải tran
 
 test('bấm email ở chân trang: contact_click', async ({ page }) => {
   await fakeUmami(page);
-  await page.goto('/');
+  await page.goto('/en/');
   await page
     .locator('footer a[href^="mailto:"]')
     .first()
@@ -72,7 +72,7 @@ test('form báo giá: quote_start, form_error, lead_submitted, không dữ liệ
       body: JSON.stringify({ ok: true, ref: 'WX-2026-0007' }),
     }),
   );
-  await page.goto('/quote/');
+  await page.goto('/en/quote/');
   await expect(page.locator('form')).toHaveAttribute('novalidate', '');
   await page.getByLabel(/Warehouse only/).check();
   await page.getByLabel('Area (m²)').fill('200');

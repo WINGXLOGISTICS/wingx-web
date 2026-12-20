@@ -13,7 +13,7 @@ const ofType = (all: Ld[], t: string) =>
 const crumbNames = (ld: Ld) => (ld.itemListElement as { name: string }[]).map((i) => i.name);
 
 test('trang chủ: Organization kiêm LocalBusiness, không có breadcrumb', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en/');
   const all = await ldBlocks(page);
   expect(ofType(all, 'LocalBusiness')).toHaveLength(1);
   expect(ofType(all, 'Organization')).toHaveLength(1);
@@ -21,13 +21,13 @@ test('trang chủ: Organization kiêm LocalBusiness, không có breadcrumb', asy
 });
 
 const pages: [string, string[]][] = [
-  ['/warehouse/', ['Home', 'Warehouses']],
-  ['/transport/', ['Home', 'Transport & Express']],
-  ['/all-in-one/', ['Home', 'All in one']],
-  ['/tracking/', ['Home', 'Tracking']],
-  ['/about/', ['Home', 'About us']],
-  ['/quote/', ['Home', 'Get a quote']],
-  ['/blog/', ['Home', 'Blog']],
+  ['/en/warehouse/', ['Home', 'Warehouses']],
+  ['/en/transport/', ['Home', 'Transport & Express']],
+  ['/en/all-in-one/', ['Home', 'All in one']],
+  ['/en/tracking/', ['Home', 'Tracking']],
+  ['/en/about/', ['Home', 'About us']],
+  ['/en/quote/', ['Home', 'Get a quote']],
+  ['/en/blog/', ['Home', 'Blog']],
 ];
 
 for (const [path, names] of pages) {
@@ -40,9 +40,9 @@ for (const [path, names] of pages) {
 }
 
 test('trang kho: breadcrumb tới tên kho', async ({ page }) => {
-  await page.goto('/warehouse/');
+  await page.goto('/en/warehouse/');
   const href = await page
-    .locator('a[href^="/warehouse/"][href$="/"]:not([href="/warehouse/"])')
+    .locator('a[href^="/en/warehouse/"][href$="/"]:not([href="/en/warehouse/"])')
     .first()
     .getAttribute('href');
   await page.goto(href!);
@@ -54,7 +54,7 @@ test('trang kho: breadcrumb tới tên kho', async ({ page }) => {
 });
 
 test('bài blog: Home → Blog → chủ đề → bài', async ({ page }) => {
-  await page.goto('/blog/sample-post-for-tests/');
+  await page.goto('/en/blog/sample-post-for-tests/');
   const [crumbs] = ofType(await ldBlocks(page), 'BreadcrumbList');
   const names = crumbNames(crumbs!);
   expect(names.slice(0, 2)).toEqual(['Home', 'Blog']);
@@ -62,12 +62,12 @@ test('bài blog: Home → Blog → chủ đề → bài', async ({ page }) => {
 });
 
 test('Service ở 3 trang dịch vụ, trỏ về Organization; /warehouse/ có giá từ', async ({ page }) => {
-  for (const path of ['/warehouse/', '/transport/', '/all-in-one/']) {
+  for (const path of ['/en/warehouse/', '/en/transport/', '/en/all-in-one/']) {
     await page.goto(path);
     const [svc] = ofType(await ldBlocks(page), 'Service');
     expect(svc, path).toBeTruthy();
     expect((svc!.provider as { '@id': string })['@id']).toMatch(/\/#organization$/);
-    if (path === '/warehouse/') {
+    if (path === '/en/warehouse/') {
       const spec = (svc!.offers as { priceSpecification: { minPrice: number } }).priceSpecification;
       expect(spec.minPrice).toBeGreaterThan(0);
     }
@@ -78,7 +78,7 @@ test('Service ở 3 trang dịch vụ, trỏ về Organization; /warehouse/ có 
 const desc = (page: Page) => page.locator('meta[name="description"]').getAttribute('content');
 
 test('trang kho: câu đầu trang có số, mô tả trang trùng câu đó', async ({ page }) => {
-  await page.goto('/warehouse/an-suong/');
+  await page.goto('/en/warehouse/an-suong/');
   const lead = page.locator('h1 + p');
   await expect(lead).toContainText(/m² free as of \d{1,2} \w{3} \d{4}\./);
   await expect(lead).toContainText(/From [\d,]+ VND\/m² a month\./);
@@ -86,15 +86,15 @@ test('trang kho: câu đầu trang có số, mô tả trang trùng câu đó', a
   expect(await desc(page)).toMatch(/^[\d,]+ m² free as of .+ From [\d,]+ VND\/m² a month\./);
 });
 
-test('/warehouse/: mô tả trang có số kho và giá từ', async ({ page }) => {
-  await page.goto('/warehouse/');
+test('/en/warehouse/: mô tả trang có số kho và giá từ', async ({ page }) => {
+  await page.goto('/en/warehouse/');
   expect(await desc(page)).toMatch(
     /^6 warehouses in Ho Chi Minh City and Dong Nai\. From [\d,]+ VND\/m² a month/,
   );
   await expect(page.locator('h1 + p')).toContainText(/From [\d,]+ VND\/m² a month\./);
 });
 
-for (const path of ['/about/', '/transport/', '/all-in-one/']) {
+for (const path of ['/en/about/', '/en/transport/', '/en/all-in-one/']) {
   test(`${path}: mô tả trang 70–160 ký tự, khác tiêu đề lớn`, async ({ page }) => {
     await page.goto(path);
     const d = (await desc(page)) ?? '';

@@ -31,7 +31,7 @@ async function fillContact(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/quote/');
+  await page.goto('/en/quote/');
   await page.waitForLoadState('networkidle');
   // Đợi trang sẵn sàng (form đã gắn JavaScript).
   await expect(page.locator('form')).toHaveAttribute('novalidate', '');
@@ -133,7 +133,7 @@ test('all in one: thứ tự bước và lỗi từ máy chủ', async ({ page }
 });
 
 test('link từ trang kho chọn sẵn dịch vụ và kho', async ({ page }) => {
-  await page.goto('/quote/?service=warehouse&warehouse=song-than-3');
+  await page.goto('/en/quote/?service=warehouse&warehouse=song-than-3');
   await expect(page.getByLabel(/Warehouse only/)).toBeChecked();
   await expect(page.getByLabel('Preferred warehouse')).toHaveValue('song-than-3');
 });
@@ -141,7 +141,7 @@ test('link từ trang kho chọn sẵn dịch vụ và kho', async ({ page }) =>
 test('tắt JavaScript: chọn dịch vụ vẫn hiện đúng phần', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('/quote/');
+  await page.goto('/en/quote/');
   await page.getByLabel(/Transport only/).check();
   await expect(page.getByRole('heading', { name: 'Cargo', exact: true })).toBeVisible();
   await expect(page.getByLabel('Area (m²)')).toBeHidden();

@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 // mời email; mã sai: nhắc kiểm tra. Không gửi mã đi đâu.
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/tracking/');
+  await page.goto('/en/tracking/');
   await page.waitForLoadState('networkidle');
 });
 
@@ -53,7 +53,10 @@ test('đổi loại booking thì đổi nhãn và gợi ý', async ({ page }) =>
 test('câu hỏi mở được, thẻ cuối trang dẫn đúng chỗ, không có chữ giữ chỗ', async ({ page }) => {
   await page.getByText('How do I find out where my goods are?').click();
   await expect(page.getByText(/with your order number. Your coordinator replies/)).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Contact us' })).toHaveAttribute('href', '/quote/');
+  await expect(page.getByRole('link', { name: 'Contact us' })).toHaveAttribute(
+    'href',
+    '/en/quote/',
+  );
   await expect(page.getByText(/reference price for your space/)).toBeVisible();
   expect(await page.locator('body').innerText()).not.toMatch(/\[[A-Za-z0-9 ]+\]|\{\{/);
 });
@@ -66,7 +69,7 @@ test('không có lỗi axe serious hoặc critical', async ({ page }) => {
 
 // SPEC R8 Đợt 3, mục 6: thẻ giá không hứa bảng giá, mở máy tính giá trang chủ.
 test('thẻ "Prices and quotes" trỏ máy tính giá', async ({ page }) => {
-  await page.goto('/tracking/');
+  await page.goto('/en/tracking/');
   await expect(page.getByText('Warehouse rates for all')).toHaveCount(0);
   await expect(
     page.getByText('Pick a warehouse to see a reference price for your space'),

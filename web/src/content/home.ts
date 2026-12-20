@@ -1,20 +1,21 @@
-import { localizedPath } from '../lib/i18n/routes';
+import { localizedPath, PAGE_PATHS } from '../lib/i18n/routes';
 import { khoName } from '../lib/warehouse-label';
 
 /**
  * Chữ quảng cáo của trang Home, lấy nguyên văn từ mockup Main.dc.html.
  * Dữ liệu hay đổi (kho, giá, liên hệ, pháp nhân) không nằm ở đây mà ở Sanity.
  */
+// Địa chỉ trang bản tiếng Anh, lấy từ bảng routes.ts (SPEC R18 mục 2: bản Anh nằm dưới /en/).
 export const routes = {
-  warehouse: '/warehouse/',
-  transport: '/transport/',
-  allInOne: '/all-in-one/',
-  tracking: '/tracking/',
-  about: '/about/',
-  quote: '/quote/',
-  privacy: '/privacy/',
-  blog: '/blog/',
-  careers: '/careers/',
+  warehouse: PAGE_PATHS.warehouse.en,
+  transport: PAGE_PATHS.transport.en,
+  allInOne: PAGE_PATHS.allInOne.en,
+  tracking: PAGE_PATHS.tracking.en,
+  about: PAGE_PATHS.about.en,
+  quote: PAGE_PATHS.quote.en,
+  privacy: PAGE_PATHS.privacy.en,
+  blog: PAGE_PATHS.blog.en,
+  careers: PAGE_PATHS.careers.en,
 } as const;
 
 /** Tên trang trong breadcrumb (SPEC R13). Trang chủ là nav.home. */
