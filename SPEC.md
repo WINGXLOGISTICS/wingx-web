@@ -1465,6 +1465,8 @@ Yêu cầu do phiên nội dung blog gửi, Nhi đồng ý chuyển cả hai nh�
 
 ### 5. Nút chia sẻ trong bài
 
+> **Đổi 20/12/2026 (Nhi duyệt):** câu mời "Share this article" / "Chia sẻ bài viết này", bên dưới là icon Facebook, LinkedIn, Zalo, sao chép link (thay 4 nút chữ; ngoại lệ icon ghi trong CLAUDE.md). Bấm icon mở popup xem trước: ảnh og:image của bài, tiêu đề, mô tả, link bài và nút sao chép link, rồi nút "Share on <kênh>" / "Chia sẻ lên <kênh>" mới mở trang chia sẻ. Popup đóng bằng Esc hoặc nút Close / Đóng, Tab chỉ đi trong popup. Tắt JavaScript: icon Facebook, LinkedIn mở thẳng trang chia sẻ. Giữ UTM, `ZALO_OA_ID` và sự kiện `blog_share` (gửi khi bấm nút chia sẻ hoặc sao chép trong popup). Các dòng dưới đây về "chỉ có chữ" không còn áp dụng.
+
 - Có **ở hai chỗ** (Nhi chốt 20/12/2026):
   - **Đầu bài:** một hàng nút ngay dưới dòng thông tin (ngày, thời gian đọc), trước khung loạt bài nếu có.
   - **Cuối bài:** ngay sau mục Nguồn, có tiêu đề "Share this post" (bản Việt "Chia sẻ bài này").

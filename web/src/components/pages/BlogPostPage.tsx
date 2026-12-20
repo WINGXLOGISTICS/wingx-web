@@ -77,6 +77,9 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
   const share = {
     url: site.url.replace(/\/+$/, '') + postPath(post.slug, locale),
     title: post.title,
+    description: post.description,
+    // Khung xem trước khi chia sẻ hiện đúng ảnh og:image của bài (Nhi duyệt 20/12/2026).
+    image: postOgImage(post.cover, post.title).url,
     slug: post.slug,
     locale,
   };
