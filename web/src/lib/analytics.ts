@@ -9,6 +9,7 @@ export const EVENTS = {
   contact_click: ['type'],
   estimate_used: [],
   blog_read: ['slug'],
+  blog_share: ['network', 'place', 'slug'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type EventName = keyof typeof EVENTS;

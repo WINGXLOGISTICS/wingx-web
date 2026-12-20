@@ -995,6 +995,7 @@ Mục tiêu: biết mỗi lead đến từ đâu và khách làm gì trước kh
 | `contact_click` | Bấm hotline, email, LinkedIn, Facebook ở chân trang hoặc trang khác | `type` |
 | `estimate_used` | Khách đổi số trong bảng giá ước tính ở trang chủ (mỗi lần tải trang tính 1 lần) | không |
 | `blog_read` | Đọc tới 75% bài | `slug` |
+| `blog_share` | Bấm nút chia sẻ trong bài (SPEC R16 mục 5) | `network` (facebook, linkedin, zalo, copy), `place` (top, bottom), `slug` |
 
 3. **Không gửi dữ liệu cá nhân.** Không có tên, công ty, điện thoại, email, nội dung ô ghi chú. Test kiểm tra mọi lần gọi `track` chỉ có các khóa trong bảng trên.
 4. **Mục tiêu trong Umami** (Nhi bấm tạo, mình hướng dẫn):

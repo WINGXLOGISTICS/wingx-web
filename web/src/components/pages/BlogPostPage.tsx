@@ -8,6 +8,7 @@ import { homeText } from '@/content/home';
 import { PostBody } from '@/components/blog/PostBody';
 import { PostToc } from '@/components/blog/PostToc';
 import { ReadTracker } from '@/components/blog/ReadTracker';
+import { ShareButtons } from '@/components/blog/ShareButtons';
 import { BreadcrumbLd } from '@/components/shared/JsonLd';
 import { toCard } from '@/components/blog/cards';
 import list from '@/components/blog/blog.module.css';
@@ -59,6 +60,12 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
   const toc = tableOfContents(post.body);
   const related = relatedPosts(posts, post).map((p) => toCard(p, false, locale));
   const ghost = await readFile(path.join(process.cwd(), 'public/ghost-x.svg'), 'utf8');
+  const share = {
+    url: site.url.replace(/\/+$/, '') + postPath(post.slug, locale),
+    title: post.title,
+    slug: post.slug,
+    locale,
+  };
   const tocItems = [
     ...toc.map(({ id, text }) => ({ id, text })),
     ...(post.sources.length ? [{ id: SOURCES_ID, text: blog.sources }] : []),
@@ -106,6 +113,7 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
             <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time> ·{' '}
             {blog.minRead(readingMinutes(post.text))} · {blog.byline}
           </p>
+          <ShareButtons {...share} place="top" />
         </div>
       </section>
 
@@ -135,6 +143,7 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
               </ol>
             </section>
           )}
+          <ShareButtons {...share} place="bottom" />
         </article>
         <aside className={styles.ctaCol}>
           <div className={`${list.box} ${list.cta} ${styles.cta}`}>

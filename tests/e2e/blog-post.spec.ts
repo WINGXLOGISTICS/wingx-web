@@ -49,7 +49,7 @@ test('đủ các khối nội dung', async ({ page }) => {
     'href',
     '/quote/',
   );
-  await expect(article.locator('ul > li')).toHaveCount(2);
+  await expect(article.locator('ul:not(section ul) > li')).toHaveCount(2);
   await expect(article.locator('ol:not(section ol) > li')).toHaveCount(2);
   // Hình: số thứ tự tự động, chú thích và nguồn.
   await expect(article.getByRole('img', { name: 'Sample figure image' })).toBeVisible();

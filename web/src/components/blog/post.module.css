@@ -235,6 +235,61 @@
   overflow-wrap: anywhere;
 }
 
+/* SPEC R16 mục 5: nút chia sẻ chữ, đầu bài và cuối bài */
+.share ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share a,
+.share button,
+.share [role='button'] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--wx-space-12);
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-small);
+  background: var(--wx-surface-raised);
+  color: var(--wx-text);
+  font: 500 14px var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share a:hover,
+.share button:hover {
+  border-color: var(--wx-cta);
+  color: var(--wx-cta);
+}
+
+.shareTop {
+  margin-top: var(--wx-space-16);
+}
+
+.shareBottom {
+  margin-top: var(--wx-space-32);
+  padding-top: var(--wx-space-24);
+  border-top: 1px solid var(--wx-line);
+}
+
+.shareBottom h2 {
+  margin: 0 0 var(--wx-space-12);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.shareStatus {
+  min-height: 1.5em;
+  margin: var(--wx-space-8) 0 0;
+  color: var(--wx-text-secondary);
+  font-size: 14px;
+}
+
 /* Bài liên quan */
 .related {
   padding: var(--wx-space-64) 0 var(--wx-space-96);

@@ -23,7 +23,7 @@ describe('umamiScript', () => {
 });
 
 describe('EVENTS', () => {
-  it('đúng 6 sự kiện và khóa trong SPEC', () => {
+  it('đúng 7 sự kiện và khóa trong SPEC (R12, R16 mục 5)', () => {
     expect(EVENTS).toEqual({
       lead_submitted: ['service'],
       quote_start: ['service'],
@@ -31,6 +31,7 @@ describe('EVENTS', () => {
       contact_click: ['type'],
       estimate_used: [],
       blog_read: ['slug'],
+      blog_share: ['network', 'place', 'slug'],
     });
   });
 });

@@ -24,6 +24,14 @@ export const blog = {
     title: 'Follow WingX Logistics',
     body: 'Get new posts and market updates on LinkedIn and Facebook.',
   },
+  // SPEC R16 mục 5.
+  share: {
+    title: 'Share this post',
+    top: 'Share this post (top)',
+    copy: 'Copy link',
+    copied: 'Link copied',
+    zaloCopied: 'Link copied. Paste it into Zalo.',
+  },
   cta: {
     title: 'Need a warehouse or truck for your next shipment?',
     body: 'Tell WingX your cargo type, volume and delivery point.',
@@ -59,6 +67,13 @@ const vi: typeof blog = {
   follow: {
     title: 'Theo dõi WingX Logistics',
     body: 'Nhận bài mới và tin thị trường trên LinkedIn và Facebook.',
+  },
+  share: {
+    title: 'Chia sẻ bài này',
+    top: 'Chia sẻ bài này (đầu bài)',
+    copy: 'Sao chép link',
+    copied: 'Đã sao chép link',
+    zaloCopied: 'Đã sao chép link. Dán vào Zalo để gửi.',
   },
   cta: {
     title: 'Cần kho hoặc xe cho lô hàng sắp tới?',

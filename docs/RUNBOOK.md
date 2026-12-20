@@ -351,6 +351,7 @@ Sự kiện web gửi (xem `web/src/lib/analytics.ts`):
 | `contact_click` | Bấm hotline, email, LinkedIn, Facebook | `type` |
 | `estimate_used` | Đổi số trong bảng giá ước tính ở trang chủ (1 lần mỗi lần tải trang) | không |
 | `blog_read` | Đọc tới 75% bài | `slug` |
+| `blog_share` | Bấm nút chia sẻ trong bài (SPEC R16 mục 5) | `network` (facebook, linkedin, zalo, copy), `place` (top, bottom), `slug` |
 
 Trong Umami (làm sau khi có số liệu vài ngày):
 
