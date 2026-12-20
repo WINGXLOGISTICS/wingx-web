@@ -565,6 +565,7 @@ Hiện tiêu đề mờ (blur 12px) và nhạt dần theo thanh cuộn, nên lú
 - Bỏ blur ở tiêu đề. Chữ chỉ trượt lên và hiện hẳn trong khoảng ngắn khi khối vừa vào màn hình, chạy một lần, không chạy ngược khi cuộn lên.
 - Giữ cách tắt hiệu ứng khi máy đặt "giảm chuyển động".
 - Xong khi Lighthouse không còn báo tương phản ở 3 trang trên.
+- ~~Tiêu đề khối (H2) trượt lên kèm vệt sáng cam chạy ngang tiêu đề khi khối vào màn hình.~~ **Đã bỏ (20/12/2026, Nhi):** "Cái tính năng hiệu ứng line màu cam chạy ngang tiêu đề khi lướt á bỏ nhé, k hợp". Tiêu đề khối đứng yên, không vệt cam, không trượt lên, ở cả bản Việt và bản Anh; phần tử lưới trong khối vẫn hiện lần lượt như cũ. Playwright kiểm tiêu đề khối ở Trang chủ, Kho, Giới thiệu (hai ngôn ngữ) không có `::before`/`::after` và không có animation sau khi cuộn.
 
 ### 2. Trang 404 theo giao diện web (#10)
 

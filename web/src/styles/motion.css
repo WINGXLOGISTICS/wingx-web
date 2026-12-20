@@ -1,8 +1,9 @@
 /*
  * WingX motion system v2, chuyển từ design/handoff-2026-12-17/03-design-reference/code-snippets/motion.css.
  * Khác bản gốc: màu đổi sang token, selector "section" giới hạn trong <main>.
- * R8 Đợt 4 (#9): bỏ blur; tiêu đề và lưới chạy một lần theo thời gian khi khối vào màn hình
+ * R8 Đợt 4 (#9): bỏ blur; lưới chạy một lần theo thời gian khi khối vào màn hình
  * (data-in do RevealOnScroll gắn), không gắn vào thanh cuộn nên không nhòe, không chạy ngược.
+ * 20/12/2026 (Nhi): bỏ vệt cam chạy ngang tiêu đề khối khi cuộn; tiêu đề khối đứng yên.
  * Không có JS thì hiện trạng thái cuối. Có tắt theo prefers-reduced-motion.
  */
 @property --wxn {
@@ -32,21 +33,6 @@
   to {
     clip-path: inset(0 0 0 0);
     opacity: 1;
-  }
-}
-
-@keyframes wxBar {
-  0% {
-    left: 0;
-    opacity: 1;
-  }
-  85% {
-    left: 100%;
-    opacity: 1;
-  }
-  100% {
-    left: 100%;
-    opacity: 0;
   }
 }
 
@@ -94,7 +80,7 @@ main > section:first-of-type .btn {
   animation: wxIn 0.8s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* 2. Khi cuộn: H2 wipe kèm vệt sáng cam, khối nghiêng dựng lên, phần tử lưới hiện lần lượt */
+/* 2. Khi cuộn: phần tử lưới nghiêng dựng lên, hiện lần lượt. Tiêu đề khối (.h2) đứng yên. */
 :is(.g2, .g3, .g4) {
   perspective: 1200px;
 }
@@ -137,25 +123,8 @@ main > section:first-of-type .btn {
 
 /* Chưa vào màn hình: ẩn (chỉ khi có JS). Vào rồi: chạy một lần trong khoảng 0.7 s. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js main > section:not(:first-of-type):not([data-in]) :is(.h2, :is(.g2, .g3, .g4) > *) {
+  html.js main > section:not(:first-of-type):not([data-in]) :is(.g2, .g3, .g4) > * {
     opacity: 0;
-  }
-
-  main > section[data-in]:not(:first-of-type) .h2 {
-    position: relative;
-    animation: wxIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  main > section[data-in]:not(:first-of-type) .h2::after {
-    content: '';
-    position: absolute;
-    top: -4px;
-    bottom: -4px;
-    width: 2px;
-    background: var(--wx-accent);
-    box-shadow: 0 0 14px 2px color-mix(in srgb, var(--wx-accent) 70%, transparent);
-    animation: wxBar 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    pointer-events: none;
   }
 
   main > section[data-in]:not(:first-of-type) :is(.g2, .g3, .g4) > * {
@@ -230,10 +199,6 @@ main > section:first-of-type .btn {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  main > section .h2::after {
-    display: none;
   }
 
   /* Thẻ .card-hover (SPEC R18 mục 24): giảm chuyển động thì không nổi lên, chỉ đổi màu. */
