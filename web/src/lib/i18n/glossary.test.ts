@@ -64,6 +64,10 @@ describe('firstUseIssues: ngoại lệ chữ ngắn trong thẻ', () => {
     expect(firstUseIssues(`Dùng OMS.\n${tech[0]}`, tech)).toEqual(['OMS']);
   });
 
+  it('shortForm lấy nghĩa tiếng Việt từ bảng', () => {
+    expect(shortForm('FCL')).toBe('FCL – hàng nguyên container');
+  });
+
   it('trang Vận tải: 4 dòng dạng ngắn lấy từ bảng', () => {
     expect(SHORT_FIRST_USE['transport.hero']).toEqual([
       'FCL – hàng nguyên container',
