@@ -6,6 +6,6 @@ import { jobsIndex } from '@/lib/careers';
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const { jobs } = await getSiteData();
-  return Response.json(jobsIndex(jobs));
+  const { jobs, settings } = await getSiteData();
+  return Response.json(jobsIndex(jobs, settings));
 }
