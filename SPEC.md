@@ -1833,6 +1833,7 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
 4. **Nút liên hệ nổi** ở cạnh phải, luôn hiện khi cuộn. Bấm thì xổ dọc 4 nút: Zalo, Email, LinkedIn, Facebook; Esc hoặc bấm ra ngoài thì đóng.
    - Zalo mở `https://zalo.me/<hotline>` (số lấy từ Sanity, bỏ khoảng trắng) cho tới khi có OA; `ZALO_OA_ID` trong `web/src/lib/share.ts` giữ nguyên. LinkedIn, Facebook, email lấy từ Sanity như chân trang.
    - Mobile: nút tròn góc dưới phải, không che nút gửi của form và popup báo giá (ẩn khi popup đang mở). Tôn trọng `prefers-reduced-motion`.
+   - Tới 1080 px (thêm 20/12/2026, PR R18 (m)): nút gọn 48 × 48 px; chân trang chừa chỗ ở cuối để link cuộn lên khỏi nút. Khi đè lên bảng, ô form, nút, nút chính, nhãn chọn, iframe hoặc phần tử có `data-float-avoid` thì nút mờ đi và không bấm được, hết đè thì hiện lại; không ẩn khi menu của nút đang mở hoặc nút đang có focus.
    - Icon Zalo, LinkedIn, Facebook dùng lại file đã duyệt ở R16 mục 5 và chân trang; icon email kiểu utility (ngoại lệ đã có trong CLAUDE.md).
    - Umami: sự kiện `contact_click` với `channel` (zalo, email, linkedin, facebook) và `place` (float, footer, contact).
 5. **Chân trang** thấp hơn rõ rệt (mục tiêu: cao không quá khoảng 60% bản hiện tại ở 1440 px).
