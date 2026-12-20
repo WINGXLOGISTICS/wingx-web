@@ -117,6 +117,84 @@ describe('localizeSiteData', () => {
     expect(data.warehouses[0]!.distances).toEqual(['8 km to Tan Son Nhat airport']);
     expect(missing).toEqual([]);
   });
+
+  // SPEC R18 mục 17: web mới chạy được với dữ liệu trước và sau bước A.
+  it('dữ liệu cũ (chưa có ô R18): giá trị rỗng, không lỗi', () => {
+    const w = localizeSiteData(raw, 'vi').data.warehouses[0]!;
+    expect(w).toMatchObject({
+      serviceTags: [],
+      hubDistances: [],
+      distancesSource: null,
+      distancesAsOf: null,
+      minLeaseMonths: null,
+      areaNote: null,
+    });
+    expect(localizeSiteData(raw, 'vi').data.settings!.legalNameVi).toBeNull();
+  });
+
+  it('dữ liệu sau bước A: đọc ô mới theo ngôn ngữ', () => {
+    const after = {
+      ...raw,
+      warehouses: [
+        {
+          ...raw.warehouses[0]!,
+          serviceTags: ['docking', 'dc', 'unknown'],
+          hubDistances: [{ target: 'cat-lai', km: 25 }],
+          distancesSource: {
+            en: 'Google Maps, shortest driving route, rounded to 5 km',
+            vi: 'Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km',
+          },
+          distancesAsOf: '2026-12-21',
+          minLeaseMonths: 3,
+          areaNote: { en: 'Flexible to your needs', vi: 'Linh hoạt theo nhu cầu' },
+        },
+      ],
+      settings: { ...raw.settings!, legalNameVi: 'Công ty Cổ phần Đầu tư WingX' },
+    } as RawSiteData;
+    const { data } = localizeSiteData(after, 'vi');
+    expect(data.warehouses[0]).toMatchObject({
+      serviceTags: ['dc', 'docking'],
+      hubDistances: [{ target: 'cat-lai', km: 25 }],
+      distancesSource: 'Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km',
+      distancesAsOf: '2026-12-21',
+      minLeaseMonths: 3,
+      areaNote: 'Linh hoạt theo nhu cầu',
+    });
+    expect(data.settings!.legalNameVi).toBe('Công ty Cổ phần Đầu tư WingX');
+    expect(localizeSiteData(after, 'en').data.warehouses[0]!.distancesSource).toBe(
+      'Google Maps, shortest driving route, rounded to 5 km',
+    );
+    expect(localizeSiteData(after, 'en').data.warehouses[0]!.areaNote).toBe(
+      'Flexible to your needs',
+    );
+  });
+
+  it('nguồn khoảng cách thiếu bản vi: dùng en và báo ô thiếu', () => {
+    const enOnly = {
+      ...raw,
+      warehouses: [
+        {
+          ...raw.warehouses[0]!,
+          hubDistances: [{ target: 'cat-lai', km: 25 }],
+          distancesAsOf: '2026-12-20',
+          distancesSource: { en: 'Google Maps' },
+        },
+      ],
+    } as RawSiteData;
+    const { data, missing } = localizeSiteData(enOnly, 'vi');
+    expect(data.warehouses[0]!.distancesSource).toBe('Google Maps');
+    expect(missing).toContain('warehouse-as.distancesSource');
+  });
+
+  it('khoảng cách không có ngày đo thì không hiện', () => {
+    const noDate = {
+      ...raw,
+      warehouses: [{ ...raw.warehouses[0]!, hubDistances: [{ target: 'cat-lai', km: 25 }] }],
+    } as RawSiteData;
+    const w = localizeSiteData(noDate, 'en').data.warehouses[0]!;
+    expect(w.hubDistances).toEqual([]);
+    expect(w.distancesAsOf).toBeNull();
+  });
 });
 
 // Vị trí tuyển dụng hai ngôn ngữ (R15, bản tiếng Việt).

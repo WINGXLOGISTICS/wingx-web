@@ -5,6 +5,7 @@ import type { BodyBlock } from './post-body';
 import type { PrivacyPolicy } from './privacy';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { site } from './site';
+import type { HubDistance, ServiceCode } from './warehouse-services';
 import type { Locale } from './i18n/locales';
 import { localizeSiteData, type RawSiteData } from './i18n/localize';
 
@@ -59,6 +60,18 @@ export interface Warehouse extends MapWarehouse {
   distances: string[] | null;
   services: WarehouseService[];
   note: string | null;
+  /** SPEC R18 mục 17: mã dịch vụ (nhãn, bộ lọc). Dữ liệu cũ chưa có ô thì []. */
+  serviceTags: ServiceCode[];
+  /** SPEC R18 mục 16: khoảng cách tới 4 điểm. Chỉ có khi Sanity có ngày đo. */
+  hubDistances: HubDistance[];
+  /** Nguồn đo theo ngôn ngữ trang. Null khi không có khoảng cách. */
+  distancesSource: string | null;
+  /** Ngày đo khoảng cách, dạng 2026-12-21. Null khi không có khoảng cách. */
+  distancesAsOf: string | null;
+  /** SPEC R18 mục 19: thời gian thuê tối thiểu (tháng). */
+  minLeaseMonths: number | null;
+  /** SPEC R18 mục 17: diện tích viết bằng chữ, ví dụ "Flexible to your needs". */
+  areaNote: string | null;
 }
 
 export interface TransportService {
@@ -85,6 +98,8 @@ export interface SiteSettings {
   email: string;
   hotline: string | null;
   legalName: string | null;
+  /** Tên pháp nhân tiếng Việt (SPEC R18 mục 5). */
+  legalNameVi?: string | null;
   taxCode: string | null;
   address: string | null;
   headOffice: string | null;
@@ -131,6 +146,7 @@ const query = `{
     "availableArea": select(defined(availableAreaAsOf) => availableArea, null),
     "availableAreaAsOf": select(defined(availableArea) => availableAreaAsOf, null),
     distances,
+    serviceTags, hubDistances[]{ target, km }, distancesSource, distancesAsOf, minLeaseMonths, areaNote,
     "services": coalesce(services[]{ name, code }, []),
     "photos": coalesce(photos[defined(asset)]{
       alt,
@@ -155,7 +171,7 @@ const query = `{
     "duties": coalesce(duties, []), "requirements": coalesce(requirements, []),
     "niceToHave": coalesce(niceToHave, []), "benefits": coalesce(benefits, []), postedAt
   },
-  "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address, headOffice, transportLicence, linkedinUrl, facebookUrl, gbpUrl }
+  "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, legalNameVi, taxCode, address, headOffice, transportLicence, linkedinUrl, facebookUrl, gbpUrl }
 }`;
 
 async function fetchRaw(): Promise<RawSiteData> {

@@ -23,6 +23,12 @@ export const GLOSSARY: Readonly<Record<string, string>> = {
   CRM: 'CRM (Customer Relationship Management, hệ thống quản lý khách hàng)',
   KPI: 'KPI (Key Performance Indicator, chỉ số đo hiệu quả công việc)',
   SEO: 'SEO (Search Engine Optimization, tối ưu hóa công cụ tìm kiếm)',
+  DC: 'DC (Distribution Center, kho phân phối)',
+  FFM: 'FFM (Fulfillment, xử lý đơn hàng)',
+  DG: 'DG (Dangerous Goods, hàng nguy hiểm)',
+  OMS: 'OMS (Order Management System, hệ thống quản lý đơn hàng)',
+  WMS: 'WMS (Warehouse Management System, hệ thống quản lý kho)',
+  TMS: 'TMS (Transportation Management System, hệ thống quản lý vận tải)',
 };
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');

@@ -14,7 +14,19 @@ export const siteSettings = defineType({
       validation: (r) => r.required().email(),
     }),
     defineField({ name: 'hotline', title: 'Hotline', type: 'string' }),
-    defineField({ name: 'legalName', title: 'Tên pháp nhân', type: 'string' }),
+    defineField({
+      name: 'legalName',
+      title: 'Tên pháp nhân',
+      description: 'Tên tiếng Anh, dùng cho bản tiếng Anh.',
+      type: 'string',
+    }),
+    defineField({
+      name: 'legalNameVi',
+      title: 'Tên pháp nhân (tiếng Việt)',
+      description:
+        'Ví dụ "Công ty Cổ phần Đầu tư WingX". Hiện ở chân trang bản tiếng Việt (SPEC R18 mục 5).',
+      type: 'string',
+    }),
     defineField({ name: 'taxCode', title: 'Mã số thuế', type: 'string' }),
     localeField({
       name: 'headOffice',
