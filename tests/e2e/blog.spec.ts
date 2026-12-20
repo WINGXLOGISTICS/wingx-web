@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// SPEC R9: /blog/ và trang chủ đề theo mẫu B2. Dữ liệu: 1 bài mẫu trong tests/fixtures/home.json.
+// SPEC R9: /blog/ và trang chủ đề theo mẫu B2. Dữ liệu: bài mẫu trong tests/fixtures/home.json
+// (mới nhất) và 11 bài thêm trong tests/fixtures/blog-extra.ts (SPEC R16).
 
 const TITLE = 'Sample post for tests: preparing warehouse space before Tet';
 
@@ -31,7 +32,11 @@ test.describe('/blog/', () => {
 
   test('cột phải: chỉ chủ đề có bài, khung báo giá dẫn tới /quote/', async ({ page }) => {
     const topics = page.getByRole('navigation', { name: 'Topics' });
-    await expect(topics.getByRole('link')).toHaveCount(1);
+    await expect(topics.getByRole('link', { name: /Market news/ })).toHaveAttribute(
+      'href',
+      '/blog/topic/market-news/',
+    );
+    await expect(topics.getByRole('link', { name: /Glossary/ })).toHaveCount(0);
     await expect(topics.getByRole('link', { name: /Costs and tips/ })).toHaveAttribute(
       'href',
       '/blog/topic/costs-and-tips/',
@@ -79,6 +84,7 @@ test.describe('tắt JavaScript', () => {
   test('vẫn hiện đủ danh sách bài', async ({ page }) => {
     await page.goto('/blog/');
     await expect(page.getByRole('link', { name: TITLE })).toBeVisible();
+    await expect(page.locator('main article')).toHaveCount(12);
   });
 });
 
@@ -122,6 +128,13 @@ test.describe('link tới blog', () => {
       'href',
       '/blog/',
     );
+  });
+
+  // Bản Việt chưa có bài Market news: không có trang, sitemap không được trỏ tới.
+  test('sitemap không có trang chủ đề chưa có bài ở bản Việt', async ({ request }) => {
+    const xml = await (await request.get('/sitemap.xml')).text();
+    expect(xml).toContain('/vi/blog/chu-de/costs-and-tips/</loc>');
+    expect(xml).not.toContain('/vi/blog/chu-de/market-news/');
   });
 
   test('sitemap có /blog/, trang chủ đề và trang bài', async ({ request }) => {

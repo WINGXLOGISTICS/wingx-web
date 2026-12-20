@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Sửa: nút EN | VI, hreflang và sitemap không còn trỏ sang trang chủ đề chưa có bài ở ngôn ngữ kia (lỗi từ R14 e, phát hiện khi làm SPEC R16 c).
 - Blog có 3 chủ đề mới: E-commerce (Thương mại điện tử), Customs and regulations (Hải quan và quy định), Warehousing (Kho bãi). Cột Topics xếp lại theo thứ tự đã chốt; chủ đề chưa có bài vẫn ẩn (SPEC R16 a).
 - Bài blog có thêm 3 ô không bắt buộc trong Studio và post.md: ngày cập nhật (`updatedAt`, riêng từng bản ngôn ngữ), loạt bài (`series`) và phần thứ (`seriesPart`). post:check và Studio kiểm tra cùng luật. Google thấy ngày cập nhật qua `dateModified` và `lastmod` trong sitemap; thứ tự bài vẫn theo ngày đăng. Giao diện ngày cập nhật và khung loạt bài ở PR sau (SPEC R16 a).
 - Email báo giá gửi khách theo ngôn ngữ của trang khách đã gửi form: gửi từ trang tiếng Việt thì nhận email tiếng Việt (số dạng 1.000, ngày dạng 05/01/2027, viết tắt chuyên ngành viết đủ lần đầu). Email cho team giữ như cũ. Đẩy Apps Script khi phát hành (SPEC R14 f).

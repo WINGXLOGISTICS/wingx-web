@@ -163,7 +163,10 @@ async function fetchRaw(): Promise<RawSiteData> {
   if (process.env.WINGX_FIXTURE === 'home') {
     if (site.env !== 'local') throw new Error('WINGX_FIXTURE chỉ dùng ở máy (SITE_ENV=local).');
     const fixture = await import('../../../tests/fixtures/home.json');
-    return fixture.default as unknown as RawSiteData;
+    // 11 bài tiếng Anh thêm cho test "Xem thêm" và "Most read" (SPEC R16).
+    const { extraPosts } = await import('../../../tests/fixtures/blog-extra');
+    const data = fixture.default as unknown as RawSiteData;
+    return { ...data, posts: [...data.posts, ...(extraPosts as unknown as PostSummary[])] };
   }
   return client.fetch<RawSiteData>(query);
 }

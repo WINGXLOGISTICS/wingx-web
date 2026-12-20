@@ -4,6 +4,7 @@ import {
   coverCrop,
   latestPosts,
   LATEST_MAX,
+  postTranslations,
   withBlogLink,
   matchesQuery,
   postsInTopic,
@@ -206,5 +207,19 @@ describe('latestPosts', () => {
   it('ít hơn 4 bài thì lấy đủ số đang có; không có bài thì rỗng', () => {
     expect(latestPosts(all.slice(0, 2))).toHaveLength(2);
     expect(latestPosts([])).toEqual([]);
+  });
+});
+
+describe('postTranslations: chủ đề có bài', () => {
+  it('ghi chủ đề có bài của từng ngôn ngữ, để không trỏ sang trang chủ đề không có', () => {
+    const map = postTranslations([
+      post({ slug: 'a', topic: 'market-news', language: 'en', translation: 'a-vi' }),
+      post({ slug: 'b', topic: 'warehousing', language: 'en' }),
+      post({ slug: 'a-vi', topic: 'market-news', language: 'vi', translation: 'a' }),
+    ]);
+    expect(map['en:a']).toBe('a-vi');
+    expect(map['topic:en:warehousing']).toBe('warehousing');
+    expect(map['topic:vi:market-news']).toBe('market-news');
+    expect(map['topic:vi:warehousing']).toBeUndefined();
   });
 });

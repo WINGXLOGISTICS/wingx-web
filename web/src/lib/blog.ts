@@ -42,7 +42,11 @@ export interface PostSummary {
   seriesPart?: number | null | undefined;
 }
 
-/** Slug bài → slug bản dịch, khóa có ngôn ngữ ("en:slug", "vi:slug") vì hai bản có thể trùng slug. */
+/**
+ * Slug bài → slug bản dịch, khóa có ngôn ngữ ("en:slug", "vi:slug") vì hai bản có thể trùng slug.
+ * Thêm khóa "topic:<ngôn ngữ>:<chủ đề>" cho chủ đề có bài, để nút EN | VI, hreflang và sitemap
+ * không trỏ sang trang chủ đề chưa có ở ngôn ngữ kia.
+ */
 export type PostTranslations = Readonly<Record<string, string>>;
 
 /** Bảng bản dịch từ danh sách bài cả hai ngôn ngữ; chỉ giữ cặp nối được cả hai chiều hoặc một chiều có bài thật. */
@@ -51,6 +55,7 @@ export function postTranslations(posts: PostSummary[]): PostTranslations {
   const map: Record<string, string> = {};
   for (const p of posts) {
     const from = p.language ?? 'en';
+    if (p.topic) map[`topic:${from}:${p.topic}`] = p.topic;
     const to = from === 'en' ? 'vi' : 'en';
     if (p.translation && has.has(`${to}:${p.translation}`)) {
       map[`${from}:${p.slug}`] = p.translation;

@@ -68,9 +68,7 @@ test('mục Nguồn: đủ mục, link mở tab mới, ngày nếu có', async (
   await expect(items.nth(1)).toHaveText('Sample publisher, “Sample source two”.');
 });
 
-test('khung báo giá dẫn tới /quote/; chỉ 1 bài cùng chủ đề nên không có Related posts', async ({
-  page,
-}) => {
+test('khung báo giá dẫn tới /quote/; Related posts tối đa 3 bài cùng chủ đề', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Need a warehouse or truck for your next shipment?' }),
   ).toBeVisible();
@@ -78,7 +76,12 @@ test('khung báo giá dẫn tới /quote/; chỉ 1 bài cùng chủ đề nên k
     'href',
     '/quote/',
   );
-  await expect(page.getByRole('heading', { name: 'Related posts' })).toHaveCount(0);
+  // Dữ liệu mẫu có 5 bài Costs and tips khác (tests/fixtures/blog-extra.ts).
+  const related = page.getByRole('heading', { name: 'Related posts' });
+  await expect(related).toHaveCount(1);
+  const links = page.locator('a[href^="/blog/fixture-post-"]');
+  expect(await links.count()).toBeGreaterThan(0);
+  expect(await links.count()).toBeLessThanOrEqual(3);
 });
 
 test('SEO: tiêu đề, mô tả, canonical', async ({ page }) => {

@@ -7,8 +7,8 @@ import { BlogPage } from '@/components/blog/BlogPage';
 import { BreadcrumbLd } from '@/components/shared/JsonLd';
 import { blogRecommended, postsInTopic, sortPosts, topicCounts, topicPath } from '@/lib/blog';
 import type { Locale } from '@/lib/i18n/locales';
-import { pagePath } from '@/lib/i18n/routes';
-import { getSiteData } from '@/lib/sanity';
+import { counterpartPath, pagePath } from '@/lib/i18n/routes';
+import { getPostTranslations, getSiteData } from '@/lib/sanity';
 import { pageMeta } from '@/lib/seo';
 
 // SPEC R9 mẫu B2; R14: /blog/ và /vi/blog/ chỉ hiện bài của ngôn ngữ mình.
@@ -61,6 +61,10 @@ export async function topicMeta({ params }: TopicProps, locale: Locale): Promise
     title: `${name} | Blog`,
     description: blogText[locale].topicDescription(name),
     path: topicPath(topic.slug, locale),
+    // hreflang chỉ trỏ sang trang chủ đề có thật ở ngôn ngữ kia.
+    counterpart: counterpartPath(topicPath(topic.slug, locale), {
+      posts: await getPostTranslations(),
+    }),
   });
 }
 
