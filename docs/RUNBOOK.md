@@ -120,6 +120,17 @@ npx sanity dataset import seed/transport-services.ndjson --dataset production --
 
 Tuyến LCL chưa chốt nên ô Coverage của LCL để trống; khi có thì sửa trong Studio, không nhập lại file.
 
+### Vị trí tuyển dụng (R15)
+
+File `studio/seed/jobs.ndjson` có 2 vị trí đầu tiên (Senior Marketing Executive / Marketing Team Lead, Marketing Intern), nội dung theo canvas "WingX Careers: demo layout" (`_id` cố định `job-<slug>`). Nhập một lần, dùng `--missing` để không ghi đè bản đã sửa trong Studio:
+
+```bash
+cd studio
+npx sanity dataset import seed/jobs.ndjson --dataset production --missing
+```
+
+Sau đó Nhi thêm, sửa, đóng vị trí trong Studio, mục "Vị trí tuyển dụng". Đóng vị trí: đổi Trạng thái sang Closed; lần build sau trang của vị trí đó và dòng trong sitemap biến mất.
+
 ### Số liệu
 
 Không có file seed. Số trên trang (dải số ở Transport, About us) nhập tay trong Studio, mục "Số liệu", bắt buộc có nguồn và ngày. Trang chưa có số nào thì ẩn cả dải.
