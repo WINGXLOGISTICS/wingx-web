@@ -5,6 +5,8 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
+  dataBlockText,
+  isDataKind,
   parseBody,
   validatePost,
   type DraftBlock,
@@ -269,7 +271,8 @@ function bodyText(p: PostDraft): string {
       if (b._type === 'block') return b.children.map((c) => c.text).join('');
       if (b._type === 'figure') return [b.caption].filter(Boolean).join('\n');
       if (b._type === 'pullQuote') return b.text;
-      return [b.title, b.text].filter(Boolean).join('\n');
+      if (b._type === 'callout') return [b.title, b.text].filter(Boolean).join('\n');
+      return dataBlockText(b).join('\n');
     })
     .join('\n');
 }
@@ -287,6 +290,14 @@ export function checkPost(dir: string, opts: CheckOptions): CheckResult {
       (t) => `vi: thuật ngữ "${t}" lần đầu trong bài phải viết đủ: ${GLOSSARY[t]}`,
     ),
   );
+
+  // SPEC R17 mục 2: bản Việt có đủ các khối số liệu như bản Anh, cùng loại, cùng thứ tự.
+  const kinds = (p: PostDraft) => p.body.map((b) => b._type).filter(isDataKind);
+  const [enKinds, viKinds] = [kinds(en), kinds(vi)];
+  if (enKinds.join() !== viKinds.join())
+    errors.push(
+      `vi: khối số liệu phải giống bản Anh, cùng loại và cùng thứ tự (bản Anh: ${enKinds.join(', ') || 'không có'}; bản Việt: ${viKinds.join(', ') || 'không có'})`,
+    );
 
   const current = idBySlug[en.slug];
   if (en.slug && current && current !== postId(en.slug, 'en'))
@@ -325,7 +336,14 @@ const withKeys = (blocks: DraftBlock[], dir: string) =>
       const { file, ...rest } = b;
       return { ...rest, _key: `b${i}`, image: asset(dir, file) };
     }
-    return { ...b, _key: `b${i}` };
+    const key = `b${i}`;
+    // Mục là object thì cần _key; mục là chữ (checklist, head, series, cells) thì không.
+    const keyed = <T extends object>(list: T[], p: string) =>
+      list.map((x, j) => ({ _key: `${key}${p}${j}`, ...x }));
+    if (b._type === 'stats' || b._type === 'timeline')
+      return { ...b, _key: key, items: keyed<object>(b.items, 'i') };
+    if (b._type === 'table') return { ...b, _key: key, rows: keyed<object>(b.rows, 'r') };
+    return { ...b, _key: key };
   });
 
 const asset = (dir: string, file: string) => ({

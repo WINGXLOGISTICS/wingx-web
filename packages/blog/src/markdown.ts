@@ -1,7 +1,9 @@
 // Đọc phần thân post.md (Markdown giới hạn, SPEC R9b) thành các khối của ô body.
 // Hỗ trợ: đoạn văn, ## H2, ### H3, danh sách - / 1., **đậm**, *nghiêng*, [link](url),
-// và 3 khối ::: figure / ::: quote / ::: callout. Cú pháp khác thì báo lỗi, không bỏ qua.
+// 3 khối ::: figure / ::: quote / ::: callout và 6 khối số liệu của SPEC R17 (datablocks.ts).
+// Cú pháp khác thì báo lỗi, không bỏ qua.
 
+import { buildDataBlock, DATA_FENCES, DATA_KINDS, isDataKind } from './datablocks';
 import type { DraftBlock, DraftLink, DraftSpan, DraftTextBlock } from './validate';
 
 type Inline = { children: DraftSpan[]; markDefs: DraftLink[]; errors: string[] };
@@ -101,7 +103,7 @@ type FenceKind = keyof typeof FENCE_FIELDS;
 
 const UNSUPPORTED: [RegExp, string][] = [
   [/^!\[/, 'ảnh Markdown ![...](...) không hỗ trợ, dùng khối ::: figure'],
-  [/^\|/, 'bảng không hỗ trợ, đưa bảng vào dạng hình (::: figure)'],
+  [/^\|/, 'bảng không hỗ trợ, dùng khối ::: table'],
   [/^</, 'HTML không hỗ trợ'],
   [/^>/, 'trích dẫn bằng > không hỗ trợ, dùng khối ::: quote'],
   [/^(-{3,}|\*{3,}|_{3,})$/, 'đường kẻ ngang không hỗ trợ'],
@@ -176,8 +178,29 @@ export function parseBody(
         errors.push(`${at(start)}: khối ::: ${kind} chưa có dòng ::: đóng`);
         continue;
       }
+      if (isDataKind(kind)) {
+        const { scalars: names, list: listKey } = DATA_FENCES[kind];
+        const scalars: Record<string, [number, string]> = {};
+        for (const [k, v] of Object.entries(fields)) scalars[k] = [start, v];
+        const list: [number, string][] = [];
+        for (const [j, l] of body) {
+          if (!l) continue;
+          const kv = /^(\w+):\s*(.*)$/.exec(l);
+          if (kv?.[1] === listKey) list.push([j, kv[2]!.trim()]);
+          else if (kv && names.includes(kv[1]!)) scalars[kv[1]!] = [j, kv[2]!.trim()];
+          else
+            errors.push(
+              `${at(j)}: ô "${kv?.[1] ?? l}" không có trong khối ${kind} (dùng ${[...names, listKey].join(', ')})`,
+            );
+        }
+        const r = buildDataBlock(kind, scalars, list, at);
+        errors.push(...r.errors);
+        blocks.push(r.block);
+        continue;
+      }
       if (!(kind in FENCE_FIELDS)) {
-        errors.push(`${at(start)}: khối ::: ${kind} không có (dùng figure, quote hoặc callout)`);
+        const all = [...Object.keys(FENCE_FIELDS), ...DATA_KINDS].join(', ');
+        errors.push(`${at(start)}: khối ::: ${kind} không có (dùng ${all})`);
         continue;
       }
       const allowed: readonly string[] = FENCE_FIELDS[kind as FenceKind];

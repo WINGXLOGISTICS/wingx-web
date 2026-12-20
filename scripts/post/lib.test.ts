@@ -307,3 +307,64 @@ describe('toDocuments', () => {
     expect(en!.recommended).toEqual([{ _key: 'r0', _type: 'reference', _ref: 'xyz' }]);
   });
 });
+
+describe('khối số liệu dạng chữ (SPEC R17)', () => {
+  const stats = (title: string) =>
+    `\n::: stats\ntitle: ${title}\nitem: Occupancy | 99.1% | | Q3 2026\ncaption: ${title}\ncredit: WingX Logistics\n:::\n`;
+  const table = (cfs: string) =>
+    `\n::: table\nhead: | Bonded warehouse | ${cfs}\nrow: Holds | Duty-suspended goods | Loose cargo\nrow: Time limit | 1 year | 30 days\ncaption: Compare\ncredit: WingX Logistics\n:::\n`;
+  const checklist = `\n::: checklist\ntitle: Before Tet\nitem: Book space\nitem: Confirm trucks\ncaption: Checklist\ncredit: WingX Logistics\n:::\n`;
+  /** Thêm khối vào cuối cả bản Anh và bản Việt. */
+  function both(en: string, vi: string) {
+    const dir = variant('post.md', (s) => s + en);
+    writeFileSync(join(dir, 'post.vi.md'), readFileSync(join(dir, 'post.vi.md'), 'utf8') + vi);
+    return dir;
+  }
+  const opts = { bannedNames: [], existing: [] };
+
+  it('hai bản cùng khối, cùng thứ tự thì đạt; NDJSON có _key cho mục là object', () => {
+    const dir = both(
+      stats('Hub') + table('CFS') + checklist,
+      stats('Trung tâm') +
+        table('CFS (Container Freight Station, kho gom và tách hàng lẻ)') +
+        checklist,
+    );
+    const r = checkPost(dir, opts);
+    expect(r.errors).toEqual([]);
+    const [en] = toDocuments(r, dir);
+    const body = en!.body as Record<string, unknown>[];
+    const s = body.find((b) => b._type === 'stats')!;
+    expect((s.items as { _key: string }[])[0]!._key).toBe(`${s._key}i0`);
+    const t = body.find((b) => b._type === 'table')!;
+    expect(t.rows).toEqual([
+      { _key: `${t._key}r0`, cells: ['Holds', 'Duty-suspended goods', 'Loose cargo'] },
+      { _key: `${t._key}r1`, cells: ['Time limit', '1 year', '30 days'] },
+    ]);
+    expect(body.find((b) => b._type === 'checklist')!.items).toEqual([
+      'Book space',
+      'Confirm trucks',
+    ]);
+  });
+
+  it('bản Việt thiếu khối hoặc khác thứ tự thì báo lỗi', () => {
+    const missing = both(stats('Hub') + checklist, checklist);
+    expect(checkPost(missing, opts).errors).toEqual([
+      'vi: khối số liệu phải giống bản Anh, cùng loại và cùng thứ tự (bản Anh: stats, checklist; bản Việt: checklist)',
+    ]);
+    const order = both(stats('Hub') + checklist, checklist + stats('Trung tâm'));
+    expect(checkPost(order, opts).errors).toHaveLength(1);
+  });
+
+  it('luật khối có ghi bản và vị trí', () => {
+    const dir = both(stats('Hub'), stats('Hub').replace('title: Hub\n', ''));
+    expect(checkPost(dir, opts).errors).toEqual([
+      expect.stringMatching(/^vi: body\[\d+\]\.title: bắt buộc/),
+    ]);
+  });
+
+  it('thuật ngữ trong khối cũng phải viết đủ ở lần đầu', () => {
+    const bare = `\n::: checklist\ntitle: Trước Tết\nitem: Đặt xe FCL\nitem: Xác nhận kho\ncaption: Việc cần làm\ncredit: WingX Logistics\n:::\n`;
+    const dir = both(checklist, bare);
+    expect(checkPost(dir, opts).errors).toEqual([expect.stringMatching(/^vi: thuật ngữ "FCL"/)]);
+  });
+});
