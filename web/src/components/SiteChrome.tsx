@@ -14,7 +14,7 @@ import { site } from '@/lib/site';
 // Khung chung của mọi trang: đầu trang, chân trang, script đo lường (SPEC R14: mỗi ngôn ngữ
 // có layout riêng gọi khung này, nên đổi cấu trúc một lần là cả hai ngôn ngữ đổi theo).
 export async function SiteChrome({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const { settings, privacy, posts } = await getSiteData();
+  const { settings, privacy, posts } = await getSiteData(locale);
   const showPrivacy = privacyState(privacy, site.env) !== 'hidden';
   // Mục Blog chỉ hiện khi đã có bài tiếng Anh (SPEC R9).
   const showBlog = posts.length > 0;

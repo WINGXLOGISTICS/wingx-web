@@ -19,7 +19,7 @@ import { site } from '@/lib/site';
 
 // Thân trang danh sách kho, dùng chung cho /warehouse/ và /vi/kho-bai/ (SPEC R14).
 export async function warehousesMeta(locale: Locale): Promise<Metadata> {
-  const { warehouses, priceTable } = await getSiteData();
+  const { warehouses, priceTable } = await getSiteData(locale);
   return pageMeta({
     title: warehouseText[locale].landing.meta.title,
     description: describe(warehouses, priceTable, locale),
@@ -47,7 +47,7 @@ function sharedArea(list: Warehouse[]) {
 }
 
 export async function WarehousesPage({ locale }: { locale: Locale }) {
-  const { warehouses, priceTable } = await getSiteData();
+  const { warehouses, priceTable } = await getSiteData(locale);
   const { landing, detail } = warehouseText[locale];
   const path = pagePath('warehouse', locale);
   const count = warehouses.length;

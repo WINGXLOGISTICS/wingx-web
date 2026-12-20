@@ -20,7 +20,7 @@ export const trackingMeta = (locale: Locale): Metadata =>
 
 export async function TrackingPage({ locale }: { locale: Locale }) {
   const tracking = trackingText[locale];
-  const { settings, priceTable } = await getSiteData();
+  const { settings, priceTable } = await getSiteData(locale);
   // Email, hotline lấy từ Sanity "Thông tin chung" như chân trang; thiếu thì email mặc định.
   const email = settings?.email ?? site.email;
   const hotline = settings?.hotline ?? null;

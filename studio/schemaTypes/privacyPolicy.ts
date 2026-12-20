@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { localeField } from './locale';
 
 // Trang /privacy/ (SPEC R8 Đợt 3, mục 3). Web thật chỉ hiện trang khi có "Ngày duyệt".
 export const privacyPolicy = defineType({
@@ -31,28 +32,18 @@ export const privacyPolicy = defineType({
     defineField({
       name: 'sections',
       title: 'Các mục',
-      description: 'Mỗi mục một tiêu đề và đoạn văn (tiếng Anh). Dòng trống tách đoạn.',
+      description:
+        'Mỗi mục một tiêu đề và đoạn văn, tiếng Anh và tiếng Việt. Dòng trống tách đoạn.',
       type: 'array',
       of: [
         defineArrayMember({
           type: 'object',
           name: 'section',
           fields: [
-            defineField({
-              name: 'heading',
-              title: 'Tiêu đề',
-              type: 'string',
-              validation: (r) => r.required(),
-            }),
-            defineField({
-              name: 'body',
-              title: 'Nội dung',
-              type: 'text',
-              rows: 6,
-              validation: (r) => r.required(),
-            }),
+            localeField({ name: 'heading', title: 'Tiêu đề', kind: 'string', required: true }),
+            localeField({ name: 'body', title: 'Nội dung', kind: 'text', required: true }),
           ],
-          preview: { select: { title: 'heading', subtitle: 'body' } },
+          preview: { select: { title: 'heading.en', subtitle: 'body.en' } },
         }),
       ],
       validation: (r) => r.required().min(1),

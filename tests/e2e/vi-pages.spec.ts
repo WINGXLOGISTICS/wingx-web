@@ -121,3 +121,23 @@ test('trang đã gửi và trang lỗi tiếng Việt', async ({ page }) => {
   await page.goto('/vi/bao-gia/loi/');
   await expect(page.getByRole('heading', { name: 'Một vài câu trả lời cần sửa.' })).toBeVisible();
 });
+
+// SPEC R14 mục 4: chữ trong Sanity dạng { en, vi }. Thiếu bản vi thì trang dùng tạm bản en.
+test('dữ liệu Sanity theo ngôn ngữ: trang kho tiếng Việt và tiếng Anh', async ({ page }) => {
+  await page.goto('/vi/kho-bai/song-than-3/');
+  await expect(page.getByText('KCN Sóng Thần 3, Dĩ An').first()).toBeVisible();
+  await expect(page.getByText('Trung tâm phân phối').first()).toBeVisible();
+  await expect(page.getByAltText('Pallet đánh số trên sàn kho').first()).toBeAttached();
+  await expect(page.getByText('Automatic fire protection').first()).toBeVisible();
+  await page.goto('/warehouse/song-than-3/');
+  await expect(page.getByText('Song Than 3 Industrial Park, Di An').first()).toBeVisible();
+  await expect(page.getByText('Trung tâm phân phối')).toHaveCount(0);
+});
+
+test('chính sách bảo mật tiếng Việt (bản nháp ở máy)', async ({ page }) => {
+  await page.goto('/vi/chinh-sach-bao-mat/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chính sách bảo mật');
+  await expect(page.getByRole('heading', { name: 'Phạm vi của chính sách' })).toBeVisible();
+  await expect(page.getByText('Cập nhật ngày 18/12/2026')).toBeVisible();
+});

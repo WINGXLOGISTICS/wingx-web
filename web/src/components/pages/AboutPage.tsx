@@ -24,7 +24,7 @@ export const aboutMeta = (locale: Locale): Metadata =>
 
 export async function AboutPage({ locale }: { locale: Locale }) {
   const about = aboutText[locale];
-  const { warehouses, stats, jobs } = await getSiteData();
+  const { warehouses, stats, jobs } = await getSiteData(locale);
   const pageStats = statsFor(stats, 'about');
   // Ghost X nhúng lúc build, chỉ hiện cùng dải số liệu (tối đa 1 Ghost X mỗi màn hình).
   const ghost = pageStats.length
