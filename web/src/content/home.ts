@@ -206,6 +206,13 @@ export const values = {
   ],
 };
 
+// SPEC R16 mục 11: 4 bài blog mới nhất.
+export const latest = {
+  eyebrow: 'WingX blog',
+  title: 'Latest insights',
+  all: 'All posts',
+};
+
 /** Chữ chung của khung trang (đầu trang, chân trang). */
 const chrome = {
   skip: 'Skip to content',
@@ -217,7 +224,19 @@ const chrome = {
   servicesFrom: (price: string) => `From ${price} VND/m²/month`,
 };
 
-const en = { pageNames, nav, hero, whyOne, services, estimate, network, steps, values, chrome };
+const en = {
+  pageNames,
+  nav,
+  hero,
+  whyOne,
+  services,
+  estimate,
+  network,
+  steps,
+  values,
+  latest,
+  chrome,
+};
 export type HomeText = typeof en;
 
 const vp = (k: Parameters<typeof localizedPath>[0]) => localizedPath(k, 'vi');
@@ -360,6 +379,11 @@ const vi: HomeText = {
         text: 'Một đầu mối theo bạn suốt hành trình, từ lúc nhập kho tới khi giao hàng.',
       },
     ],
+  },
+  latest: {
+    eyebrow: 'Blog WingX',
+    title: 'Bài viết mới',
+    all: 'Xem tất cả bài',
   },
   values: {
     eyebrow: 'Những điều WingX cam kết',

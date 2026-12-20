@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang chủ có khối "Latest insights": 4 bài blog mới nhất, ảnh bìa ở trên, chủ đề và ngày đăng ở dưới, link "All posts" tới /blog/. /vi/ hiện khối khi đã có bài tiếng Việt (SPEC R16 e).
 - Lúc build, web đọc lượt xem từng bài blog trong 90 ngày từ Umami (khóa API là GitHub secret, chỉ dùng lúc build) để chuẩn bị nút "Đọc nhiều". Chưa đổi giao diện (SPEC R16 b).
 - Web có bản tiếng Việt dưới /vi/: trang chủ, kho bãi, từng kho, vận tải, trọn gói, giới thiệu, tra cứu, báo giá (và trang đã gửi, trang lỗi), 404. Địa chỉ tiếng Anh không đổi. Nút EN | VI ở đầu trang dẫn sang đúng trang tương ứng; hreflang hai chiều, sitemap có cả hai bản (SPEC R14 a, b, c).
 - Form báo giá tiếng Việt: nhãn và lựa chọn tiếng Việt, lead ghi ngôn ngữ của trang; sheet Leads có cột "Ngôn ngữ" (đẩy Apps Script khi phát hành) (SPEC R14 c).

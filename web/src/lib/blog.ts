@@ -120,6 +120,13 @@ export function blogRecommended<T extends PostSummary>(sorted: T[]): T[] {
   );
 }
 
+/** Khối "Latest insights" trên trang chủ (SPEC R16 mục 11). */
+export const LATEST_MAX = 4;
+
+export function latestPosts<T extends PostSummary>(posts: T[]): T[] {
+  return sortPosts(posts).slice(0, LATEST_MAX);
+}
+
 export const RELATED_MAX = 3;
 
 /** "Related posts": bài cùng chủ đề, bỏ bài đang đọc, mới nhất trước. */
