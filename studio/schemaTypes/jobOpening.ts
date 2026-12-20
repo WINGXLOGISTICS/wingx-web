@@ -77,6 +77,13 @@ export const jobOpening = defineType({
       type: 'string',
     }),
     defineField({
+      name: 'workMode',
+      title: 'Hình thức làm việc',
+      description:
+        'Hiện ở thẻ thông tin, ví dụ "Hybrid, 2 days a week from home". Trống thì không hiện.',
+      type: 'string',
+    }),
+    defineField({
       name: 'summary',
       title: 'Tóm tắt',
       description: 'Một câu. Dùng cho mô tả trang khi chia sẻ link.',
