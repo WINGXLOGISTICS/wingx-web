@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.14.2 (21/12/2026)
+
 - Khối chọn dịch vụ vận tải trên điện thoại và máy tính bảng (tới 900 px), ở trang Vận tải và phần vận tải của trang Trọn gói: bấm dịch vụ nào thì chi tiết xổ xuống ngay dưới dòng đó, mỗi lúc một mục, mục đầu mở sẵn, bấm lại thì đóng; nhãn "Đang chạy" / "Sắp có" giữ trên từng dòng. Màn rộng giữ tab như cũ (R18 mục 27).
 - Bỏ hiệu ứng vệt cam chạy ngang tiêu đề khối khi cuộn (Nhi, 20/12/2026); tiêu đề khối đứng yên ở mọi trang, cả bản Việt và bản Anh.
 - Trang Vận tải, đầu trang: câu giới thiệu dài đổi thành câu ngắn, danh sách 4 dịch vụ (FCL – hàng nguyên container, LCL – hàng lẻ ghép container, FTL – thuê nguyên xe, LTL – hàng lẻ ghép xe) rồi câu mời báo giá; bản Anh tương tự. Nút giữ nguyên (R18 mục 26).
@@ -12,15 +14,13 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Điện thoại (đến 767 px): ẩn thẻ minh họa "một hóa đơn" ở trang chủ và hero trang Trọn gói, cả hai ngôn ngữ. Máy tính bảng và máy tính giữ nguyên.
 - About: trên điện thoại, 4 thẻ giá trị và 4 bước xếp 1 cột, tiêu đề như "Accountable", "Transparent", "Partner warehouses" không còn tràn ra ngoài thẻ.
 - Bỏ các câu còn sót từ trước R18: mô tả trang Kho không còn "diện tích trống cập nhật <ngày>"; "ảnh thật, diện tích trống thật" ở About và trang chủ bỏ phần diện tích trống; "được trả lời nhanh như nhau" / "the same reply time" đổi thành "được chăm sóc như nhau" / "the same care". Trang chủ (tên bài có CFS) và trang Trọn gói (tab LCL, LTL) viết đủ từ viết tắt ở lần đầu (rà sau phát hành R18).
-- Nút liên hệ nổi dùng icon chat (bóng thoại có 3 chấm) thay icon điện thoại.
+- Địa chỉ `/en/...` không có nay hiện trang 404 tiếng Anh (trước hiện trang tiếng Việt), vẫn trả mã 404. Địa chỉ tiếng Anh cũ không có `/` cuối (`/warehouse`, `/about`...) chuyển thẳng tới `/en/warehouse/`, một lần thay vì hai (rà sau phát hành R18).
+- Trang Kho: bộ lọc dịch vụ hiện ngay khi trang mở, không còn đẩy các thẻ kho xuống sau khi tải xong (giảm dịch chuyển bố cục). Trang Tra cứu: khi số vận đơn sai định dạng, ô nhập được đánh dấu lỗi và trình đọc màn hình đọc câu báo lỗi cùng gợi ý (rà sau phát hành R18).
 
 ## v1.14.1 (20/12/2026)
 
 - Nút liên hệ nổi dùng icon chat (bóng thoại có 3 chấm) thay icon điện thoại.
 - Chân trang bố cục 4 cột (mẫu 1, Nhi chọn 20/12/2026): logo và LinkedIn, Facebook; cột "Dịch vụ", "Công ty", "Liên hệ" (hotline, email, văn phòng, mã số thuế); hàng dưới có logo WingX Holdings, dòng thuộc Công ty Cổ phần Đầu tư WingX và "Chính sách bảo mật". Điện thoại: Dịch vụ và Công ty cạnh nhau, các phần khác trải hết chiều ngang; vùng bấm hotline và email không còn chồng nhau, logo WingX Holdings không bị bóp méo.
-
-- Địa chỉ `/en/...` không có nay hiện trang 404 tiếng Anh (trước hiện trang tiếng Việt), vẫn trả mã 404. Địa chỉ tiếng Anh cũ không có `/` cuối (`/warehouse`, `/about`...) chuyển thẳng tới `/en/warehouse/`, một lần thay vì hai (rà sau phát hành R18).
-- Trang Kho: bộ lọc dịch vụ hiện ngay khi trang mở, không còn đẩy các thẻ kho xuống sau khi tải xong (giảm dịch chuyển bố cục). Trang Tra cứu: khi số vận đơn sai định dạng, ô nhập được đánh dấu lỗi và trình đọc màn hình đọc câu báo lỗi cùng gợi ý (rà sau phát hành R18).
 - Trang Kho và trang Trọn gói: 3 gói là "Chỉ thuê kho", "Chỉ vận tải", "Trọn gói" (bản Anh: Warehouse only, Transport only, All in one), giống 3 lựa chọn của form báo giá. Gói giữa trước là "Kho + vận tải", nay chỉ nói vận tải và mở form Vận tải.
 - Trang từng kho, "Thông tin chính" bố cục mới (mẫu A, R18 mục 19): 4 ô có icon (Diện tích, Thuê tối thiểu, Loại hàng, Bốc xếp), dưới là thẻ "Dịch vụ tại kho" (dịch vụ dạng nhãn tròn, dòng viết đủ thuật ngữ ngay dưới, danh sách ✓ "An toàn và hệ thống") và thẻ khoảng cách có thanh ngang theo số km; điện thoại 2 cột ô, thẻ xếp dọc.
 
