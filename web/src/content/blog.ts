@@ -17,6 +17,13 @@ export const blog = {
   topics: 'Topics',
   allPosts: 'All posts',
   recommended: 'Recommended',
+  // SPEC R16 mục 1, 2, 8.
+  sort: { label: 'Sort posts', newest: 'Newest', mostRead: 'Most read' },
+  more: (left: number) => `Load more posts (${left} left)`,
+  follow: {
+    title: 'Follow WingX Logistics',
+    body: 'Get new posts and market updates on LinkedIn and Facebook.',
+  },
   cta: {
     title: 'Need a warehouse or truck for your next shipment?',
     body: 'Tell WingX your cargo type, volume and delivery point.',
@@ -47,6 +54,12 @@ const vi: typeof blog = {
   topics: 'Chủ đề',
   allPosts: 'Tất cả bài',
   recommended: 'Nên đọc',
+  sort: { label: 'Sắp xếp bài', newest: 'Mới nhất', mostRead: 'Đọc nhiều' },
+  more: (left: number) => `Xem thêm bài (còn ${left} bài)`,
+  follow: {
+    title: 'Theo dõi WingX Logistics',
+    body: 'Nhận bài mới và tin thị trường trên LinkedIn và Facebook.',
+  },
   cta: {
     title: 'Cần kho hoặc xe cho lô hàng sắp tới?',
     body: 'Cho WingX biết loại hàng, khối lượng và nơi giao.',
