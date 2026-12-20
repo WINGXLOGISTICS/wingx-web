@@ -1261,6 +1261,120 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 - [ ] Gửi form từ trang tiếng Việt: lead có `lang: vi`, khách nhận email báo giá tiếng Việt.
 - [ ] Search Console có các trang `/vi/` trong danh sách đã lập chỉ mục (kiểm tra sau phát hành khoảng 2 tuần).
 
+## R15: Trang tuyển dụng (Careers) (chờ Nhi duyệt)
+
+Demo đã chốt: canvas "WingX Careers: demo layout", **phương án B** (Nhi chọn 20/12/2026), kèm trang chi tiết vị trí, trang ứng tuyển và 2 email. Web đang toàn tiếng Anh, nên R15 làm tiếng Anh trước. Bản tiếng Việt dùng khung R14 khi R14 xong, không làm riêng.
+
+### Mục tiêu
+
+- Ứng viên xem vị trí đang tuyển, đọc mô tả đầy đủ và nộp CV ngay trên web, không phải tự gửi email.
+- Ứng viên nhận email xác nhận ngay, có mã hồ sơ. Người tuyển nhận email báo ứng viên mới.
+- Nhi tự thêm, sửa, đóng vị trí trong Studio, không cần sửa code. Có thêm vị trí mới thì trang tự có.
+- Tin tuyển dụng có thể hiện trong mục việc làm của Google (dữ liệu `JobPosting`).
+
+### 1. Địa chỉ trang
+
+| Trang | Địa chỉ |
+|---|---|
+| Danh sách vị trí | `/careers/` |
+| Chi tiết một vị trí | `/careers/<slug>/`, ví dụ `/careers/senior-marketing-executive/`, `/careers/marketing-intern/` |
+| Ứng tuyển | Form nằm cuối trang chi tiết (`#apply`), không có trang riêng |
+| Đã gửi, lỗi | `/careers/sent/`, `/careers/error/` (như `/quote/sent/`, `/quote/error/`) |
+
+- Địa chỉ thêm vào bảng đối chiếu `web/src/lib/i18n/routes.ts` (R14), để sau này có bản `/vi/tuyen-dung/`.
+- Có trong sitemap. Vị trí đã đóng thì trang chi tiết gỡ khỏi web và sitemap ở lần build sau.
+
+### 2. Nội dung trong Sanity
+
+Document mới **"Job opening"**:
+
+| Ô | Ghi chú |
+|---|---|
+| `title` | Ví dụ "Senior Marketing Executive / Marketing Team Lead" |
+| `subtitle` | Một dòng dưới tên, ví dụ "Title depends on experience" |
+| `slug` | Dùng làm địa chỉ |
+| `team` | Ví dụ "Marketing" (breadcrumb) |
+| `employmentType` | Full-time, Part-time, Internship |
+| `experience` | Chữ ngắn, ví dụ "3+ years" |
+| `pay` | Chữ, ví dụ "Negotiable". Không bắt buộc có số |
+| `hours` | Ví dụ "Monday to Saturday, 9:00 to 18:00" |
+| `summary` | 1 câu, hiện trên thẻ ở trang danh sách |
+| `about` | Đoạn "About the role" |
+| `duties`, `requirements`, `niceToHave`, `benefits` | Danh sách dòng ngắn. Thẻ ở trang danh sách lấy 3 dòng đầu của `duties` và `requirements` |
+| `postedAt` | Ngày đăng |
+| `status` | Open hoặc Closed. Chỉ "Open" hiện trên web |
+
+- Không có ô hạn nộp: hiện "Open until filled". Nhi đóng vị trí bằng cách đổi `status` thành Closed.
+- Văn phòng và email lấy từ "Thông tin chung", không nhập lại ở từng vị trí.
+- Đổi nội dung trong Studio thì web build lại như blog (webhook R9b có sẵn).
+
+### 3. Trang danh sách `/careers/` (phương án B)
+
+1. Đầu trang nền gradient: "Join WingX and help shape the future of logistics for SMEs.", câu giới thiệu chung (không nhắc số vị trí), nút "See open roles". Bên phải một thẻ kính "Working at WingX": văn phòng, giờ làm, đi kho đối tác (có hỗ trợ xăng xe).
+2. "Open roles": thẻ trắng, 2 cột desktop, 1 cột mobile. Mỗi thẻ: một icon chung cho mọi vị trí, tên, dòng phụ, 3 nhãn (hình thức, kinh nghiệm, lương), "What you will do" và "What you bring" (3 dòng đầu), nút "Apply" và link "Read the full description".
+3. Dải tối 5 bước: Apply, Get a confirmation, Online interview, In-person interview (văn phòng 22C Đồng Xoài), Hear back.
+- Không có vị trí nào mở: thay mục 2 bằng câu "No open roles right now" và email info@ để gửi CV chung.
+
+### 4. Trang chi tiết `/careers/<slug>/`
+
+- Đầu trang: breadcrumb, tên vị trí, dòng phụ, nút "Apply for this role" (cuộn xuống form), dòng "Posted <ngày> · Open until filled".
+- Thân trang: About the role, What you will do, What you bring, Nice to have, What you get. Cột phải: thẻ thông tin (hình thức, kinh nghiệm, lương, giờ làm, văn phòng) có nút Apply, dính khi cuộn trên desktop.
+- Cuối trang: form ứng tuyển (mục 5).
+- Dữ liệu `JobPosting` (JSON-LD): title, description, datePosted, employmentType, hiringOrganization (pháp nhân WingX), jobLocation (văn phòng). Không ghi `validThrough` vì không có hạn. Không ghi `baseSalary` vì lương thỏa thuận.
+
+### 5. Form ứng tuyển
+
+- Ô: Full name, Phone, Email, CV (PDF, tối đa 5 MB, bắt buộc), Portfolio or LinkedIn link (không bắt buộc), Why are you a good fit (không bắt buộc, tối đa 500 ký tự), Where did you hear about this role (chọn), ô đồng ý lưu hồ sơ 12 tháng theo Privacy policy.
+- Chống spam như form báo giá: ô bẫy ẩn, giới hạn số lần gửi theo IP băm.
+- Kiểm tra ở trình duyệt và lại ở máy chủ: đúng PDF (đọc phần đầu file, không tin đuôi file), không quá 5 MB.
+- Gửi xong sang `/careers/sent/?id=<mã>`: "We have your application", mã hồ sơ, nhắc xem mục spam. Lỗi sang `/careers/error/`: thử lại hoặc gửi CV tới info@.
+
+### 6. Dữ liệu ứng tuyển đi đâu
+
+Làm theo đường đi của lead báo giá (R5a), không thêm dịch vụ mới:
+
+1. Form gửi tới `/api/apply.php`.
+2. PHP kiểm tra, cấp mã `UV-<yymm>-<số>`, lưu 1 dòng vào MySQL (bảng mới `applications`: mã, vị trí, dữ liệu form, thời điểm đồng ý, thời điểm đã chuyển). File CV lưu ngoài `public_html`, tên file là mã hồ sơ.
+3. PHP chuyển hồ sơ và CV sang Apps Script (webhook có mã bí mật như lead). Apps Script ghi 1 dòng vào sheet **"Applicants"** và cất CV vào thư mục Drive của vị trí đó. Apps Script lỗi thì hồ sơ vẫn nằm trong MySQL để gửi lại.
+4. PHP gửi 2 email từ info@ qua SMTP có sẵn (R5b):
+   - **Cho ứng viên** (tiếng Anh): "We received your application for <vị trí>", mã hồ sơ, các bước tiếp theo, trả lời email này nếu cần.
+   - **Cho người tuyển** tới **info@wingx-logistics.vn** (Nhi chốt 20/12/2026): tiêu đề "[New applicant] <vị trí> · <tên>", thông tin ứng viên, nút mở CV trên Drive và mở sheet. CV **không** đính kèm email.
+5. Staging: sheet và thư mục Drive thử, email người tuyển có tiêu đề "[STAGING]", không gửi email cho địa chỉ ứng viên thật (chỉ gửi về info@).
+
+### 7. Lưu và xóa
+
+- Hồ sơ lưu 12 tháng từ ngày nộp rồi xóa: lệnh hằng ngày (`purge.php`, R8) xóa dòng `applications` và file CV quá hạn; Apps Script xóa dòng sheet và file Drive quá hạn hằng tuần.
+- Trang Privacy policy thêm một mục "Job applicants": thu gì (thông tin form, CV), để làm gì (tuyển dụng), lưu ở đâu (máy chủ web, Google Sheet và Drive của WingX), lưu 12 tháng, quyền xem, sửa, xóa qua info@. Claude soạn, Nhi duyệt trên staging trước khi lên web thật (như R8 mục 3).
+
+### 8. Menu và liên kết
+
+- Chân trang: thêm "Careers" vào hàng link (lấy từ `routes`).
+- Menu chính: không thêm, để đầu trang tập trung vào báo giá. Xem mục "Nhi cần chốt".
+- Trang About có một dòng "We are hiring" trỏ tới `/careers/` khi có vị trí mở.
+
+### 9. Chia PR
+
+- (a) Sanity "Job opening" + trang `/careers/` và `/careers/<slug>/` + JobPosting + sitemap + link chân trang.
+- (b) Form ứng tuyển + `/api/apply.php` + bảng `applications` + lưu CV + trang sent/error.
+- (c) Apps Script: sheet Applicants, thư mục Drive, email cho ứng viên và người tuyển.
+- (d) Xóa quá hạn + mục Privacy "Job applicants".
+- Mỗi PR có test trước (Vitest, PHPUnit, Playwright), cập nhật CHANGELOG. Lên web thật khi hosting AZDIGI truy cập được từ nước ngoài.
+
+### Nhi cần chốt
+
+- Menu chính có mục "Careers" không (mặc định: không, chỉ ở chân trang).
+- Nội dung 2 JD đưa vào Studio theo bản trên canvas. Đã sửa so với file gốc trên Drive: "WingX Express" thành "WingX Logistics"; bỏ email nhận CV ở tên miền cũ (ứng viên nộp qua form); bỏ "Long An" và "Express" vì chưa đúng với dịch vụ đang chạy. Nhi xác nhận hoặc sửa lại trong Studio.
+- Việc của Nhi: tạo thư mục Drive "Applicants" (mỗi vị trí một thư mục con), chia sẻ cho người tuyển; tạo trigger hằng tuần cho sheet Applicants theo RUNBOOK.
+
+### Kiểm tra khi xong
+
+- [ ] `/careers/` hiện đúng các vị trí "Open"; đổi một vị trí sang Closed trong Studio thì sau lần build sau trang đó biến mất khỏi web và sitemap.
+- [ ] Google Rich Results Test nhận `JobPosting` trên trang chi tiết, không lỗi.
+- [ ] Gửi form trên staging với CV PDF 1 MB: MySQL có dòng, sheet Applicants có dòng, CV nằm trong thư mục Drive đúng vị trí, info@ nhận email "[STAGING] [New applicant] …".
+- [ ] File không phải PDF hoặc trên 5 MB bị từ chối ở cả trình duyệt và máy chủ.
+- [ ] Playwright 390px và 1280px: thẻ vị trí, thẻ thông tin dính, form, trang sent và error.
+- [ ] Hồ sơ thử quá 12 tháng (đổi ngày trong test) bị xóa ở MySQL, file CV, sheet và Drive.
+
 ## R16: Nâng cấp trang blog (Nhi duyệt 20/12/2026)
 
 Yêu cầu do phiên nội dung blog gửi, Nhi đồng ý chuyển cả hai nhóm ngày 20/12/2026.
