@@ -118,7 +118,19 @@ export function jobPostingJsonLd(
   };
 }
 
-/** Nội dung /api/jobs.json: apply.php chỉ nhận hồ sơ cho vị trí có trong file này (SPEC R15 mục 6). */
-export function jobsIndex(jobs: Pick<JobOpening, 'slug' | 'title'>[]) {
-  return { jobs: jobs.map(({ slug, title }) => ({ slug, title })) };
+/**
+ * Nội dung /api/jobs.json: apply.php chỉ nhận hồ sơ cho vị trí có trong file này (SPEC R15 mục 6),
+ * và lấy tên pháp nhân, địa chỉ cho chân email ứng viên (một nguồn: "Thông tin chung" trong Sanity).
+ */
+export function jobsIndex(
+  jobs: Pick<JobOpening, 'slug' | 'title'>[],
+  settings: { legalName: string | null; address: string | null } | null = null,
+) {
+  return {
+    jobs: jobs.map(({ slug, title }) => ({ slug, title })),
+    org: {
+      legalName: settings?.legalName ?? '',
+      address: (settings?.address ?? '').replace(/\s*\n\s*/g, ', ').trim(),
+    },
+  };
 }

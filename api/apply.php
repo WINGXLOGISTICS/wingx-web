@@ -6,10 +6,13 @@ declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 
 use Wingx\ApplyHandler;
+use Wingx\AppsScriptApplicantForwarder;
 use Wingx\ApplyRules;
 use Wingx\CvStorage;
 use Wingx\JobDirectory;
 use Wingx\PdoApplicationStore;
+use Wingx\SmtpMailer;
+use Wingx\TlsSmtpConnection;
 
 $wantsJson = str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
 
@@ -27,6 +30,15 @@ try {
         JobDirectory::fromFile(__DIR__ . '/jobs.json'),
         new PdoApplicationStore(new PDO($c['db_dsn'], $c['db_user'], $c['db_pass'])),
         new CvStorage($c['cv_dir'] ?? ''),
+        new AppsScriptApplicantForwarder($c['apps_script_url'] ?? '', $c['apps_script_secret'] ?? ''),
+        new SmtpMailer(
+            static fn () => new TlsSmtpConnection($c['smtp_host'] ?? 'mail.wingx-logistics.vn', (int) ($c['smtp_port'] ?? 465)),
+            'info@wingx-logistics.vn',
+            (string) ($c['smtp_pass'] ?? ''),
+            'info@wingx-logistics.vn',
+            'WingX Logistics',
+        ),
+        'info@wingx-logistics.vn',
         $c['origin'],
         $c['ip_salt'],
         $c['env'],
