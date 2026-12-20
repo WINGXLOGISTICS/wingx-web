@@ -1,0 +1,41 @@
+import { contactChannels, oneLine, socialLinks } from './footer';
+import type { SiteSettings } from './sanity';
+import { site } from './site';
+
+export interface ContactInfo {
+  email: string;
+  /** Hotline và Zalo dùng chung một số (Nhi sửa mẫu A, 20/12/2026). */
+  hotline: { text: string; tel: string; zalo: string } | null;
+  office: string | null;
+  social: { label: string; href: string }[];
+}
+
+/**
+ * Thông tin ở thẻ bên trái trang Liên hệ (SPEC R18 mục 3). Cùng nguồn với chân trang và nút liên hệ
+ * nổi: Sanity "Thông tin chung"; link Zalo theo số hotline như contactChannels.
+ */
+export function contactInfo(s: SiteSettings | null): ContactInfo {
+  const phone = s?.hotline?.trim();
+  const zalo = contactChannels(s).find((c) => c.channel === 'zalo')?.href;
+  return {
+    email: s?.email?.trim() || site.email,
+    hotline:
+      phone && zalo ? { text: phone, tel: `tel:${phone.replace(/[^\d+]/g, '')}`, zalo } : null,
+    office: oneLine(s?.address),
+    social: socialLinks(s),
+  };
+}
+
+/**
+ * Bản đồ tới văn phòng: link mở Google Maps (tab mới, cũng là đường dự phòng khi tắt JavaScript)
+ * và khung nhúng chỉ tải khi khách bấm (SPEC R18 mục 3). Không cần khóa API.
+ */
+export function mapLinks(address: string | null): { open: string; embed: string } | null {
+  const q = address?.trim();
+  if (!q) return null;
+  const enc = encodeURIComponent(q);
+  return {
+    open: `https://www.google.com/maps/search/?api=1&query=${enc}`,
+    embed: `https://www.google.com/maps?q=${enc}&output=embed`,
+  };
+}

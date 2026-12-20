@@ -10,7 +10,7 @@ import {
 import type { Locale } from './i18n/locales';
 /** Trang chính đưa vào sitemap (SPEC R7). Tracking không có: trang đó chỉ báo mã không hợp lệ. */
 const PAGES = (
-  ['home', 'warehouse', 'transport', 'allInOne', 'about', 'quote', 'careers'] as const
+  ['home', 'warehouse', 'transport', 'allInOne', 'about', 'quote', 'careers', 'contact'] as const
 ).map((k) => pagePath(k, 'en'));
 
 /** withPrivacy: trang Privacy đã duyệt (SPEC R8 Đợt 3, mục 3); bản nháp không vào sitemap. */

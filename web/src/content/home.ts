@@ -25,6 +25,7 @@ export const routes = {
   privacy: PAGE_PATHS.privacy.en,
   blog: PAGE_PATHS.blog.en,
   careers: PAGE_PATHS.careers.en,
+  contact: PAGE_PATHS.contact.en,
 } as const;
 
 /** Tên trang trong breadcrumb (SPEC R13). Trang chủ là nav.home. */
@@ -38,6 +39,7 @@ export const pageNames = {
   privacy: 'Privacy policy',
   blog: 'Blog',
   careers: 'Careers',
+  contact: 'Contact',
 };
 
 type NavLink = { label: string; href: string };
@@ -54,6 +56,8 @@ export const nav = {
     // SPEC R15 mục 8: Careers trước About us (Nhi đổi 20/12/2026).
     { label: 'Careers', href: routes.careers },
     { label: 'About us', href: routes.about },
+    // SPEC R18 mục 3: Liên hệ ở menu chính, menu mobile và chân trang (cùng danh sách này).
+    { label: 'Contact', href: routes.contact },
   ] as NavLink[],
   cta: 'Get a quote',
   menu: 'Menu',
@@ -287,6 +291,7 @@ const vi: HomeText = {
     privacy: 'Chính sách bảo mật',
     blog: 'Blog',
     careers: 'Tuyển dụng',
+    contact: 'Liên hệ',
   },
   nav: {
     services: 'Dịch vụ',
@@ -299,6 +304,7 @@ const vi: HomeText = {
       { label: 'Tra cứu đơn hàng', href: vp('tracking') },
       { label: 'Tuyển dụng', href: vp('careers') },
       { label: 'Giới thiệu', href: vp('about') },
+      { label: 'Liên hệ', href: vp('contact') },
     ],
     cta: 'Nhận báo giá',
     menu: 'Menu',

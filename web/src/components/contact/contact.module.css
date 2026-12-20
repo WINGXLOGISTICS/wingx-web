@@ -1,0 +1,318 @@
+/* Trang Liên hệ, mẫu A (SPEC R18 mục 3): thông tin + bản đồ bên trái, form bên phải. Chỉ dùng token --wx-*. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-48);
+  padding-top: 56px;
+  padding-bottom: var(--wx-space-96);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-12);
+}
+
+.crumb {
+  font-size: 13px;
+  color: var(--wx-text-secondary);
+}
+
+.crumb a {
+  color: var(--wx-text-secondary);
+}
+
+.h1 {
+  margin: 0;
+  font-size: 49px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 640px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--wx-text-secondary);
+}
+
+/* Nhi sửa 20/12/2026: hai cột bằng nhau; cột trái giãn bằng thẻ form, bản đồ lấp phần còn lại. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--wx-space-32);
+  align-items: stretch;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-24);
+}
+
+.card,
+.formCard,
+.sent {
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-block);
+  background: var(--wx-surface-raised);
+}
+
+.card {
+  margin: 0;
+  padding: var(--wx-space-8) var(--wx-space-24);
+  list-style: none;
+}
+
+/* Thẻ form nổi hơn (bóng e3). Không dùng glass: thanh menu đã là thẻ glass của màn đầu (CLAUDE.md). */
+.formCard {
+  padding: var(--wx-space-32);
+  box-shadow: var(--wx-shadow-e3);
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: var(--wx-space-16) 0;
+  border-bottom: 1px solid var(--wx-line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--wx-radius-card);
+  background: var(--wx-periwinkle-20);
+  color: var(--wx-text);
+}
+
+.mask {
+  display: block;
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.lbl {
+  margin: 0;
+  font-size: 13px;
+  color: var(--wx-text-secondary);
+}
+
+.val {
+  display: block;
+  margin: 2px 0 0;
+  color: var(--wx-text);
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+a.val:hover {
+  color: var(--wx-cta);
+}
+
+.acts,
+.soc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-8);
+  margin-top: 10px;
+}
+
+.mini,
+.soc a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--wx-space-12);
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-button);
+  background: var(--wx-surface-raised);
+  color: var(--wx-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mini svg {
+  width: 18px;
+  height: 18px;
+}
+
+.soc a {
+  width: 44px;
+  padding: 0;
+}
+
+.soc a svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mini:hover,
+.soc a:hover {
+  border-color: var(--wx-text);
+}
+
+/* Bản đồ: khối tĩnh vẽ bằng CSS (không tải gì), cao tối thiểu 260 px, giãn lấp đáy cột. */
+.map {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: var(--wx-radius-block);
+  background: var(--wx-periwinkle-40);
+}
+
+.mapArt {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding-bottom: 72px;
+  background:
+    linear-gradient(90deg, transparent 48%, var(--wx-surface-raised) 48% 50%, transparent 50%),
+    linear-gradient(0deg, transparent 58%, var(--wx-surface-raised) 58% 60%, transparent 60%),
+    linear-gradient(35deg, transparent 30%, var(--wx-alabaster-70) 30% 33%, transparent 33%),
+    linear-gradient(
+      120deg,
+      var(--wx-alabaster-100) 0 20%,
+      var(--wx-periwinkle-20) 20% 70%,
+      var(--wx-periwinkle-40) 70%
+    );
+}
+
+.pin {
+  display: block;
+  width: 44px;
+  height: 44px;
+  background: var(--wx-cta);
+  -webkit-mask: url(/icons/wingx-location-white.svg) center / contain no-repeat;
+  mask: url(/icons/wingx-location-white.svg) center / contain no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(14, 20, 48, 0.25));
+}
+
+.frame {
+  flex: 1;
+  width: 100%;
+  min-height: 260px;
+  border: 0;
+}
+
+.mapBar {
+  position: absolute;
+  right: var(--wx-space-16);
+  bottom: var(--wx-space-16);
+  left: var(--wx-space-16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wx-space-12);
+  padding: var(--wx-space-12) 14px;
+  border-radius: var(--wx-radius-card);
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e2);
+}
+
+.mapBar p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.mapBar small {
+  display: block;
+  margin-top: 2px;
+  color: var(--wx-text-secondary);
+  font-size: 12px;
+}
+
+/* Khung Google Maps đã tải: thanh địa chỉ xuống dưới khung, không che bản đồ. */
+.map[data-map='live'] .mapBar {
+  position: static;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.form,
+.sent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sent {
+  padding: var(--wx-space-32);
+  border: 0;
+}
+
+.formTitle {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.formTitle:focus {
+  outline: none;
+}
+
+.formLead {
+  margin: 6px 0 0;
+  color: var(--wx-text-secondary);
+  font-size: 15px;
+}
+
+/* Ô trong lưới có lề dưới 20 px (subgrid của form báo giá): bỏ ở hàng cuối để khoảng cách đều. */
+@supports (grid-template-rows: subgrid) {
+  .fields {
+    margin-bottom: -20px;
+  }
+}
+
+.message {
+  height: 140px;
+}
+
+.privacy {
+  margin: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .h1 {
+    font-size: 31px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .formCard {
+    padding: 20px;
+  }
+
+  .card {
+    padding: var(--wx-space-4) 20px;
+  }
+}

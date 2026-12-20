@@ -71,7 +71,8 @@ const PARENT = {
   },
 } as const;
 
-const oneLine = (v: string | null | undefined) =>
+/** Một dòng: bỏ xuống dòng và khoảng trắng thừa (ô nhiều dòng trong Sanity). */
+export const oneLine = (v: string | null | undefined) =>
   v
     ?.replace(/\s*,?\s*\n\s*/g, ', ')
     .replace(/\s+/g, ' ')
