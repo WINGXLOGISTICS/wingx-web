@@ -98,13 +98,14 @@ final class ContactHandler
     {
         $live = $this->env === 'production';
         $tag = $live ? '' : '[' . strtoupper($this->env) . '] ';
+        // Thư báo info@ có Reply-To là email khách: bấm Trả lời là trả lời thẳng cho khách.
         $mails = [
-            [$this->internalEmail, ContactMails::internal(['topic_label' => $this->rules->topicLabel($m['topic'], 'en')] + $m)],
-            [$live ? $m['email'] : $this->internalEmail, ContactMails::customer(['topic_label' => $this->rules->topicLabel($m['topic'], $m['lang'])] + $m)],
+            [$this->internalEmail, ContactMails::internal(['topic_label' => $this->rules->topicLabel($m['topic'], 'en')] + $m), $m['email']],
+            [$live ? $m['email'] : $this->internalEmail, ContactMails::customer(['topic_label' => $this->rules->topicLabel($m['topic'], $m['lang'])] + $m), null],
         ];
-        foreach ($mails as [$to, $mail]) {
+        foreach ($mails as [$to, $mail, $replyTo]) {
             try {
-                if (!$this->mailer->send($to, $tag . $mail['subject'], $mail['text'], $mail['html'])) {
+                if (!$this->mailer->send($to, $tag . $mail['subject'], $mail['text'], $mail['html'], $replyTo)) {
                     error_log('wingx contact mail not sent for ' . $m['ref']);
                 }
             } catch (\Throwable $e) {

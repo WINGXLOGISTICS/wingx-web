@@ -86,7 +86,7 @@ final class ContactMails
         $message = $m['message'] ?? '';
         $text = implode("\n", [
             ...array_map(static fn ($k, $v) => "$k: $v", array_keys($rows), $rows),
-            '', 'Message:', $message, '', 'Reply to the customer at ' . ($m['email'] ?? '') . '.',
+            '', 'Message:', $message, '', 'Reply to this email to answer the customer (' . ($m['email'] ?? '') . ').',
         ]);
 
         $e = ApplicationMails::e(...);
