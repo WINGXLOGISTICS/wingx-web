@@ -137,3 +137,11 @@ test('About có dòng "We are hiring" khi có vị trí mở', async ({ page }) 
     '/careers/',
   );
 });
+
+test('dải 5 bước nền sáng, tách khỏi chân trang tối', async ({ page }) => {
+  // Nhi đổi 20/12/2026: dải tối dính vào chân trang.
+  await page.goto('/careers/');
+  const band = page.locator('section', { has: page.locator('#steps') });
+  await expect(band).not.toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('footer')).toHaveAttribute('data-theme', 'dark');
+});

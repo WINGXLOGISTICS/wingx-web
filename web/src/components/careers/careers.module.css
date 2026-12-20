@@ -207,6 +207,7 @@
   padding: var(--wx-space-24);
   border-radius: var(--wx-radius-card);
   background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e1);
 }
 
 .steps :global(.tag) {

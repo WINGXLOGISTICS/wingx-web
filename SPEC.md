@@ -1313,7 +1313,7 @@ Document mới **"Job opening"**:
 
 1. Đầu trang nền gradient: "Join WingX and help shape the future of logistics for SMEs.", câu giới thiệu chung (không nhắc số vị trí), nút "See open roles". Bên phải một thẻ kính "Working at WingX": văn phòng, giờ làm, đi kho đối tác (có hỗ trợ xăng xe).
 2. "Open roles": thẻ trắng, 2 cột desktop, 1 cột mobile. Mỗi thẻ: một icon chung cho mọi vị trí, tên, dòng phụ, 3 nhãn (hình thức, kinh nghiệm, lương), "What you will do" và "What you bring" (3 dòng đầu), nút "Apply" và link "Read the full description".
-3. Dải tối 5 bước: Apply, Get a confirmation, Online interview, In-person interview (văn phòng 22C Đồng Xoài), Hear back.
+3. Dải 5 bước nền sáng (Nhi đổi 20/12/2026: nền tối dính vào chân trang tối, chân trang phải tách riêng): Apply, Get a confirmation, Online interview, In-person interview (văn phòng 22C Đồng Xoài), Hear back.
 - Không có vị trí nào mở: thay mục 2 bằng câu "No open roles right now" và email info@ để gửi CV chung.
 
 ### 4. Trang chi tiết `/careers/<slug>/`
