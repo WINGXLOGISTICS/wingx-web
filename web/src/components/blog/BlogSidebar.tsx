@@ -2,6 +2,7 @@ import { blogText } from '@/content/blog';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedPath } from '@/lib/i18n/routes';
 import { postPath, topicPath, type TopicCount } from '@/lib/blog';
+import { FollowBox } from './FollowBox';
 import styles from './blog.module.css';
 
 interface Props {
@@ -11,14 +12,23 @@ interface Props {
   total: number;
   /** Bài gợi ý của bài mới nhất, tối đa 3. */
   recommended: { slug: string; title: string }[];
+  /** Link LinkedIn, Facebook cho khung Follow (SPEC R16 mục 8). */
+  social?: { label: string; href: string }[];
   locale?: Locale;
 }
 
-export function BlogSidebar({ topics, current, total, recommended, locale = 'en' }: Props) {
+export function BlogSidebar({
+  topics,
+  current,
+  total,
+  recommended,
+  social = [],
+  locale = 'en',
+}: Props) {
   const blog = blogText[locale];
   return (
     <>
-      <nav className={styles.box} aria-labelledby="blog-topics">
+      <nav className={`${styles.box} ${styles.topicsBox}`} aria-labelledby="blog-topics">
         <h2 id="blog-topics" className={styles.boxTitle}>
           {blog.topics}
         </h2>
@@ -51,6 +61,7 @@ export function BlogSidebar({ topics, current, total, recommended, locale = 'en'
           {blog.cta.button}
         </a>
       </div>
+      <FollowBox links={social} locale={locale} />
       {recommended.length > 0 && (
         <nav className={styles.box} aria-labelledby="blog-recommended">
           <h2 id="blog-recommended" className={styles.boxTitle}>

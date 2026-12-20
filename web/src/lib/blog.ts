@@ -42,7 +42,11 @@ export interface PostSummary {
   seriesPart?: number | null | undefined;
 }
 
-/** Slug bài → slug bản dịch, khóa có ngôn ngữ ("en:slug", "vi:slug") vì hai bản có thể trùng slug. */
+/**
+ * Slug bài → slug bản dịch, khóa có ngôn ngữ ("en:slug", "vi:slug") vì hai bản có thể trùng slug.
+ * Thêm khóa "topic:<ngôn ngữ>:<chủ đề>" cho chủ đề có bài, để nút EN | VI, hreflang và sitemap
+ * không trỏ sang trang chủ đề chưa có ở ngôn ngữ kia.
+ */
 export type PostTranslations = Readonly<Record<string, string>>;
 
 /** Bảng bản dịch từ danh sách bài cả hai ngôn ngữ; chỉ giữ cặp nối được cả hai chiều hoặc một chiều có bài thật. */
@@ -51,6 +55,7 @@ export function postTranslations(posts: PostSummary[]): PostTranslations {
   const map: Record<string, string> = {};
   for (const p of posts) {
     const from = p.language ?? 'en';
+    if (p.topic) map[`topic:${from}:${p.topic}`] = p.topic;
     const to = from === 'en' ? 'vi' : 'en';
     if (p.translation && has.has(`${to}:${p.translation}`)) {
       map[`${from}:${p.slug}`] = p.translation;
@@ -154,6 +159,20 @@ export function blogRecommended<T extends PostSummary>(sorted: T[]): T[] {
 }
 
 /** Khối "Latest insights" trên trang chủ (SPEC R16 mục 11). */
+/** Số bài mỗi lần hiện ở trang danh sách, kể cả thẻ lớn (SPEC R16 mục 2). */
+export const PAGE_SIZE = 5;
+
+/** Bài đang hiện khi đã bấm "Xem thêm" tới `count` bài, và số bài còn ẩn. */
+export function pagePosts<T>(items: T[], count: number): { shown: T[]; left: number } {
+  return { shown: items.slice(0, count), left: Math.max(0, items.length - count) };
+}
+
+/** Xếp danh sách theo thứ tự slug; bài không có trong thứ tự giữ nguyên ở cuối. */
+export function sortByOrder<T extends { slug: string }>(items: T[], order: string[]): T[] {
+  const rank = new Map(order.map((s, i) => [s, i]));
+  return [...items].sort((a, b) => (rank.get(a.slug) ?? Infinity) - (rank.get(b.slug) ?? Infinity));
+}
+
 export const LATEST_MAX = 4;
 
 export function latestPosts<T extends PostSummary>(posts: T[]): T[] {

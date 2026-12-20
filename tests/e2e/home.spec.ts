@@ -121,12 +121,12 @@ test('máy tính giá: ô chọn kho không có mã nội bộ', async ({ page }
   for (const o of options) expect(o).not.toMatch(/^(AS|DG|HP|ST1|ST3|LD) /);
 });
 
-// SPEC R16 mục 11: 4 bài mới nhất, ảnh bìa ở trên, chữ ở dưới. Dữ liệu mẫu có 1 bài.
+// SPEC R16 mục 11: 4 bài mới nhất, ảnh bìa ở trên, chữ ở dưới. Dữ liệu mẫu có 12 bài tiếng Anh.
 test('khối Latest insights: bài mới nhất, ảnh trên chữ dưới, link tới /blog/', async ({ page }) => {
   const block = page.getByRole('region', { name: 'Latest insights' });
   await expect(block).toBeVisible();
   const cards = block.getByRole('article');
-  await expect(cards).toHaveCount(1);
+  await expect(cards).toHaveCount(4);
   const card = cards.first();
   await expect(
     card.getByRole('link', { name: 'Sample post for tests: preparing warehouse space before Tet' }),

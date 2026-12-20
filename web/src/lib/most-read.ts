@@ -4,6 +4,9 @@
 import type { Locale } from './i18n/locales';
 import { PAGE_PATHS } from './i18n/routes';
 
+// Hàm xếp nằm ở blog.ts để trang dùng được mà không kéo file gọi API vào trình duyệt.
+export { sortByOrder } from './blog';
+
 export const MOST_READ_DAYS = 90;
 /** Dưới mức này coi là chưa đủ dữ liệu và ẩn nút "Đọc nhiều" (tính riêng mỗi ngôn ngữ). */
 export const MOST_READ_MIN_VIEWS = 100;
@@ -92,12 +95,6 @@ export function mostReadOrder(
     .map((p) => p.slug);
 }
 
-/** Xếp danh sách theo thứ tự slug; bài không có trong thứ tự giữ nguyên ở cuối. */
-export function sortByOrder<T extends { slug: string }>(items: T[], order: string[]): T[] {
-  const rank = new Map(order.map((s, i) => [s, i]));
-  return [...items].sort((a, b) => (rank.get(a.slug) ?? Infinity) - (rank.get(b.slug) ?? Infinity));
-}
-
 let cached: Promise<PathViews[] | null> | undefined;
 
 /** Thứ tự "Đọc nhiều" cho danh sách bài của một ngôn ngữ. API chỉ gọi một lần mỗi lần build. */
@@ -105,7 +102,10 @@ export async function getMostReadOrder(
   posts: { slug: string; publishedAt: string }[],
   l: Locale,
 ): Promise<string[] | null> {
-  cached ??= fetchPathViews();
+  cached ??=
+    process.env.WINGX_FIXTURE === 'home'
+      ? import('../../../tests/fixtures/blog-extra').then((m) => m.fixtureViews)
+      : fetchPathViews();
   const rows = await cached;
   return mostReadOrder(posts, rows ? viewsBySlug(rows, l) : null);
 }

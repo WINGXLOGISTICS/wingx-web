@@ -95,6 +95,15 @@ describe('counterpartPath', () => {
     expect(counterpartPath('/vi/blog/chu-de/market-news/', o)).toBe('/blog/topic/market-news/');
   });
 
+  it('chủ đề chưa có bài ở ngôn ngữ kia: null, hoặc trang blog khi fallback', () => {
+    const o = { viPages: ALL, posts: { 'topic:vi:costs-and-tips': 'costs-and-tips' } };
+    expect(counterpartPath('/blog/topic/costs-and-tips/', o)).toBe(
+      '/vi/blog/chu-de/costs-and-tips/',
+    );
+    expect(counterpartPath('/blog/topic/market-news/', o)).toBeNull();
+    expect(counterpartPath('/blog/topic/market-news/', { ...o, fallback: true })).toBe('/vi/blog/');
+  });
+
   it('bài blog: sang bản dịch; chưa có bản dịch thì null, hoặc trang blog khi fallback', () => {
     const o = { viPages: ALL, posts: { 'en:hcmc-full': 'kho-day', 'vi:kho-day': 'hcmc-full' } };
     expect(counterpartPath('/blog/hcmc-full/', o)).toBe('/vi/blog/kho-day/');
