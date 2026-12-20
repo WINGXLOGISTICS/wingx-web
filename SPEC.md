@@ -992,7 +992,7 @@ Mục tiêu: biết mỗi lead đến từ đâu và khách làm gì trước kh
 | `lead_submitted` | Máy chủ trả `ok` sau khi lưu lead (form có JavaScript). Không JavaScript thì đếm lượt xem `/quote/sent/`. | `service` |
 | `quote_start` | Lần đầu khách chạm vào một ô của form | `service` |
 | `form_error` | Form báo lỗi khi bấm gửi | `fields`: tên ô lỗi, không kèm giá trị |
-| `contact_click` | Bấm hotline, email, LinkedIn, Facebook ở chân trang hoặc trang khác | `type` |
+| `contact_click` | Bấm hotline, email, Zalo, LinkedIn, Facebook ở chân trang, nút liên hệ nổi hoặc trang khác | `channel` (hotline, email, zalo, linkedin, facebook), `place` (float, footer, contact); trước R18 mục 4 là `type` |
 | `estimate_used` | Khách đổi số trong bảng giá ước tính ở trang chủ (mỗi lần tải trang tính 1 lần) | không |
 | `blog_read` | Đọc tới 75% bài | `slug` |
 | `blog_share` | Bấm nút chia sẻ trong bài (SPEC R16 mục 5) | `network` (facebook, linkedin, zalo, copy), `place` (top, bottom), `slug` |

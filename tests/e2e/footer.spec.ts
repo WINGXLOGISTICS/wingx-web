@@ -60,7 +60,7 @@ test('chân trang: dòng thuộc Công ty Cổ phần Đầu tư WingX và logo 
   expect(h).toBeGreaterThanOrEqual(32);
   expect(h).toBeLessThanOrEqual(40);
 
-  await page.goto('/vi/gioi-thieu/');
+  await page.goto('/gioi-thieu/');
   await expect(page.locator('footer')).toContainText(
     'WingX Logistics là thương hiệu thuộc Công ty Cổ phần Đầu tư WingX',
   );
