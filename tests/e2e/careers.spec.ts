@@ -1,0 +1,136 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+// SPEC R15: trang tuyển dụng. Dữ liệu từ tests/fixtures/home.json (2 vị trí "Open").
+
+const SENIOR = 'Senior Marketing Executive / Marketing Team Lead';
+
+test.describe('/careers/', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/careers/');
+  });
+
+  test('đầu trang, thẻ kính, nút xem vị trí', async ({ page }) => {
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Join WingX and help shape the future of logistics for SMEs.',
+    );
+    const card = page.getByRole('region', { name: 'Working at WingX' });
+    await expect(card).toContainText('Monday to Saturday, 9:00 to 18:00');
+    await page.getByRole('link', { name: 'See open roles' }).click();
+    await expect(page).toHaveURL(/#jobs$/);
+  });
+
+  test('mỗi vị trí Open một thẻ: 3 nhãn, 3 dòng mỗi mục, Apply và link chi tiết', async ({
+    page,
+  }) => {
+    const cards = page.locator('#jobs article');
+    await expect(cards).toHaveCount(2);
+    const senior = cards.filter({ hasText: SENIOR });
+    await expect(senior.locator('[data-chip]')).toHaveText([
+      'Full-time',
+      '3+ years',
+      'Salary negotiable',
+    ]);
+    await expect(senior.locator('ul').nth(0).locator('li')).toHaveCount(3);
+    await expect(senior.locator('ul').nth(1).locator('li')).toHaveCount(3);
+    await expect(senior.getByRole('link', { name: 'Apply' })).toHaveAttribute(
+      'href',
+      '/careers/senior-marketing-executive/#apply',
+    );
+    await expect(senior.getByRole('link', { name: 'Read the full description' })).toHaveAttribute(
+      'href',
+      '/careers/senior-marketing-executive/',
+    );
+  });
+
+  test('thẻ: 2 cột desktop, 1 cột mobile', async ({ page, isMobile }) => {
+    const [a, b] = await page
+      .locator('#jobs article')
+      .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+    if (isMobile) expect(b!).toBeGreaterThan(a!);
+    else expect(b).toBe(a);
+  });
+
+  test('dải 5 bước', async ({ page }) => {
+    await expect(page.locator('ol li')).toHaveCount(5);
+  });
+
+  test('không lỗi truy cập nặng', async ({ page }) => {
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(bad.map((v) => v.id)).toEqual([]);
+  });
+});
+
+test.describe('/careers/<slug>/', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/careers/senior-marketing-executive/');
+  });
+
+  test('đầu trang: breadcrumb, tên, nút Apply, ngày đăng', async ({ page }) => {
+    await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText('Marketing');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(SENIOR);
+    await expect(page.getByText('Posted 20 Dec 2026 · Open until filled')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Apply for this role' })).toHaveAttribute(
+      'href',
+      '#apply',
+    );
+  });
+
+  test('thân trang đủ mục, thẻ thông tin dính khi cuộn (desktop)', async ({ page, isMobile }) => {
+    for (const h of [
+      'About the role',
+      'What you will do',
+      'What you bring',
+      'Nice to have',
+      'What you get',
+    ]) {
+      await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
+    }
+    const facts = page.getByRole('complementary', { name: 'Role details' });
+    await expect(facts).toContainText('3+ years');
+    await expect(facts).toContainText('Negotiable');
+    if (isMobile) return;
+    await page.mouse.wheel(0, 900);
+    await expect.poll(() => facts.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(200);
+  });
+
+  test('có mục #apply cuối trang', async ({ page }) => {
+    await expect(page.locator('#apply')).toBeAttached();
+  });
+
+  test('JobPosting đúng vị trí, không có hạn nộp, không có lương', async ({ page }) => {
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const job = blocks.map((b) => JSON.parse(b)).find((d) => d['@type'] === 'JobPosting');
+    expect(job).toMatchObject({
+      title: SENIOR,
+      datePosted: '2026-12-20',
+      employmentType: 'FULL_TIME',
+    });
+    expect(job).not.toHaveProperty('validThrough');
+    expect(job).not.toHaveProperty('baseSalary');
+  });
+
+  test('không lỗi truy cập nặng', async ({ page }) => {
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(bad.map((v) => v.id)).toEqual([]);
+  });
+});
+
+test('menu chính có Careers trước nút báo giá (desktop)', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'chỉ desktop');
+  await page.goto('/');
+  const links = page.locator('header nav a:visible');
+  // Bỏ nút EN | VI (nằm giữa menu và nút báo giá).
+  const names = (await links.allTextContents()).filter((n) => !n.startsWith('EN'));
+  expect(names.indexOf('Careers')).toBe(names.indexOf('Get a quote') - 1);
+});
+
+test('About có dòng "We are hiring" khi có vị trí mở', async ({ page }) => {
+  await page.goto('/about/');
+  await expect(page.getByRole('link', { name: 'We are hiring' })).toHaveAttribute(
+    'href',
+    '/careers/',
+  );
+});

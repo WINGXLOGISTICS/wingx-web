@@ -1,6 +1,14 @@
 import { counterpartPath, type CounterpartOptions } from './i18n/routes';
 /** Trang chính đưa vào sitemap (SPEC R7). Tracking không có: trang đó chỉ báo mã không hợp lệ. */
-const PAGES = ['/', '/warehouse/', '/transport/', '/all-in-one/', '/about/', '/quote/'];
+const PAGES = [
+  '/',
+  '/warehouse/',
+  '/transport/',
+  '/all-in-one/',
+  '/about/',
+  '/quote/',
+  '/careers/',
+];
 
 /** withPrivacy: trang Privacy đã duyệt (SPEC R8 Đợt 3, mục 3); bản nháp không vào sitemap. */
 /** blog: chủ đề có bài và slug các bài tiếng Anh (SPEC R9). Chưa có bài thì không có link blog. */
@@ -9,12 +17,15 @@ export function sitemapUrls(
   warehouseSlugs: string[],
   withPrivacy = false,
   blog: { topics: string[]; posts: string[] } = { topics: [], posts: [] },
+  /** Slug các vị trí đang "Open" (SPEC R15): vị trí đã đóng không có trong sitemap. */
+  jobs: string[] = [],
 ): string[] {
   const root = base.replace(/\/+$/, '');
   return [
     ...PAGES,
     ...(withPrivacy ? ['/privacy/'] : []),
     ...warehouseSlugs.map((s) => `/warehouse/${s}/`),
+    ...jobs.map((s) => `/careers/${s}/`),
     ...(blog.posts.length
       ? [
           '/blog/',

@@ -13,6 +13,7 @@ export const routes = {
   quote: '/quote/',
   privacy: '/privacy/',
   blog: '/blog/',
+  careers: '/careers/',
 } as const;
 
 /** Tên trang trong breadcrumb (SPEC R13). Trang chủ là nav.home. */
@@ -25,6 +26,7 @@ export const pageNames = {
   quote: 'Get a quote',
   privacy: 'Privacy policy',
   blog: 'Blog',
+  careers: 'Careers',
 };
 
 type NavLink = { label: string; href: string };
@@ -39,6 +41,8 @@ export const nav = {
   links: [
     { label: 'Tracking', href: routes.tracking },
     { label: 'About us', href: routes.about },
+    // SPEC R15 mục 8: trước nút "Get a quote" (Nhi chốt 20/12/2026).
+    { label: 'Careers', href: routes.careers },
   ] as NavLink[],
   cta: 'Get a quote',
   menu: 'Menu',
@@ -229,6 +233,7 @@ const vi: HomeText = {
     quote: 'Nhận báo giá',
     privacy: 'Chính sách bảo mật',
     blog: 'Blog',
+    careers: 'Tuyển dụng',
   },
   nav: {
     services: 'Dịch vụ',
@@ -240,6 +245,7 @@ const vi: HomeText = {
     links: [
       { label: 'Tra cứu đơn hàng', href: vp('tracking') },
       { label: 'Giới thiệu', href: vp('about') },
+      { label: 'Tuyển dụng', href: vp('careers') },
     ],
     cta: 'Nhận báo giá',
     menu: 'Menu',

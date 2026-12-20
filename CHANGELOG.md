@@ -6,6 +6,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 - Web có bản tiếng Việt dưới /vi/: trang chủ, kho bãi, từng kho, vận tải, trọn gói, giới thiệu, tra cứu, báo giá (và trang đã gửi, trang lỗi), 404. Địa chỉ tiếng Anh không đổi. Nút EN | VI ở đầu trang dẫn sang đúng trang tương ứng; hreflang hai chiều, sitemap có cả hai bản (SPEC R14 a, b, c).
 - Form báo giá tiếng Việt: nhãn và lựa chọn tiếng Việt, lead ghi ngôn ngữ của trang; sheet Leads có cột "Ngôn ngữ" (đẩy Apps Script khi phát hành) (SPEC R14 c).
+- Trang tuyển dụng /careers/ (phương án B) và trang từng vị trí /careers/<slug>/: thẻ vị trí, thẻ thông tin dính khi cuộn, dải 5 bước, JobPosting cho Google. "Careers" có ở menu chính (trước nút báo giá) và chân trang; trang About có dòng "We are hiring" khi có vị trí mở; vị trí Open có trong sitemap. Form ứng tuyển ở PR sau, tạm thời mời gửi CV qua email (SPEC R15 mục 3, 4, 8).
 - Studio có loại "Vị trí tuyển dụng" (Job opening): tên, hình thức, kinh nghiệm, lương, giờ làm, mô tả, các danh sách việc và yêu cầu, ngày đăng, trạng thái Open hoặc Closed. Chưa có trang trên web (SPEC R15 mục 2).
 
 ## v1.11.0 (19/12/2026)
