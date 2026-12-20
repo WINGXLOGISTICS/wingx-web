@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { sitemapUrls, withLanguages } from './sitemap';
 
 describe('sitemapUrls', () => {
-  it('6 trang chính + trang kho, có dấu / cuối, không có Tracking', () => {
+  it('7 trang chính + trang kho, có dấu / cuối, không có Tracking', () => {
     expect(sitemapUrls('https://wingx-logistics.vn', ['an-suong', 'long-duc'])).toEqual([
       'https://wingx-logistics.vn/',
       'https://wingx-logistics.vn/warehouse/',
@@ -10,6 +10,7 @@ describe('sitemapUrls', () => {
       'https://wingx-logistics.vn/all-in-one/',
       'https://wingx-logistics.vn/about/',
       'https://wingx-logistics.vn/quote/',
+      'https://wingx-logistics.vn/careers/',
       'https://wingx-logistics.vn/warehouse/an-suong/',
       'https://wingx-logistics.vn/warehouse/long-duc/',
     ]);
@@ -22,6 +23,14 @@ describe('sitemapUrls', () => {
     expect(sitemapUrls('https://wingx-logistics.vn', [])).not.toContain(
       'https://wingx-logistics.vn/privacy/',
     );
+  });
+
+  it('vị trí đang Open có trang riêng; trang sent, error không có (SPEC R15)', () => {
+    const urls = sitemapUrls('https://wingx-logistics.vn', [], false, undefined, [
+      'marketing-intern',
+    ]);
+    expect(urls).toContain('https://wingx-logistics.vn/careers/marketing-intern/');
+    expect(urls.filter((u) => u.includes('/careers/'))).toHaveLength(2);
   });
 
   it('bỏ dấu / thừa ở cuối địa chỉ gốc', () => {

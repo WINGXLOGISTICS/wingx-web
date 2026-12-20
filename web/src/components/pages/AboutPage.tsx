@@ -3,9 +3,10 @@ import path from 'node:path';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { aboutText } from '@/content/about';
+import { careers } from '@/content/careers';
 import { homeText } from '@/content/home';
 import type { Locale } from '@/lib/i18n/locales';
-import { pagePath } from '@/lib/i18n/routes';
+import { localizedPath, pagePath } from '@/lib/i18n/routes';
 import styles from '@/components/about/about.module.css';
 import { CtaBand } from '@/components/shared/CtaBand';
 import { Stats } from '@/components/shared/Stats';
@@ -23,7 +24,7 @@ export const aboutMeta = (locale: Locale): Metadata =>
 
 export async function AboutPage({ locale }: { locale: Locale }) {
   const about = aboutText[locale];
-  const { warehouses, stats } = await getSiteData();
+  const { warehouses, stats, jobs } = await getSiteData();
   const pageStats = statsFor(stats, 'about');
   // Ghost X nhúng lúc build, chỉ hiện cùng dải số liệu (tối đa 1 Ghost X mỗi màn hình).
   const ghost = pageStats.length
@@ -41,6 +42,12 @@ export async function AboutPage({ locale }: { locale: Locale }) {
           <p className="eb eb-live">{about.hero.eyebrow}</p>
           <h1 className={styles.h1}>{about.hero.title}</h1>
           <p className={`lead ${styles.lead}`}>{about.hero.lead}</p>
+          {/* SPEC R15 mục 8: chỉ khi có vị trí đang mở. */}
+          {jobs.length > 0 && (
+            <a className="lk" href={localizedPath('careers', locale)}>
+              {careers.aboutHiring[locale]}
+            </a>
+          )}
         </section>
 
         {pageStats.length > 0 && (
