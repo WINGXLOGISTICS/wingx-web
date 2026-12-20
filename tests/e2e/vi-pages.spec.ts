@@ -10,6 +10,7 @@ const PAIRS = [
   ['/all-in-one/', '/vi/tron-goi/'],
   ['/about/', '/vi/gioi-thieu/'],
   ['/tracking/', '/vi/tra-cuu/'],
+  ['/quote/', '/vi/bao-gia/'],
 ] as const;
 
 const alt = (html: string, lang: string) =>
@@ -82,4 +83,42 @@ test('trang 404 tiếng Việt: lang="vi", không lập chỉ mục', async ({ r
   expect(html).toMatch(/<html[^>]* lang="vi"/);
   expect(html).toContain('WingX không tìm thấy trang này.');
   expect(html).toMatch(/<meta name="robots" content="noindex/);
+});
+
+// SPEC R14 mục 6: form báo giá tiếng Việt gửi kèm ngôn ngữ; giá trị lựa chọn vẫn là chữ tiếng Anh.
+test('form báo giá tiếng Việt: nhãn tiếng Việt, gửi lang=vi và giá trị gốc', async ({ page }) => {
+  const posted: string[] = [];
+  await page.route('**/api/lead.php', async (route) => {
+    posted.push(route.request().postData() ?? '');
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: true, ref: 'WX-2026-0008' }),
+    });
+  });
+  await page.goto('/vi/bao-gia/');
+  await page.getByLabel(/Chỉ thuê kho/).check();
+  await expect(page.getByLabel('Thời gian thuê (tháng)')).toBeVisible();
+  await page.getByLabel('Diện tích (m²)').fill('200');
+  await page.getByLabel('Thời gian thuê (tháng)').fill('6');
+  await page.getByLabel('Họ tên').fill('Trần Thị B');
+  await page.getByLabel('Công ty', { exact: true }).fill('B Trading');
+  await page.getByLabel('Điện thoại').fill('0903 456 218');
+  await page.getByLabel('Email công việc').fill('b@btrading.vn');
+  await page.getByLabel(/Tôi đồng ý để WingX Logistics lưu/).check();
+  await page.getByRole('button', { name: 'Gửi yêu cầu' }).click();
+  await expect(page.getByRole('heading', { name: /Cảm ơn Trần Thị B/ })).toBeVisible();
+  expect(posted[0]).toContain('name="lang"\r\n\r\nvi');
+  expect(posted[0]).toContain('name="wh_unit"\r\n\r\nm2');
+});
+
+test('trang đã gửi và trang lỗi tiếng Việt', async ({ page }) => {
+  await page.goto('/vi/bao-gia/da-gui/');
+  await expect(page.getByRole('heading', { name: /WingX đã nhận yêu cầu/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Gửi yêu cầu khác' })).toHaveAttribute(
+    'href',
+    '/vi/bao-gia/',
+  );
+  await page.goto('/vi/bao-gia/loi/');
+  await expect(page.getByRole('heading', { name: 'Một vài câu trả lời cần sửa.' })).toBeVisible();
 });

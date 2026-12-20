@@ -215,6 +215,30 @@ final class LeadHandlerTest extends TestCase
         self::assertSame('200', $lead['wh_qty']);
     }
 
+    public function testStoresLanguageOfTheForm(): void
+    {
+        // SPEC R14 mục 6: lead ghi trang khách gửi là tiếng Anh hay tiếng Việt; giá trị lạ là en.
+        $this->handler()->handle($this->post(['lang' => 'vi']), $this->server(), $this->now);
+        self::assertSame('vi', $this->store->leads['WX-2026-0001']['lang']);
+        self::assertSame('vi', $this->forwarder->sent[0]['lang']);
+
+        $this->handler()->handle($this->post(['lang' => 'fr']), $this->server(['REMOTE_ADDR' => '7.7.7.7']), $this->now);
+        self::assertSame('en', $this->store->leads['WX-2026-0002']['lang']);
+
+        $this->handler()->handle($this->post(), $this->server(['REMOTE_ADDR' => '8.8.8.8']), $this->now);
+        self::assertSame('en', $this->store->leads['WX-2026-0003']['lang']);
+    }
+
+    public function testRedirectFollowsLanguage(): void
+    {
+        // Không có JavaScript: chuyển về trang đã gửi / lỗi cùng ngôn ngữ với form.
+        self::assertSame('/quote/sent/', LeadHandler::redirectPath(true, []));
+        self::assertSame('/quote/error/', LeadHandler::redirectPath(false, ['lang' => 'en']));
+        self::assertSame('/vi/bao-gia/da-gui/', LeadHandler::redirectPath(true, ['lang' => 'vi']));
+        self::assertSame('/vi/bao-gia/loi/', LeadHandler::redirectPath(false, ['lang' => 'vi']));
+        self::assertSame('/quote/sent/', LeadHandler::redirectPath(true, ['lang' => ['vi']]));
+    }
+
     public function testKeepsFoundViaOnlyFromList(): void
     {
         // SPEC R10, mục 5: ô không bắt buộc; giá trị ngoài danh sách lưu rỗng, không báo lỗi.

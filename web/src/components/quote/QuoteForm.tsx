@@ -1,6 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
 import {
   SOURCE_FIELDS,
   quoteOptions as opt,
@@ -8,8 +16,9 @@ import {
   type QuoteField,
   type QuoteInput,
 } from '@wingx/quote';
-import { routes } from '@/content/home';
-import { fieldErrors, quote } from '@/content/quote';
+import { quoteText, uiText } from '@/content/quote';
+import type { Locale } from '@/lib/i18n/locales';
+import { localizedPath } from '@/lib/i18n/routes';
 import { track } from '@/lib/analytics';
 import { readSource, rememberSource } from '@/lib/lead-source';
 import { readQuoteLink } from '@/lib/quote-link';
@@ -34,6 +43,9 @@ const ANCHOR: Partial<Record<QuoteField, string>> = {
 };
 const anchorId = (f: QuoteField) => ANCHOR[f] ?? `q-${f}`;
 
+/** Ngôn ngữ của form, cho các ô con (Select, nhãn "không bắt buộc"). */
+const LocaleCtx = createContext<Locale>('en');
+
 type Sent = { ref: string | null; name: string; email: string };
 
 function toInput(form: HTMLFormElement): QuoteInput {
@@ -55,12 +67,16 @@ export function QuoteForm({
   warehouses,
   hotline,
   privacyHref = null,
+  locale = 'en',
 }: {
+  locale?: Locale;
   warehouses: WarehouseOption[];
   hotline: string | null;
   /** Link trang Privacy, khi trang có trên bản dựng này (SPEC R8 Đợt 3, mục 3). */
   privacyHref?: string | null;
 }) {
+  const { quote, fieldErrors } = quoteText[locale];
+  const L = (text: string) => uiText(locale, text);
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<QuoteField[]>([]);
   const [tried, setTried] = useState(false);
@@ -182,6 +198,7 @@ export function QuoteForm({
         name={sent.name}
         email={sent.email}
         hotline={hotline}
+        locale={locale}
         onAgain={() => {
           setSent(null);
           setErrors([]);
@@ -191,7 +208,7 @@ export function QuoteForm({
     );
   }
 
-  return (
+  const body = (
     <form
       ref={form}
       className={styles.form}
@@ -200,6 +217,8 @@ export function QuoteForm({
       onSubmit={onSubmit}
       onChange={onChange}
     >
+      {/* Ngôn ngữ của form: email báo giá và trang đã gửi theo ngôn ngữ này (SPEC R14 mục 6). */}
+      <input type="hidden" name="lang" value={locale} />
       {/* Chống bot: người dùng không thấy ô này. */}
       <div className={styles.trap} aria-hidden="true">
         <label>
@@ -256,7 +275,7 @@ export function QuoteForm({
                   id={`q-cargo-${i}`}
                   {...a11y('cargo')}
                 />
-                <span>{c}</span>
+                <span>{L(c)}</span>
               </label>
             ))}
           </div>
@@ -278,7 +297,7 @@ export function QuoteForm({
             {opt.special.map((c, i) => (
               <label key={c} className={styles.chip}>
                 <input type="checkbox" name="special" value={c} id={`q-special-${i}`} />
-                <span>{c}</span>
+                <span>{L(c)}</span>
               </label>
             ))}
           </div>
@@ -298,7 +317,7 @@ export function QuoteForm({
         lead={quote.warehouse.lead}
       >
         <div className={styles.grid}>
-          <Field id="wh_unit" label="Rent by" req error={err('wh_unit')}>
+          <Field id="wh_unit" label={L('Rent by')} req error={err('wh_unit')}>
             <select name="wh_unit" id="q-wh_unit" className={styles.input} {...a11y('wh_unit')}>
               {opt.wh_unit.map((u) => (
                 <option key={u} value={u}>
@@ -325,12 +344,12 @@ export function QuoteForm({
               min={1}
               step={1}
               inputMode="numeric"
-              placeholder="e.g. 200"
+              placeholder={L('e.g. 200')}
               className={styles.input}
               {...a11y('wh_qty')}
             />
           </Field>
-          <Field id="wh_months" label="Duration (months)" req error={err('wh_months')}>
+          <Field id="wh_months" label={L('Duration (months)')} req error={err('wh_months')}>
             <input
               type="number"
               name="wh_months"
@@ -339,24 +358,24 @@ export function QuoteForm({
               max={120}
               step={1}
               inputMode="numeric"
-              placeholder="e.g. 6"
+              placeholder={L('e.g. 6')}
               className={styles.input}
               {...a11y('wh_months')}
             />
           </Field>
           <Field
             id="wh_cargo"
-            label="Cargo type"
+            label={L('Cargo type')}
             req
             error={err('wh_cargo')}
             className={styles.onlyWarehouse}
           >
             <Select name="wh_cargo" values={opt.wh_cargo} a11y={a11y('wh_cargo')} />
           </Field>
-          <Field id="wh_services" label="Services needed" req error={err('wh_services')}>
+          <Field id="wh_services" label={L('Services needed')} req error={err('wh_services')}>
             <Select name="wh_services" values={opt.wh_services} a11y={a11y('wh_services')} />
           </Field>
-          <Field id="wh_movein" label="Expected move-in date" error={err('wh_movein')}>
+          <Field id="wh_movein" label={L('Expected move-in date')} error={err('wh_movein')}>
             <input
               type="date"
               name="wh_movein"
@@ -365,7 +384,7 @@ export function QuoteForm({
               {...a11y('wh_movein')}
             />
           </Field>
-          <Field id="wh_warehouse" label="Preferred warehouse" error={err('wh_warehouse')}>
+          <Field id="wh_warehouse" label={L('Preferred warehouse')} error={err('wh_warehouse')}>
             <select
               name="wh_warehouse"
               id="q-wh_warehouse"
@@ -381,7 +400,7 @@ export function QuoteForm({
             </select>
           </Field>
         </div>
-        <Field id="wh_notes" label="Special requirements" error={err('wh_notes')}>
+        <Field id="wh_notes" label={L('Special requirements')} error={err('wh_notes')}>
           <textarea
             name="wh_notes"
             id="q-wh_notes"
@@ -416,7 +435,7 @@ export function QuoteForm({
                     height={48}
                   />
                   <span className={styles.serviceHead}>
-                    <span className={styles.serviceName}>{s}</span>
+                    <span className={styles.serviceName}>{L(s)}</span>
                     {soon && <span className="tag muted">{quote.transport.soon}</span>}
                   </span>
                   <span className={styles.serviceDesc}>{quote.transport.services[s]}</span>
@@ -436,10 +455,10 @@ export function QuoteForm({
         <div className={`${styles.block} ${styles.forFCL}`}>
           <p className="tag">{quote.route.FCL}</p>
           <div className={styles.grid}>
-            <Field id="fcl_from" label="From" req>
+            <Field id="fcl_from" label={L('From')} req>
               <Select name="fcl_from" values={opt.city} />
             </Field>
-            <Field id="fcl_to" label="To" req error={err('fcl_route')}>
+            <Field id="fcl_to" label={L('To')} req error={err('fcl_route')}>
               <Select
                 name="fcl_to"
                 values={opt.city}
@@ -447,62 +466,62 @@ export function QuoteForm({
                 a11y={a11y('fcl_route')}
               />
             </Field>
-            <Field id="fcl_size" label="Container size" req error={err('fcl_size')}>
+            <Field id="fcl_size" label={L('Container size')} req error={err('fcl_size')}>
               <Select name="fcl_size" values={opt.fcl_size} a11y={a11y('fcl_size')} />
             </Field>
-            <Field id="fcl_qty" label="Containers per month" error={err('fcl_qty')}>
-              <NumberInput name="fcl_qty" placeholder="e.g. 4" a11y={a11y('fcl_qty')} />
+            <Field id="fcl_qty" label={L('Containers per month')} error={err('fcl_qty')}>
+              <NumberInput name="fcl_qty" placeholder={L('e.g. 4')} a11y={a11y('fcl_qty')} />
             </Field>
           </div>
         </div>
         <div className={`${styles.block} ${styles.forLCL}`}>
           <p className="tag">{quote.route.LCL}</p>
           <div className={styles.grid}>
-            <Field id="lcl_from" label="From" req>
+            <Field id="lcl_from" label={L('From')} req>
               <Select name="lcl_from" values={opt.city} />
             </Field>
-            <Field id="lcl_to" label="To" req error={err('lcl_route')}>
+            <Field id="lcl_to" label={L('To')} req error={err('lcl_route')}>
               <Select name="lcl_to" values={opt.city} initial="Hanoi" a11y={a11y('lcl_route')} />
             </Field>
-            <Field id="lcl_vol" label="Volume per shipment (m³)" req error={err('lcl_vol')}>
+            <Field id="lcl_vol" label={L('Volume per shipment (m³)')} req error={err('lcl_vol')}>
               <input
                 type="text"
                 name="lcl_vol"
                 id="q-lcl_vol"
                 maxLength={100}
-                placeholder="e.g. 6 m³"
+                placeholder={L('e.g. 6 m³')}
                 className={styles.input}
                 {...a11y('lcl_vol')}
               />
             </Field>
-            <Field id="lcl_qty" label="Shipments per month" error={err('lcl_qty')}>
-              <NumberInput name="lcl_qty" placeholder="e.g. 2" a11y={a11y('lcl_qty')} />
+            <Field id="lcl_qty" label={L('Shipments per month')} error={err('lcl_qty')}>
+              <NumberInput name="lcl_qty" placeholder={L('e.g. 2')} a11y={a11y('lcl_qty')} />
             </Field>
           </div>
         </div>
         <div className={`${styles.block} ${styles.forFTL}`}>
           <p className="tag">{quote.route.FTL}</p>
           <div className={styles.grid}>
-            <Field id="ftl_to" label="Destination" req error={err('ftl_to')}>
+            <Field id="ftl_to" label={L('Destination')} req error={err('ftl_to')}>
               <Select name="ftl_to" values={opt.ftl_to} a11y={a11y('ftl_to')} />
             </Field>
-            <Field id="ftl_truck" label="Truck size" error={err('ftl_truck')}>
+            <Field id="ftl_truck" label={L('Truck size')} error={err('ftl_truck')}>
               <Select name="ftl_truck" values={opt.ftl_truck} a11y={a11y('ftl_truck')} />
             </Field>
-            <Field id="ftl_trips" label="Trips per month" error={err('ftl_trips')}>
-              <NumberInput name="ftl_trips" placeholder="e.g. 10" a11y={a11y('ftl_trips')} />
+            <Field id="ftl_trips" label={L('Trips per month')} error={err('ftl_trips')}>
+              <NumberInput name="ftl_trips" placeholder={L('e.g. 10')} a11y={a11y('ftl_trips')} />
             </Field>
           </div>
         </div>
         <div className={`${styles.block} ${styles.forLTL}`}>
           <p className="tag">{quote.route.LTL}</p>
           <div className={styles.grid}>
-            <Field id="ltl_route" label="Route" req error={err('ltl_route')}>
+            <Field id="ltl_route" label={L('Route')} req error={err('ltl_route')}>
               <Select name="ltl_route" values={opt.ltl_route} a11y={a11y('ltl_route')} />
             </Field>
             <Field
               id="ltl_load"
-              label="Weight (kg) or volume (m³) per shipment"
+              label={L('Weight (kg) or volume (m³) per shipment')}
               req
               error={err('ltl_load')}
             >
@@ -511,7 +530,7 @@ export function QuoteForm({
                 name="ltl_load"
                 id="q-ltl_load"
                 maxLength={100}
-                placeholder="e.g. 800 kg or 3 m³"
+                placeholder={L('e.g. 800 kg or 3 m³')}
                 className={styles.input}
                 {...a11y('ltl_load')}
               />
@@ -519,7 +538,7 @@ export function QuoteForm({
           </div>
         </div>
         <div className={styles.grid}>
-          <Field id="tr_date" label="First pickup date" error={err('tr_date')}>
+          <Field id="tr_date" label={L('First pickup date')} error={err('tr_date')}>
             <input
               type="date"
               name="tr_date"
@@ -528,7 +547,7 @@ export function QuoteForm({
               {...a11y('tr_date')}
             />
           </Field>
-          <Field id="tr_start" label="When do you need to start?" error={err('tr_start')}>
+          <Field id="tr_start" label={L('When do you need to start?')} error={err('tr_start')}>
             <Select
               name="tr_start"
               values={opt.tr_start}
@@ -536,7 +555,7 @@ export function QuoteForm({
               a11y={a11y('tr_start')}
             />
           </Field>
-          <Field id="tr_volume" label="Total volume per month" error={err('tr_volume')}>
+          <Field id="tr_volume" label={L('Total volume per month')} error={err('tr_volume')}>
             <Select name="tr_volume" values={opt.tr_volume} a11y={a11y('tr_volume')} />
           </Field>
         </div>
@@ -557,7 +576,7 @@ export function QuoteForm({
 
       <Step className={styles.needsService} title={quote.contact.title} lead={quote.contact.lead}>
         <div className={styles.grid}>
-          <Field id="name" label="Full name" req error={err('name')}>
+          <Field id="name" label={L('Full name')} req error={err('name')}>
             <input
               type="text"
               name="name"
@@ -565,25 +584,27 @@ export function QuoteForm({
               autoComplete="name"
               required
               maxLength={100}
-              placeholder="Nguyen Van A"
+              placeholder={L('Nguyen Van A')}
               className={styles.input}
               {...a11y('name')}
             />
           </Field>
-          <Field id="department" label="Department" error={err('department')}>
+          <Field id="department" label={L('Department')} error={err('department')}>
             <select
               name="department"
               id="q-department"
               className={styles.input}
               {...a11y('department')}
             >
-              <option value="">Choose</option>
+              <option value="">{L('Choose')}</option>
               {opt.department.map((d) => (
-                <option key={d}>{d}</option>
+                <option key={d} value={d}>
+                  {L(d)}
+                </option>
               ))}
             </select>
           </Field>
-          <Field id="company" label="Company" req error={err('company')}>
+          <Field id="company" label={L('Company')} req error={err('company')}>
             <input
               type="text"
               name="company"
@@ -591,24 +612,24 @@ export function QuoteForm({
               autoComplete="organization"
               required
               maxLength={200}
-              placeholder="Company name"
+              placeholder={L('Company name')}
               className={styles.input}
               {...a11y('company')}
             />
           </Field>
-          <Field id="phone" label="Phone" req error={err('phone')}>
+          <Field id="phone" label={L('Phone')} req error={err('phone')}>
             <input
               type="tel"
               name="phone"
               id="q-phone"
               autoComplete="tel"
               required
-              placeholder="0901 234 567"
+              placeholder={L('0901 234 567')}
               className={styles.input}
               {...a11y('phone')}
             />
           </Field>
-          <Field id="email" label="Work email" req error={err('email')}>
+          <Field id="email" label={L('Work email')} req error={err('email')}>
             <input
               type="email"
               name="email"
@@ -616,20 +637,22 @@ export function QuoteForm({
               autoComplete="email"
               required
               maxLength={200}
-              placeholder="name@company.com"
+              placeholder={L('name@company.com')}
               className={styles.input}
               {...a11y('email')}
             />
           </Field>
-          <Field id="channel" label="Best way to reach you" error={err('channel')}>
+          <Field id="channel" label={L('Best way to reach you')} error={err('channel')}>
             <Select name="channel" values={opt.channel} a11y={a11y('channel')} />
           </Field>
           {/* Không bắt buộc, không kiểm tra lỗi (SPEC R10, mục 5). */}
-          <Field id="found_via" label="How did you find WingX?">
+          <Field id="found_via" label={L('How did you find WingX?')}>
             <select name="found_via" id="q-found_via" className={styles.input}>
-              <option value="">Choose</option>
+              <option value="">{L('Choose')}</option>
               {opt.found_via.map((v) => (
-                <option key={v}>{v}</option>
+                <option key={v} value={v}>
+                  {L(v)}
+                </option>
               ))}
             </select>
           </Field>
@@ -676,6 +699,7 @@ export function QuoteForm({
       </div>
     </form>
   );
+  return <LocaleCtx.Provider value={locale}>{body}</LocaleCtx.Provider>;
 }
 
 function Step({
@@ -737,6 +761,7 @@ function Select({
   initial?: string;
   a11y?: object;
 }) {
+  const locale = useContext(LocaleCtx);
   return (
     <select
       name={name}
@@ -746,7 +771,9 @@ function Select({
       {...a11y}
     >
       {values.map((v) => (
-        <option key={v}>{v}</option>
+        <option key={v} value={v}>
+          {uiText(locale, v)}
+        </option>
       ))}
     </select>
   );
@@ -781,7 +808,7 @@ const Req = () => (
     *
   </span>
 );
-const Opt = () => <span className={styles.opt}>(optional)</span>;
+const Opt = () => <span className={styles.opt}>{uiText(useContext(LocaleCtx), '(optional)')}</span>;
 
 export function SentPanel({
   refCode,
@@ -789,13 +816,16 @@ export function SentPanel({
   email,
   hotline,
   onAgain,
+  locale = 'en',
 }: {
+  locale?: Locale;
   refCode: string | null;
   name: string;
   email: string;
   hotline: string | null;
   onAgain?: () => void;
 }) {
+  const { quote } = quoteText[locale];
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
   return (
@@ -820,7 +850,7 @@ export function SentPanel({
         ))}
       </ol>
       <div className={styles.sentLinks}>
-        <a className="lk" href={routes.warehouse}>
+        <a className="lk" href={localizedPath('warehouse', locale)}>
           {quote.sent.browse}
         </a>
         {onAgain ? (
@@ -828,7 +858,7 @@ export function SentPanel({
             {quote.sent.again}
           </button>
         ) : (
-          <a className="lk" href={routes.quote}>
+          <a className="lk" href={localizedPath('quote', locale)}>
             {quote.sent.again}
           </a>
         )}

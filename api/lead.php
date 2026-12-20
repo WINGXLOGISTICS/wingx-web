@@ -37,4 +37,4 @@ if ($wantsJson) {
 
 // Không có JavaScript: chuyển sang trang tĩnh tương ứng.
 $ok = $result['body']['ok'] ?? false;
-header('Location: ' . ($ok ? '/quote/sent/' : '/quote/error/'), true, 303);
+header('Location: ' . LeadHandler::redirectPath((bool) $ok, $_POST), true, 303);
