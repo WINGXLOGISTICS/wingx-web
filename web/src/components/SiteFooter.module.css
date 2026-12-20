@@ -106,13 +106,11 @@
   align-items: center;
   min-height: 44px;
   color: var(--wx-text-secondary);
-  text-decoration: none;
 }
 
 .nav a:hover,
 .nav a:focus-visible {
   color: var(--wx-text);
-  text-decoration: underline;
 }
 
 .nav a:focus-visible {

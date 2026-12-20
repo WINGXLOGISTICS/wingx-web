@@ -172,6 +172,10 @@
   color: var(--wx-text);
 }
 
+.card:hover .cardTitle {
+  color: var(--wx-cta);
+}
+
 .cardIcons {
   display: flex;
   align-items: center;
@@ -295,14 +299,15 @@
   gap: var(--wx-space-8);
 }
 
+.latestCover {
+  margin-bottom: var(--wx-space-8);
+}
+
 .latestCard img {
-  display: block;
   width: 100%;
   /* = COVER trong lib/blog.ts: giữ nguyên bìa, không cắt chữ trên ảnh. */
   aspect-ratio: 1200 / 630;
   object-fit: cover;
-  border-radius: var(--wx-radius-small);
-  margin-bottom: var(--wx-space-8);
 }
 
 .latestCard h3 {
@@ -326,7 +331,7 @@
 
 .latestCard:hover h3 a,
 .latestCard h3 a:focus-visible {
-  text-decoration: underline;
+  color: var(--wx-cta);
 }
 
 .latestMeta {

@@ -221,7 +221,7 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
               {related.map((c) => (
                 <article key={c.slug} className={styles.relatedCard}>
                   {c.cover && (
-                    <a href={c.href} tabIndex={-1} aria-hidden="true">
+                    <a className="zoom" href={c.href} tabIndex={-1} aria-hidden="true">
                       <img src={c.cover.src} alt="" loading="lazy" decoding="async" />
                     </a>
                   )}

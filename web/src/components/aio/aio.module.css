@@ -98,6 +98,18 @@
   font-weight: 600;
 }
 
+.card:hover .cardText b {
+  color: var(--wx-cta);
+}
+
+.card img {
+  transition: transform 0.2s ease;
+}
+
+.card:hover img {
+  transform: scale(1.03);
+}
+
 .code {
   color: var(--wx-cta);
 }
@@ -124,7 +136,8 @@
     transition: none;
   }
 
-  .card:hover {
+  .card:hover,
+  .card:hover img {
     transform: none;
   }
 }

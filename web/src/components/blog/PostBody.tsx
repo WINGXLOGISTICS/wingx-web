@@ -22,7 +22,11 @@ function Spans({ block }: { block: TextBlock }) {
         const href = links.get(mark)!;
         const external = /^https?:\/\//.test(href);
         node = (
-          <a href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+          <a
+            className="inline-link"
+            href={href}
+            {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+          >
             {node}
           </a>
         );

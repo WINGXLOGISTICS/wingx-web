@@ -95,8 +95,11 @@
   box-shadow: var(--wx-shadow-e1);
 }
 
+.featured .cover {
+  border-radius: 0;
+}
+
 .featured .cover img {
-  display: block;
   width: 100%;
   /* = COVER trong lib/blog.ts: nguyên ảnh bìa 1200×630, không cắt. */
   aspect-ratio: 40 / 21;
@@ -117,12 +120,10 @@
 }
 
 .item .cover img {
-  display: block;
   width: 100%;
   /* = THUMB trong lib/blog.ts. */
   aspect-ratio: 14 / 9;
   object-fit: cover;
-  border-radius: var(--wx-radius-small);
 }
 
 .cardText {
@@ -163,10 +164,10 @@
   text-decoration: none;
 }
 
-.featuredTitle a:hover,
-.itemTitle a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+/* Thẻ bấm được: không gạch chân, hover cả thẻ thì tiêu đề đổi màu CTA. */
+:is(.featured, .item):hover :is(.featuredTitle, .itemTitle) a,
+:is(.featuredTitle, .itemTitle) a:focus-visible {
+  color: var(--wx-cta);
 }
 
 .meta {
