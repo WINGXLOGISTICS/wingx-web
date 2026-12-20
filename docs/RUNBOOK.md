@@ -325,6 +325,16 @@ Trong Umami (làm sau khi có số liệu vài ngày):
 
 Gói Hobby giữ số liệu 6 tháng: báo cáo tháng (R12 Đợt 4) ghi số tổng vào sheet để giữ lịch sử.
 
+### Khóa API cho "Đọc nhiều" trên blog (SPEC R16 mục 1)
+
+Lúc build, web đọc lượt xem từng bài trong 90 ngày để xếp "Đọc nhiều". Chỉ Nhi làm, không gửi khóa qua chat:
+
+1. Umami Cloud → Settings → API keys → Create key. Chép khóa.
+2. GitHub → Settings → Secrets and variables → Actions → **Repository secrets** → New: tên `UMAMI_API_KEY`, dán khóa.
+3. Lần dựng lại kế tiếp (Publish bài hoặc 6:00 hằng ngày) tự dùng khóa.
+
+Khóa chỉ truyền vào bước Build của `deploy.yml`, tên không có `NEXT_PUBLIC_` nên không vào file gửi cho trình duyệt; trang chỉ nhận thứ tự bài, không nhận số lượt xem. Staging không có `UMAMI_WEBSITE_ID` nên luôn xếp theo Mới nhất. Không có khóa, API lỗi hoặc chậm quá 10 giây, hoặc chưa đủ dữ liệu (dưới 100 lượt xem hoặc dưới 5 bài có lượt xem): build vẫn xanh, không có nút "Đọc nhiều". Mỗi khóa được gọi 50 lần mỗi 15 giây; mỗi lần build chỉ gọi 1 lần. Lộ khóa thì xóa khóa trong Umami, tạo khóa mới, dán lại secret.
+
 ## Database và file cấu hình (làm 1 lần cho mỗi môi trường)
 
 Actions → server-setup → Run workflow, chọn môi trường. Workflow:
