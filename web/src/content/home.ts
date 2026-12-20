@@ -40,9 +40,9 @@ export const nav = {
   ] as NavLink[],
   links: [
     { label: 'Tracking', href: routes.tracking },
-    { label: 'About us', href: routes.about },
-    // SPEC R15 mục 8: trước nút "Get a quote" (Nhi chốt 20/12/2026).
+    // SPEC R15 mục 8: Careers trước About us (Nhi đổi 20/12/2026).
     { label: 'Careers', href: routes.careers },
+    { label: 'About us', href: routes.about },
   ] as NavLink[],
   cta: 'Get a quote',
   menu: 'Menu',
@@ -263,8 +263,8 @@ const vi: HomeText = {
     ],
     links: [
       { label: 'Tra cứu đơn hàng', href: vp('tracking') },
-      { label: 'Giới thiệu', href: vp('about') },
       { label: 'Tuyển dụng', href: vp('careers') },
+      { label: 'Giới thiệu', href: vp('about') },
     ],
     cta: 'Nhận báo giá',
     menu: 'Menu',

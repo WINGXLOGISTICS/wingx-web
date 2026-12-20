@@ -1278,7 +1278,7 @@ Demo đã chốt: canvas "WingX Careers: demo layout", **phương án B** (Nhi c
 |---|---|
 | Danh sách vị trí | `/careers/` |
 | Chi tiết một vị trí | `/careers/<slug>/`, ví dụ `/careers/senior-marketing-executive/`, `/careers/marketing-intern/` |
-| Ứng tuyển | Form nằm cuối trang chi tiết (`#apply`), không có trang riêng |
+| Ứng tuyển | Form mở trong cửa sổ popup trên trang chi tiết (`#apply`), không có trang riêng. Không có JavaScript thì form nằm cuối trang |
 | Đã gửi, lỗi | `/careers/sent/`, `/careers/error/` (như `/quote/sent/`, `/quote/error/`) |
 
 - Địa chỉ thêm vào bảng đối chiếu `web/src/lib/i18n/routes.ts` (R14), để sau này có bản `/vi/tuyen-dung/`.
@@ -1317,9 +1317,9 @@ Document mới **"Job opening"**:
 
 ### 4. Trang chi tiết `/careers/<slug>/`
 
-- Đầu trang: breadcrumb, tên vị trí, dòng phụ, nút "Apply for this role" (cuộn xuống form), dòng "Posted <ngày> · Open until filled".
+- Đầu trang: breadcrumb, tên vị trí, dòng phụ, nút "Apply for this role" (mở popup form ứng tuyển; Nhi đổi 20/12/2026, trước đó là cuộn xuống form), dòng "Posted <ngày> · Open until filled".
 - Thân trang: About the role, What you will do, What you bring, Nice to have, What you get. Cột phải: thẻ thông tin (hình thức, kinh nghiệm, lương, giờ làm, văn phòng) có nút Apply, dính khi cuộn trên desktop.
-- Cuối trang: form ứng tuyển (mục 5).
+- Form ứng tuyển (mục 5) nằm trong popup (`<dialog>`), mở bằng mọi nút Apply trên trang hoặc địa chỉ có `#apply`. Đóng bằng nút Close, phím Esc hoặc bấm ra ngoài. Gửi xong, khung "We have your application" hiện ngay trong popup. Không có JavaScript thì form nằm cuối trang như cũ.
 - Dữ liệu `JobPosting` (JSON-LD): title, description, datePosted, employmentType, hiringOrganization (pháp nhân WingX), jobLocation (văn phòng). Không ghi `validThrough` vì không có hạn. Không ghi `baseSalary` vì lương thỏa thuận.
 
 ### 5. Form ứng tuyển
@@ -1349,7 +1349,7 @@ Làm theo đường đi của lead báo giá (R5a), không thêm dịch vụ m�
 ### 8. Menu và liên kết
 
 - Chân trang: thêm "Careers" vào hàng link (lấy từ `routes`).
-- Menu chính: thêm "Careers" (Nhi chốt 20/12/2026). Desktop nằm trước nút "Get a quote", mobile nằm trong menu mở ra. Nút báo giá vẫn là nút nổi bật duy nhất.
+- Menu chính: thêm "Careers" (Nhi chốt 20/12/2026). Thứ tự: Tracking, Careers, About us (Nhi đổi 20/12/2026: Careers trước About us). Desktop nằm trước nút "Get a quote", mobile nằm trong menu mở ra. Nút báo giá vẫn là nút nổi bật duy nhất.
 - Trang About có một dòng "We are hiring" trỏ tới `/careers/` khi có vị trí mở.
 
 ### 9. Chia PR

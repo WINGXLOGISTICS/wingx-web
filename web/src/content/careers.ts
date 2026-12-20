@@ -75,6 +75,7 @@ export const careers = {
   },
   // Form ứng tuyển (SPEC R15 mục 5), chữ từ canvas Apply.dc.html.
   form: {
+    close: 'Close',
     intro:
       'Fill in your details and attach your CV. You get a confirmation email as soon as you send it.',
     name: 'Full name',

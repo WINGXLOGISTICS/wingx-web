@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-// SPEC R15 mục 5: form ứng tuyển cuối trang vị trí. /api/apply.php được giả lập (máy chủ e2e chỉ có file tĩnh).
+// SPEC R15 mục 4, 5: form ứng tuyển trong popup trên trang vị trí (địa chỉ có #apply mở sẵn popup). /api/apply.php được giả lập (máy chủ e2e chỉ có file tĩnh).
 
 const JOB = '/careers/marketing-intern/#apply';
 const pdf = (size = 2048) => {
@@ -111,4 +111,36 @@ test('trang /careers/error/ mời thử lại hoặc gửi CV qua info@', async 
     page.locator('#main').getByRole('link', { name: 'info@wingx-logistics.vn' }),
   ).toBeVisible();
   await axe(page);
+});
+
+test.describe('popup', () => {
+  const dialog = (page: Page) => page.getByRole('dialog', { name: 'Apply for Marketing Intern' });
+
+  test('địa chỉ có #apply mở sẵn popup', async ({ page }) => {
+    await expect(dialog(page)).toBeVisible();
+    await expect(dialog(page).getByLabel('Full name')).toBeVisible();
+  });
+
+  test('form ẩn tới khi bấm Apply; Close, Esc và bấm ra ngoài đều đóng', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/careers/marketing-intern/');
+    await expect(dialog(page)).toBeHidden();
+    const open = page.getByRole('link', { name: 'Apply for this role' });
+    await open.click();
+    await expect(dialog(page)).toBeVisible();
+    await expect(dialog(page).getByLabel('Full name')).toBeVisible();
+    await dialog(page).getByRole('button', { name: 'Close' }).click();
+    await expect(dialog(page)).toBeHidden();
+    await expect(open).toBeFocused();
+    await open.click();
+    await page.keyboard.press('Escape');
+    await expect(dialog(page)).toBeHidden();
+    // Mobile: popup chiếm cả màn hình, không có nền để bấm ra ngoài.
+    if (isMobile) return;
+    await open.click();
+    await page.mouse.click(3, 3);
+    await expect(dialog(page)).toBeHidden();
+  });
 });
