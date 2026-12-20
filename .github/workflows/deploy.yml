@@ -53,6 +53,8 @@ jobs:
           SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
           # SPEC R12 Đợt 2: Website ID của Umami Cloud (không phải bí mật). Chỉ có ở environment production.
           NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
+          # SPEC R16: khóa đọc lượt xem cho "Đọc nhiều", chỉ dùng lúc build (không NEXT_PUBLIC_).
+          UMAMI_API_KEY: ${{ secrets.UMAMI_API_KEY }}
       - name: Upload over SSH
         run: scripts/deploy.sh "$TARGET"
         env:
