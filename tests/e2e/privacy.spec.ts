@@ -34,10 +34,7 @@ test('form báo giá và chân trang có link Privacy', async ({ page }) => {
   await expect(link).toHaveAttribute('href', '/en/privacy/');
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(
-    page
-      .locator('footer')
-      .getByRole('navigation', { name: 'Footer' })
-      .getByRole('link', { name: 'Privacy policy' }),
+    page.locator('footer').getByRole('link', { name: 'Privacy policy' }),
   ).toHaveAttribute('href', '/en/privacy/');
 });
 

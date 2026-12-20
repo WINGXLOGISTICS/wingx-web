@@ -1844,6 +1844,13 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
    - Một cụm chữ nhỏ duy nhất: văn phòng Đồng Xoài, mã số thuế, điện thoại, email (giá trị hiện có trong Sanity).
    - **Bỏ** số giấy phép vận tải 792665629/GPKDVT và dòng trụ sở chính khỏi chân trang (ô trong Sanity giữ nguyên, chỉ không hiện; dữ liệu có cấu trúc của trang dùng địa chỉ văn phòng).
    - Tên công ty tiếng Việt: ô mới `legalNameVi` trong "Thông tin chung" ("Công ty Cổ phần Đầu tư WingX"). Ô cũ `legalName` giữ cho bản Anh.
+   - **Nhi chọn mẫu 1 (4 cột), 20/12/2026.** Thay bố cục một hàng ở trên; dữ liệu, sự kiện Umami (`place=footer`), chỗ chừa cho nút liên hệ nổi và cách ẩn ô trống giữ nguyên. Chân trang cao hơn bản một hàng (không quá bản trước R18, 379 px ở 1440 px); mục tiêu 60% ở trên không áp dụng cho mẫu 1.
+     - Cột 1: logo, ngay dưới là nút LinkedIn, Facebook. Không có dòng giới thiệu dưới logo (Nhi bỏ, 20/12/2026).
+     - Cột "Dịch vụ" / "Services": Kho bãi, Vận tải, Trọn gói, Tra cứu đơn hàng, Nhận báo giá.
+     - Cột "Công ty" / "Company": Giới thiệu, Tuyển dụng, Blog (khi có bài), Liên hệ.
+     - Cột "Liên hệ" / "Contact": hotline (`tel:`), email (`mailto:`), văn phòng, mã số thuế (lấy từ Sanity, ô trống thì bỏ).
+     - Hàng dưới, sau đường kẻ mảnh: logo WingX Holdings và dòng thuộc công ty mẹ bên trái, "Chính sách bảo mật" bên phải (khi trang Privacy có).
+     - Đến 800 px: cột 1 và cột Liên hệ trải hết chiều ngang, Dịch vụ và Công ty cạnh nhau; hàng dưới xếp dọc. 801–1080 px: lưới 2×2. Link trắng, gạch chân khi hover hoặc focus. Link liên hệ cao ít nhất 24 px, vùng bấm không chồng nhau; logo WingX Holdings giữ tỉ lệ.
 6. **Giọng văn tích cực, khẳng định** trên toàn web, ví dụ "Chúng tôi cam kết những gì chúng tôi làm tốt nhất" thay cho "chúng tôi nói thật những gì chưa làm được". Không đổi sự thật: vẫn không hứa thời gian phản hồi, không hứa tracking.
 7. **Bỏ mọi khung ước tính giá** ở Home và trang kho, bỏ câu "See warehouse prices instantly" / "Xem giá ngay trên web" và mọi câu hứa giá tức thì (cả ở Tracking, menu, mô tả trang, dữ liệu có cấu trúc). Gỡ code khung ước tính và test của nó; `packages/pricing` và bảng giá trong Sanity giữ nguyên cho báo giá qua email. Blog: đã rà 24 bài trên Sanity production ngày 20/12/2026, không bài nào nhắc khung ước tính, nên phiên nội dung blog không phải sửa.
 
