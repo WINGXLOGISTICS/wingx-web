@@ -28,6 +28,8 @@ final class LeadHandler
         private readonly string $origin,
         private readonly string $ipSalt,
         private readonly string $env,
+        /** Captcha Turnstile (SPEC R18 mục 10); null hoặc khóa rỗng thì bỏ qua. */
+        private readonly ?TurnstileVerifier $captcha = null,
     ) {
     }
 
@@ -61,6 +63,10 @@ final class LeadHandler
             if ($elapsed >= 0 && $elapsed < self::MIN_FILL_MS) {
                 return self::fail(429, 'too_fast');
             }
+        }
+        // Sau bẫy và thời gian điền: bot lộ ở bước trước thì không tốn lượt gọi Cloudflare.
+        if ($this->captcha !== null && !$this->captcha->check($post, $server)) {
+            return self::fail(400, 'captcha');
         }
 
         $errors = $this->rules->validate($post);

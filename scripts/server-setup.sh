@@ -85,6 +85,7 @@ return [
     'apps_script_url' => '$apps_url',
     'apps_script_secret' => '$secret',
     'smtp_pass' => '', // mật khẩu hộp thư info@, Nhi tự dán
+    'turnstile_secret' => '', // khóa bí mật Cloudflare Turnstile, Nhi tự dán (RUNBOOK, mục Turnstile)
 ];
 PHP
 chmod 600 "$cfg"

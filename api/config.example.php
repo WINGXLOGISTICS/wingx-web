@@ -17,4 +17,7 @@ return [
     'apps_script_secret' => '', // mã bí mật dùng chung với Apps Script
     'cv_dir' => '', // thư mục CV ứng viên, NGOÀI public_html (vd /home/<user>/wingx-cv-staging), quyền 700
     'smtp_pass' => '', // mật khẩu hộp thư info@ (send-quote.php gửi qua SMTP mail.wingx-logistics.vn:465), Nhi tự dán
+    // Khóa bí mật (Secret Key) của widget Cloudflare Turnstile, SPEC R18 mục 10. Nhi tự dán trên hosting
+    // (docs/RUNBOOK.md, mục Turnstile). Để trống thì form không kiểm tra captcha (chỉ dùng ở máy dev).
+    'turnstile_secret' => '',
 ];

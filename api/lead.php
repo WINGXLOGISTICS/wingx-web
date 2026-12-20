@@ -8,6 +8,7 @@ use Wingx\AppsScriptForwarder;
 use Wingx\LeadHandler;
 use Wingx\PdoLeadStore;
 use Wingx\QuoteRules;
+use Wingx\TurnstileVerifier;
 
 $wantsJson = str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
 
@@ -20,6 +21,8 @@ try {
         $c['origin'],
         $c['ip_salt'],
         $c['env'],
+        // Khóa bí mật chỉ nằm trong file cấu hình trên hosting (SPEC R18 mục 10); rỗng thì bỏ qua.
+        new TurnstileVerifier((string) ($c['turnstile_secret'] ?? '')),
     );
     $result = $handler->handle($_POST, $_SERVER, new DateTimeImmutable('now', new DateTimeZone('UTC')));
 } catch (Throwable $e) {
