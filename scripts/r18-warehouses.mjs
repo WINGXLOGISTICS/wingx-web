@@ -1,7 +1,7 @@
 // Dữ liệu 6 kho theo SPEC R18 mục 5, 17, 19. Hai bước vì Sanity dùng chung với web thật:
 // - Bước A (trước phát hành, chỉ thêm ô mới): serviceTags, minLeaseMonths, areaNote; legalNameVi.
 //   hubDistances để trống, điền sau khi Nhi duyệt bảng khoảng cách (mục 16).
-// - Bước B (ngay sau khi tag phát hành lên web thật): đổi tên, khu vực, PCCC, an ninh, phần mềm;
+// - Bước B (ngay sau khi tag phát hành lên web thật): đổi tên, khu vực, phần mềm, PCCC kho DG;
 //   slug kho DG đổi thành binh-chanh (mã kho giữ DG).
 // Mặc định chạy thử: in thay đổi, không ghi. Ghi thật cần --write và SANITY_WRITE_TOKEN (token Editor,
 // Nhi dán vào terminal, không lưu vào repo). Trước khi ghi, lưu bản sao các document vào backups/.
@@ -42,13 +42,12 @@ export const STEP_A = {
   siteSettings: { legalNameVi: 'Công ty Cổ phần Đầu tư WingX' },
 };
 
-const FIRE = loc('Automatic', 'Tự động');
-const SECURITY = loc('CCTV, 24/7 guards', 'CCTV, bảo vệ 24/7');
 const SYSTEMS = loc(
   'OMS, WMS, TMS',
   'OMS (Order Management System, hệ thống quản lý đơn hàng), WMS (Warehouse Management System, hệ thống quản lý kho), TMS (Transportation Management System, hệ thống quản lý vận tải)',
 );
-const common = { fire: FIRE, security: SECURITY, systems: SYSTEMS };
+// PCCC và an ninh giữ nguyên giá trị hiện có (đã đúng sheet); chỉ kho DG đổi PCCC.
+const common = { systems: SYSTEMS };
 
 /**
  * Bước B: tên, khu vực theo sheet (cột C). Tên chỉ là địa danh: web tự thêm "Kho" ở bản Việt.

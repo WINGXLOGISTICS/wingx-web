@@ -32,7 +32,7 @@ describe('dịch vụ kho', () => {
     expect(serviceLabel('dc', 'en')).toBe('DC');
     expect(serviceLabel('dg-chemical', 'vi')).toBe('Hóa chất nguy hiểm (DG)');
     expect(serviceLabel('bonded-cfs', 'vi')).toBe('Ngoại quan/CFS');
-    expect(serviceLabel('cross-border', 'vi')).toBe('TMĐT xuyên biên giới');
+    expect(serviceLabel('cross-border', 'vi')).toBe('Thương mại điện tử xuyên biên giới');
     for (const c of SERVICE_CODES) {
       expect(serviceLabel(c, 'en').trim()).not.toBe('');
       expect(serviceLabel(c, 'vi').trim()).not.toBe('');

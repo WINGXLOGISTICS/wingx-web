@@ -201,12 +201,13 @@ describe('r18-warehouses: bước B', () => {
     expect((dg.set.fire as { vi: string }).vi).toBe('Hệ thống chữa cháy nước và foam chuyên dụng');
   });
 
-  it('chỉ kho DG đổi slug và tên; kho khác PCCC "Tự động"', () => {
+  it('chỉ kho DG đổi slug, tên và PCCC; không kho nào đổi an ninh, dịch vụ, mô tả ngắn', () => {
     for (const c of plan(before(), 'B') as { id: string; set: Record<string, unknown> }[]) {
+      for (const k of ['security', 'services', 'short']) expect(c.set).not.toHaveProperty(k);
       if (c.id === 'warehouse-dg') continue;
       expect(c.set).not.toHaveProperty('slug');
       expect(c.set).not.toHaveProperty('name');
-      expect(c.set.fire).toEqual({ _type: 'localeString', en: 'Automatic', vi: 'Tự động' });
+      expect(c.set).not.toHaveProperty('fire');
     }
   });
 

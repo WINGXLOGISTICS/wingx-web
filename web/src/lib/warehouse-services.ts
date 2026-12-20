@@ -22,7 +22,7 @@ const SERVICE_LABELS: Record<ServiceCode, Record<Lang, string>> = {
   dc: { en: 'DC', vi: 'DC' },
   'bonded-cfs': { en: 'Bonded/CFS', vi: 'Ngoại quan/CFS' },
   'dg-chemical': { en: 'Dangerous goods (DG)', vi: 'Hóa chất nguy hiểm (DG)' },
-  'cross-border': { en: 'Cross-border e-commerce', vi: 'TMĐT xuyên biên giới' },
+  'cross-border': { en: 'Cross-border e-commerce', vi: 'Thương mại điện tử xuyên biên giới' },
   docking: { en: 'Loading dock', vi: 'Dock bốc xếp' },
 };
 
