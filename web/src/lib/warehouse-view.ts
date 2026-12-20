@@ -14,6 +14,22 @@ export function photoSrcSet(url: string, widths: number[]): string | undefined {
 }
 
 /**
+ * Hình đồ họa trong bài blog (biểu đồ, infographic có chữ và nét mảnh): giữ PNG, không để CDN
+ * đổi sang WebP/AVIF nén mất dữ liệu làm mờ chữ. fit=max: không phóng to quá ảnh gốc.
+ * Hình JPG là ảnh chụp: dùng như photoSrc. Ảnh chụp (kho, ảnh bìa, thẻ) vẫn dùng photoSrc.
+ */
+export function graphicSrc(url: string, width: number): string {
+  if (!url.startsWith(SANITY_CDN)) return url;
+  if (!url.endsWith('.png')) return photoSrc(url, width);
+  return `${url}?w=${width}&fit=max&fm=png`;
+}
+
+export function graphicSrcSet(url: string, widths: number[]): string | undefined {
+  if (!url.startsWith(SANITY_CDN)) return undefined;
+  return widths.map((w) => `${graphicSrc(url, w)} ${w}w`).join(', ');
+}
+
+/**
  * Ảnh lớn trang chi tiết kho. Điện thoại (đến 900px) tải một bản 640px, kể cả màn mật độ cao,
  * để LCP dưới 2.5 s (SPEC R8 Đợt 4, mục 9). Máy tính chọn theo bề rộng như trước.
  */

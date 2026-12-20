@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   eyebrow,
+  graphicSrc,
+  graphicSrcSet,
   matchLine,
   matchWarehouses,
   otherWarehouses,
@@ -11,6 +13,27 @@ import {
 } from './warehouse-view';
 
 const cdn = 'https://cdn.sanity.io/images/zr3zhc01/production/abc-1200x1600.jpg';
+
+describe('hình đồ họa trong bài blog (chữ, nét mảnh)', () => {
+  const png = 'https://cdn.sanity.io/images/zr3zhc01/production/abc-1600x900.png';
+
+  it('giữ PNG không nén mất dữ liệu, không phóng to quá ảnh gốc', () => {
+    expect(graphicSrc(png, 1440)).toBe(`${png}?w=1440&fit=max&fm=png`);
+    expect(graphicSrc(png, 1440)).not.toMatch(/auto=format|q=/);
+  });
+
+  it('srcset theo danh sách bề rộng; ảnh không phải Sanity giữ nguyên', () => {
+    expect(graphicSrcSet(png, [720, 1440])).toBe(
+      `${png}?w=720&fit=max&fm=png 720w, ${png}?w=1440&fit=max&fm=png 1440w`,
+    );
+    expect(graphicSrc('/og.png', 720)).toBe('/og.png');
+  });
+
+  it('hình JPG trong bài là ảnh chụp: giữ cách của ảnh chụp', () => {
+    expect(graphicSrc(cdn, 1440)).toBe(photoSrc(cdn, 1440));
+    expect(graphicSrcSet('/og.png', [720])).toBeUndefined();
+  });
+});
 
 describe('ảnh kho', () => {
   it('ảnh Sanity lấy đúng bề rộng, định dạng tự chọn', () => {

@@ -8,7 +8,7 @@ import {
   type TextBlock,
 } from '@/lib/post-body';
 import type { Locale } from '@/lib/i18n/locales';
-import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
+import { graphicSrc, graphicSrcSet } from '@/lib/warehouse-view';
 import { DataBlockView } from './DataBlocks';
 import styles from './post.module.css';
 
@@ -86,8 +86,9 @@ export function PostBody({ body, headingIds, locale }: Props) {
           <figure key={b._key} className={styles.figure}>
             {b.image && (
               <img
-                src={photoSrc(b.image.url, 1440)}
-                srcSet={photoSrcSet(b.image.url, [720, 1080, 1440])}
+                // Hình trong bài thường là biểu đồ có chữ: giữ PNG cho nét (SPEC R17, Nhi 20/12).
+                src={graphicSrc(b.image.url, 1440)}
+                srcSet={graphicSrcSet(b.image.url, [720, 1080, 1440])}
                 sizes="(max-width: 900px) 100vw, 720px"
                 width={b.image.width}
                 height={b.image.height}
