@@ -46,6 +46,13 @@ const base: Lead = {
 const col = (row: string[], h: (typeof HEADERS)[number]) => row[HEADERS.indexOf(h)];
 
 describe('leadRow', () => {
+  it('cột "Ngôn ngữ" theo trang khách gửi (SPEC R14 mục 6); lead cũ không có lang là tiếng Anh', () => {
+    expect(col(leadRow({ ...base, lang: 'vi' }, data), 'Ngôn ngữ')).toBe('Tiếng Việt');
+    expect(col(leadRow({ ...base, lang: 'en' }, data), 'Ngôn ngữ')).toBe('Tiếng Anh');
+    expect(col(leadRow(base, data), 'Ngôn ngữ')).toBe('Tiếng Anh');
+    expect(HEADERS.at(-1)).toBe('Ngôn ngữ');
+  });
+
   it('kho trong bảng giá: có ước tính và email nháp', () => {
     const row = leadRow(base, data);
     expect(row).toHaveLength(HEADERS.length);
@@ -178,8 +185,13 @@ describe('ô nguồn và Kết quả (SPEC R12 Đợt 1)', () => {
     referrer_host: 'chatgpt.com',
   };
 
-  it('4 cột mới nằm cuối HEADERS', () => {
-    expect(HEADERS.slice(-4)).toEqual(['Nguồn (UTM)', 'Trang vào đầu tiên', 'Đến từ', 'Kết quả']);
+  it('4 cột mới nằm cuối HEADERS, trước cột "Ngôn ngữ" của R14', () => {
+    expect(HEADERS.slice(-5, -1)).toEqual([
+      'Nguồn (UTM)',
+      'Trang vào đầu tiên',
+      'Đến từ',
+      'Kết quả',
+    ]);
   });
 
   it('lấy từ lead; Kết quả để trống cho Nhi hoặc sale chọn', () => {
@@ -209,10 +221,17 @@ describe('ô nguồn và Kết quả (SPEC R12 Đợt 1)', () => {
 
   it('sheet đã có cột dashboard: cột mới thêm sau cùng, không đè', () => {
     const row = HEADERS.map((h) => `v:${h}`);
-    const head = [...HEADERS.slice(0, -4), 'Giá sales điền', 'Người xử lý', 'Xử lý lúc'];
+    const head = [...HEADERS.slice(0, -5), 'Giá sales điền', 'Người xử lý', 'Xử lý lúc'];
     const r = alignRow(head, row);
-    expect(r.head).toEqual([...head, 'Nguồn (UTM)', 'Trang vào đầu tiên', 'Đến từ', 'Kết quả']);
-    expect(r.values.slice(-7)).toEqual([
+    expect(r.head).toEqual([
+      ...head,
+      'Nguồn (UTM)',
+      'Trang vào đầu tiên',
+      'Đến từ',
+      'Kết quả',
+      'Ngôn ngữ',
+    ]);
+    expect(r.values.slice(-8)).toEqual([
       '',
       '',
       '',
@@ -220,6 +239,7 @@ describe('ô nguồn và Kết quả (SPEC R12 Đợt 1)', () => {
       'v:Trang vào đầu tiên',
       'v:Đến từ',
       'v:Kết quả',
+      'v:Ngôn ngữ',
     ]);
   });
 });

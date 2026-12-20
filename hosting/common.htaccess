@@ -2,6 +2,10 @@
 Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+# Địa chỉ /vi/... không có: trang 404 tiếng Việt (SPEC R14 mục 1).
+<If "%{REQUEST_URI} =~ m#^/vi/#">
+  ErrorDocument 404 /vi/404/index.html
+</If>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On

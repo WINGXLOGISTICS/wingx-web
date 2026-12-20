@@ -87,6 +87,8 @@ final class LeadHandler
         $lead['consent_at'] = $local->format(\DATE_ATOM);
         $lead['created_at'] = $local->format(\DATE_ATOM);
         $lead['source'] = 'website /quote/';
+        // SPEC R14 mục 6: form tiếng Anh hay tiếng Việt; email báo giá gửi theo ngôn ngữ này.
+        $lead['lang'] = self::lang($post);
         $lead['env'] = $this->env;
 
         $ref = $this->store->insert(
@@ -109,6 +111,21 @@ final class LeadHandler
         }
 
         return ['status' => 200, 'body' => ['ok' => true, 'ref' => $ref]];
+    }
+
+    /** Ngôn ngữ của form: 'vi' hoặc 'en' (mặc định, kể cả giá trị lạ). */
+    private static function lang(array $post): string
+    {
+        return ($post['lang'] ?? '') === 'vi' ? 'vi' : 'en';
+    }
+
+    /** Trang chuyển tới khi form gửi không có JavaScript, theo ngôn ngữ của form (SPEC R14). */
+    public static function redirectPath(bool $ok, array $post): string
+    {
+        if (self::lang($post) === 'vi') {
+            return $ok ? '/vi/bao-gia/da-gui/' : '/vi/bao-gia/loi/';
+        }
+        return $ok ? '/quote/sent/' : '/quote/error/';
     }
 
     /**

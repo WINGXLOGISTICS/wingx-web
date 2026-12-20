@@ -61,6 +61,8 @@ export const HEADERS = [
   'Trang vào đầu tiên',
   'Đến từ',
   'Kết quả',
+  // SPEC R14 mục 6: khách gửi từ trang tiếng Anh hay tiếng Việt.
+  'Ngôn ngữ',
 ] as const;
 
 /** Lựa chọn của cột "Kết quả" (Nhi hoặc sale điền khi lead có tiến triển). SPEC R12 Đợt 1. */
@@ -216,6 +218,7 @@ export function leadRow(lead: Lead, data: SanityData): string[] {
     str(lead.landing_page),
     str(lead.referrer_host),
     '',
+    str(lead.lang) === 'vi' ? 'Tiếng Việt' : 'Tiếng Anh',
   ];
   return row.map(safeCell);
 }

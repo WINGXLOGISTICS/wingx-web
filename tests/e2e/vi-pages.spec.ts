@@ -8,6 +8,8 @@ const PAIRS = [
   ['/warehouse/song-than-3/', '/vi/kho-bai/song-than-3/'],
   ['/transport/', '/vi/van-tai/'],
   ['/all-in-one/', '/vi/tron-goi/'],
+  ['/about/', '/vi/gioi-thieu/'],
+  ['/tracking/', '/vi/tra-cuu/'],
 ] as const;
 
 const alt = (html: string, lang: string) =>
@@ -69,4 +71,12 @@ test('nút EN | VI chuyển đúng trang kho, hai chiều', async ({ page, isMob
   await page.locator('a[hreflang="en"]:visible').first().click();
   await expect(page).toHaveURL(/\/warehouse\/song-than-3\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('trang 404 tiếng Việt: lang="vi", không lập chỉ mục', async ({ request }) => {
+  test.skip(test.info().project.name !== 'desktop', 'một lần là đủ');
+  const html = await (await request.get('/vi/404/')).text();
+  expect(html).toMatch(/<html[^>]* lang="vi"/);
+  expect(html).toContain('WingX không tìm thấy trang này.');
+  expect(html).toMatch(/<meta name="robots" content="noindex/);
 });
