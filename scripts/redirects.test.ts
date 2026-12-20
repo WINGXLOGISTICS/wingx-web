@@ -47,7 +47,11 @@ describe('chuyển địa chỉ cũ (hosting/common.htaccess)', () => {
     ['/transport/', '/en/transport/'],
     ['/all-in-one/', '/en/all-in-one/'],
     ['/about/', '/en/about/'],
-    ['/about', '/en/about'],
+    // Rà sau phát hành (SPEC R18 mục 2): không có / cuối thì chuyển thẳng bản có /, một lần.
+    ['/about', '/en/about/'],
+    ['/warehouse', '/en/warehouse/'],
+    ['/careers', '/en/careers/'],
+    ['/quote?service=transport', '/en/quote/?service=transport'],
     ['/quote/?service=warehouse&utm_source=zalo', '/en/quote/?service=warehouse&utm_source=zalo'],
     ['/quote/sent/', '/en/quote/sent/'],
     ['/tracking/', '/en/tracking/'],
