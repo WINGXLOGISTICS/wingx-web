@@ -15,3 +15,8 @@ export function formatDate(date: string, l: Locale = 'en'): string {
   if (l === 'vi') return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
   return `${d} ${MONTHS[(m ?? 1) - 1]} ${y}`;
 }
+
+/** Khoảng cách ước tính (SPEC R18 mục 16): 35 → "about 35 km" (en) hoặc "khoảng 35 km" (vi). */
+export function approxKm(km: number, l: Locale = 'en'): string {
+  return `${l === 'vi' ? 'khoảng' : 'about'} ${formatNumber(km, l)} km`;
+}

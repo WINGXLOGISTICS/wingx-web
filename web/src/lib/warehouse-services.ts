@@ -20,7 +20,7 @@ const SERVICE_LABELS: Record<ServiceCode, Record<Lang, string>> = {
   'ecom-ffm': { en: 'eCom FFM', vi: 'eCom FFM' },
   'retail-ffm': { en: 'Retail FFM', vi: 'Retail FFM' },
   dc: { en: 'DC', vi: 'DC' },
-  'bonded-cfs': { en: 'Bonded/CFS', vi: 'Ngoại quan/CFS' },
+  'bonded-cfs': { en: 'Bonded or CFS', vi: 'Ngoại quan hoặc CFS' },
   'dg-chemical': { en: 'Dangerous goods (DG)', vi: 'Hóa chất nguy hiểm (DG)' },
   'cross-border': { en: 'Cross-border e-commerce', vi: 'Thương mại điện tử xuyên biên giới' },
   docking: { en: 'Loading dock', vi: 'Dock bốc xếp' },

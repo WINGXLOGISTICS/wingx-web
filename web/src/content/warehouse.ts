@@ -2,15 +2,15 @@
 // Dữ liệu từng kho nằm trong Sanity, không ở đây.
 import { formatNumber } from '../lib/i18n/format';
 import type { Locale } from '../lib/i18n/locales';
-import { khoName } from '../lib/warehouse-label';
+import { khoName, warehouseName } from '../lib/warehouse-label';
 
 export const detail = {
   crumb: 'Warehouse',
   pickLabel: 'Choose a warehouse',
   quoteBar: { label: 'Quote for this warehouse', cta: 'Get a quote' },
-  title: (name: string) => `${name} warehouse`,
+  title: (name: string) => warehouseName(name, 'en'),
   photos: {
-    label: (name: string) => `Photos of ${name}`,
+    label: (name: string) => `Photos of ${warehouseName(name, 'en')}`,
     prev: 'Previous photo',
     next: 'Next photo',
     thumb: (n: number, total: number) => `Photo ${n} of ${total}`,
@@ -35,6 +35,13 @@ export const detail = {
     cargo: 'Cargo',
     rentFrom: 'Rent from',
     systems: 'Systems',
+    area: 'Area',
+    minLease: 'Minimum lease',
+  },
+  // SPEC R18 mục 16: khoảng cách đường bộ tới 4 điểm, có ngày đo.
+  distances: {
+    title: 'Distance to ports and airports',
+    note: (date: string) => `Estimated road distance, Google Maps, ${date}`,
   },
   services: 'What this warehouse does',
   others: 'Other warehouses in our network',
@@ -55,15 +62,14 @@ export const landing = {
         : `${count} warehouses, sized to your needs.`) +
       // SPEC R13 mục 4: giá từ, lấy từ bảng giá.
       (priceFrom ? ` From ${formatNumber(priceFrom, 'en')} VND/m² a month.` : '') +
-      ' Tell us what you store and we show the ones that can take it.',
+      ' Pick the services you need and we show the warehouses that offer them.',
   },
-  finder: {
-    title: 'What do you store?',
-    kinds: [
-      { label: 'General cargo', type: 'general' },
-      { label: 'Chemicals', type: 'chemicals' },
-      { label: 'Bonded or cross-border', type: 'bonded' },
-    ],
+  // SPEC R18 mục 18: bộ lọc dịch vụ (chọn nhiều). Nhãn dịch vụ: lib/warehouse-services.ts.
+  filter: {
+    title: 'What services do you need?',
+    clear: 'Clear filter',
+    empty:
+      'No single warehouse offers all of these services together. Remove one, or clear the filter.',
   },
   walk: {
     title: 'Walk through every warehouse',
@@ -118,6 +124,12 @@ const vi: WarehouseText = {
       cargo: 'Loại hàng',
       rentFrom: 'Thuê tối thiểu',
       systems: 'Hệ thống',
+      area: 'Diện tích',
+      minLease: 'Thời gian thuê tối thiểu',
+    },
+    distances: {
+      title: 'Khoảng cách tới cảng và sân bay',
+      note: (date: string) => `Khoảng cách đường bộ ước tính, Google Maps, ${date}`,
     },
     services: 'Dịch vụ tại kho',
     others: 'Các kho khác trong mạng lưới',
@@ -133,15 +145,12 @@ const vi: WarehouseText = {
           ? `${count} kho, mỗi kho còn trống khoảng ${formatNumber(area, 'vi')} m², hoặc chia theo nhu cầu.`
           : `${count} kho, diện tích chia theo nhu cầu.`) +
         (priceFrom ? ` Giá thuê từ ${formatNumber(priceFrom, 'vi')} đồng/m²/tháng.` : '') +
-        ' Cho WingX biết bạn cần lưu hàng gì, WingX sẽ chỉ ra những kho nhận được.',
+        ' Chọn dịch vụ bạn cần, WingX sẽ chỉ ra những kho đáp ứng.',
     },
-    finder: {
-      title: 'Bạn cần lưu hàng gì?',
-      kinds: [
-        { label: 'Hàng thông thường', type: 'general' },
-        { label: 'Hóa chất', type: 'chemicals' },
-        { label: 'Kho ngoại quan (bonded warehouse) hoặc hàng xuyên biên giới', type: 'bonded' },
-      ],
+    filter: {
+      title: 'Bạn cần dịch vụ gì?',
+      clear: 'Xóa bộ lọc',
+      empty: 'Chưa có kho nào làm đủ các dịch vụ này cùng lúc. Bỏ bớt một dịch vụ hoặc xóa bộ lọc.',
     },
     walk: {
       title: 'Xem qua từng kho',

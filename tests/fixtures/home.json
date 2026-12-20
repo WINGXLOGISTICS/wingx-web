@@ -53,7 +53,37 @@
         }
       ],
       "availableAreaAsOf": "2026-12-18",
-      "distances": ["25 km to Cat Lai port"]
+      "distances": ["25 km to Cat Lai port"],
+      "serviceTags": ["ecom-ffm", "retail-ffm", "dc"],
+      "areaNote": {
+        "_type": "localeString",
+        "en": "Flexible to your needs",
+        "vi": "Linh hoạt theo nhu cầu"
+      },
+      "hubDistances": [
+        {
+          "target": "cat-lai",
+          "km": 35
+        },
+        {
+          "target": "tan-son-nhat",
+          "km": 5
+        },
+        {
+          "target": "long-thanh",
+          "km": 70
+        },
+        {
+          "target": "cai-mep-thi-vai",
+          "km": 85
+        }
+      ],
+      "distancesSource": {
+        "_type": "localeString",
+        "en": "Google Maps, shortest driving route, rounded to 5 km",
+        "vi": "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km"
+      },
+      "distancesAsOf": "2026-12-20"
     },
     {
       "code": "DG",
@@ -112,7 +142,38 @@
         }
       ],
       "availableAreaAsOf": "2026-12-18",
-      "distances": null
+      "distances": null,
+      "serviceTags": ["dg-chemical"],
+      "areaNote": {
+        "_type": "localeString",
+        "en": "Flexible to your needs",
+        "vi": "Linh hoạt theo nhu cầu"
+      },
+      "hubDistances": [
+        {
+          "target": "cat-lai",
+          "km": 40
+        },
+        {
+          "target": "tan-son-nhat",
+          "km": 20
+        },
+        {
+          "target": "long-thanh",
+          "km": 70
+        },
+        {
+          "target": "cai-mep-thi-vai",
+          "km": 90
+        }
+      ],
+      "distancesSource": {
+        "_type": "localeString",
+        "en": "Google Maps, shortest driving route, rounded to 5 km",
+        "vi": "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km"
+      },
+      "distancesAsOf": "2026-12-20",
+      "minLeaseMonths": 3
     },
     {
       "code": "HP",
@@ -167,7 +228,37 @@
         }
       ],
       "availableAreaAsOf": "2026-12-18",
-      "distances": null
+      "distances": null,
+      "serviceTags": ["ecom-ffm", "retail-ffm", "dc", "docking"],
+      "areaNote": {
+        "_type": "localeString",
+        "en": "Flexible to your needs",
+        "vi": "Linh hoạt theo nhu cầu"
+      },
+      "hubDistances": [
+        {
+          "target": "cat-lai",
+          "km": 25
+        },
+        {
+          "target": "tan-son-nhat",
+          "km": 25
+        },
+        {
+          "target": "long-thanh",
+          "km": 55
+        },
+        {
+          "target": "cai-mep-thi-vai",
+          "km": 60
+        }
+      ],
+      "distancesSource": {
+        "_type": "localeString",
+        "en": "Google Maps, shortest driving route, rounded to 5 km",
+        "vi": "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km"
+      },
+      "distancesAsOf": "2026-12-20"
     },
     {
       "code": "ST1",
@@ -218,7 +309,37 @@
         }
       ],
       "availableAreaAsOf": "2026-12-18",
-      "distances": null
+      "distances": null,
+      "serviceTags": ["ecom-ffm", "dc"],
+      "areaNote": {
+        "_type": "localeString",
+        "en": "Flexible to your needs",
+        "vi": "Linh hoạt theo nhu cầu"
+      },
+      "hubDistances": [
+        {
+          "target": "cat-lai",
+          "km": 20
+        },
+        {
+          "target": "tan-son-nhat",
+          "km": 15
+        },
+        {
+          "target": "long-thanh",
+          "km": 55
+        },
+        {
+          "target": "cai-mep-thi-vai",
+          "km": 70
+        }
+      ],
+      "distancesSource": {
+        "_type": "localeString",
+        "en": "Google Maps, shortest driving route, rounded to 5 km",
+        "vi": "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km"
+      },
+      "distancesAsOf": "2026-12-20"
     },
     {
       "code": "ST3",
@@ -349,7 +470,37 @@
         }
       ],
       "availableAreaAsOf": "2026-12-18",
-      "distances": null
+      "distances": null,
+      "serviceTags": ["ecom-ffm", "retail-ffm", "dc", "bonded-cfs", "cross-border", "docking"],
+      "areaNote": {
+        "_type": "localeString",
+        "en": "Flexible to your needs",
+        "vi": "Linh hoạt theo nhu cầu"
+      },
+      "hubDistances": [
+        {
+          "target": "cat-lai",
+          "km": 35
+        },
+        {
+          "target": "tan-son-nhat",
+          "km": 45
+        },
+        {
+          "target": "long-thanh",
+          "km": 30
+        },
+        {
+          "target": "cai-mep-thi-vai",
+          "km": 45
+        }
+      ],
+      "distancesSource": {
+        "_type": "localeString",
+        "en": "Google Maps, shortest driving route, rounded to 5 km",
+        "vi": "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km"
+      },
+      "distancesAsOf": "2026-12-20"
     }
   ],
   "priceTable": {

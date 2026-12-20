@@ -139,7 +139,7 @@ test('tên kho và bản đồ tiếng Việt', async ({ page }) => {
   await expect(page.locator('svg text', { hasText: 'CẢNG CÁT LÁI' })).toHaveCount(1);
   await expect(page.locator('svg text', { hasText: 'CAT LAI PORT' })).toHaveCount(0);
   await page.goto('/en/warehouse/song-than-3/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Song Than 3 warehouse');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Song Than 3 Warehouse');
   await page.goto('/en/');
   await expect(page.locator('svg text', { hasText: 'CAT LAI PORT' })).toHaveCount(1);
 });

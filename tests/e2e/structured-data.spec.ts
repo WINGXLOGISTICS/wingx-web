@@ -78,12 +78,23 @@ test('Service ở 3 trang dịch vụ, trỏ về Organization; /warehouse/ có 
 const desc = (page: Page) => page.locator('meta[name="description"]').getAttribute('content');
 
 test('trang kho: câu đầu trang có số, mô tả trang trùng câu đó', async ({ page }) => {
-  await page.goto('/en/warehouse/an-suong/');
+  // Song Than 3 trong fixture là dữ liệu cũ (chưa có ô R18): vẫn có số diện tích trống.
+  await page.goto('/en/warehouse/song-than-3/');
   const lead = page.locator('h1 + p');
   await expect(lead).toContainText(/m² free as of \d{1,2} \w{3} \d{4}\./);
   await expect(lead).toContainText(/From [\d,]+ VND\/m² a month\./);
-  await expect(lead).toContainText('25 km to Cat Lai port.');
   expect(await desc(page)).toMatch(/^[\d,]+ m² free as of .+ From [\d,]+ VND\/m² a month\./);
+});
+
+test('SPEC R18 mục 17: kho có ô areaNote thì câu đầu trang không có số diện tích', async ({
+  page,
+}) => {
+  await page.goto('/en/warehouse/an-suong/');
+  const lead = page.locator('h1 + p');
+  await expect(lead).not.toContainText('m² free');
+  // Khoảng cách cũ (ô "Khoảng cách") nhường chỗ cho khối khoảng cách mới.
+  await expect(lead).not.toContainText('25 km to Cat Lai port');
+  expect(await desc(page)).not.toMatch(/m² free/);
 });
 
 test('/en/warehouse/: mô tả trang có số kho và giá từ', async ({ page }) => {

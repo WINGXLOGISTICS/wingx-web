@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import type { ServiceCode } from './warehouse-services';
 import {
   eyebrow,
   graphicSrc,
   graphicSrcSet,
   matchLine,
-  matchWarehouses,
+  matchServices,
+  parseServiceParam,
+  serviceSearch,
   otherWarehouses,
   photoSrc,
   photoSrcSet,
@@ -84,17 +87,38 @@ describe('kho', () => {
   });
 });
 
-describe('bộ lọc "What do you store?"', () => {
+describe('bộ lọc dịch vụ trang Kho (SPEC R18 mục 18)', () => {
   const list = [
-    { code: 'AS', cargoTypes: ['general'] },
-    { code: 'DG', cargoTypes: ['chemicals'] },
-    { code: 'LD', cargoTypes: ['general', 'bonded'] },
+    { code: 'AS', serviceTags: ['ecom-ffm', 'retail-ffm', 'dc'] as ServiceCode[] },
+    { code: 'DG', serviceTags: ['dg-chemical'] as ServiceCode[] },
+    { code: 'LD', serviceTags: ['ecom-ffm', 'dc', 'bonded-cfs', 'cross-border'] as ServiceCode[] },
+    { code: 'OLD', serviceTags: [] as ServiceCode[] },
   ];
 
-  it('lọc theo loại hàng nhận trong Sanity', () => {
-    expect(matchWarehouses(list, 'general').map((w) => w.code)).toEqual(['AS', 'LD']);
-    expect(matchWarehouses(list, 'chemicals').map((w) => w.code)).toEqual(['DG']);
-    expect(matchWarehouses(list, 'bonded').map((w) => w.code)).toEqual(['LD']);
+  it('chưa chọn gì: đủ mọi kho, kể cả kho dữ liệu cũ chưa có dịch vụ', () => {
+    expect(matchServices(list, []).map((w) => w.code)).toEqual(['AS', 'DG', 'LD', 'OLD']);
+  });
+
+  it('chọn nhiều: kho làm đủ mọi dịch vụ đã chọn', () => {
+    expect(matchServices(list, ['dc']).map((w) => w.code)).toEqual(['AS', 'LD']);
+    expect(matchServices(list, ['dc', 'bonded-cfs']).map((w) => w.code)).toEqual(['LD']);
+    expect(matchServices(list, ['dg-chemical', 'dc'])).toEqual([]);
+  });
+
+  it('đọc ?dv=: bỏ mã lạ, mã trùng và dock, theo thứ tự chuẩn', () => {
+    expect(parseServiceParam('?dv=dc,ecom-ffm')).toEqual(['ecom-ffm', 'dc']);
+    expect(parseServiceParam('?utm_source=x&dv=dc,%20dc,docking,abc')).toEqual(['dc']);
+    expect(parseServiceParam('?dv=dc%2Cbonded-cfs')).toEqual(['dc', 'bonded-cfs']);
+    expect(parseServiceParam('')).toEqual([]);
+  });
+
+  it('ghi ?dv= vào địa chỉ, giữ query khác, bỏ khi không chọn gì', () => {
+    expect(serviceSearch('', ['dc', 'ecom-ffm'])).toBe('?dv=ecom-ffm,dc');
+    expect(serviceSearch('?utm_source=x&dv=dc', ['bonded-cfs'])).toBe(
+      '?utm_source=x&dv=bonded-cfs',
+    );
+    expect(serviceSearch('?utm_source=x&dv=dc', [])).toBe('?utm_source=x');
+    expect(serviceSearch('?dv=dc', [])).toBe('');
   });
 
   it('dòng đếm theo mockup, số ít và số nhiều', () => {

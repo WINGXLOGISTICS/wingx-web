@@ -165,7 +165,8 @@ test('ô chọn kho: không có mã nội bộ, ghi tên kho và khu vực ngắ
   const options = await page
     .locator('#q-wh_warehouse option')
     .evaluateAll((os) => os.map((o) => o.textContent ?? ''));
-  expect(options).toContain('Song Than 3 (Di An)');
+  // SPEC R18 mục 17: tên đầy đủ "<địa danh> Warehouse".
+  expect(options).toContain('Song Than 3 Warehouse (Di An)');
   for (const o of options) expect(o).not.toMatch(/^(AS|DG|HP|ST1|ST3|LD) /);
 });
 

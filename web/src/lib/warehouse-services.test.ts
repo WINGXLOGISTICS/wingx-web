@@ -31,7 +31,9 @@ describe('dịch vụ kho', () => {
   it('nhãn hai ngôn ngữ, viết tắt khớp bảng thuật ngữ', () => {
     expect(serviceLabel('dc', 'en')).toBe('DC');
     expect(serviceLabel('dg-chemical', 'vi')).toBe('Hóa chất nguy hiểm (DG)');
-    expect(serviceLabel('bonded-cfs', 'vi')).toBe('Ngoại quan/CFS');
+    // SPEC R18 mục 18: "Bonded or cross-border" đổi thành "Bonded or CFS".
+    expect(serviceLabel('bonded-cfs', 'en')).toBe('Bonded or CFS');
+    expect(serviceLabel('bonded-cfs', 'vi')).toBe('Ngoại quan hoặc CFS');
     expect(serviceLabel('cross-border', 'vi')).toBe('Thương mại điện tử xuyên biên giới');
     for (const c of SERVICE_CODES) {
       expect(serviceLabel(c, 'en').trim()).not.toBe('');

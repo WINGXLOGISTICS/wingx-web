@@ -6,12 +6,17 @@ import type { Locale } from '@/lib/i18n/locales';
 import { localizedWarehousePath, pagePath } from '@/lib/i18n/routes';
 import { Plans } from '@/components/shared/Plans';
 import { planItems } from '@/content/plans';
-import { Finder } from '@/components/warehouse/Finder';
+import {
+  FilteredStrip,
+  ServiceFilter,
+  ServiceFilterProvider,
+} from '@/components/warehouse/ServiceFilter';
 import { FreeSpaceLead } from '@/components/warehouse/FreeSpace';
 import styles from '@/components/warehouse/landing.module.css';
-import { WalkStrip } from '@/components/warehouse/WalkStrip';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
+import { warehouseName } from '@/lib/warehouse-label';
+import { serviceLabel } from '@/lib/warehouse-services';
 import { BreadcrumbLd, JsonLd } from '@/components/shared/JsonLd';
 import { latestCheck, warehousesDescription } from '@/lib/page-lead';
 import { lowestRate, serviceJsonLd } from '@/lib/seo';
@@ -37,8 +42,12 @@ function describe(list: Warehouse[], table: Parameters<typeof lowestRate>[0], lo
   );
 }
 
-/** Diện tích trống chung của mọi kho, nếu kho nào cũng có cùng số và cùng ngày kiểm tra. */
+/**
+ * Diện tích trống chung của mọi kho, nếu kho nào cũng có cùng số và cùng ngày kiểm tra.
+ * SPEC R18 mục 17: có kho ghi diện tích bằng chữ (areaNote) thì không hiện số.
+ */
 function sharedArea(list: Warehouse[]) {
+  if (list.some((w) => w.areaNote)) return { area: null, asOf: null };
   const keys = new Set(list.map((w) => `${w.availableArea}|${w.availableAreaAsOf}`));
   const [w] = list;
   return keys.size === 1 && w?.availableArea != null && w.availableAreaAsOf
@@ -71,7 +80,7 @@ export async function WarehousesPage({ locale }: { locale: Locale }) {
           locale,
         )}
       />
-      <>
+      <ServiceFilterProvider>
         <section className={`wrap ${styles.hero}`}>
           <div className={styles.heroText}>
             <p className="eb eb-live">{landing.hero.eyebrow}</p>
@@ -83,17 +92,25 @@ export async function WarehousesPage({ locale }: { locale: Locale }) {
               {...sharedArea(warehouses)}
             />
           </div>
-          {count > 0 && <Finder warehouses={warehouses} locale={locale} />}
+          {count > 0 && (
+            <ServiceFilter
+              items={warehouses.map((w) => ({ slug: w.slug, serviceTags: w.serviceTags }))}
+              locale={locale}
+            />
+          )}
         </section>
 
         {count > 0 && (
           <section className="section">
             <div className={`wrap ${styles.stack}`}>
-              <WalkStrip count={count} locale={locale}>
-                {warehouses.map((w) => (
-                  <Card key={w.slug} w={w} locale={locale} view={detail.view} />
-                ))}
-              </WalkStrip>
+              <FilteredStrip
+                locale={locale}
+                cards={warehouses.map((w) => ({
+                  slug: w.slug,
+                  serviceTags: w.serviceTags,
+                  card: <Card w={w} locale={locale} view={detail.view} />,
+                }))}
+              />
             </div>
           </section>
         )}
@@ -106,11 +123,12 @@ export async function WarehousesPage({ locale }: { locale: Locale }) {
           items={planItems(count, locale)}
           locale={locale}
         />
-      </>
+      </ServiceFilterProvider>
     </>
   );
 }
 
+/** Thẻ kho: chỉ nhãn dịch vụ, không thông số; cả thẻ là một link (SPEC R18 mục 18). */
 function Card({ w, locale, view }: { w: Warehouse; locale: Locale; view: string }) {
   const [a, b] = w.photos;
   return (
@@ -136,12 +154,21 @@ function Card({ w, locale, view }: { w: Warehouse; locale: Locale; view: string 
         <p className={`tag ${styles.code}`}>
           {w.code} · {w.region}
         </p>
-        <h3 className={styles.h3}>{w.name}</h3>
-        <p className="muted">{[w.short, w.fire].filter(Boolean).join('. ')}.</p>
-        <a className="lk" href={localizedWarehousePath(w.slug, locale)}>
+        <h3 className={styles.h3}>
+          <a className={styles.cardLink} href={localizedWarehousePath(w.slug, locale)}>
+            {warehouseName(w.name, locale)}
+          </a>
+        </h3>
+        {w.serviceTags.length > 0 && (
+          <ul className={styles.tags}>
+            {w.serviceTags.map((c) => (
+              <li key={c}>{serviceLabel(c, locale)}</li>
+            ))}
+          </ul>
+        )}
+        <span className="lk" aria-hidden="true">
           {view}
-          <span className="visually-hidden"> {w.name}</span>
-        </a>
+        </span>
       </div>
     </article>
   );

@@ -39,7 +39,7 @@ export async function QuotePage({ locale }: { locale: Locale }) {
           locale={locale}
           warehouses={warehouses.map((w) => ({
             slug: w.slug,
-            label: warehouseLabel(w),
+            label: warehouseLabel(w, locale),
           }))}
           hotline={settings?.hotline ?? null}
           privacyHref={
