@@ -1,5 +1,5 @@
 // Chữ trang Báo giá (Quote.dc.html, TransportForm.dc.html). Lựa chọn của form nằm trong packages/quote/options.json.
-import type { QuoteField } from '@wingx/quote';
+import { OPTION_VI, type QuoteField } from '@wingx/quote';
 import type { Locale } from '../lib/i18n/locales';
 
 export const quote = {
@@ -378,63 +378,8 @@ export const VI_UI: Readonly<Record<string, string>> = {
   'Company name': 'Tên công ty',
   '0901 234 567': '0901 234 567',
   'name@company.com': 'ten@congty.vn',
-  // Lựa chọn (packages/quote/options.json)
-  'General cargo': 'Hàng thông thường',
-  'Dry food': 'Thực phẩm khô',
-  'Chemicals or dangerous goods (MSDS needed)':
-    'Hóa chất hoặc hàng nguy hiểm, cần MSDS (Material Safety Data Sheet, phiếu an toàn hóa chất)',
-  'Other, describe below': 'Khác, mô tả bên dưới',
-  'Storage only': 'Chỉ lưu kho',
-  'Storage + handling': 'Lưu kho và bốc xếp',
-  Fulfillment: 'Xử lý đơn hàng (fulfillment)',
-  'Consumer goods (FMCG)': 'Hàng tiêu dùng nhanh',
-  'Electronics or parts': 'Điện tử hoặc linh kiện',
-  'Documents or e-commerce parcels': 'Chứng từ hoặc bưu kiện thương mại điện tử',
-  'Dry food or F&B': 'Thực phẩm khô hoặc đồ ăn uống',
-  Other: 'Khác',
-  Fragile: 'Dễ vỡ',
-  'High value, over 100 million VND per load': 'Giá trị cao, trên 100 triệu đồng mỗi chuyến',
-  Oversized: 'Quá khổ',
-  'Last mile': 'Giao chặng cuối',
-  Express: 'Chuyển phát nhanh',
-  'Ho Chi Minh City': 'TP.HCM',
-  Hanoi: 'Hà Nội',
-  'Hai Phong': 'Hải Phòng',
-  '20ft': '20 feet',
-  '40ft': '40 feet',
-  Both: 'Cả hai',
-  'Binh Duong': 'Bình Dương',
-  'Dong Nai': 'Đồng Nai',
-  'Vung Tau': 'Vũng Tàu',
-  'Other, within 200 km': 'Nơi khác, trong bán kính 200 km',
-  'Advise me': 'Nhờ WingX tư vấn',
-  '2 tonnes': '2 tấn',
-  '5 tonnes': '5 tấn',
-  '8 tonnes': '8 tấn',
-  '15 tonnes': '15 tấn',
-  'Ho Chi Minh City to Can Tho': 'TP.HCM đi Cần Thơ',
-  'Can Tho to Ho Chi Minh City': 'Cần Thơ đi TP.HCM',
-  'Other, tell us below': 'Tuyến khác, ghi bên dưới',
-  'This week': 'Trong tuần này',
-  'This month': 'Trong tháng này',
-  'In 1 to 3 months': 'Trong 1 đến 3 tháng',
-  'Just comparing prices': 'Đang so sánh giá',
-  'Not sure yet': 'Chưa rõ',
-  'Under 10 tonnes': 'Dưới 10 tấn',
-  '10 to 50 tonnes': '10 đến 50 tấn',
-  '50 to 200 tonnes': '50 đến 200 tấn',
-  'Over 200 tonnes': 'Trên 200 tấn',
-  Logistics: 'Logistics',
-  Purchasing: 'Mua hàng',
-  Accounting: 'Kế toán',
-  Email: 'Email',
-  'Phone call': 'Gọi điện',
-  Zalo: 'Zalo',
-  'Google search': 'Tìm trên Google',
-  'ChatGPT or another AI assistant': 'ChatGPT hoặc trợ lý AI khác',
-  LinkedIn: 'LinkedIn',
-  Facebook: 'Facebook',
-  'Someone recommended us': 'Được người quen giới thiệu',
+  // Lựa chọn của form: packages/quote/src/options-vi.ts, dùng chung với email báo giá.
+  ...OPTION_VI,
 };
 
 export const quoteText: Record<
