@@ -2,10 +2,12 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SERVICE_CODES } from '../web/src/lib/warehouse-services';
+import { HUB_TARGETS, SERVICE_CODES, hubDistances } from '../web/src/lib/warehouse-services';
 import { firstUseIssues } from '../web/src/lib/i18n/glossary';
 import {
+  HUB_KM,
   SERVICE_TAGS,
+  STEP_A,
   STEP_B,
   formatDiff,
   parseArgs,
@@ -84,6 +86,7 @@ function fakeClient(docs: Doc[]) {
 }
 
 const quiet = () => {};
+const DIST_KEYS = ['areaNote', 'distancesAsOf', 'distancesSource', 'hubDistances'];
 
 describe('r18-warehouses: tham số', () => {
   it('cần --step A hoặc B; mặc định chạy thử trên production', () => {
@@ -110,6 +113,26 @@ describe('r18-warehouses: bước A', () => {
       'cross-border',
       'docking',
     ]);
+  });
+
+  it('khoảng cách theo bảng Nhi duyệt: đủ 4 điểm cho 6 kho, _key theo điểm đến, web đọc được', () => {
+    expect(HUB_KM.AS).toEqual([35, 5, 70, 85]);
+    expect(HUB_KM.LD).toEqual([35, 45, 30, 45]);
+    const wh = STEP_A.warehouse as Record<string, Record<string, unknown>>;
+    for (const [code, f] of Object.entries(wh)) {
+      const rows = f.hubDistances as { _key: string; target: string; km: number }[];
+      expect(
+        rows.map((r) => r.target),
+        code,
+      ).toEqual([...HUB_TARGETS]);
+      expect(rows.map((r) => r._key)).toEqual([...HUB_TARGETS]);
+      expect(rows.every((r) => r.km > 0 && r.km % 5 === 0)).toBe(true);
+      expect(f.distancesAsOf).toBe('2026-12-20');
+      expect(f.distancesSource).toBe('Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km');
+      expect(hubDistances(rows, f.distancesAsOf as string)).toEqual(
+        rows.map(({ target, km }) => ({ target, km })),
+      );
+    }
   });
 
   it('chạy thử: in thay đổi, không ghi, không lưu bản sao', async () => {
@@ -148,8 +171,8 @@ describe('r18-warehouses: bước A', () => {
       const keys = Object.keys(c.set).sort();
       if (c.id === 'siteSettings') expect(keys).toEqual(['legalNameVi']);
       else if (c.id === 'warehouse-dg')
-        expect(keys).toEqual(['areaNote', 'minLeaseMonths', 'serviceTags']);
-      else expect(keys).toEqual(['areaNote', 'serviceTags']);
+        expect(keys).toEqual([...DIST_KEYS, 'minLeaseMonths', 'serviceTags'].sort());
+      else expect(keys).toEqual([...DIST_KEYS, 'serviceTags'].sort());
     }
   });
 

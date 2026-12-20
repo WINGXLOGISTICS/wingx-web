@@ -1,6 +1,6 @@
 // Dữ liệu 6 kho theo SPEC R18 mục 5, 17, 19. Hai bước vì Sanity dùng chung với web thật:
 // - Bước A (trước phát hành, chỉ thêm ô mới): serviceTags, minLeaseMonths, areaNote; legalNameVi.
-//   hubDistances để trống, điền sau khi Nhi duyệt bảng khoảng cách (mục 16).
+//   hubDistances theo bảng khoảng cách Nhi duyệt 20/12/2026 (mục 16).
 // - Bước B (ngay sau khi tag phát hành lên web thật): đổi tên, khu vực, phần mềm, PCCC kho DG;
 //   slug kho DG đổi thành binh-chanh (mã kho giữ DG).
 // Mặc định chạy thử: in thay đổi, không ghi. Ghi thật cần --write và SANITY_WRITE_TOKEN (token Editor,
@@ -31,12 +31,38 @@ export const SERVICE_TAGS = {
 
 const AREA_NOTE = loc('Flexible to your needs', 'Linh hoạt theo nhu cầu');
 
+/** Thứ tự điểm đến: web/src/lib/warehouse-services.ts (HUB_TARGETS). */
+const HUBS = ['cat-lai', 'tan-son-nhat', 'long-thanh', 'cai-mep-thi-vai'];
+
+/** Khoảng cách đường bộ (km) theo thứ tự HUBS. Bảng Nhi duyệt 20/12/2026 (SPEC R18 mục 16). */
+export const HUB_KM = {
+  AS: [35, 5, 70, 85],
+  DG: [40, 20, 70, 90],
+  HP: [25, 25, 55, 60],
+  ST1: [20, 15, 55, 70],
+  ST3: [50, 45, 80, 95],
+  LD: [35, 45, 30, 45],
+};
+export const DISTANCES_AS_OF = '2026-12-20';
+export const DISTANCES_SOURCE = 'Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km';
+
+/** _key theo điểm đến: chạy lại ra đúng giá trị cũ, không đổi gì. */
+const hubDistances = (code) =>
+  HUB_KM[code].map((km, i) => ({ _key: HUBS[i], _type: 'hubDistance', target: HUBS[i], km }));
+
 /** Bước A: ô mới cho từng kho (theo mã) và cho "Thông tin chung". */
 export const STEP_A = {
   warehouse: Object.fromEntries(
     Object.entries(SERVICE_TAGS).map(([code, tags]) => [
       code,
-      { serviceTags: tags, areaNote: AREA_NOTE, ...(code === 'DG' ? { minLeaseMonths: 3 } : {}) },
+      {
+        serviceTags: tags,
+        areaNote: AREA_NOTE,
+        hubDistances: hubDistances(code),
+        distancesSource: DISTANCES_SOURCE,
+        distancesAsOf: DISTANCES_AS_OF,
+        ...(code === 'DG' ? { minLeaseMonths: 3 } : {}),
+      },
     ]),
   ),
   siteSettings: { legalNameVi: 'Công ty Cổ phần Đầu tư WingX' },
