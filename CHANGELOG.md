@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- `post:check` và `post:publish` nhận 4 khối số liệu dạng chữ trong post.md: `::: stats`, `::: checklist`, `::: timeline`, `::: table`. Có kiểm tra ô bắt buộc, số mục, số phần mỗi dòng, thuật ngữ bản Việt, và bản Việt phải có cùng các khối như bản Anh. Trang bài chưa hiện các khối này (SPEC R17 a1).
+
 ## v1.12.0 (20/12/2026)
 
 - Kiểu hover của link: thẻ bấm được (thẻ bài blog, bài nổi bật, Latest insights, bài liên quan, thẻ kho) không còn gạch chân, tiêu đề đổi sang màu CTA và ảnh phóng nhẹ (không phóng khi khách bật giảm chuyển động). Link trong bài và ở chân trang có gạch chân mảnh màu cam nhạt, hover thì đậm lên. Không thêm mũi tên.
