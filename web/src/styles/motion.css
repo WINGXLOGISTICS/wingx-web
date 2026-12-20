@@ -201,7 +201,9 @@ main > section:first-of-type .btn {
     box-shadow 0.4s;
 }
 
-:is(.g2, .g3, .g4) > :is(a, article):hover {
+/* .card-hover: nổi lên cả khi focus bằng bàn phím (thẻ vị trí tuyển dụng, SPEC R18 mục 24). */
+:is(.g2, .g3, .g4) > :is(a, article):hover,
+:is(.g2, .g3, .g4) > .card-hover:has(:focus-visible) {
   transform: translateY(-6px) rotateX(4deg);
   box-shadow: 0 28px 56px color-mix(in srgb, var(--wx-text) 16%, transparent);
 }
@@ -232,5 +234,10 @@ main > section:first-of-type .btn {
 
   main > section .h2::after {
     display: none;
+  }
+
+  /* Thẻ .card-hover (SPEC R18 mục 24): giảm chuyển động thì không nổi lên, chỉ đổi màu. */
+  :is(.g2, .g3, .g4) > .card-hover:is(:hover, :has(:focus-visible)) {
+    transform: none;
   }
 }

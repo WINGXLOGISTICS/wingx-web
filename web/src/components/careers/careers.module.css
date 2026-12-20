@@ -175,6 +175,7 @@
   align-items: flex-start;
 }
 
+.cardHead :global(.zoom),
 .cardHead img {
   flex: none;
 }
@@ -185,6 +186,24 @@
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.01em;
+}
+
+/*
+ * SPEC R18 mục 24: như thẻ bài blog. Rê chuột hoặc focus bằng bàn phím thì tên đổi màu CTA và
+ * icon trong khung .zoom phóng nhẹ (cùng mức với .zoom ở globals.css); thẻ nổi lên ở motion.css.
+ */
+.card:is(:hover, :has(:focus-visible)) .cardTitle {
+  color: var(--wx-cta);
+}
+
+.card:is(:hover, :has(:focus-visible)) :global(.zoom) img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:is(:hover, :has(:focus-visible)) :global(.zoom) img {
+    transform: none;
+  }
 }
 
 .sub {
