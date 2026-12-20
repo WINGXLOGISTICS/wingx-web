@@ -333,6 +333,16 @@ Actions → server-setup → Run workflow, chọn môi trường. Workflow:
 - chạy migration; với staging gửi thêm 1 lead thử.
 Đã có file cấu hình thì không tạo lại. Cần xem hay đổi giá trị: mở file trong cPanel File Manager. Đổi mật khẩu database trong cPanel thì sửa `db_pass` trong file theo.
 
+## Form ứng tuyển: thư mục CV (R15, làm 1 lần cho mỗi môi trường)
+
+CV ứng viên lưu ngoài `public_html`, không ai mở được qua web. Nhi làm trong cPanel:
+
+1. File Manager → thư mục nhà (`/home/khvobsfh`) → New Folder: `wingx-cv-staging` (staging) hoặc `wingx-cv` (web thật). Permissions: 700.
+2. Mở `wingx-config.php` của môi trường đó, thêm dòng `'cv_dir' => '/home/khvobsfh/wingx-cv-staging',` (web thật: `/home/khvobsfh/wingx-cv`), lưu.
+3. Lần deploy sau, migration tạo bảng `applications`. File `api/.user.ini` nâng giới hạn tải lên PHP (CV tới 5 MB). Kiểm tra: gửi form thử trên staging với PDF khoảng 4 MB; báo lỗi "server" thì xem cPanel → Select PHP Version → Options, đặt `upload_max_filesize` 6M, `post_max_size` 8M.
+
+Chưa đặt `cv_dir` thì form báo lỗi và ứng viên được mời gửi CV qua info@; không mất hồ sơ nào trong im lặng.
+
 ## Apps Script: sheet Leads (làm 1 lần cho mỗi môi trường)
 
 Lead từ form đi: `api/lead.php` → MySQL → Apps Script → sheet "Leads". Staging dùng sheet thử, không gửi email cho khách.

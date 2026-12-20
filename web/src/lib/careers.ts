@@ -117,3 +117,8 @@ export function jobPostingJsonLd(
     },
   };
 }
+
+/** Nội dung /api/jobs.json: apply.php chỉ nhận hồ sơ cho vị trí có trong file này (SPEC R15 mục 6). */
+export function jobsIndex(jobs: Pick<JobOpening, 'slug' | 'title'>[]) {
+  return { jobs: jobs.map(({ slug, title }) => ({ slug, title })) };
+}
