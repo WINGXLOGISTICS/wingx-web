@@ -14,6 +14,7 @@ import {
   glossaryNote,
   GLOSSARY,
   SHORT_FIRST_USE,
+  shortForm,
 } from './glossary';
 
 /** Mọi chữ trong một object nội dung, theo thứ tự khai báo (gần với thứ tự trên trang). */
@@ -62,6 +63,19 @@ describe('firstUseIssues: ngoại lệ chữ ngắn trong thẻ', () => {
     expect(firstUseIssues('DC – kho phân phối', tech)).toEqual(['DC']);
     expect(firstUseIssues(`Dùng OMS.\n${tech[0]}`, tech)).toEqual(['OMS']);
   });
+
+  it('shortForm lấy nghĩa tiếng Việt từ bảng', () => {
+    expect(shortForm('FCL')).toBe('FCL – hàng nguyên container');
+  });
+
+  it('trang Vận tải: 4 dòng dạng ngắn lấy từ bảng', () => {
+    expect(SHORT_FIRST_USE['transport.hero']).toEqual([
+      'FCL – hàng nguyên container',
+      'LCL – hàng lẻ ghép container',
+      'FTL – thuê nguyên xe',
+      'LTL – hàng lẻ ghép xe',
+    ]);
+  });
 });
 
 describe('glossaryNote: dòng viết đủ trước chữ lấy từ dữ liệu (nhãn dịch vụ kho)', () => {
@@ -100,6 +114,7 @@ describe('chữ tiếng Việt trên các trang đúng quy tắc viết tắt', 
   // Chỗ dùng ngoại lệ chữ ngắn (R14 mục 8), theo trang.
   const allow: Partial<Record<keyof typeof pages, readonly string[]>> = {
     home: SHORT_FIRST_USE['home.different.technology']!,
+    transport: SHORT_FIRST_USE['transport.hero']!,
   };
   for (const [name, text] of Object.entries(pages)) {
     it(name, () => {

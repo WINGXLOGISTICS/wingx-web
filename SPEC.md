@@ -1059,7 +1059,7 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
    - **Trang kho:** câu ở mục 4.
    - **`/about/`, `/transport/`, `/all-in-one/`:** câu viết tay, Nhi duyệt:
      - about: "WingX Logistics gives SMEs in Ho Chi Minh City and Dong Nai one contact for warehousing, transport and customs, with prices shown before you book."
-     - transport: "FCL, LCL, FTL and LTL transport across southern Vietnam and the north to south corridor. Send your route and get a price by email."
+     - transport: "FCL, LCL, FTL and LTL transport on NorthâSouth routes and across southern Vietnam. Send your route and get a price by email."
      - all-in-one: "Storage, transport and customs clearance from one team, on one monthly invoice, for SMEs in southern Vietnam."
    - Mô tả dài 70 đến 160 ký tự (có test).
 7. **Chưa làm trong R13: mục hỏi đáp (FAQ).** Làm khi sheet Leads có ít nhất 10 lead thật có ghi chú, để lấy câu hỏi thật. Không bịa câu hỏi.
@@ -1212,6 +1212,7 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
   - Gặp thuật ngữ mới chưa có trong bảng thì thêm vào bảng trước khi dùng.
   - **Ngoại lệ cho chữ ngắn trong thẻ hoặc danh sách (Nhi chốt 20/12/2026):** viết `Viết tắt – nghĩa tiếng Việt` là đủ, không cần tên tiếng Anh, khi viết đủ làm thẻ dài và lệch so với các thẻ bên cạnh. Chỉ dùng ở chỗ Nhi duyệt từng chỗ, có tên trong danh sách ngoại lệ ở `lib/i18n/glossary.ts`; test chỉ chấp nhận đúng các chỗ đó. Chỗ đầu tiên: thẻ "Công nghệ" của khối "WingX khác biệt thế nào" ở trang chủ (R18 mục 15).
   - **Rà sau phát hành (20/12/2026):** chữ lấy từ Sanity cũng tính lần đầu. Trang chủ: tên bài ở khối "Bài mới" có CFS, nên dưới tiêu đề khối có dòng viết đủ các từ viết tắt trong tên bài (cách làm như dòng ở bộ lọc trang Kho). Trang Trọn gói: tab LCL, LTL ở khối Vận tải lấy tên dịch vụ từ Sanity, nên dưới tiêu đề khối có dòng viết đủ những từ chưa viết đủ ở phía trên (FCL, FTL đã viết đủ ở hóa đơn mẫu). Playwright kiểm tra `/` và `/tron-goi/`.
+  - Áp dụng thêm ngoại lệ trên cho danh sách ngắn (Nhi duyệt 20/12/2026): trong danh sách gạch đầu dòng ngắn đã ghi trong SPEC, lần đầu được viết `Viết tắt – nghĩa tiếng Việt` (không có tên tiếng Anh), ví dụ "FCL – hàng nguyên container". Nghĩa lấy từ bảng trên (hàm `shortForm` trong `glossary.ts`). Chỉ áp dụng ở: danh sách dịch vụ đầu trang Vận tải (R18 mục 26). Test `firstUseIssues` chỉ chấp nhận dạng này khi được truyền danh sách từ cho phép, không nới quy tắc cho trang khác.
   - Từ tiếng Anh không viết tắt mà người Việt chưa quen thì viết tiếng Việt trước, tiếng Anh trong ngoặc ở lần đầu. Ví dụ: "giao hàng chặng cuối (last-mile)", "kho ngoại quan (bonded warehouse)".
 - **Quy tắc thương hiệu giữ nguyên ở bản tiếng Việt:**
   - không cam kết thời gian phản hồi, dùng "sớm nhất có thể";
@@ -1964,6 +1965,9 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
 27. **Khối chọn dịch vụ vận tải trên điện thoại** (trang Vận tải và phần vận tải của trang Trọn gói, cả hai ngôn ngữ). Nhi góp ý 20/12/2026: "giao diện điện thoại khi chọn dịch vụ đó thì info phải hiện ra liền … list service chiếm full độ dài màn hình r thì info phía dưới change đâu thấy, suggest trên điện thoại bấm cái nào là info xổ xuống luôn"; "Cái điểm thứ 2 cũng bị ở trang all in one phần vận tải nhé".
     - Tới 900 px (khổ khối xếp dọc): dạng xổ xuống. Chi tiết mở ngay dưới dòng vừa bấm; mỗi lúc chỉ mở một mục, mục đầu mở sẵn, bấm lại mục đang mở thì đóng. Nút thật (`<button>`, `aria-expanded`, `aria-controls`), khung chi tiết là vùng (`region`) đặt tên theo nút; Enter và Space đóng mở. Sau khi mở chỉ cuộn khi dòng vừa bấm ra khỏi màn hình (`scrollIntoView`, `block: 'nearest'`). Nhãn "Đang chạy" / "Sắp có" giữ trên từng dòng; nút báo giá trong khung vẫn chọn sẵn dịch vụ đó (`?tr=`).
     - Trên 900 px giữ tab như cũ. Một component (`ServicePicker`), một nguồn dữ liệu, mỗi lúc chỉ một cây DOM. Không có JavaScript: hiện đủ các khung như cũ. Khối này chưa có link sâu chọn sẵn dịch vụ (hash hay tham số), nên không có gì phải giữ.
+26. **Trang Vận tải, đầu trang** (Nhi góp ý 20/12/2026: "Page vận tải phần giới thiệu trên cùng nên có bullet point các dịch vụ"). Câu giới thiệu dài một dòng với 4 thuật ngữ viết đủ đổi thành một câu ngắn, danh sách gạch đầu dòng (`<ul>`) rồi câu mời báo giá. Nút báo giá và link "Xem tất cả dịch vụ" giữ nguyên.
+    - Bản Việt: "Một đội vận tải lo cả tuyến Bắc – Nam lẫn khu vực phía Nam:" / FCL – hàng nguyên container / LCL – hàng lẻ ghép container / FTL – thuê nguyên xe / LTL – hàng lẻ ghép xe / "Gửi tuyến đường, WingX báo giá qua email." Dùng ngoại lệ danh sách ngắn ở R14 mục 8.
+    - Bản Anh: "One transport team for NorthâSouth routes and across southern Vietnam:" / FCL – full container / LCL – shared container / FTL – full truck / LTL – shared truck / "Send your route and get a price by email."
 
 ### Nhi đã chốt (20/12/2026, "Duyệt, theo mặc định")
 
