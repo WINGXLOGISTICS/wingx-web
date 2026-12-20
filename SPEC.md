@@ -1538,6 +1538,7 @@ Yêu cầu do phiên nội dung blog gửi, Nhi đồng ý chuyển cả hai nh�
 - Mỗi thẻ: **ảnh bìa ở trên, chữ ở dưới** (ảnh bìa đã có chữ nên không đặt chữ đè lên ảnh), chủ đề, ngày đăng, tiêu đề bài. Cả thẻ dẫn tới bài.
 - Ảnh bìa giữ nguyên tỉ lệ 1200×630 của bìa, không cắt mất chữ trên bìa. Dùng hàm `coverImage` sẵn có trong `lib/blog.ts`, ảnh tải trễ (`loading="lazy"`).
 - Cuối khối có link **"All posts"** (bản Việt **"Xem tất cả bài"**) tới `/blog/` (bản Việt `/vi/blog/`).
+- **Đổi 20/12/2026 (Nhi duyệt):** khối là dải thẻ cuộn ngang 8 bài mới nhất (dùng chung component với dải ảnh trang kho, SPEC R8 Đợt 4 mục 3): desktop thấy 4 thẻ, có chuột thì 2 nút mũi tên trước/sau, điện thoại vuốt. Nút "All posts" chuyển lên góc trên bên phải, ngang tiêu đề.
 - Desktop 4 thẻ một hàng; tablet 2 cột; điện thoại 1 cột (hoặc vuốt ngang, chọn khi dựng theo mẫu B2).
 - Vị trí: gần cuối trang chủ, trước khối kêu gọi báo giá cuối trang.
 - `/` lấy bài tiếng Anh, `/vi/` lấy bài tiếng Việt. Ngôn ngữ đó chưa có bài nào thì ẩn khối (trước khi R14 (e) đăng bài tiếng Việt, `/vi/` chưa có khối này). Ít hơn 4 bài thì hiện số bài đang có.

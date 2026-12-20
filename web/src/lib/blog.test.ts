@@ -196,20 +196,18 @@ describe('withBlogLink', () => {
 
 // SPEC R16 mục 11: khối "Latest insights" trên trang chủ.
 describe('latestPosts', () => {
-  const days = ['2026-12-15', '2026-12-20', '2026-12-17', '2026-12-19', '2026-12-16', '2026-12-18'];
+  // 10 bài đăng từ 11/12 tới 20/12/2026, xáo thứ tự.
+  const days = [15, 20, 11, 17, 19, 12, 16, 14, 18, 13].map((d) => `2026-12-${d}`);
   const all = days.map((d) => post({ slug: d, publishedAt: d }));
 
-  it(`lấy ${LATEST_MAX} bài mới nhất, mới trước`, () => {
-    expect(LATEST_MAX).toBe(4);
-    expect(latestPosts(all).map((p) => p.slug)).toEqual([
-      '2026-12-20',
-      '2026-12-19',
-      '2026-12-18',
-      '2026-12-17',
-    ]);
+  it(`lấy ${LATEST_MAX} bài mới nhất cho dải thẻ, mới trước`, () => {
+    expect(LATEST_MAX).toBe(8);
+    expect(latestPosts(all).map((p) => p.slug)).toEqual(
+      [20, 19, 18, 17, 16, 15, 14, 13].map((d) => `2026-12-${d}`),
+    );
   });
 
-  it('ít hơn 4 bài thì lấy đủ số đang có; không có bài thì rỗng', () => {
+  it('ít hơn 8 bài thì lấy đủ số đang có; không có bài thì rỗng', () => {
     expect(latestPosts(all.slice(0, 2))).toHaveLength(2);
     expect(latestPosts([])).toEqual([]);
   });

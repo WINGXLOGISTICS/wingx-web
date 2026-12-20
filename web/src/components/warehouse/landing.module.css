@@ -119,59 +119,13 @@
   gap: var(--wx-space-32);
 }
 
-.walkHead {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: var(--wx-space-16);
-}
-
-.walkNav {
-  display: flex;
-  align-items: center;
-  gap: var(--wx-space-16);
-}
-
-.arrows {
-  display: none;
-  gap: var(--wx-space-8);
-}
-
-.arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--wx-text);
-  border-radius: var(--wx-radius-button);
-  background: var(--wx-surface-raised);
-  color: var(--wx-text);
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.arrow:hover:not(:disabled) {
-  background: var(--wx-surface);
-}
-
-.arrow:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
+/* Dải thẻ dùng chung: shared/carousel.module.css. Ở đây chỉ bề rộng thẻ, khe và lời nhắc. */
 .hintPointer {
   display: none;
 }
 
-/* Có chuột: hiện nút, bỏ lời nhắc vuốt */
+/* Có chuột: bỏ lời nhắc vuốt (nút mũi tên hiện thay) */
 @media (hover: hover) and (pointer: fine) {
-  .arrows {
-    display: flex;
-  }
-
   .hintPointer {
     display: inline;
   }
@@ -182,17 +136,8 @@
 }
 
 .car {
-  display: grid;
-  grid-auto-flow: column;
   grid-auto-columns: minmax(300px, 380px);
   gap: var(--wx-space-12);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: var(--wx-space-12);
-}
-
-.car > * {
-  scroll-snap-align: start;
 }
 
 .card {

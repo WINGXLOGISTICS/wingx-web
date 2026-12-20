@@ -1,0 +1,64 @@
+/* Dải thẻ cuộn ngang dùng chung (Carousel.tsx): trang kho và trang chủ. Chỉ dùng token --wx-*. */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--wx-space-16);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--wx-space-16);
+}
+
+.arrows {
+  display: none;
+  gap: var(--wx-space-8);
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--wx-text);
+  border-radius: var(--wx-radius-button);
+  background: var(--wx-surface-raised);
+  color: var(--wx-text);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.arrow:hover:not([aria-disabled='true']) {
+  background: var(--wx-surface);
+}
+
+.arrow[aria-disabled='true'] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Có chuột: hiện nút. Màn cảm ứng vuốt dải thẻ. */
+@media (hover: hover) and (pointer: fine) {
+  .arrows {
+    display: flex;
+  }
+}
+
+/* Bề rộng cột (grid-auto-columns) và khe (gap) do từng chỗ dùng đặt qua trackClass. */
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--wx-space-12);
+}
+
+.track > * {
+  scroll-snap-align: start;
+}
