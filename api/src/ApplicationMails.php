@@ -27,7 +27,7 @@ final class ApplicationMails
         $intro = "Thanks for applying for the $role role at WingX Logistics. Your application arrived at $when.";
         $steps = [
             'We read your CV and your note.',
-            'If it looks like a fit, we email you to set up an interview.',
+            'If it looks like a fit, we call you for a short phone screen, then set up an interview.',
             'Either way, you will hear back from us by email.',
         ];
         $reply = 'Need to update your application or ask something? Just reply to this email and include your application ID.';

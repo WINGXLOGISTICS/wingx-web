@@ -37,6 +37,11 @@ export default async function CareersPage() {
           </div>
           <section className={`glass ${styles.working}`} aria-labelledby="working-at-wingx">
             <h2 id="working-at-wingx">{t.working.title}</h2>
+            <ul className={`${styles.lines} ${styles.highlights}`}>
+              {t.working.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
             <dl className={styles.facts}>
               {office && (
                 <>
@@ -46,6 +51,8 @@ export default async function CareersPage() {
               )}
               <dt>{t.working.hours}</dt>
               <dd>{t.working.hoursValue}</dd>
+              <dt>{t.working.workMode}</dt>
+              <dd>{t.working.workModeValue}</dd>
               <dt>{t.working.visits}</dt>
               <dd>{t.working.visitsValue}</dd>
             </dl>
@@ -68,7 +75,7 @@ export default async function CareersPage() {
               {open.map((job) => (
                 <article key={job.slug} className={styles.card}>
                   <div className={styles.cardHead}>
-                    <img src="/icons/wingx-coordinator-light.svg" alt="" width={48} height={48} />
+                    <img src="/icons/wingx-job-light.svg" alt="" width={48} height={48} />
                     <div>
                       <h3 className={styles.cardTitle}>{job.title}</h3>
                       {job.subtitle && <p className={styles.sub}>{job.subtitle}</p>}

@@ -145,3 +145,16 @@ test('dải 5 bước nền sáng, tách khỏi chân trang tối', async ({ pag
   await expect(band).not.toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('footer')).toHaveAttribute('data-theme', 'dark');
 });
+
+test('khung Working at WingX: điểm nổi bật và hybrid; 5 bước có phone screen', async ({ page }) => {
+  // Nhi đổi 20/12/2026.
+  await page.goto('/careers/');
+  const card = page.getByRole('region', { name: 'Working at WingX' });
+  await expect(card).toContainText('Work directly with the CEO');
+  await expect(card).toContainText('Own your full scope from day one');
+  await expect(card).toContainText('Hybrid, 2 days a week from home, flexible hours');
+  const steps = page.locator('section', { has: page.locator('#steps') });
+  await expect(steps).toContainText('Phone screen');
+  await expect(steps).toContainText('Online or at our office');
+  await expect(page.locator('#jobs img[src="/icons/wingx-job-light.svg"]').first()).toBeAttached();
+});

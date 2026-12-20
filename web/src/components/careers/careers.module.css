@@ -73,6 +73,16 @@
   font-weight: 600;
 }
 
+.highlights {
+  margin-top: var(--wx-space-16);
+  font-weight: 600;
+}
+
+.highlights + .facts {
+  padding-top: var(--wx-space-16);
+  border-top: 1px solid var(--wx-line);
+}
+
 /* Thẻ vị trí */
 .jobs {
   scroll-margin-top: calc(var(--wx-nav-height) + var(--wx-space-24));
