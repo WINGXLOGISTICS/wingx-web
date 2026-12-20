@@ -100,6 +100,134 @@ describe('timeline', () => {
   });
 });
 
+describe('bars', () => {
+  it('single: nhãn | số | chữ hiện trên thanh', () => {
+    const ok = one(
+      fence(
+        'bars',
+        'title: Asking rent',
+        'unit: VND per m² per month',
+        'type: single',
+        'row: Ho Chi Minh City | 150000 | VND 150,000',
+        'row: Dong Nai | 0 | VND 0',
+        ...tail,
+      ),
+    );
+    expect(ok.errors).toEqual([]);
+    expect(ok.block).toMatchObject({
+      _type: 'bars',
+      kind: 'single',
+      rows: [
+        { label: 'Ho Chi Minh City', values: [150000], texts: ['VND 150,000'] },
+        { label: 'Dong Nai', values: [0], texts: ['VND 0'] },
+      ],
+    });
+    expect(dataBlockIssues(ok.block)).toEqual([]);
+  });
+
+  it('grouped và stacked: tên nhóm ở series, mỗi nhóm một cặp số | chữ', () => {
+    const ok = one(
+      fence(
+        'bars',
+        'title: T',
+        'unit: %',
+        'type: stacked',
+        'series: Green | Yellow | Red',
+        'row: Q1 | 60 | 60% | 30 | 30% | 10 | 10%',
+        'row: Q2 | 50 | 50% | 30 | 30% | 20 | 20%',
+        ...tail,
+      ),
+    );
+    expect(ok.errors).toEqual([]);
+    expect(ok.block).toMatchObject({ series: ['Green', 'Yellow', 'Red'] });
+    expect(dataBlockIssues(ok.block)).toEqual([]);
+    expect(
+      one(
+        fence(
+          'bars',
+          'title: T',
+          'unit: %',
+          'type: grouped',
+          'series: A | B',
+          'row: Q1 | 1 | 1',
+          ...tail,
+        ),
+      ).errors,
+    ).toEqual([
+      'dòng 6: dòng row của khối bars (grouped, 2 nhóm) cần 5 phần ngăn bằng |, đang có 3',
+    ]);
+  });
+
+  it('range: số nhỏ không lớn hơn số lớn', () => {
+    const md = fence(
+      'bars',
+      'title: T',
+      'unit: USD/m²',
+      'type: range',
+      'row: HCMC | 3 | 4.5 | USD 3 to 4.5',
+      'row: Binh Duong | 5 | 4 | USD 5 to 4',
+      ...tail,
+    );
+    const { block, errors } = one(md);
+    expect(errors).toEqual([]);
+    expect(dataBlockIssues(block)).toEqual(['rows[1]: số nhỏ (5) lớn hơn số lớn (4)']);
+  });
+
+  it('ô số không phải số, kiểu lạ, thiếu đơn vị, quá 12 dòng', () => {
+    expect(one(fence('bars', 'type: single', 'row: A | 1,000 | x')).errors).toEqual([
+      'dòng 3: "1,000" không phải số (viết 1000 hoặc 4.5, không dấu phẩy)',
+    ]);
+    expect(one(fence('bars', 'type: pie', 'row: A | 1 | x')).errors).toEqual([
+      'dòng 2: type của khối bars phải là single, grouped, stacked hoặc range',
+    ]);
+    const rows = Array.from({ length: 13 }, (_, i) => `row: R${i} | ${i} | ${i}`);
+    const { block } = one(fence('bars', 'title: T', 'type: single', ...rows, ...tail));
+    expect(dataBlockIssues(block)).toEqual([
+      'unit: bắt buộc, đang trống',
+      'rows: có 13 dòng, cần từ 2 đến 12 dòng',
+    ]);
+  });
+
+  it('grouped cần ít nhất 2 nhóm', () => {
+    const { errors } = one(fence('bars', 'type: grouped', 'series: Only', 'row: A | 1 | 1'));
+    expect(errors).toEqual(['dòng 3: khối bars kiểu grouped cần ít nhất 2 tên nhóm ở series']);
+  });
+});
+
+describe('card', () => {
+  it('ảnh chụp, tiêu đề, 2 đến 6 dòng nhãn: nội dung', () => {
+    const ok = one(
+      fence(
+        'card',
+        'file: ftl.jpg',
+        'alt: A truck at a warehouse dock',
+        'imageCredit: WingX Logistics',
+        'title: FTL',
+        'row: Best for | Full loads',
+        'row: Lead time | Book 2 days ahead',
+        ...tail,
+      ),
+    );
+    expect(ok.errors).toEqual([]);
+    expect(ok.block).toMatchObject({
+      _type: 'card',
+      file: 'ftl.jpg',
+      rows: [
+        { label: 'Best for', text: 'Full loads' },
+        { label: 'Lead time', text: 'Book 2 days ahead' },
+      ],
+    });
+    expect(dataBlockIssues(ok.block)).toEqual([]);
+    const bad = one(fence('card', 'title: FTL', 'row: Only | one', ...tail));
+    expect(dataBlockIssues(bad.block)).toEqual([
+      'file: bắt buộc, đang trống',
+      'alt: bắt buộc, đang trống',
+      'imageCredit: bắt buộc, đang trống',
+      'rows: có 1 dòng, cần từ 2 đến 6 dòng',
+    ]);
+  });
+});
+
 describe('table', () => {
   it('dòng tiêu đề cột, mỗi dòng đủ số cột', () => {
     const ok = one(

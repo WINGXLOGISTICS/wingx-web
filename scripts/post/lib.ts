@@ -214,7 +214,8 @@ function checkImages(dir: string, post: PostDraft): string[] {
   const errors: string[] = [];
   const files = new Set<string>();
   if (post.coverImage.file) files.add(post.coverImage.file);
-  for (const b of post.body) if (b._type === 'figure' && b.file) files.add(b.file);
+  for (const b of post.body)
+    if ((b._type === 'figure' || b._type === 'card') && b.file) files.add(b.file);
   for (const name of files) {
     const at = `ảnh "${name}"`;
     if (!/^[^/\\]+$/.test(name) || name.startsWith('.')) {
@@ -272,7 +273,9 @@ function bodyText(p: PostDraft): string {
       if (b._type === 'figure') return [b.caption].filter(Boolean).join('\n');
       if (b._type === 'pullQuote') return b.text;
       if (b._type === 'callout') return [b.title, b.text].filter(Boolean).join('\n');
-      return dataBlockText(b).join('\n');
+      return dataBlockText(b)
+        .filter((t) => b._type !== 'card' || t !== b.file)
+        .join('\n');
     })
     .join('\n');
 }
@@ -342,7 +345,12 @@ const withKeys = (blocks: DraftBlock[], dir: string) =>
       list.map((x, j) => ({ _key: `${key}${p}${j}`, ...x }));
     if (b._type === 'stats' || b._type === 'timeline')
       return { ...b, _key: key, items: keyed<object>(b.items, 'i') };
-    if (b._type === 'table') return { ...b, _key: key, rows: keyed<object>(b.rows, 'r') };
+    if (b._type === 'bars' || b._type === 'table')
+      return { ...b, _key: key, rows: keyed<object>(b.rows, 'r') };
+    if (b._type === 'card') {
+      const { file, ...rest } = b;
+      return { ...rest, _key: key, image: asset(dir, file), rows: keyed(b.rows, 'r') };
+    }
     return { ...b, _key: key };
   });
 
