@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang từng kho, "Thông tin chính" bố cục mới (mẫu A, R18 mục 19): 4 ô có icon (Diện tích, Thuê tối thiểu, Loại hàng, Bốc xếp), dưới là thẻ "Dịch vụ tại kho" (dịch vụ dạng nhãn tròn, dòng viết đủ thuật ngữ ngay dưới, danh sách ✓ "An toàn và hệ thống") và thẻ khoảng cách có thanh ngang theo số km; điện thoại 2 cột ô, thẻ xếp dọc.
+
 ## v1.14.0 (20/12/2026)
 
 - Nút liên hệ nổi trên điện thoại và máy tính bảng (tới 1080 px) gọn hơn, 48 × 48 px, sát góc hơn; chân trang chừa chỗ ở cuối để link không bị che. Khi cuộn mà nút đè lên bảng, ô form, nút chọn, nút gửi hay nút chính thì nút mờ đi, cuộn qua thì hiện lại; menu của nút đang mở hoặc nút đang có focus thì không ẩn (R18 m).

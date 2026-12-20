@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import { quoteHref } from '@/lib/quote-link';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { warehouseLead, type LeadInput } from '@/lib/page-lead';
@@ -71,14 +72,22 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
     ? w.serviceTags.map((c) => ({ name: serviceLabel(c, locale), code: null }))
     : w.services;
   // Bản Việt: viết đủ từ viết tắt trong chữ lấy từ dữ liệu, ngay trước lần đầu (SPEC R14 mục 8).
+  // Ô số liệu đứng trước thẻ dịch vụ: từ trong ô (nếu có) viết đủ dưới tiêu đề, phần còn lại dưới nhãn dịch vụ.
+  const tileGloss = locale === 'vi' ? glossaryNote([w.cargo, w.loading].filter(isText)) : null;
   const gloss =
     locale === 'vi'
       ? glossaryNote(
-          [detail.facts.fire, w.fire, w.security, w.loading, w.cargo, w.systems]
+          [tileGloss, detail.facts.fire, w.fire, w.security, w.systems]
             .concat(services.flatMap((s) => [s.name, s.code]))
-            .filter((t): t is string => !!t),
+            .filter(isText),
         )
       : null;
+  // An toàn và hệ thống: chữ nguyên từ Sanity, dòng trống bỏ.
+  const checks = [
+    { label: detail.facts.fire, value: w.fire },
+    { label: detail.facts.security, value: w.security },
+    { label: detail.facts.systems, value: w.systems },
+  ].filter((c): c is { label: string; value: string } => isText(c.value));
 
   return (
     <>
@@ -133,14 +142,17 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
         />
 
         <div className={`wrap ${styles.below}`}>
+          {/* SPEC R18 mục 19, mẫu A: 4 ô số liệu, rồi 2 thẻ (dịch vụ và an toàn; khoảng cách). */}
           <section aria-labelledby="facts">
             <h2 id="facts" className={styles.h3}>
               {detail.facts.title}
             </h2>
-            {gloss && <p className={`muted ${styles.gloss}`}>{gloss}</p>}
+            {tileGloss && <p className={`muted ${styles.gloss}`}>{tileGloss}</p>}
             <dl className={styles.facts}>
               {w.areaNote ? (
-                <Fact label={detail.facts.area}>{w.areaNote}</Fact>
+                <Fact label={detail.facts.area} icon="storage">
+                  {w.areaNote}
+                </Fact>
               ) : (
                 <FreeSpaceFact
                   area={w.availableArea}
@@ -148,62 +160,87 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
                   label={detail.facts.space}
                   note={detail.facts.spaceNote}
                   locale={locale}
+                  style={iconStyle('storage')}
                   classes={{
                     fact: styles.fact ?? '',
-                    big: styles.big ?? '',
+                    big: styles.value ?? '',
                     small: styles.small ?? '',
                   }}
                 />
               )}
-              <Fact label={detail.facts.fire}>{w.fire}</Fact>
-              <Fact label={detail.facts.security}>{w.security}</Fact>
-              <Fact label={detail.facts.loading}>{w.loading}</Fact>
-              <Fact label={detail.facts.cargo}>{w.cargo}</Fact>
               {w.minLeaseMonths != null ? (
-                <Fact label={detail.facts.minLease} mono>
+                <Fact label={detail.facts.minLease} icon="schedule">
                   {month(w.minLeaseMonths)}
                 </Fact>
               ) : (
                 rentFrom != null && (
-                  <Fact label={detail.facts.rentFrom} mono>
+                  <Fact label={detail.facts.rentFrom} icon="schedule">
                     {month(rentFrom)}
                   </Fact>
                 )
               )}
-              <Fact label={detail.facts.systems} wide>
-                {w.systems}
+              <Fact label={detail.facts.cargo} icon="pallet">
+                {w.cargo}
+              </Fact>
+              <Fact label={detail.facts.loading} icon="trucking">
+                {w.loading}
               </Fact>
             </dl>
           </section>
-          <div className={styles.side}>
-            {(services.length > 0 || w.note) && (
-              <section aria-labelledby="services">
+          <div className={styles.cards}>
+            {(services.length > 0 || w.note || checks.length > 0) && (
+              <section aria-labelledby="services" className={styles.card}>
                 <h2 id="services" className={styles.h3}>
                   {detail.services}
                 </h2>
-                {services.length > 0 && (
-                  <ul className={styles.services}>
-                    {services.map((s) => (
-                      <li key={s.name}>
-                        <span>{s.name}</span>
-                        {s.code && <span className="tag muted">{s.code}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {/* Dòng thuật ngữ đứng trước trong mã (lần đầu viết đủ, R14 mục 8), hiện ngay dưới nhãn. */}
+                <div className={styles.pillBox}>
+                  {gloss && <p className={`muted ${styles.gloss}`}>{gloss}</p>}
+                  {services.length > 0 && (
+                    <ul className={styles.pills}>
+                      {services.map((s) => (
+                        <li key={s.name}>
+                          {s.name}
+                          {s.code && (
+                            <>
+                              {' '}
+                              <span className={styles.code}>{s.code}</span>
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
                 {w.note && <p className={styles.note}>{w.note}</p>}
+                {checks.length > 0 && (
+                  <>
+                    <h3 className={styles.sub}>{detail.facts.safety}</h3>
+                    <ul className={styles.checks}>
+                      {checks.map((c) => (
+                        <li key={c.label}>
+                          <span className={`muted ${styles.small}`}>{c.label}</span>
+                          <span className={styles.value}>{c.value}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </section>
             )}
             {dist && (
-              <section aria-labelledby="distances">
+              <section aria-labelledby="distances" className={styles.card}>
                 <h2 id="distances" className={styles.h3}>
                   {detail.distances.title}
                 </h2>
-                <ul className={styles.services}>
+                <ul className={styles.dist}>
                   {dist.rows.map((r) => (
                     <li key={r.target}>
                       <span>{r.label}</span>
-                      <span className="mono">{r.km}</span>
+                      <span className={styles.bar} aria-hidden="true">
+                        <span style={{ width: `${Math.round(r.share * 100)}%` }} />
+                      </span>
+                      <span className={styles.km}>{r.km}</span>
                     </li>
                   ))}
                 </ul>
@@ -225,26 +262,27 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
   );
 }
 
+const isText = (t: string | null | undefined): t is string => !!t;
+
+/** Icon utility một màu (mặt nạ CSS ở dt, theo màu chữ): file trong public/icons, chép từ gói hand-off. */
+const iconStyle = (name: string) =>
+  ({ '--icon': `url(/icons/wingx-${name}-midnight.svg)` }) as CSSProperties;
+
 function Fact({
   label,
   children,
-  mono,
-  note,
-  wide,
+  icon,
 }: {
   label: string;
   children: React.ReactNode;
-  mono?: boolean;
-  note?: string;
-  wide?: boolean;
+  icon: string;
 }) {
   // Ô trống trong Sanity thì không hiện (SPEC R3, khối 4).
   if (children == null || children === '') return null;
   return (
-    <div className={`${styles.fact} ${wide ? styles.wide : ''}`}>
+    <div className={styles.fact} style={iconStyle(icon)}>
       <dt className="muted">{label}</dt>
-      <dd className={mono ? `mono ${styles.big}` : styles.value}>{children}</dd>
-      {note && <dd className={`muted ${styles.small}`}>{note}</dd>}
+      <dd className={styles.value}>{children}</dd>
     </div>
   );
 }
