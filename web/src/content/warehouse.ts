@@ -1,5 +1,6 @@
 // Chữ của trang Kho (WhLanding5.dc.html) và Chi tiết kho (WarehouseDetail.dc.html).
 // Dữ liệu từng kho nằm trong Sanity, không ở đây.
+import { formatNumber } from '@/lib/i18n/format';
 
 export const detail = {
   crumb: 'Warehouse',
@@ -48,10 +49,10 @@ export const landing = {
     // Không ghi ngày kiểm tra trong câu này (Nhi, 19/12/2026); số quá 60 ngày vẫn tự ẩn.
     lead: (count: number, priceFrom?: number | null, area?: number) =>
       (area
-        ? `${count} warehouses, each with about ${area.toLocaleString('en-US')} m² free, or sized to your needs.`
+        ? `${count} warehouses, each with about ${formatNumber(area)} m² free, or sized to your needs.`
         : `${count} warehouses, sized to your needs.`) +
       // SPEC R13 mục 4: giá từ, lấy từ bảng giá.
-      (priceFrom ? ` From ${priceFrom.toLocaleString('en-US')} VND/m² a month.` : '') +
+      (priceFrom ? ` From ${formatNumber(priceFrom)} VND/m² a month.` : '') +
       ' Tell us what you store and we show the ones that can take it.',
   },
   finder: {

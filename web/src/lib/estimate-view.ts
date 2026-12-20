@@ -6,6 +6,7 @@ import {
   MAX_MONTHS,
   type WarehousePriceTable,
 } from '@wingx/pricing';
+import { formatNumber } from './i18n/format';
 
 export interface EstimateLines {
   rateLine: string;
@@ -17,7 +18,7 @@ export interface EstimateLines {
   monthsError: string | null;
 }
 
-const fmt = (n: number) => n.toLocaleString('en-US');
+const fmt = (n: number) => formatNumber(n, 'en');
 
 export const estimateErrors = {
   area: 'Enter a whole number of m², like 200.',

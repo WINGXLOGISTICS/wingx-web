@@ -15,6 +15,49 @@ import {
 
 // SPEC R8 Đợt 1, mục 1 và 2: thẻ chia sẻ link và tiêu đề trang chủ.
 
+describe('pageMeta: hai ngôn ngữ (SPEC R14 mục 5)', () => {
+  const both = { canonical: '/vi/gioi-thieu/' };
+  it('có trang tương ứng: hreflang en, vi và x-default trỏ bản tiếng Anh', () => {
+    const en = pageMeta({
+      title: 'About',
+      description: 'd',
+      path: '/about/',
+      counterpart: '/vi/gioi-thieu/',
+    });
+    expect(en.alternates).toEqual({
+      canonical: '/about/',
+      languages: { en: '/about/', vi: '/vi/gioi-thieu/', 'x-default': '/about/' },
+    });
+    const vi = pageMeta({
+      title: 'Giới thiệu',
+      description: 'd',
+      path: '/vi/gioi-thieu/',
+      counterpart: '/about/',
+    });
+    expect(vi.alternates).toEqual({
+      ...both,
+      languages: { en: '/about/', vi: '/vi/gioi-thieu/', 'x-default': '/about/' },
+    });
+  });
+
+  it('trang tiếng Việt: og:locale vi_VN, canonical trỏ chính nó', () => {
+    const vi = pageMeta({
+      title: 'Giới thiệu',
+      description: 'd',
+      path: '/vi/gioi-thieu/',
+      counterpart: null,
+    });
+    expect(vi.alternates).toEqual(both);
+    expect(vi.openGraph).toMatchObject({ locale: 'vi_VN', url: '/vi/gioi-thieu/' });
+  });
+
+  it('không truyền counterpart thì tự tìm trong bảng địa chỉ; chưa có bản vi thì không có hreflang', () => {
+    expect(pageMeta({ title: 'A', description: 'd', path: '/about/' }).alternates).toEqual({
+      canonical: '/about/',
+    });
+  });
+});
+
 describe('pageMeta', () => {
   it('trang thường: tiêu đề theo mẫu, og:title đủ tên web, đủ thẻ chia sẻ', () => {
     const m = pageMeta({ title: 'About us', description: 'We run the service.', path: '/about/' });

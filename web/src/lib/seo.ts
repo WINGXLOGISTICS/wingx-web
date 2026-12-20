@@ -3,6 +3,8 @@
 import type { Metadata } from 'next';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { SANITY_CDN } from './warehouse-view';
+import { OG_LOCALE } from './i18n/locales';
+import { counterpartPath, localeOfPath } from './i18n/routes';
 
 export const SITE_NAME = 'WingX Logistics';
 
@@ -34,6 +36,19 @@ interface PageMetaInput {
   /** Đường dẫn canonical, ví dụ "/about/". */
   path: string;
   image?: OgImage;
+  /**
+   * Trang tương ứng ở ngôn ngữ kia (SPEC R14). Bỏ trống thì tự tìm trong bảng địa chỉ;
+   * null là không có. Bài blog truyền vào vì cần ô "Bản dịch".
+   */
+  counterpart?: string | null;
+}
+
+/** canonical trỏ chính trang; có bản dịch thì thêm hreflang en, vi, x-default (bản tiếng Anh). */
+export function alternatesFor(path: string, counterpart: string | null) {
+  if (!counterpart) return { canonical: path };
+  const en = localeOfPath(path) === 'en' ? path : counterpart;
+  const vi = en === path ? counterpart : path;
+  return { canonical: path, languages: { en, vi, 'x-default': en } };
 }
 
 export function pageMeta({
@@ -42,19 +57,23 @@ export function pageMeta({
   description,
   path,
   image = OG_IMAGE,
+  counterpart,
 }: PageMetaInput): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: alternatesFor(
+      path,
+      counterpart === undefined ? counterpartPath(path) : counterpart,
+    ),
     openGraph: {
       title: fullTitle,
       description,
       url: path,
       type: 'website',
       siteName: SITE_NAME,
-      locale: 'en_US',
+      locale: OG_LOCALE[localeOfPath(path)],
       images: [image],
     },
     twitter: { card: 'summary_large_image', title: fullTitle, description, images: [image] },

@@ -1,0 +1,81 @@
+// Bảng địa chỉ hai ngôn ngữ (SPEC R14 mục 1). Menu, nút chuyển ngôn ngữ, breadcrumb,
+// sitemap, hreflang đều lấy địa chỉ từ đây. Test: routes.test.ts.
+import { otherLocale, type Locale } from './locales';
+
+export const PAGE_PATHS = {
+  home: { en: '/', vi: '/vi/' },
+  warehouse: { en: '/warehouse/', vi: '/vi/kho-bai/' },
+  transport: { en: '/transport/', vi: '/vi/van-tai/' },
+  allInOne: { en: '/all-in-one/', vi: '/vi/tron-goi/' },
+  about: { en: '/about/', vi: '/vi/gioi-thieu/' },
+  quote: { en: '/quote/', vi: '/vi/bao-gia/' },
+  quoteSent: { en: '/quote/sent/', vi: '/vi/bao-gia/da-gui/' },
+  quoteError: { en: '/quote/error/', vi: '/vi/bao-gia/loi/' },
+  tracking: { en: '/tracking/', vi: '/vi/tra-cuu/' },
+  privacy: { en: '/privacy/', vi: '/vi/chinh-sach-bao-mat/' },
+  blog: { en: '/blog/', vi: '/vi/blog/' },
+} as const satisfies Record<string, Record<Locale, string>>;
+
+export type PageKey = keyof typeof PAGE_PATHS;
+
+const TOPIC: Record<Locale, string> = { en: '/blog/topic/', vi: '/vi/blog/chu-de/' };
+
+/**
+ * Trang đã có bản tiếng Việt trong bản build. Thêm dần theo từng PR của R14.
+ * 'warehouse' gồm cả trang từng kho; 'blog' gồm cả chủ đề và bài.
+ */
+export const VI_PAGES: ReadonlySet<PageKey> = new Set<PageKey>([]);
+
+export const pagePath = (key: PageKey, l: Locale): string => PAGE_PATHS[key][l];
+export const warehousePath = (slug: string, l: Locale) => `${PAGE_PATHS.warehouse[l]}${slug}/`;
+export const topicPath = (slug: string, l: Locale) => `${TOPIC[l]}${slug}/`;
+export const postPath = (slug: string, l: Locale) => `${PAGE_PATHS.blog[l]}${slug}/`;
+
+export const localeOfPath = (path: string): Locale =>
+  path === '/vi' || path.startsWith('/vi/') ? 'vi' : 'en';
+
+/** Bỏ ?query và #hash, thêm dấu / cuối. */
+const normalize = (path: string) => {
+  const p = path.split(/[?#]/)[0] || '/';
+  return p.endsWith('/') ? p : `${p}/`;
+};
+
+/** Phần slug một bậc sau `prefix`, ví dụ "/warehouse/an-suong/" → "an-suong". */
+const slugAfter = (path: string, prefix: string): string | null => {
+  if (!path.startsWith(prefix)) return null;
+  const slug = path.slice(prefix.length, -1);
+  return /^[a-z0-9-]+$/.test(slug) ? slug : null;
+};
+
+export interface CounterpartOptions {
+  /** Slug bài → slug bản dịch, đủ cả hai chiều. */
+  posts?: Readonly<Record<string, string>>;
+  /** Mặc định VI_PAGES; test truyền vào. */
+  viPages?: ReadonlySet<PageKey>;
+  /** Bài chưa có bản dịch thì trả trang blog của ngôn ngữ kia (nút chuyển). hreflang không dùng. */
+  fallback?: boolean;
+}
+
+/** Địa chỉ trang tương ứng ở ngôn ngữ kia; không có thì null. */
+export function counterpartPath(path: string, opts: CounterpartOptions = {}): string | null {
+  const vi = opts.viPages ?? VI_PAGES;
+  const p = normalize(path);
+  const from = localeOfPath(p);
+  const to = otherLocale(from);
+
+  for (const key of Object.keys(PAGE_PATHS) as PageKey[]) {
+    if (PAGE_PATHS[key][from] === p) return vi.has(key) ? PAGE_PATHS[key][to] : null;
+  }
+  const topic = slugAfter(p, TOPIC[from]);
+  if (topic) return vi.has('blog') ? topicPath(topic, to) : null;
+  const warehouse = slugAfter(p, PAGE_PATHS.warehouse[from]);
+  if (warehouse) return vi.has('warehouse') ? warehousePath(warehouse, to) : null;
+  const post = slugAfter(p, PAGE_PATHS.blog[from]);
+  if (post) {
+    if (!vi.has('blog')) return null;
+    const translated = opts.posts?.[post];
+    if (translated) return postPath(translated, to);
+    return opts.fallback ? PAGE_PATHS.blog[to] : null;
+  }
+  return null;
+}

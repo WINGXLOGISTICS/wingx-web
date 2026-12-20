@@ -1,7 +1,8 @@
 // Câu đầu trang và mô tả trang có số (SPEC R13 mục 4–6). Mọi số lấy từ Sanity.
 import { dayLabel, freshArea } from './free-space';
+import { formatNumber } from './i18n/format';
 
-const n = (v: number) => v.toLocaleString('en-US');
+const n = (v: number) => formatNumber(v, 'en');
 const price = (v: number) => `From ${n(v)} VND/m² a month`;
 
 export interface LeadInput {

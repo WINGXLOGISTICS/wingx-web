@@ -1,3 +1,4 @@
+import { counterpartPath, type CounterpartOptions } from './i18n/routes';
 /** Trang chính đưa vào sitemap (SPEC R7). Tracking không có: trang đó chỉ báo mã không hợp lệ. */
 const PAGES = ['/', '/warehouse/', '/transport/', '/all-in-one/', '/about/', '/quote/'];
 
@@ -22,4 +23,35 @@ export function sitemapUrls(
         ]
       : []),
   ].map((p) => root + p);
+}
+
+export interface SitemapEntry {
+  url: string;
+  alternates?: { languages: { en: string; vi: string } };
+}
+
+/**
+ * Thêm bản tiếng Việt vào sitemap (SPEC R14 mục 5): URL nào có trang tương ứng thì thêm URL /vi/
+ * và cả hai kèm xhtml:link trỏ nhau. Next xuất `alternates.languages` thành xhtml:link.
+ */
+export function withLanguages(
+  urls: string[],
+  base: string,
+  opts: CounterpartOptions = {},
+): SitemapEntry[] {
+  const root = base.replace(/\/+$/, '');
+  const en: SitemapEntry[] = [];
+  const vi: SitemapEntry[] = [];
+  for (const url of urls) {
+    const path = url.slice(root.length) || '/';
+    const other = counterpartPath(path, opts);
+    if (!other) {
+      en.push({ url });
+      continue;
+    }
+    const languages = { en: url, vi: root + other };
+    en.push({ url, alternates: { languages } });
+    vi.push({ url: languages.vi, alternates: { languages } });
+  }
+  return [...en, ...vi];
 }

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { hero, routes, services, steps, whyOne } from '@/content/home';
 import { InvoiceStage } from '@/components/shared/InvoiceStage';
+import { formatNumber } from '@/lib/i18n/format';
 import styles from './home.module.css';
 
 export async function Hero() {
@@ -71,7 +72,7 @@ export function Services({ fromRate }: { fromRate: number | undefined }) {
             const note =
               c.key === 'warehouse'
                 ? fromRate
-                  ? `From ${fromRate.toLocaleString('en-US')} VND/m²/month`
+                  ? `From ${formatNumber(fromRate)} VND/m²/month`
                   : null
                 : c.note;
             return (

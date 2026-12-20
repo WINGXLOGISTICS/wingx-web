@@ -1,9 +1,10 @@
 // Diện tích trống có ngày kiểm tra (SPEC R8 Đợt 3, mục 2). Web là trang tĩnh dựng lúc build,
 // nên việc ẩn số cũ chạy lại trên trình duyệt khách (xem components/warehouse/FreeSpace.tsx).
 
+import { formatDate } from './i18n/format';
+
 export const MAX_AGE_DAYS = 60;
 const DAY = 24 * 60 * 60 * 1000;
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** "2026-12-18" (ngày Sanity) thành mốc 00:00 giờ Việt Nam. */
 function parse(asOf: string): number | null {
@@ -14,8 +15,7 @@ function parse(asOf: string): number | null {
 
 /** "2026-12-18" thành "18 Dec 2026" (web tiếng Anh). */
 export function dayLabel(date: string): string {
-  const [y, m, d] = date.split('-').map(Number);
-  return `${d} ${MONTHS[(m ?? 1) - 1]} ${y}`;
+  return formatDate(date, 'en');
 }
 
 export function checkedLabel(asOf: string): string {
