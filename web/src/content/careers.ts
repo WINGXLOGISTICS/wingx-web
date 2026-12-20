@@ -1,7 +1,15 @@
 // Chữ trang tuyển dụng (SPEC R15), lấy nguyên văn từ canvas "WingX Careers: demo layout"
 // (OptionB.dc.html, Job.dc.html). Vị trí, văn phòng và email nằm trong Sanity.
+// Bản tiếng Việt: SPEC R15 mục 10, quy tắc tiếng Việt SPEC R14 mục 8.
+import type { Locale } from '../lib/i18n/locales';
 
-export const careers = {
+const en = {
+  // Chữ cho trình đọc màn hình.
+  a11y: {
+    details: 'Role details',
+    breadcrumb: 'Breadcrumb',
+    applyFor: (title: string) => `for ${title}`,
+  },
   meta: {
     title: 'Careers',
     description:
@@ -101,6 +109,14 @@ export const careers = {
     whyHelp: 'Up to 500 characters.',
     optional: '(optional)',
     foundVia: 'Where did you hear about this role?',
+    // Giá trị gửi đi giữ tiếng Anh (packages/careers/apply.json); đây chỉ là chữ hiện ra.
+    foundViaOptions: {
+      'WingX website': 'WingX website',
+      LinkedIn: 'LinkedIn',
+      Facebook: 'Facebook',
+      'A friend': 'A friend',
+      Other: 'Other',
+    } as Record<string, string>,
     // Câu đồng ý có link Privacy ở cuối: [trước] Privacy policy [sau].
     consent: [
       'I agree that WingX Logistics may keep and use this application for hiring for 12 months, as set out in the',
@@ -146,6 +162,167 @@ export const careers = {
     closed: 'This role is no longer open.',
     back: 'See open roles',
   },
-  // Dòng ở trang About khi có vị trí mở (SPEC R15 mục 8), theo ngôn ngữ của trang About.
-  aboutHiring: { en: 'We are hiring', vi: 'WingX đang tuyển dụng' },
+};
+
+export type CareersText = typeof en;
+
+// Bản tiếng Việt (SPEC R15 mục 10, quy tắc tiếng Việt SPEC R14 mục 8).
+const vi: CareersText = {
+  a11y: {
+    details: 'Thông tin vị trí',
+    breadcrumb: 'Đường dẫn',
+    applyFor: (title: string) => `vị trí ${title}`,
+  },
+  meta: {
+    title: 'Tuyển dụng',
+    description:
+      'Gia nhập WingX Logistics tại TP.HCM. Xem các vị trí đang tuyển, đọc mô tả công việc và nộp CV trực tuyến.',
+  },
+  hero: {
+    eyebrow: 'Tuyển dụng',
+    title: 'Cùng WingX định hình tương lai logistics cho doanh nghiệp vừa và nhỏ.',
+    lead: 'Đội ngũ đang mở rộng. Bạn làm việc với kho thật, xe thật, khách hàng thật và dùng AI mỗi ngày.',
+    cta: 'Xem vị trí đang tuyển',
+  },
+  working: {
+    title: 'Làm việc tại WingX',
+    highlights: [
+      'Startup nhịp nhanh: đội nhỏ, quyết nhanh, không rườm rà thủ tục',
+      'Tự làm chủ trọn phần việc ngay từ ngày đầu',
+      'Làm việc trực tiếp với CEO',
+      'Học và dùng công nghệ mới, trong đó có AI',
+      'Phát triển cùng tốc độ lớn lên của công ty',
+    ],
+    office: 'Văn phòng',
+    hours: 'Giờ làm',
+    hoursValue: 'Thứ Hai đến thứ Bảy, 9:00 đến 18:00',
+    workMode: 'Hình thức',
+    workModeValue: 'Hybrid, làm tại nhà 2 ngày mỗi tuần, giờ giấc linh hoạt',
+    visits: 'Đi kho',
+    visitsValue: 'Kho đối tác quanh TP.HCM, có phụ cấp xăng xe',
+  },
+  open: {
+    title: 'Vị trí đang tuyển',
+    doTitle: 'Bạn sẽ làm',
+    bringTitle: 'Bạn cần có',
+    apply: 'Ứng tuyển',
+    readMore: 'Xem mô tả đầy đủ',
+    none: 'Hiện chưa có vị trí đang tuyển',
+    noneBody: [
+      'Bạn vẫn có thể gửi CV tới',
+      '. Chúng tôi lưu hồ sơ và liên hệ khi có vị trí phù hợp.',
+    ],
+  },
+  steps: {
+    title: 'Từ lúc nộp hồ sơ đến khi nhận việc, bạn luôn biết mình đang ở bước nào.',
+    label: (n: number) => `Bước ${String(n).padStart(2, '0')}`,
+    items: [
+      { title: 'Ứng tuyển', text: 'Điền form trên trang này và đính kèm CV dạng PDF.' },
+      { title: 'Nhận xác nhận', text: 'Email kèm mã hồ sơ để bạn tiện theo dõi.' },
+      {
+        title: 'Trao đổi qua điện thoại',
+        text: 'Nếu hồ sơ phù hợp, chúng tôi gọi cho bạn để trao đổi ngắn về vị trí.',
+      },
+      {
+        title: 'Phỏng vấn',
+        text: 'Trực tuyến hoặc tại văn phòng 22C Đồng Xoài, phường Tân Bình, tùy vị trí. Chúng tôi gửi lịch qua email.',
+      },
+      { title: 'Nhận kết quả', text: 'Dù kết quả thế nào, chúng tôi đều trả lời qua email.' },
+    ],
+  },
+  job: {
+    applyCta: 'Ứng tuyển vị trí này',
+    posted: (date: string) => `Đăng ngày ${date} · Tuyển đến khi đủ người`,
+    about: 'Về vị trí',
+    facts: {
+      type: 'Hình thức',
+      experience: 'Kinh nghiệm',
+      pay: 'Lương',
+      hours: 'Giờ làm',
+      workMode: 'Làm việc',
+      office: 'Văn phòng',
+    },
+    apply: 'Ứng tuyển',
+    others: 'Xem vị trí khác',
+    band: {
+      title: 'Thấy hợp với mình?',
+      text: 'Nộp hồ sơ mất khoảng 3 phút. Bạn nhận email xác nhận ngay sau đó.',
+    },
+    applyTitle: (title: string) => `Ứng tuyển ${title}`,
+  },
+  form: {
+    close: 'Đóng',
+    intro: 'Điền thông tin và đính kèm CV. Bạn nhận email xác nhận ngay khi gửi.',
+    name: 'Họ và tên',
+    phone: 'Số điện thoại',
+    email: 'Email',
+    emailHelp: 'Chúng tôi gửi xác nhận và lịch phỏng vấn tới địa chỉ này.',
+    cv: 'CV',
+    cvChoose: 'Chọn file CV',
+    cvHelp: 'PDF, tối đa 5 MB',
+    link: 'Link portfolio hoặc LinkedIn',
+    why: 'Vì sao bạn hợp với vị trí này?',
+    whyHelp: 'Tối đa 500 ký tự.',
+    optional: '(không bắt buộc)',
+    foundVia: 'Bạn biết vị trí này qua đâu?',
+    foundViaOptions: {
+      'WingX website': 'Website WingX',
+      LinkedIn: 'LinkedIn',
+      Facebook: 'Facebook',
+      'A friend': 'Bạn bè giới thiệu',
+      Other: 'Khác',
+    },
+    consent: [
+      'Tôi đồng ý để WingX Logistics lưu và dùng hồ sơ này cho việc tuyển dụng trong 12 tháng, theo',
+      'Chính sách bảo mật',
+      '.',
+    ],
+    submit: 'Gửi hồ sơ',
+    sending: 'Đang gửi…',
+    hasErrors: 'Vui lòng kiểm tra các ô được đánh dấu.',
+    errors: {
+      name: 'Nhập họ và tên của bạn.',
+      phone: 'Nhập số điện thoại gọi được, ví dụ 0901 234 567.',
+      email: 'Nhập địa chỉ email, ví dụ ten@example.com.',
+      cv: 'Đính kèm CV dạng PDF.',
+      cvType: 'CV phải là file PDF.',
+      cvSize: 'CV lớn hơn 5 MB. Bạn giảm dung lượng rồi thử lại nhé.',
+      link: 'Nhập link đầy đủ, bắt đầu bằng https://.',
+      why: 'Viết tối đa 500 ký tự.',
+      found_via: 'Chọn nơi bạn biết tới vị trí này.',
+      consent: 'Đánh dấu ô này để chúng tôi được lưu hồ sơ của bạn.',
+    },
+  },
+  sent: {
+    metaTitle: 'Đã gửi hồ sơ',
+    title: 'Chúng tôi đã nhận hồ sơ của bạn',
+    lead: ['Email xác nhận đang được gửi tới', '. Nếu không thấy, bạn kiểm tra thư mục spam nhé.'],
+    noEmail:
+      'Email xác nhận đang được gửi tới hộp thư của bạn. Nếu không thấy, bạn kiểm tra thư mục spam nhé.',
+    idLabel: 'Mã hồ sơ',
+    next: 'Chúng tôi đọc mọi hồ sơ và liên hệ sớm nhất có thể nếu bạn phù hợp.',
+    others: 'Xem vị trí khác',
+  },
+  failed: {
+    metaTitle: 'Chưa gửi được hồ sơ',
+    title: 'Nếu có trục trặc',
+    body: [
+      'Hồ sơ của bạn chưa gửi được. Vui lòng thử lại, hoặc gửi CV qua email tới',
+      'kèm tên vị trí ở tiêu đề.',
+    ],
+    rate: 'Bạn đã gửi nhiều hồ sơ trong thời gian ngắn. Vui lòng chờ một giờ rồi thử lại.',
+    closed: 'Vị trí này đã ngừng tuyển.',
+    back: 'Xem vị trí đang tuyển',
+  },
+};
+
+export const careersText: Record<Locale, CareersText> = { en, vi };
+
+/** Bản tiếng Anh, cho chỗ chưa tách theo ngôn ngữ. */
+export const careers = en;
+
+/** Dòng ở trang About khi có vị trí mở (SPEC R15 mục 8), theo ngôn ngữ của trang About. */
+export const aboutHiring: Record<Locale, string> = {
+  en: 'We are hiring',
+  vi: 'WingX đang tuyển dụng',
 };

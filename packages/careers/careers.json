@@ -1,8 +1,8 @@
 {
   "employmentTypes": [
-    { "value": "full-time", "en": "Full-time", "schema": "FULL_TIME" },
-    { "value": "part-time", "en": "Part-time", "schema": "PART_TIME" },
-    { "value": "internship", "en": "Internship", "schema": "INTERN" }
+    { "value": "full-time", "en": "Full-time", "vi": "Toàn thời gian", "schema": "FULL_TIME" },
+    { "value": "part-time", "en": "Part-time", "vi": "Bán thời gian", "schema": "PART_TIME" },
+    { "value": "internship", "en": "Internship", "vi": "Thực tập", "schema": "INTERN" }
   ],
   "statuses": [
     { "value": "open", "title": "Open (hiện trên web)" },

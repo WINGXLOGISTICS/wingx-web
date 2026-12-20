@@ -1,6 +1,7 @@
 // Logic trang tuyển dụng (SPEC R15 mục 3 và 4). Test: careers.test.ts.
 import { employmentType } from '@wingx/careers';
 import { jobPath as localJobPath, PAGE_PATHS } from './i18n/routes';
+import type { Locale } from './i18n/locales';
 import { orgId, SITE_NAME } from './seo';
 
 /** Một vị trí "Open" trong Sanity (document jobOpening). Ô trống là null hoặc []. */
@@ -28,20 +29,25 @@ export interface JobOpening {
 export const CARD_LINES = 3;
 
 export const CAREERS_PATH = PAGE_PATHS.careers.en;
-/** Bản tiếng Anh (R15 làm tiếng Anh trước; tiếng Việt theo khung R14). */
-export const jobPath = (slug: string) => localJobPath(slug, 'en');
+/** Trang một vị trí, cùng slug ở hai ngôn ngữ (SPEC R15 mục 10). */
+export const jobPath = (slug: string, l: Locale = 'en') => localJobPath(slug, l);
 
-export const employmentLabel = (v: string) => employmentType(v)?.en ?? v;
+export const employmentLabel = (v: string, l: Locale = 'en') => employmentType(v)?.[l] ?? v;
 
 /** "Negotiable" đứng một mình trên nhãn thì không rõ là gì: ghi "Salary negotiable". */
-const payLabel = (pay: string) => (/^negotiable$/i.test(pay.trim()) ? 'Salary negotiable' : pay);
+const NEGOTIABLE: Record<Locale, [RegExp, string]> = {
+  en: [/^negotiable$/i, 'Salary negotiable'],
+  vi: [/^thỏa thuận$/i, 'Lương thỏa thuận'],
+};
+const payLabel = (pay: string, l: Locale) =>
+  NEGOTIABLE[l][0].test(pay.trim()) ? NEGOTIABLE[l][1] : pay;
 
 /** 3 nhãn trên thẻ: hình thức, kinh nghiệm, lương. Ô trống thì bỏ. */
-export function cardChips(job: JobOpening): string[] {
+export function cardChips(job: JobOpening, l: Locale = 'en'): string[] {
   return [
-    employmentLabel(job.employmentType),
+    employmentLabel(job.employmentType, l),
     job.experience?.trim() || null,
-    job.pay?.trim() ? payLabel(job.pay) : null,
+    job.pay?.trim() ? payLabel(job.pay, l) : null,
   ].filter((x): x is string => Boolean(x));
 }
 
@@ -52,16 +58,25 @@ export function sortJobs<T extends JobOpening>(jobs: T[]): T[] {
 }
 
 /** Các mục thân trang, theo thứ tự của mẫu Job.dc.html. Mục trống thì bỏ. */
-export const SECTION_TITLES = {
-  duties: 'What you will do',
-  requirements: 'What you bring',
-  niceToHave: 'Nice to have',
-  benefits: 'What you get',
-} as const;
+type SectionKey = 'duties' | 'requirements' | 'niceToHave' | 'benefits';
+export const SECTION_TITLES: Record<Locale, Record<SectionKey, string>> = {
+  en: {
+    duties: 'What you will do',
+    requirements: 'What you bring',
+    niceToHave: 'Nice to have',
+    benefits: 'What you get',
+  },
+  vi: {
+    duties: 'Bạn sẽ làm',
+    requirements: 'Bạn cần có',
+    niceToHave: 'Điểm cộng',
+    benefits: 'Quyền lợi',
+  },
+};
 
-export function jobSections(job: JobOpening) {
-  return (Object.keys(SECTION_TITLES) as (keyof typeof SECTION_TITLES)[])
-    .map((key) => ({ key, title: SECTION_TITLES[key], items: job[key] }))
+export function jobSections(job: JobOpening, l: Locale = 'en') {
+  return (Object.keys(SECTION_TITLES[l]) as SectionKey[])
+    .map((key) => ({ key, title: SECTION_TITLES[l][key], items: job[key] }))
     .filter((s) => s.items.length > 0);
 }
 
@@ -69,9 +84,9 @@ const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** Mô tả cho JobPosting: Google nhận HTML đơn giản (p, h3, ul, li). */
-export function jobDescriptionHtml(job: JobOpening): string {
+export function jobDescriptionHtml(job: JobOpening, l: Locale = 'en'): string {
   const about = `<p>${esc(job.about)}</p>`;
-  const lists = jobSections(job).map(
+  const lists = jobSections(job, l).map(
     (s) => `<h3>${s.title}</h3><ul>${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`,
   );
   return [about, ...lists].join('');
@@ -88,6 +103,7 @@ export function jobPostingJsonLd(
   job: JobOpening,
   s: { legalName: string | null; address: string | null } | null,
   siteUrl: string,
+  l: Locale = 'en',
 ) {
   const root = siteUrl.replace(/\/+$/, '');
   const street = s?.address?.replace(/\s*\n\s*/g, ', ').trim();
@@ -95,11 +111,11 @@ export function jobPostingJsonLd(
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
     title: job.title,
-    description: jobDescriptionHtml(job),
+    description: jobDescriptionHtml(job, l),
     datePosted: job.postedAt,
     employmentType: employmentType(job.employmentType)?.schema ?? 'OTHER',
     directApply: true,
-    url: root + jobPath(job.slug),
+    url: root + jobPath(job.slug, l),
     hiringOrganization: {
       '@type': 'Organization',
       '@id': orgId(root),

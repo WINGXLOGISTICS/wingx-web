@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { aboutText } from '@/content/about';
-import { careers } from '@/content/careers';
+import { aboutHiring } from '@/content/careers';
 import { homeText } from '@/content/home';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedPath, pagePath } from '@/lib/i18n/routes';
@@ -45,7 +45,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
           {/* SPEC R15 mục 8: chỉ khi có vị trí đang mở. */}
           {jobs.length > 0 && (
             <a className="lk" href={localizedPath('careers', locale)}>
-              {careers.aboutHiring[locale]}
+              {aboutHiring[locale]}
             </a>
           )}
         </section>
