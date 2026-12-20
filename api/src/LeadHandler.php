@@ -83,7 +83,7 @@ final class LeadHandler
                 $lead[$k] = array_values(array_filter($v, 'is_string'));
             }
         }
-        $lead = self::onlySelected($lead);
+        $lead = $this->onlySelected($lead);
         // Ô không bắt buộc (SPEC R10, mục 5): giá trị ngoài danh sách lưu rỗng, không báo lỗi.
         $found = is_string($lead['found_via'] ?? null) ? $lead['found_via'] : '';
         $lead['found_via'] = $this->rules->isOption('found_via', $found) ? $found : '';
@@ -140,12 +140,12 @@ final class LeadHandler
      * @param array<string, mixed> $lead
      * @return array<string, mixed>
      */
-    private static function onlySelected(array $lead): array
+    private function onlySelected(array $lead): array
     {
         $service = (string) ($lead['service'] ?? '');
-        $tr = QuoteRules::needsTransport($service) ? (array) ($lead['tr'] ?? []) : [];
+        $tr = $this->rules->needsTransport($service) ? (array) ($lead['tr'] ?? []) : [];
         $groups = [
-            'wh_' => QuoteRules::needsWarehouse($service),
+            'wh_' => $this->rules->needsWarehouse($service),
             'fcl_' => in_array('FCL', $tr, true),
             'lcl_' => in_array('LCL', $tr, true),
             'ftl_' => in_array('FTL', $tr, true),
@@ -158,10 +158,11 @@ final class LeadHandler
                 }
             }
         }
-        if ($service === 'all-in-one') {
+        // Có phần vận tải thì loại hàng hỏi ở đó, không hỏi wh_cargo.
+        if ($this->rules->needsTransport($service)) {
             unset($lead['wh_cargo']);
         }
-        if (!QuoteRules::needsTransport($service)) {
+        if (!$this->rules->needsTransport($service)) {
             foreach (['tr', 'tr_date', 'tr_start', 'tr_volume', 'cargo', 'cargo_other', 'special', 'need'] as $k) {
                 unset($lead[$k]);
             }

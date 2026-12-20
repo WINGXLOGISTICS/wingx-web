@@ -43,14 +43,16 @@ final class QuoteRules
         return in_array($value, $this->options[$key] ?? [], true);
     }
 
-    public static function needsWarehouse(string $service): bool
+    /** Dịch vụ có phần kho (danh sách service_warehouse trong options.json). */
+    public function needsWarehouse(string $service): bool
     {
-        return $service === 'warehouse' || $service === 'all-in-one';
+        return $this->isOption('service_warehouse', $service);
     }
 
-    public static function needsTransport(string $service): bool
+    /** Dịch vụ có phần vận tải (danh sách service_transport trong options.json). */
+    public function needsTransport(string $service): bool
     {
-        return $service === 'transport' || $service === 'all-in-one';
+        return $this->isOption('service_transport', $service);
     }
 
     /**
@@ -77,7 +79,7 @@ final class QuoteRules
             $bad[] = 'service';
         }
 
-        if (self::needsWarehouse($service)) {
+        if ($this->needsWarehouse($service)) {
             if (!$oneOf($s('wh_unit'), 'wh_unit')) $bad[] = 'wh_unit';
             if (!self::posInt($s('wh_qty'), 1_000_000)) $bad[] = 'wh_qty';
             if (!self::posInt($s('wh_months'), 120)) $bad[] = 'wh_months';
@@ -88,7 +90,7 @@ final class QuoteRules
             if (self::len($s('wh_notes')) > self::MAX_TEXT) $bad[] = 'wh_notes';
         }
 
-        if (self::needsTransport($service)) {
+        if ($this->needsTransport($service)) {
             $tr = $list('tr');
             if ($tr === [] || array_diff($tr, $this->options['tr']) !== []) $bad[] = 'tr';
             if (in_array('FCL', $tr, true)) {

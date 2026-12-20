@@ -2,7 +2,7 @@ import type { Plan } from '@/components/shared/Plans';
 import type { Locale } from '../lib/i18n/locales';
 
 // 3 gói dùng chung cho /warehouse/ và /all-in-one/ (SPEC R8 Đợt 3, mục 5).
-// Tên trùng tên dịch vụ trên form báo giá. Không thẻ nào nổi bật hơn: chưa có số liệu "được chọn nhiều nhất".
+// Tên trùng tên dịch vụ trên form báo giá; mỗi gói mở đúng form của nó (SPEC R18 mục 11). Không thẻ nào nổi bật hơn: chưa có số liệu "được chọn nhiều nhất".
 const enPlans = (count: number): Plan[] => [
   {
     tag: 'PLAN',
@@ -18,7 +18,7 @@ const enPlans = (count: number): Plan[] => [
   {
     tag: 'PLAN',
     name: 'Warehouse + transport',
-    service: 'all-in-one',
+    service: 'warehouse-transport',
     text: 'Your storage and your trucks, planned together.',
     points: ['Everything in Warehouse only', 'FCL, LCL, FTL or LTL', 'One invoice for both'],
   },
@@ -46,7 +46,7 @@ const viPlans = (count: number): Plan[] => [
   {
     tag: 'GÓI',
     name: 'Kho + vận tải',
-    service: 'all-in-one',
+    service: 'warehouse-transport',
     text: 'Kho và xe của bạn được lên kế hoạch cùng nhau.',
     points: [
       'Mọi thứ trong gói Chỉ thuê kho',
