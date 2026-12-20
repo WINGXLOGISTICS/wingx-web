@@ -79,7 +79,9 @@ test('khung báo giá dẫn tới /quote/; Related posts tối đa 3 bài cùng 
   // Dữ liệu mẫu có 5 bài Costs and tips khác (tests/fixtures/blog-extra.ts).
   const related = page.getByRole('heading', { name: 'Related posts' });
   await expect(related).toHaveCount(1);
-  const links = page.locator('a[href^="/blog/fixture-post-"]');
+  const links = page
+    .getByRole('region', { name: 'Related posts' })
+    .locator('h3 a[href^="/blog/fixture-post-"]');
   expect(await links.count()).toBeGreaterThan(0);
   expect(await links.count()).toBeLessThanOrEqual(3);
 });
