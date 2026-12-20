@@ -58,7 +58,8 @@ const vi: typeof blog = {
   related: 'Bài cùng chủ đề',
   byline: 'WingX Logistics',
   topicDescription: (topic: string) =>
-    `Các bài viết của WingX về ${topic.toLowerCase()}: số liệu thật và kinh nghiệm thực tế về kho bãi, vận tải.`,
+    // Tên chủ đề giữ nguyên chữ hoa (có "WingX"), đặt trong ngoặc kép.
+    `Bài viết chủ đề “${topic}” trên blog WingX Logistics: số liệu thật và kinh nghiệm thực tế về kho bãi, vận tải.`,
 };
 
 export const blogText: Record<Locale, typeof blog> = { en: blog, vi };
