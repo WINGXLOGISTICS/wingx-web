@@ -11,6 +11,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Nút liên hệ nổi dùng icon chat (bóng thoại có 3 chấm) thay icon điện thoại.
 - Chân trang bố cục 4 cột (mẫu 1, Nhi chọn 20/12/2026): logo và LinkedIn, Facebook; cột "Dịch vụ", "Công ty", "Liên hệ" (hotline, email, văn phòng, mã số thuế); hàng dưới có logo WingX Holdings, dòng thuộc Công ty Cổ phần Đầu tư WingX và "Chính sách bảo mật". Điện thoại: Dịch vụ và Công ty cạnh nhau, các phần khác trải hết chiều ngang; vùng bấm hotline và email không còn chồng nhau, logo WingX Holdings không bị bóp méo.
 
+- Địa chỉ `/en/...` không có nay hiện trang 404 tiếng Anh (trước hiện trang tiếng Việt), vẫn trả mã 404. Địa chỉ tiếng Anh cũ không có `/` cuối (`/warehouse`, `/about`...) chuyển thẳng tới `/en/warehouse/`, một lần thay vì hai (rà sau phát hành R18).
 - Trang Kho và trang Trọn gói: 3 gói là "Chỉ thuê kho", "Chỉ vận tải", "Trọn gói" (bản Anh: Warehouse only, Transport only, All in one), giống 3 lựa chọn của form báo giá. Gói giữa trước là "Kho + vận tải", nay chỉ nói vận tải và mở form Vận tải.
 - Trang từng kho, "Thông tin chính" bố cục mới (mẫu A, R18 mục 19): 4 ô có icon (Diện tích, Thuê tối thiểu, Loại hàng, Bốc xếp), dưới là thẻ "Dịch vụ tại kho" (dịch vụ dạng nhãn tròn, dòng viết đủ thuật ngữ ngay dưới, danh sách ✓ "An toàn và hệ thống") và thẻ khoảng cách có thanh ngang theo số km; điện thoại 2 cột ô, thẻ xếp dọc.
 

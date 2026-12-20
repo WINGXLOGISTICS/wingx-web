@@ -1,11 +1,9 @@
 # Dùng chung cho web thật và staging. Ghép vào .htaccess bởi scripts/assemble-release.sh.
 Options -Indexes
 DirectoryIndex index.html
-# Trang 404 mặc định là tiếng Việt (SPEC R18 mục 2). Địa chỉ /en/... không có: trang 404 tiếng Anh.
+# Trang 404 mặc định là tiếng Việt (SPEC R18 mục 2). Địa chỉ /en/... không có: trang 404 tiếng Anh,
+# đặt trong /en/.htaccess (hosting/en.htaccess). LiteSpeed bỏ qua ErrorDocument trong <If>.
 ErrorDocument 404 /404.html
-<If "%{REQUEST_URI} =~ m#^/en/#">
-  ErrorDocument 404 /en/404/index.html
-</If>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -24,7 +22,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^(?:vi/)?kho-bai/dangerous-goods/?$ /kho-bai/binh-chanh/ [R=301,L]
   RewriteRule ^vi/?$ / [R=301,L]
   RewriteRule ^vi/(.*)$ /$1 [R=301,L]
-  RewriteRule ^(warehouse|transport|all-in-one|about|quote|tracking|privacy|careers)(/.*)?$ /en/$1$2 [R=301,L]
+  # Không có / cuối thì thêm luôn, để chỉ chuyển một lần (rà sau phát hành 20/12/2026).
+  RewriteRule ^(warehouse|transport|all-in-one|about|quote|tracking|privacy|careers)/?$ /en/$1/ [R=301,L]
+  RewriteRule ^(warehouse|transport|all-in-one|about|quote|tracking|privacy|careers)(/.*)$ /en/$1$2 [R=301,L]
   RewriteRule ^blog/topic/(.*)$ /en/blog/topic/$1 [R=301,L]
   # END chuyển địa chỉ cũ
 
