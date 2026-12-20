@@ -11,18 +11,17 @@ import { WalkStrip } from './WalkStrip';
 
 /**
  * Bộ lọc dịch vụ trang Kho (SPEC R18 mục 18): chọn nhiều, lọc ngay trên trang, địa chỉ ghi
- * ?dv=dc,ecom-ffm để chia sẻ. Tắt JavaScript: bộ lọc ẩn, hiện đủ các kho.
+ * ?dv=dc,ecom-ffm để chia sẻ. Tắt JavaScript: bộ lọc ẩn bằng CSS (không có lớp .js trên <html>),
+ * hiện đủ các kho. Bộ lọc có sẵn trong HTML tĩnh để không đẩy thẻ kho xuống khi JS chạy xong.
  */
-type State = { picked: ServiceCode[]; ready: boolean; set: (codes: ServiceCode[]) => void };
-const FilterContext = createContext<State>({ picked: [], ready: false, set: () => {} });
+type State = { picked: ServiceCode[]; set: (codes: ServiceCode[]) => void };
+const FilterContext = createContext<State>({ picked: [], set: () => {} });
 
 export function ServiceFilterProvider({ children }: { children: ReactNode }) {
   const [picked, setPicked] = useState<ServiceCode[]>([]);
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     setPicked(parseServiceParam(window.location.search));
-    setReady(true);
   }, []);
 
   const set = (codes: ServiceCode[]) => {
@@ -31,13 +30,13 @@ export function ServiceFilterProvider({ children }: { children: ReactNode }) {
     window.history.replaceState(null, '', pathname + serviceSearch(search, codes) + hash);
   };
 
-  return <FilterContext.Provider value={{ picked, ready, set }}>{children}</FilterContext.Provider>;
+  return <FilterContext.Provider value={{ picked, set }}>{children}</FilterContext.Provider>;
 }
 
 type Item = { slug: string; serviceTags: ServiceCode[] };
 
 export function ServiceFilter({ items, locale }: { items: Item[]; locale: Locale }) {
-  const { picked, ready, set } = useContext(FilterContext);
+  const { picked, set } = useContext(FilterContext);
   const { filter } = warehouseText[locale].landing;
   const labels = FILTER_SERVICES.map((c) => serviceLabel(c, locale));
   const note = locale === 'vi' ? glossaryNote(labels) : null;
@@ -46,7 +45,7 @@ export function ServiceFilter({ items, locale }: { items: Item[]; locale: Locale
     set(picked.includes(c) ? picked.filter((p) => p !== c) : [...picked, c]);
 
   return (
-    <fieldset className={styles.finder} hidden={!ready}>
+    <fieldset className={styles.finder}>
       <legend className={styles.h3}>{filter.title}</legend>
       {note && <p className={`muted ${styles.gloss}`}>{note}</p>}
       <div className={styles.chips}>

@@ -1930,6 +1930,7 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
     - Bộ lọc theo dịch vụ (chọn nhiều): DC, Retail FFM, eCom FFM, Hóa chất nguy hiểm (DG), Ngoại quan/CFS, TMĐT xuyên biên giới. **Không có** mục "Hóa chất" thường. Lọc không tải lại trang, địa chỉ ghi `?dv=dc,ecom-ffm` để chia sẻ được; tắt JavaScript thì hiện đủ 6 kho.
     - Thẻ kho chỉ hiện các dịch vụ kho đó làm (nhãn), không hiện thông số.
     - Bấm cả thẻ (ảnh, tên) đều vào trang kho, không chỉ nút "Xem kho". Một link bao trùm thẻ, không lồng link.
+    - **Rà sau phát hành (20/12/2026):** bộ lọc ẩn trong HTML tĩnh rồi hiện khi JavaScript chạy xong, đẩy thẻ kho xuống (CLS khoảng 0,25 trên điện thoại). Sửa: bộ lọc có sẵn trong HTML tĩnh, chỉ ẩn khi trình duyệt tắt JavaScript (lớp `.js` trên `<html>` gắn từ `<head>`). Playwright: thẻ đầu không dịch chuyển, CLS dưới 0,1.
 19. **Kho Bình Chánh:** thêm "Thời gian thuê tối thiểu 3 tháng" / "Minimum lease: 3 months" ở phần thông tin chính (từ ô `minLeaseMonths`).
     - **Bố cục "Thông tin chính" trang từng kho: mẫu A (Nhi chọn 20/12/2026).**
       - Hàng 4 ô số liệu (dl/dt/dd): Diện tích, Thuê tối thiểu (không có thì "Thuê tối thiểu" theo bảng giá như cũ), Loại hàng, Bốc xếp; mỗi ô có icon utility (storage, schedule, pallet, trucking), nhãn mờ ở trên, giá trị chữ thường (không mono). Desktop 4 cột, ≤768 px 2 cột. Ô trống không hiện; diện tích số quá hạn vẫn ẩn như R8.
@@ -1944,6 +1945,7 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
 22. **About:** tiêu đề "How WingX works" nói về **đối tác chiến lược** (WingX hợp tác với các chủ kho đối tác và nhà xe để vận hành trọn gói cho khách), bỏ câu "We do not own warehouses". Khối cam kết viết khẳng định, tích cực.
 23. **Tracking:** đổi thành tra cứu theo **số vận đơn (bill number)**, vẫn "Sắp ra mắt". Không gọi API của TMS (có nhưng chưa mở). Ô nhập kiểm tra định dạng số vận đơn như hiện nay kiểm tra mã: đúng định dạng thì báo chưa mở và mời email; sai thì nhắc kiểm tra. Không gửi mã đi đâu. Bỏ khối "Ước tính giá" trên trang này.
     - Định dạng số vận đơn (Nhi chốt 20/12/2026, "làm theo mặc định"): chữ, số và dấu gạch ngang, 6–20 ký tự, không phân biệt hoa thường; bỏ khoảng trắng hai đầu và viết hoa trước khi kiểm. Số container cũng khớp. Sai định dạng thì báo lỗi ngay dưới ô (hai ngôn ngữ). Khi API của TMS mở thì siết lại theo định dạng thật.
+    - **Rà sau phát hành (20/12/2026):** lỗi định dạng gắn với ô nhập: ô có `aria-invalid="true"` và `aria-describedby` trỏ cả gợi ý lẫn câu báo lỗi, để trình đọc màn hình đọc lỗi khi focus vào ô.
 24. **Careers:** thẻ vị trí có hiệu ứng như thẻ bài blog: nổi lên khi rê chuột, ảnh phóng nhẹ, tên chuyển màu #C43A0E. Có cả khi focus bằng bàn phím. `prefers-reduced-motion` thì không chuyển động, chỉ đổi màu.
 25. Đầu trang tiếng Việt xuống dòng ở 901–1050 px: đã có PR R14 [#173](https://github.com/WINGXLOGISTICS/wingx-web/pull/173) đang mở; R18 không làm lại. Nếu #173 chưa gộp khi R18 sẵn sàng phát hành thì báo phiên chính.
 

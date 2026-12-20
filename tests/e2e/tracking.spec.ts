@@ -36,6 +36,38 @@ test('mã đúng định dạng: chưa mở, nút email có sẵn mã; mã sai: 
   expect(requests.filter((u) => /WX-|MSKU/i.test(u))).toEqual([]);
 });
 
+// Rà sau phát hành R18 (mục 23): câu báo lỗi gắn với ô nhập (aria-invalid, aria-describedby).
+test('mã sai: ô nhập báo aria-invalid và trỏ tới câu báo lỗi; sửa đúng thì bỏ', async ({
+  page,
+}) => {
+  const input = page.getByLabel('Bill or container number');
+  await expect(input).not.toHaveAttribute('aria-invalid', 'true');
+  await input.fill('AB12');
+  await page.getByRole('button', { name: 'Track' }).click();
+  await expect(input).toHaveAttribute('aria-invalid', 'true');
+  await expect(input).toHaveAccessibleDescription(
+    /This does not look like a bill or container number\./,
+  );
+  // Gợi ý định dạng vẫn nằm trong phần mô tả.
+  await expect(input).toHaveAccessibleDescription(/6–20 letters, digits or hyphens/);
+
+  await input.fill('WX-2026-0142');
+  await page.getByRole('button', { name: 'Track' }).click();
+  await expect(input).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(input).not.toHaveAccessibleDescription(/does not look like/);
+});
+
+test('bản Việt: mã sai thì ô nhập báo lỗi cho trình đọc màn hình', async ({ page }) => {
+  await page.goto('/tra-cuu/');
+  await page.waitForLoadState('networkidle');
+  const input = page.locator('input[name="code"]');
+  await input.fill('AB12');
+  await input.press('Enter');
+  await expect(input).toHaveAttribute('aria-invalid', 'true');
+  const alert = await page.getByRole('alert').filter({ hasText: /./ }).first().innerText();
+  await expect(input).toHaveAccessibleDescription(new RegExp(alert.trim().slice(0, 20)));
+});
+
 test('không còn hứa xem hành trình trực tuyến', async ({ page }) => {
   const text = await page.locator('main').innerText();
   expect(text).toContain('Online tracking by bill number is coming soon.');
