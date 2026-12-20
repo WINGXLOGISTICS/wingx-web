@@ -15,6 +15,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Form ứng tuyển cuối trang từng vị trí (R15 b3): họ tên, điện thoại, email, CV PDF tới 5 MB, link, lý do, nguồn, đồng ý lưu 12 tháng. Kiểm tra ngay ở trình duyệt (đọc phần đầu file, không tin đuôi). Gửi xong hiện mã hồ sơ và nhắc xem spam; lỗi thì mời thử lại hoặc gửi CV qua info@. Có trang /careers/sent/ và /careers/error/ cho trình duyệt tắt JavaScript.
 - Apps Script nhận hồ sơ ứng tuyển (R15 c1): ghi 1 dòng vào tab "Applicants" và cất CV vào thư mục Drive của vị trí, trả link CV và link sheet. Cần Nhi đặt `APPLICANTS_FOLDER_ID` và cho phép quyền Drive (RUNBOOK).
 - Sau khi nhận hồ sơ (R15 c2): PHP chuyển hồ sơ và CV sang Apps Script, gửi email xác nhận tiếng Anh cho ứng viên (mã hồ sơ, các bước tiếp theo) và email "[New applicant] <vị trí> · <tên>" tới info@ có nút mở CV trên Drive và mở sheet; CV không đính kèm. Staging: cả hai email về info@ với tiêu đề [STAGING].
+- Hồ sơ ứng tuyển tự xóa sau 12 tháng từ ngày nộp (R15 d): bảng `applications` và file CV trên hosting (cron hằng ngày), tab Applicants và CV trong Drive (trigger hằng tuần).
 
 ## v1.11.0 (19/12/2026)
 

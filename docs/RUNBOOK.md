@@ -157,6 +157,10 @@ Không có file seed. Số trên trang (dải số ở Transport, About us) nh�
   2. "Add Trigger": hàm `purgeOld`, deployment "Head", nguồn "Time-driven", "Week timer", "Every Monday", giờ "3am to 4am". Lưu, cấp quyền nếu Google hỏi.
   3. Muốn chạy thử: chọn hàm `purgeOld` trong trình sửa rồi bấm Run (chỉ xóa dòng đã quá 24 tháng).
 - Logic sheet: `apps-script/src/retention.ts`. Đổi thời hạn thì sửa cả hai chỗ và trang Privacy trong Sanity.
+- Hồ sơ ứng tuyển (SPEC R15 mục 7): xóa sau 12 tháng từ ngày nộp, ở cả 4 nơi.
+  - MySQL và file CV: cùng cron `api/purge.php` ở trên (`api/src/ApplicationRetention.php`). Xóa dòng `applications`, file `<mã>.pdf` của hồ sơ đó, và file CV mồ côi sửa lần cuối trước mốc 12 tháng.
+  - Tab Applicants và CV trong Drive: cùng trigger `purgeOld` hằng tuần ở trên (`apps-script/src/applicant.ts`). File CV tạo trước mốc 12 tháng bị bỏ vào thùng rác Drive (Drive tự xóa hẳn sau 30 ngày).
+  - Ứng viên xin xóa sớm (qua info@): xóa dòng trong tab Applicants, file CV trong Drive, và nhờ người quản trị xóa dòng `applications` cùng file trong thư mục CV trên hosting.
 
 ## Blog: tự dựng lại khi Publish (SPEC R9, làm 1 lần)
 

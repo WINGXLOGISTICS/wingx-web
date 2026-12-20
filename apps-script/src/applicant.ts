@@ -70,3 +70,26 @@ export function applicantRow(app: Application, cvUrl: string): string[] {
   ];
   return values.map(safeCell);
 }
+
+/** Hồ sơ ứng tuyển giữ 12 tháng từ ngày nộp (SPEC R15 mục 7; Privacy "Job applicants"). */
+export const APPLICANT_MONTHS = 12;
+
+export function applicantCutoff(now: Date): Date {
+  const d = new Date(now.getTime());
+  d.setUTCMonth(d.getUTCMonth() - APPLICANT_MONTHS);
+  return d;
+}
+
+/** Số dòng sheet Applicants (dòng tiêu đề là 1) quá hạn, xếp từ dưới lên để xóa không lệch. */
+export function expiredApplicantRows(values: string[][], now: Date): number[] {
+  const [head, ...rows] = values;
+  const col = head ? head.indexOf('Nộp lúc') : -1;
+  if (col < 0) return [];
+  const limit = applicantCutoff(now).getTime();
+  const out: number[] = [];
+  rows.forEach((r, i) => {
+    const t = Date.parse(r[col] ?? '');
+    if (!Number.isNaN(t) && t < limit) out.push(i + 2);
+  });
+  return out.reverse();
+}

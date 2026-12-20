@@ -39,4 +39,10 @@ final class CvStorage
             unlink($path);
         }
     }
+
+    /** @return list<string> mọi file CV trong thư mục (để xóa file mồ côi quá hạn). */
+    public function files(): array
+    {
+        return $this->dir === '' ? [] : (glob(rtrim($this->dir, '/') . '/UV-*.pdf') ?: []);
+    }
 }
