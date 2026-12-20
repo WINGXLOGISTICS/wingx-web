@@ -1209,6 +1209,8 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 
   - Từ viết tắt tiếng Việt cũng giải thích lần đầu: PCCC (phòng cháy chữa cháy), KCN (khu công nghiệp).
   - Gặp thuật ngữ mới chưa có trong bảng thì thêm vào bảng trước khi dùng.
+  - **Ngoại lệ cho chữ ngắn trong thẻ hoặc danh sách (Nhi chốt 20/12/2026):** viết `Viết tắt – nghĩa tiếng Việt` là đủ, không cần tên tiếng Anh, khi viết đủ làm thẻ dài và lệch so với các thẻ bên cạnh. Chỉ dùng ở chỗ Nhi duyệt từng chỗ, có tên trong danh sách ngoại lệ ở `lib/i18n/glossary.ts`; test chỉ chấp nhận đúng các chỗ đó. Chỗ đầu tiên: thẻ "Công nghệ" của khối "WingX khác biệt thế nào" ở trang chủ (R18 mục 15).
+  - **Rà sau phát hành (20/12/2026):** chữ lấy từ Sanity cũng tính lần đầu. Trang chủ: tên bài ở khối "Bài mới" có CFS, nên dưới tiêu đề khối có dòng viết đủ các từ viết tắt trong tên bài (cách làm như dòng ở bộ lọc trang Kho). Trang Trọn gói: tab LCL, LTL ở khối Vận tải lấy tên dịch vụ từ Sanity, nên dưới tiêu đề khối có dòng viết đủ những từ chưa viết đủ ở phía trên (FCL, FTL đã viết đủ ở hóa đơn mẫu). Playwright kiểm tra `/` và `/tron-goi/`.
   - Từ tiếng Anh không viết tắt mà người Việt chưa quen thì viết tiếng Việt trước, tiếng Anh trong ngoặc ở lần đầu. Ví dụ: "giao hàng chặng cuối (last-mile)", "kho ngoại quan (bonded warehouse)".
 - **Quy tắc thương hiệu giữ nguyên ở bản tiếng Việt:**
   - không cam kết thời gian phản hồi, dùng "sớm nhất có thể";
@@ -1846,6 +1848,12 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
    - **Bỏ** số giấy phép vận tải 792665629/GPKDVT và dòng trụ sở chính khỏi chân trang (ô trong Sanity giữ nguyên, chỉ không hiện; dữ liệu có cấu trúc của trang dùng địa chỉ văn phòng).
    - Tên công ty tiếng Việt: ô mới `legalNameVi` trong "Thông tin chung" ("Công ty Cổ phần Đầu tư WingX"). Ô cũ `legalName` giữ cho bản Anh.
 6. **Giọng văn tích cực, khẳng định** trên toàn web, ví dụ "Chúng tôi cam kết những gì chúng tôi làm tốt nhất" thay cho "chúng tôi nói thật những gì chưa làm được". Không đổi sự thật: vẫn không hứa thời gian phản hồi, không hứa tracking.
+   - **Rà sau phát hành (20/12/2026):**
+     - "được trả lời nhanh như nhau" (trang chủ, thẻ "Tận tâm" ở About) nghe như hứa trả lời nhanh, còn "the same reply time" vẫn nói về thời gian. Cả hai bản viết lại thành "được chăm sóc như nhau" / "the same care", không nhắc tốc độ hay thời gian.
+     - Mô tả trang Kho bỏ vế "diện tích trống cập nhật <ngày>" / "free space checked <date>". Câu "ảnh thật, diện tích trống thật" ở About và trang chủ bỏ phần diện tích trống (mục 17: không hiện số diện tích trống nữa).
+     - Mô tả About "có giá trước khi đặt" / "prices shown before you book" giữ nguyên. Câu này đúng: trang kho hiện giá thuê từ (bảng giá trong Sanity), và báo giá qua email ghi đủ phí trước khi khách đặt. Đây không phải giá tức thì.
+     - Trang chủ, khối 4 thẻ giá trị (Nhi sửa 20/12/2026, chữ của Nhi): tiêu đề "Mỗi lời hứa đều có bằng chứng ở mặt sau." đổi thành "Đặt chữ tín lên hàng đầu."; bản Anh "Every promise has proof on the back." đổi thành "Trust comes first.". Đoạn dẫn và 4 thẻ giữ nguyên, chỉ sửa nhẹ cho tự nhiên. Bản Việt trang About rà lại cho tự nhiên; Nhi không cần duyệt trước, danh sách trước → sau ghi trong PR.
+     - About, khối giá trị (4 thẻ): trên điện thoại lưới 2 cột làm tiêu đề "Accountable", "Transparent" tràn ra ngoài thẻ (Nhi báo 20/12/2026, iPhone 390 px). Dưới 600 px lưới còn 1 cột; thẻ có `min-width: 0`, tiêu đề được ngắt dòng ở bất kỳ đâu nếu vẫn quá dài. Playwright kiểm tra ở 390 và 360 px rằng nội dung không rộng hơn thẻ, trên các lưới thẻ ở trang chính.
 7. **Bỏ mọi khung ước tính giá** ở Home và trang kho, bỏ câu "See warehouse prices instantly" / "Xem giá ngay trên web" và mọi câu hứa giá tức thì (cả ở Tracking, menu, mô tả trang, dữ liệu có cấu trúc). Gỡ code khung ước tính và test của nó; `packages/pricing` và bảng giá trong Sanity giữ nguyên cho báo giá qua email. Blog: đã rà 24 bài trên Sanity production ngày 20/12/2026, không bài nào nhắc khung ước tính, nên phiên nội dung blog không phải sửa.
 
 ### 2. Báo giá
@@ -1887,6 +1895,11 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
     - **Giải pháp trọn gói:** nhiều dịch vụ trên một nền tảng.
     - **Kết nối:** mạng lưới kho và vận tải rộng khắp cả nước.
     Icon lấy trong bộ icon thương hiệu, không vẽ mới.
+    - **Thẻ minh họa trên điện thoại (Nhi yêu cầu 20/12/2026):** thẻ minh họa (mock card) chỉ có nghĩa khi đứng cạnh chữ trên màn hình rộng. Từ 767 px trở xuống ẩn hẳn (`display: none`): không chiếm chỗ, trình đọc màn hình không đọc. Máy tính bảng (768 px) và máy tính giữ nguyên. Dùng một lớp chung `.mock-card` trong `globals.css`, không viết CSS riêng cho từng trang. Không dùng cho thứ có thông tin hay hành động thật: nút, form, bảng khoảng cách, bản đồ, bảng giá, số liệu có nguồn, dòng viết đủ thuật ngữ. Hiện áp dụng cho hình "một hóa đơn" (`InvoiceStage`) ở khối "Mọi dịch vụ – Một hóa đơn" trang chủ và hero trang Trọn gói.
+    - **Nhi sửa 20/12/2026:** thẻ "Công nghệ" dài hơn hẳn hai thẻ kia. Chữ mới dùng danh sách gạch đầu dòng (`<ul>`); bản Việt không giải nghĩa tiếng Anh (ngoại lệ ở R14 mục 8):
+      - VI: "WingX có đội công nghệ riêng, tự phát triển phần mềm cho khách hàng:" • "OMS – quản lý đơn hàng" • "WMS – quản lý kho" • "TMS – quản lý vận tải".
+      - EN: "WingX has its own tech team building software for customers:" • "OMS – order management" • "WMS – warehouse management" • "TMS – transport management".
+      - Playwright: ở 1440 px, 3 thẻ cao chênh nhau không quá khoảng 15%.
 16. **Bản đồ mạng lưới kho:** sửa ghim theo vị trí mới (Bình Chánh ở KCN Lê Minh Xuân 3; Sóng Thần 3 ở KCN VSIP 2, Tân Phước Khánh, Tân Uyên). Thêm khoảng cách ước tính từ mỗi kho tới 4 điểm:
     - cảng Cát Lái;
     - sân bay Tân Sơn Nhất;

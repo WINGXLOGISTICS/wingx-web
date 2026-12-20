@@ -896,7 +896,7 @@
       "translation": "bai-mau-de-test"
     },
     {
-      "title": "Bài mẫu để chạy test",
+      "title": "Bài mẫu để chạy test: kho ngoại quan và kho CFS",
       "slug": "bai-mau-de-test",
       "description": "Bài mẫu tiếng Việt, chỉ dùng cho test tự động, không đăng lên web.",
       "publishedAt": "2026-12-18",

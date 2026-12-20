@@ -20,7 +20,7 @@ test('không có chữ giữ chỗ và đủ các khối', async ({ page }) => {
     'How WingX is different',
     'Warehouses close to your customers.',
     'How it works.',
-    'Every promise has proof on the back.',
+    'Trust comes first.',
   ]) {
     await expect(page.getByRole('heading', { name: h })).toBeVisible();
   }

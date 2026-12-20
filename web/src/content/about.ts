@@ -51,12 +51,12 @@ export const about = {
       {
         icon: '2h-reply',
         title: 'Caring',
-        text: 'Fifty m² or five thousand, the same team and the same reply time.',
+        text: 'Fifty m² or five thousand, the same team and the same care.',
       },
       {
         icon: 'location',
         title: 'Transparent',
-        text: 'Real photos, real free space and a clear scope for every service.',
+        text: 'Real photos and a clear scope for every service.',
       },
     ],
   },
@@ -80,7 +80,7 @@ const vi: AboutText = {
     eyebrow: 'Tầm nhìn',
     title:
       'Doanh nghiệp nhỏ nào cũng biết giá trước khi gửi hàng, và biết ai đang lo đơn của mình.',
-    lead: 'WingX là đầu mối duy nhất về kho bãi và vận tải cho doanh nghiệp vừa và nhỏ tại Việt Nam: giá rõ ràng, năng lực thật và có người trả lời.',
+    lead: 'WingX là đầu mối duy nhất về kho bãi và vận tải cho doanh nghiệp vừa và nhỏ tại Việt Nam: giá rõ ràng, năng lực thật và luôn có người phụ trách riêng.',
   },
   model: {
     eyebrow: 'WingX làm việc thế nào',
@@ -124,12 +124,12 @@ const vi: AboutText = {
       {
         icon: '2h-reply',
         title: 'Tận tâm',
-        text: '50 m² hay 5.000 m², vẫn cùng một đội và được trả lời nhanh như nhau.',
+        text: '50 m² hay 5.000 m², vẫn cùng một đội và được chăm sóc như nhau.',
       },
       {
         icon: 'location',
         title: 'Minh bạch',
-        text: 'Ảnh thật, diện tích trống thật và phạm vi rõ ràng cho từng dịch vụ.',
+        text: 'Ảnh thật và phạm vi rõ ràng cho từng dịch vụ.',
       },
     ],
   },

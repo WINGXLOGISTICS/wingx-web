@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { about } from '../content/about';
 import { allInOne } from '../content/all-in-one';
 import { transport } from '../content/transport';
-import { latestCheck, warehouseLead, warehousesDescription } from './page-lead';
+import { warehouseLead, warehousesDescription } from './page-lead';
 
 // SPEC R13 mục 4–6: câu đầu trang và mô tả trang có số, dựng từ dữ liệu Sanity.
 const now = new Date('2026-12-19T10:00:00+07:00');
@@ -54,26 +54,17 @@ describe('warehouseLead', () => {
   });
 });
 
-describe('latestCheck', () => {
-  it('ngày kiểm tra mới nhất', () => {
-    expect(latestCheck(['2026-12-10', null, '2026-12-17', '2026-11-30'])).toBe('2026-12-17');
-    expect(latestCheck([null])).toBeNull();
-  });
-});
-
 describe('warehousesDescription', () => {
-  it('số kho, khu vực, giá từ, ngày kiểm tra', () => {
-    expect(warehousesDescription(6, 150000, '2026-12-17')).toBe(
-      '6 warehouses in Ho Chi Minh City and Dong Nai. From 150,000 VND/m² a month, free space checked 17 Dec 2026.',
+  // SPEC R18 mục 17: không còn nói diện tích trống (rà sau phát hành 20/12/2026).
+  it('số kho, khu vực, giá từ; không nhắc diện tích trống', () => {
+    expect(warehousesDescription(6, 150000)).toBe(
+      '6 warehouses in Ho Chi Minh City and Dong Nai. From 150,000 VND/m² a month.',
     );
   });
 
-  it('thiếu giá hoặc ngày thì bỏ phần đó', () => {
-    expect(warehousesDescription(6, null, null)).toBe(
+  it('thiếu giá thì bỏ phần đó', () => {
+    expect(warehousesDescription(6, null)).toBe(
       '6 warehouses in Ho Chi Minh City and Dong Nai, sized to what you store. Tell us your cargo and see which can take it.',
-    );
-    expect(warehousesDescription(6, 150000, null)).toBe(
-      '6 warehouses in Ho Chi Minh City and Dong Nai. From 150,000 VND/m² a month.',
     );
   });
 });

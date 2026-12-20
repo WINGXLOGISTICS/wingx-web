@@ -11,8 +11,7 @@ const T = {
     area: 'Ho Chi Minh City and Dong Nai',
     noPrice: (c: number, area: string) =>
       `${c} warehouses in ${area}, sized to what you store. Tell us your cargo and see which can take it.`,
-    withPrice: (c: number, area: string, price: string, d: string | null) =>
-      `${c} warehouses in ${area}. ${price}${d ? `, free space checked ${d}` : ''}.`,
+    withPrice: (c: number, area: string, price: string) => `${c} warehouses in ${area}. ${price}.`,
   },
   vi: {
     price: (v: string) => `Giá thuê từ ${v} đồng/m²/tháng`,
@@ -20,8 +19,7 @@ const T = {
     area: 'TP.HCM và Đồng Nai',
     noPrice: (c: number, area: string) =>
       `${c} kho tại ${area}, chọn diện tích theo lượng hàng của bạn. Cho WingX biết bạn cần lưu hàng gì để xem kho nào phù hợp.`,
-    withPrice: (c: number, area: string, price: string, d: string | null) =>
-      `${c} kho tại ${area}. ${price}${d ? `, diện tích trống cập nhật ${d}` : ''}.`,
+    withPrice: (c: number, area: string, price: string) => `${c} kho tại ${area}. ${price}.`,
   },
 } as const;
 
@@ -55,21 +53,13 @@ export function warehouseLead(w: LeadInput, now: Date, l: Locale = 'en'): string
     .join(' ');
 }
 
-/** Ngày kiểm tra diện tích trống mới nhất trong các kho. */
-export function latestCheck(dates: (string | null)[]): string | null {
-  const ok = dates.filter((d): d is string => !!d && /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
-  return ok.at(-1) ?? null;
-}
-
-/** Mô tả trang /warehouse/. */
+/** Mô tả trang /warehouse/. Không nhắc diện tích trống (SPEC R18 mục 17). */
 export function warehousesDescription(
   count: number,
   priceFrom: number | null,
-  checked: string | null,
   l: Locale = 'en',
 ): string {
   const t = T[l];
   if (!priceFrom) return t.noPrice(count, t.area);
-  const d = checked ? formatDate(checked, l) : null;
-  return t.withPrice(count, t.area, t.price(formatNumber(priceFrom, l)), d);
+  return t.withPrice(count, t.area, t.price(formatNumber(priceFrom, l)));
 }

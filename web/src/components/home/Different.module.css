@@ -37,3 +37,9 @@
   font-size: 25px;
   font-weight: 600;
 }
+
+/* Danh sách trong thẻ (kiểu .cardList của form báo giá): chấm tròn đặc như ở form, không phải
+   chấm rỗng mặc định của danh sách lồng trong danh sách. */
+.item ul {
+  list-style-type: disc;
+}

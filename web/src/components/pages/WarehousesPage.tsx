@@ -18,7 +18,7 @@ import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
 import { warehouseName } from '@/lib/warehouse-label';
 import { serviceLabel } from '@/lib/warehouse-services';
 import { BreadcrumbLd, JsonLd } from '@/components/shared/JsonLd';
-import { latestCheck, warehousesDescription } from '@/lib/page-lead';
+import { warehousesDescription } from '@/lib/page-lead';
 import { lowestRate, serviceJsonLd } from '@/lib/seo';
 import { site } from '@/lib/site';
 
@@ -34,12 +34,7 @@ export async function warehousesMeta(locale: Locale): Promise<Metadata> {
 
 /** Mô tả trang có số (SPEC R13 mục 6). */
 function describe(list: Warehouse[], table: Parameters<typeof lowestRate>[0], locale: Locale) {
-  return warehousesDescription(
-    list.length,
-    lowestRate(table),
-    latestCheck(list.map((w) => w.availableAreaAsOf)),
-    locale,
-  );
+  return warehousesDescription(list.length, lowestRate(table), locale);
 }
 
 /**
