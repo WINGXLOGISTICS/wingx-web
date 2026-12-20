@@ -17,6 +17,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Apps Script nhận hồ sơ ứng tuyển (R15 c1): ghi 1 dòng vào tab "Applicants" và cất CV vào thư mục Drive của vị trí, trả link CV và link sheet. Cần Nhi đặt `APPLICANTS_FOLDER_ID` và cho phép quyền Drive (RUNBOOK).
 - Sau khi nhận hồ sơ (R15 c2): PHP chuyển hồ sơ và CV sang Apps Script, gửi email xác nhận tiếng Anh cho ứng viên (mã hồ sơ, các bước tiếp theo) và email "[New applicant] <vị trí> · <tên>" tới info@ có nút mở CV trên Drive và mở sheet; CV không đính kèm. Staging: cả hai email về info@ với tiêu đề [STAGING].
 - Hồ sơ ứng tuyển tự xóa sau 12 tháng từ ngày nộp (R15 d): bảng `applications` và file CV trên hosting (cron hằng ngày), tab Applicants và CV trong Drive (trigger hằng tuần).
+- Trang Senior Marketing Executive: câu dưới tên vị trí bỏ "Your title depends on your experience." (Nhi, 20/12/2026); dòng phụ "Title depends on experience" giữ nguyên. Đã sửa trong Sanity.
 
 ## v1.11.0 (19/12/2026)
 
