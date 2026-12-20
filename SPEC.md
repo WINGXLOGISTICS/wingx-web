@@ -1797,7 +1797,7 @@ Vì vậy R17 bắt đầu **sau khi R14 (e) và R16 (a) gộp**. Làm cùng lú
 - [ ] Chữ tiếng Việt trong số và nhãn dùng đúng font đơn cách.
 - [ ] Playwright và axe cho trang bài có đủ 6 khối, không lỗi mức serious.
 
-## R18: Sửa theo góp ý của Nhi (đang chờ Nhi duyệt)
+## R18: Sửa theo góp ý của Nhi (Nhi duyệt 20/12/2026)
 
 Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" và Google Sheet "WingX Logistics – Danh sách 8 kho" (dòng 1–6; kho 7 Thủ Đức và kho 8 Quận 10 chưa triển khai, không đưa lên web). Nhi đã chốt phạm vi và các mặc định ngày 20/12/2026 ở phiên chính. Mọi mục làm cho cả bản Anh và bản Việt.
 
@@ -1815,7 +1815,7 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
    - Bản Việt chuyển từ `/vi/...` lên gốc: `/kho-bai/`, `/van-tai/`, `/tron-goi/`, `/gioi-thieu/`, `/bao-gia/`, `/tra-cuu/`, `/tuyen-dung/`, `/blog/`, `/chinh-sach-bao-mat/`... Bản Anh chuyển xuống `/en/`: `/en/warehouse/`, `/en/about/`... Đổi một chỗ là bảng `web/src/lib/i18n/routes.ts`; menu, nút đổi ngôn ngữ, breadcrumb, sitemap, hreflang, canonical đều lấy từ đó.
    - `hreflang`: `vi` → bản ở gốc, `en` → bản `/en/`, `x-default` → bản Việt. `<html lang>`, `og:locale`, trang 404 theo đúng thư mục.
    - **Chuyển hướng 301** trong `hosting/common.htaccess`: `/vi/x/` → `/x/`; địa chỉ tiếng Anh cũ `/warehouse/...`, `/transport/`, `/all-in-one/`, `/about/`, `/quote/...`, `/tracking/`, `/privacy/`, `/careers/...`, `/blog/topic/...` → `/en/...`. Giữ query (`?service=...`, UTM).
-   - **Không chuyển hướng được 2 nhóm** vì địa chỉ cũ của bản Anh nay là địa chỉ của bản Việt: trang chủ `/` và blog `/blog/`, `/blog/<slug>/` (cả 12 bài đang dùng chung slug cho hai bản). Các địa chỉ này hiện bản Việt, có `hreflang` chỉ sang bản Anh và nút đổi ngôn ngữ. Google sẽ tự cập nhật sau vài tuần. *(Nhi xác nhận ở mục "Nhi cần chốt".)*
+   - **Không chuyển hướng được 2 nhóm** vì địa chỉ cũ của bản Anh nay là địa chỉ của bản Việt: trang chủ `/` và blog `/blog/`, `/blog/<slug>/` (cả 12 bài đang dùng chung slug cho hai bản). Các địa chỉ này hiện bản Việt, có `hreflang` chỉ sang bản Anh và nút đổi ngôn ngữ. Google sẽ tự cập nhật sau vài tuần. *(Nhi đã chốt.)*
    - Nút đổi ngôn ngữ dùng **cờ** Việt Nam và Vương quốc Anh (SVG nhỏ, có chữ ẩn "Tiếng Việt" / "English" cho trình đọc màn hình), thay chữ EN | VI.
    - Script kiểm tra sau build: mọi link nội bộ trong `out/` trỏ tới trang có thật; mọi địa chỉ cũ trong sitemap v1.13.1 trả 301 tới đúng trang mới hoặc thuộc 2 nhóm ở trên.
 3. **Trang Liên hệ** `/lien-he/` (EN `/en/contact/`), thêm "Liên hệ" / "Contact" vào menu chính, menu mobile và chân trang.
@@ -1907,7 +1907,7 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
 24. **Careers:** thẻ vị trí có hiệu ứng như thẻ bài blog: nổi lên khi rê chuột, ảnh phóng nhẹ, tên chuyển màu #C43A0E. Có cả khi focus bằng bàn phím. `prefers-reduced-motion` thì không chuyển động, chỉ đổi màu.
 25. Đầu trang tiếng Việt xuống dòng ở 901–1050 px: đã có PR R14 [#173](https://github.com/WINGXLOGISTICS/wingx-web/pull/173) đang mở; R18 không làm lại. Nếu #173 chưa gộp khi R18 sẵn sàng phát hành thì báo phiên chính.
 
-### Nhi cần chốt (mặc định Claude đề xuất in đậm)
+### Nhi đã chốt (20/12/2026, "Duyệt, theo mặc định")
 
 1. Trang chủ `/` và 12 bài blog không thể chuyển hướng 301 sang `/en/` vì cùng địa chỉ với bản Việt (mục 1.2). **Chấp nhận: các địa chỉ này hiện bản Việt, có hreflang và nút sang bản Anh.**
 2. Gói "Kho + vận tải" dùng giá trị dịch vụ mới `warehouse-transport` (mục 11), dashboard và email có thêm loại này. **Đồng ý.**
