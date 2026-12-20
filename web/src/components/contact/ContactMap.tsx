@@ -38,7 +38,8 @@ export function ContactMap({
         />
       ) : (
         <div className={styles.mapArt} aria-hidden="true">
-          <img src="/icons/wingx-location-light.svg" alt="" width={56} height={56} />
+          {/* Một ghim duy nhất: icon utility location (mặt nạ CSS), không dùng icon feature hai lớp. */}
+          <span className={styles.pin} />
         </div>
       )}
       <div className={styles.mapBar}>

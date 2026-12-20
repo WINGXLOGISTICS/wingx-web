@@ -118,7 +118,9 @@ test('bản đồ: không tải Google Maps trước khi bấm', async ({ page }
   const frame = page.locator('iframe[title="Google Maps: văn phòng WingX Logistics"]');
   await expect(frame).toHaveAttribute('src', /^https:\/\/www\.google\.com\/maps\?q=22C/);
   await expect(page.getByRole('link', { name: 'Chỉ đường trên Google Maps' })).toBeFocused();
-  expect(google.length).toBeGreaterThan(0);
+  // Khung loading=lazy: request tới Google có thể đến sau một nhịp.
+  await frame.scrollIntoViewIfNeeded();
+  await expect.poll(() => google.length).toBeGreaterThan(0);
 });
 
 test('form: thiếu ô thì báo lỗi, không gửi', async ({ page }) => {
