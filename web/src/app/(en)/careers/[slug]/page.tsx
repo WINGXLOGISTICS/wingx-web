@@ -9,6 +9,9 @@ import { formatDate } from '@/lib/i18n/format';
 import { getSiteData } from '@/lib/sanity';
 import { pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
+import { privacyState } from '@/lib/privacy';
+import { localizedPath } from '@/lib/i18n/routes';
+import { ApplyForm } from '@/components/careers/ApplyForm';
 
 // SPEC R15 mục 4 (canvas Job.dc.html). Vị trí đã đóng không có trang ở lần build sau.
 interface Props {
@@ -24,8 +27,8 @@ export async function generateStaticParams() {
 }
 
 async function findJob(slug: string) {
-  const { jobs, settings } = await getSiteData();
-  return { job: jobs.find((j) => j.slug === slug) ?? null, settings };
+  const { jobs, settings, privacy } = await getSiteData();
+  return { job: jobs.find((j) => j.slug === slug) ?? null, settings, privacy };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function JobPage({ params }: Props) {
-  const { job, settings } = await findJob((await params).slug);
+  const { job, settings, privacy } = await findJob((await params).slug);
   if (!job) notFound();
   const t = careers.job;
   const email = settings?.email || site.email;
@@ -134,11 +137,14 @@ export default async function JobPage({ params }: Props) {
         <h2 id="apply-title" className="h2">
           {t.applyTitle(job.title)}
         </h2>
-        <p className="lead">
-          {t.applyByEmail[0]}{' '}
-          <a href={`mailto:${email}?subject=${encodeURIComponent(job.title)}`}>{email}</a>
-          {t.applyByEmail[1]}
-        </p>
+        <p className="lead">{careers.form.intro}</p>
+        <ApplyForm
+          jobSlug={job.slug}
+          email={email}
+          privacyHref={
+            privacyState(privacy, site.env) === 'hidden' ? null : localizedPath('privacy', 'en')
+          }
+        />
       </section>
     </>
   );
