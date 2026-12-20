@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang Kho: bộ lọc dịch vụ hiện ngay khi trang mở, không còn đẩy các thẻ kho xuống sau khi tải xong (giảm dịch chuyển bố cục). Trang Tra cứu: khi số vận đơn sai định dạng, ô nhập được đánh dấu lỗi và trình đọc màn hình đọc câu báo lỗi cùng gợi ý (rà sau phát hành R18).
 - Trang Kho và trang Trọn gói: 3 gói là "Chỉ thuê kho", "Chỉ vận tải", "Trọn gói" (bản Anh: Warehouse only, Transport only, All in one), giống 3 lựa chọn của form báo giá. Gói giữa trước là "Kho + vận tải", nay chỉ nói vận tải và mở form Vận tải.
 - Trang từng kho, "Thông tin chính" bố cục mới (mẫu A, R18 mục 19): 4 ô có icon (Diện tích, Thuê tối thiểu, Loại hàng, Bốc xếp), dưới là thẻ "Dịch vụ tại kho" (dịch vụ dạng nhãn tròn, dòng viết đủ thuật ngữ ngay dưới, danh sách ✓ "An toàn và hệ thống") và thẻ khoảng cách có thanh ngang theo số km; điện thoại 2 cột ô, thẻ xếp dọc.
 
