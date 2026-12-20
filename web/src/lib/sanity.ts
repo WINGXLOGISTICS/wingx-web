@@ -208,7 +208,7 @@ const postQuery = `*[${POST_FILTER} && language == $lang && slug.current == $slu
   ${POST_SUMMARY},
   "body": coalesce(body[]{
     ...,
-    _type == "figure" => {
+    _type in ["figure", "card"] => {
       "image": select(defined(image.asset) => {
         "url": image.asset->url,
         "width": image.asset->metadata.dimensions.width,

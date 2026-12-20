@@ -204,3 +204,146 @@
     min-width: 0;
   }
 }
+
+/* bars: bảng số, thanh vẽ bằng CSS trong ô (aria-hidden), chữ trên thanh là chữ thật */
+.bars {
+  width: 100%;
+  margin-top: var(--wx-space-16);
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.bars th,
+.bars td {
+  padding: var(--wx-space-8) var(--wx-space-8) var(--wx-space-8) 0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.bars thead th {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--wx-text-secondary);
+  white-space: nowrap;
+}
+
+.bars tbody tr {
+  border-top: 1px solid var(--wx-line);
+}
+
+.bars tbody th {
+  width: 30%;
+  font-weight: 600;
+}
+
+.barCell {
+  width: 45%;
+  min-width: 64px;
+}
+
+.track {
+  position: relative;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--wx-midnight-5);
+}
+
+.track + .track {
+  margin-top: var(--wx-space-4);
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.barText {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--wx-space-4);
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.s0 {
+  background: var(--wx-midnight-100);
+}
+
+.s1 {
+  background: var(--wx-cta);
+}
+
+.s2 {
+  background: var(--wx-midnight-40);
+}
+
+.s3 {
+  background: var(--wx-midnight-70);
+}
+
+/* card: ảnh chụp bên trái, các dòng nhãn: nội dung bên phải */
+.card {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--wx-space-24);
+  align-items: start;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--wx-radius-small);
+}
+
+.photoCredit {
+  margin: var(--wx-space-4) 0 0;
+  color: var(--wx-text-secondary);
+  font-size: 12px;
+}
+
+.rows {
+  margin: var(--wx-space-12) 0 0;
+}
+
+.rows div {
+  padding: var(--wx-space-8) 0;
+  border-top: 1px solid var(--wx-line);
+}
+
+.rows dt {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--wx-link);
+}
+
+.rows dd {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .barText {
+    white-space: normal;
+  }
+}
+
+@media print {
+  .bar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
