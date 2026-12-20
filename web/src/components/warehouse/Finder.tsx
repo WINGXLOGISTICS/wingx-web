@@ -1,15 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { routes } from '@/content/home';
-import { landing } from '@/content/warehouse';
+import { warehouseText } from '@/content/warehouse';
+import type { Locale } from '@/lib/i18n/locales';
+import { localizedWarehousePath } from '@/lib/i18n/routes';
 import type { Warehouse } from '@/lib/sanity';
 import { matchLine, matchWarehouses, photoSrc } from '@/lib/warehouse-view';
 import styles from './landing.module.css';
 
 /** "What do you store?": chọn loại hàng, hiện kho nhận được. Không có JavaScript thì hiện kho hàng thường. */
-export function Finder({ warehouses }: { warehouses: Warehouse[] }) {
-  const [type, setType] = useState<string>(landing.finder.kinds[0].type);
+export function Finder({ warehouses, locale }: { warehouses: Warehouse[]; locale: Locale }) {
+  const { landing } = warehouseText[locale];
+  const [type, setType] = useState<string>(landing.finder.kinds[0]?.type ?? 'general');
   const matches = matchWarehouses(warehouses, type);
 
   return (
@@ -29,14 +31,14 @@ export function Finder({ warehouses }: { warehouses: Warehouse[] }) {
         ))}
       </div>
       <p className={`tag muted ${styles.count}`} aria-live="polite">
-        {matchLine(matches.length)}
+        {matchLine(matches.length, locale)}
       </p>
       <ul className={styles.matches}>
         {matches.map((w) => {
           const photo = w.photos[1] ?? w.photos[0];
           return (
             <li key={w.slug}>
-              <a href={`${routes.warehouse}${w.slug}/`}>
+              <a href={localizedWarehousePath(w.slug, locale)}>
                 {photo && (
                   <img
                     src={photoSrc(photo.url, 120)}

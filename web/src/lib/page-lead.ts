@@ -43,7 +43,9 @@ export function warehouseLead(w: LeadInput, now: Date, l: Locale = 'en'): string
   const area = freshArea(w.area, w.asOf, now);
   const near = (w.distances ?? []).map((d) => d.trim()).filter(Boolean);
   return [
-    area != null && w.asOf ? t.free(n(area), l === 'vi' ? formatDate(w.asOf, 'vi') : dayLabel(w.asOf)) : '',
+    area != null && w.asOf
+      ? t.free(n(area), l === 'vi' ? formatDate(w.asOf, 'vi') : dayLabel(w.asOf))
+      : '',
     w.priceFrom ? t.price(n(w.priceFrom)) : '',
     w.place?.trim() ?? '',
     near.join(', '),

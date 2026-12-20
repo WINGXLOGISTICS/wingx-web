@@ -10,12 +10,14 @@ export function InvoiceStage({
   reference,
   lines,
   reply,
+  coordinator = 'Your coordinator',
 }: {
   papers: readonly string[];
   title?: string;
   reference?: string;
   lines: readonly { label: string; note?: string }[];
   reply: string;
+  coordinator?: string;
 }) {
   return (
     <div className={styles.invStage}>
@@ -44,7 +46,7 @@ export function InvoiceStage({
         <div className={styles.coord}>
           <img src="/icons/wingx-coordinator-light.svg" alt="" width={40} height={40} />
           <div>
-            <b>Your coordinator</b>
+            <b>{coordinator}</b>
             <br />
             <span className="muted">{reply}</span>
           </div>

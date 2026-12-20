@@ -1,8 +1,9 @@
 import type { Plan } from '@/components/shared/Plans';
+import type { Locale } from '../lib/i18n/locales';
 
 // 3 gói dùng chung cho /warehouse/ và /all-in-one/ (SPEC R8 Đợt 3, mục 5).
 // Tên trùng tên dịch vụ trên form báo giá. Không thẻ nào nổi bật hơn: chưa có số liệu "được chọn nhiều nhất".
-export const planItems = (count: number): Plan[] => [
+const enPlans = (count: number): Plan[] => [
   {
     tag: 'PLAN',
     name: 'Warehouse only',
@@ -33,3 +34,38 @@ export const planItems = (count: number): Plan[] => [
     ],
   },
 ];
+
+const viPlans = (count: number): Plan[] => [
+  {
+    tag: 'GÓI',
+    name: 'Chỉ thuê kho',
+    service: 'warehouse',
+    text: 'Thuê theo m² hoặc theo pallet, từ 1 tháng.',
+    points: [`Lưu hàng tại 1 trong ${count} kho`, 'Nhập kho và xuất kho', 'Báo cáo tồn kho'],
+  },
+  {
+    tag: 'GÓI',
+    name: 'Kho + vận tải',
+    service: 'all-in-one',
+    text: 'Kho và xe của bạn được lên kế hoạch cùng nhau.',
+    points: [
+      'Mọi thứ trong gói Chỉ thuê kho',
+      'Hàng nguyên container, hàng lẻ, thuê nguyên xe hoặc ghép xe',
+      'Một hóa đơn cho cả hai',
+    ],
+  },
+  {
+    tag: 'GÓI',
+    name: 'Trọn gói',
+    service: 'all-in-one',
+    text: 'Từ lúc hàng về kho tới tận tay khách của bạn.',
+    points: [
+      'Mọi thứ trong gói Kho + vận tải',
+      'Thông quan hàng nhập khẩu',
+      'Một điều phối viên lo từ đầu tới cuối',
+    ],
+  },
+];
+
+export const planItems = (count: number, l: Locale = 'en'): Plan[] =>
+  l === 'vi' ? viPlans(count) : enPlans(count);

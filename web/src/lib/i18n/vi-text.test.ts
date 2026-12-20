@@ -149,6 +149,9 @@ describe('khác', () => {
       'vi',
     );
     expect(d.inLanguage).toBe('vi');
-    expect(serviceJsonLd({ name: 'a', serviceType: 'b', path: '/', description: 'c' }, 'https://x.vn').inLanguage).toBe('en');
+    expect(
+      serviceJsonLd({ name: 'a', serviceType: 'b', path: '/', description: 'c' }, 'https://x.vn')
+        .inLanguage,
+    ).toBe('en');
   });
 });

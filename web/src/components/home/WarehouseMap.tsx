@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { network, routes } from '@/content/home';
+import { homeText } from '@/content/home';
+import type { Locale } from '@/lib/i18n/locales';
+import { localizedWarehousePath } from '@/lib/i18n/routes';
 import type { MapWarehouse } from '@/lib/sanity';
 import { FULL_VIEW, clampView, mapTransform, zoomBy, type MapView } from '@/lib/map-view';
 import styles from './WarehouseMap.module.css';
@@ -12,14 +14,18 @@ const PIN_ZOOM = 3;
 export function WarehouseMap({
   warehouses,
   art,
+  locale,
 }: {
+  locale: Locale;
   warehouses: MapWarehouse[];
   /** Mã SVG của /home-map.svg, nhúng thẳng để chữ trên bản đồ dùng font của trang. */
   art: string;
 }) {
+  const { network } = homeText[locale];
+  const ALL = network.regions[0]?.name ?? '';
   const [view, setView] = useState<MapView>(FULL_VIEW);
   const [selected, setSelected] = useState<string | null>(null);
-  const [region, setRegion] = useState<string>('All');
+  const [region, setRegion] = useState<string>(ALL);
 
   const pins = warehouses.flatMap((w) => {
     const pos = network.pins[w.code];
@@ -38,7 +44,7 @@ export function WarehouseMap({
               type="button"
               className={styles.pin}
               style={{ left: `${p.x / 5}%`, top: `${p.y / 4}%`, scale: `${1 / view.z}` }}
-              aria-label={`Zoom to ${p.name}, ${p.region}`}
+              aria-label={network.zoomTo(p.name, p.region)}
               aria-pressed={selected === p.code}
               onClick={() => {
                 setView(clampView({ z: PIN_ZOOM, cx: p.x, cy: p.y }));
@@ -62,7 +68,7 @@ export function WarehouseMap({
           {sel && (
             <>
               {sel.short && <div className="muted">{sel.short}</div>}
-              <a className="lk" href={`${routes.warehouse}${sel.slug}/`}>
+              <a className="lk" href={localizedWarehousePath(sel.slug, locale)}>
                 {network.viewWarehouse}
               </a>
             </>
@@ -72,29 +78,29 @@ export function WarehouseMap({
         <div className={styles.zoom}>
           <button
             type="button"
-            aria-label="Zoom in"
+            aria-label={network.zoomIn}
             onClick={() => setView((v) => zoomBy(v, ZOOM_STEP))}
           >
             +
           </button>
           <button
             type="button"
-            aria-label="Zoom out"
+            aria-label={network.zoomOut}
             onClick={() => {
               const next = zoomBy(view, 1 / ZOOM_STEP);
               setView(next);
-              if (next.z === 1) setRegion('All');
+              if (next.z === 1) setRegion(ALL);
             }}
           >
             −
           </button>
           <button
             type="button"
-            aria-label="Show the whole map"
+            aria-label={network.zoomAll}
             onClick={() => {
               setView(FULL_VIEW);
               setSelected(null);
-              setRegion('All');
+              setRegion(ALL);
             }}
           >
             <svg
@@ -113,7 +119,7 @@ export function WarehouseMap({
         </div>
       </div>
 
-      <div className={styles.chips} role="group" aria-label="Filter by region">
+      <div className={styles.chips} role="group" aria-label={network.filter}>
         {network.regions.map((r) => (
           <button
             key={r.name}
@@ -131,7 +137,7 @@ export function WarehouseMap({
         ))}
       </div>
 
-      <ul className={styles.legend} aria-label="Map legend">
+      <ul className={styles.legend} aria-label={network.legendLabel}>
         {network.legend.map((l, i) => (
           <li key={l}>
             <span className={styles[`key${i}`]} aria-hidden="true" />

@@ -2,6 +2,8 @@
 // Test: blog.test.ts.
 import { RECOMMENDED_MAX, TOPICS } from '@wingx/blog';
 import { SANITY_CDN } from './warehouse-view';
+import type { Locale } from './i18n/locales';
+import { localizedPath } from './i18n/routes';
 
 export const WORDS_PER_MINUTE = 200;
 
@@ -134,10 +136,10 @@ interface NavLink {
 }
 
 /** Menu và chân trang: "Blog" ngay sau Tracking, chỉ khi có bài tiếng Anh (Nhi chốt 18/12/2026). */
-export function withBlogLink(links: NavLink[], hasPosts: boolean): NavLink[] {
+export function withBlogLink(links: NavLink[], hasPosts: boolean, l: Locale = 'en'): NavLink[] {
   if (!hasPosts) return links;
-  const i = links.findIndex((l) => l.href === '/tracking/');
+  const i = links.findIndex((x) => x.href === localizedPath('tracking', l));
   const out = [...links];
-  out.splice(i + 1, 0, { label: 'Blog', href: '/blog/' });
+  out.splice(i + 1, 0, { label: 'Blog', href: localizedPath('blog', l) });
   return out;
 }

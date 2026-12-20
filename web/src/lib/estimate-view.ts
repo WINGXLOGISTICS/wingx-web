@@ -66,9 +66,7 @@ export function estimateLines(
   const fmt = (n: number) => formatNumber(n, l);
   const firstBand = table.durationBands[0] ?? 1;
   const areaError = isValidArea(input.area) ? null : t.area;
-  const monthsError = isValidMonths(input.months, firstBand)
-    ? null
-    : t.months(firstBand);
+  const monthsError = isValidMonths(input.months, firstBand) ? null : t.months(firstBand);
   if (areaError || monthsError) {
     return { rateLine: '', total: '', perLine: '', hasPrice: false, areaError, monthsError };
   }

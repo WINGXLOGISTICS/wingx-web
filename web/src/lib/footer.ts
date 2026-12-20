@@ -2,7 +2,12 @@ import type { SiteSettings } from './sanity';
 import type { Locale } from './i18n/locales';
 
 const LABELS = {
-  en: { tax: 'Tax code', head: 'Head office', office: 'Office', licence: 'Road freight transport licence' },
+  en: {
+    tax: 'Tax code',
+    head: 'Head office',
+    office: 'Office',
+    licence: 'Road freight transport licence',
+  },
   vi: {
     tax: 'mã số thuế',
     head: 'Trụ sở chính',

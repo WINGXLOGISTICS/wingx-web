@@ -1,4 +1,5 @@
 import { quoteHref } from '@/lib/quote-link';
+import type { Locale } from '@/lib/i18n/locales';
 import styles from './plans.module.css';
 
 export interface Plan {
@@ -17,7 +18,9 @@ export function Plans({
   lead,
   cta,
   items,
+  locale = 'en',
 }: {
+  locale?: Locale;
   eyebrow: string;
   title: string;
   lead: string;
@@ -60,7 +63,7 @@ export function Plans({
                   </li>
                 ))}
               </ul>
-              <a className="btn btn-o" href={quoteHref({ service: p.service })}>
+              <a className="btn btn-o" href={quoteHref({ service: p.service }, locale)}>
                 {cta}
               </a>
             </article>

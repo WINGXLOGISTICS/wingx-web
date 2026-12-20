@@ -1,0 +1,116 @@
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
+import { homeText } from '@/content/home';
+import { allInOneText } from '@/content/all-in-one';
+import type { Locale } from '@/lib/i18n/locales';
+import { localizedPath, pagePath } from '@/lib/i18n/routes';
+import { WarehouseCards } from '@/components/aio/WarehouseCards';
+import styles from '@/components/aio/aio.module.css';
+import { InvoiceStage } from '@/components/shared/InvoiceStage';
+import { Plans } from '@/components/shared/Plans';
+import { planItems } from '@/content/plans';
+import { ServicePicker } from '@/components/shared/ServicePicker';
+import { getSiteData } from '@/lib/sanity';
+import { BreadcrumbLd, JsonLd } from '@/components/shared/JsonLd';
+import { serviceJsonLd } from '@/lib/seo';
+import { site } from '@/lib/site';
+
+// Thân trang trọn gói, dùng chung cho /all-in-one/ và /vi/tron-goi/ (SPEC R14).
+export const allInOneMeta = (locale: Locale): Metadata =>
+  pageMeta({
+    title: allInOneText[locale].page.title,
+    description: allInOneText[locale].meta.description,
+    path: pagePath('allInOne', locale),
+  });
+
+export async function AllInOnePage({ locale }: { locale: Locale }) {
+  const { warehouses, transportServices } = await getSiteData();
+  const allInOne = allInOneText[locale];
+  const { hero, invoice, warehouse, transport, plans } = allInOne;
+  const path = pagePath('allInOne', locale);
+
+  return (
+    <>
+      <BreadcrumbLd trail={[{ name: homeText[locale].pageNames.allInOne, path }]} locale={locale} />
+      <JsonLd
+        data={serviceJsonLd(
+          {
+            name: allInOne.page.service,
+            serviceType: 'Warehousing, transport and customs clearance',
+            path,
+            description: allInOne.meta.description,
+          },
+          site.url,
+          locale,
+        )}
+      />
+      <>
+        <section className={`wrap g2 ${styles.hero}`}>
+          <div className={styles.heroText}>
+            <p className="eb eb-live">{hero.eyebrow}</p>
+            <h1 className={styles.h1}>{hero.title}</h1>
+            <p className={`lead ${styles.dark}`}>{hero.lead}</p>
+            <div>
+              <a className="btn" href={localizedPath('quote', locale)}>
+                {hero.cta}
+              </a>
+            </div>
+          </div>
+          <InvoiceStage
+            papers={invoice.papers}
+            lines={invoice.lines}
+            reply={invoice.reply}
+            coordinator={invoice.coordinator}
+          />
+        </section>
+
+        <section className="section">
+          <div className={`wrap ${styles.stack64}`}>
+            {warehouses.length > 0 && (
+              <div className={styles.stack24}>
+                <div className={styles.head}>
+                  <div className={styles.stack12}>
+                    <p className="eb">{warehouse.eyebrow}</p>
+                    <h2 className="h2">{warehouse.title}</h2>
+                  </div>
+                  <a className="lk" href={localizedPath('warehouse', locale)}>
+                    {warehouse.more}
+                  </a>
+                </div>
+                <WarehouseCards warehouses={warehouses} locale={locale} />
+              </div>
+            )}
+            {transportServices.length > 0 && (
+              <div className={styles.stack24}>
+                <div className={styles.head}>
+                  <div className={styles.stack12}>
+                    <p className="eb">{transport.eyebrow}</p>
+                    <h2 className="h2">{transport.title}</h2>
+                  </div>
+                  <a className="lk" href={localizedPath('transport', locale)}>
+                    {transport.more}
+                  </a>
+                </div>
+                <ServicePicker
+                  services={transportServices}
+                  page="all-in-one"
+                  label={transport.label}
+                  locale={locale}
+                />
+              </div>
+            )}
+          </div>
+        </section>
+
+        <Plans
+          eyebrow={plans.eyebrow}
+          title={plans.title}
+          lead={plans.lead}
+          cta={plans.cta}
+          items={planItems(warehouses.length, locale)}
+          locale={locale}
+        />
+      </>
+    </>
+  );
+}

@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { landing } from '@/content/warehouse';
+import { warehouseText } from '@/content/warehouse';
+import type { Locale } from '@/lib/i18n/locales';
 import { checkedLabel, freshArea } from '@/lib/free-space';
 import { formatNumber } from '@/lib/i18n/format';
 import { warehouseLead, type LeadInput } from '@/lib/page-lead';
@@ -30,7 +31,9 @@ export function FreeSpaceFact({
   label,
   note,
   classes,
+  locale = 'en',
 }: {
+  locale?: Locale;
   area: number | null;
   asOf: string | null;
   label: string;
@@ -42,9 +45,9 @@ export function FreeSpaceFact({
   return (
     <div className={classes.fact}>
       <dt className="muted">{label}</dt>
-      <dd className={`mono ${classes.big}`}>{formatNumber(shown)} m²</dd>
+      <dd className={`mono ${classes.big}`}>{formatNumber(shown, locale)} m²</dd>
       <dd className={`muted ${classes.small}`}>
-        {checkedLabel(asOf)}, {note}
+        {checkedLabel(asOf, locale)}, {note}
       </dd>
     </div>
   );
@@ -56,13 +59,16 @@ export function FreeSpaceLead({
   area,
   asOf,
   priceFrom = null,
+  locale = 'en',
 }: {
+  locale?: Locale;
   count: number;
   area: number | null;
   asOf: string | null;
   priceFrom?: number | null;
 }) {
   const shown = useFreshArea(area, asOf);
+  const { landing } = warehouseText[locale];
   return (
     <p className="lead">
       {shown != null && asOf
@@ -73,10 +79,18 @@ export function FreeSpaceLead({
 }
 
 /** Câu có số ngay dưới tên kho (SPEC R13 mục 4). Diện tích quá cũ thì ẩn, như ô Key facts. */
-export function WarehouseLeadLine({ input, className }: { input: LeadInput; className?: string }) {
+export function WarehouseLeadLine({
+  input,
+  className,
+  locale = 'en',
+}: {
+  input: LeadInput;
+  className?: string;
+  locale?: Locale;
+}) {
   const now = useNow();
   // Lần vẽ đầu chưa có giờ trình duyệt: coi số liệu còn mới, như bản HTML tĩnh.
   const at = now ?? new Date(`${input.asOf ?? '2000-01-01'}T12:00:00+07:00`);
-  const text = warehouseLead(input, at);
+  const text = warehouseLead(input, at, locale);
   return text ? <p className={className}>{text}</p> : null;
 }
