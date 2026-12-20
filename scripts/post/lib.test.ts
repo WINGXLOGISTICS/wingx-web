@@ -115,6 +115,20 @@ describe('checkPost', () => {
     ]);
   });
 
+  // SPEC R14 mục 7: bài tiếng Việt, thuật ngữ viết tắt lần đầu trong bài phải viết đủ như bảng.
+  it('bài tiếng Việt: thuật ngữ viết tắt lần đầu chưa giải thích thì báo lỗi', () => {
+    const bare = variant('post.vi.md', (s) => `${s}\nHàng FCL đi Hải Phòng mất 3 ngày.\n`);
+    expect(checkPost(bare, opts).errors).toEqual([
+      'vi: thuật ngữ "FCL" lần đầu trong bài phải viết đủ: FCL (Full Container Load, hàng nguyên container)',
+    ]);
+    const full = variant(
+      'post.vi.md',
+      (s) =>
+        `${s}\nHàng FCL (Full Container Load, hàng nguyên container) đi Hải Phòng mất 3 ngày. Hàng FCL đi Hà Nội mất 5 ngày.\n`,
+    );
+    expect(checkPost(full, opts).errors).toEqual([]);
+  });
+
   it('ảnh không có, sai đường dẫn hoặc ảnh bìa hẹp hơn 1200px', () => {
     const missing = variant('post.md', (s) => s.replace('file=cover.png', 'file=chart.png'));
     expect(checkPost(missing, opts).errors).toEqual([expect.stringContaining('chart.png')]);
