@@ -1261,7 +1261,7 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 - [ ] Gửi form từ trang tiếng Việt: lead có `lang: vi`, khách nhận email báo giá tiếng Việt.
 - [ ] Search Console có các trang `/vi/` trong danh sách đã lập chỉ mục (kiểm tra sau phát hành khoảng 2 tuần).
 
-## R16: Nâng cấp trang blog (nháp, chờ Nhi duyệt)
+## R16: Nâng cấp trang blog (nháp, đã chốt hết câu hỏi, chờ Nhi duyệt)
 
 Yêu cầu do phiên nội dung blog gửi, Nhi đồng ý chuyển cả hai nhóm ngày 20/12/2026.
 
@@ -1337,17 +1337,21 @@ Yêu cầu do phiên nội dung blog gửi, Nhi đồng ý chuyển cả hai nh�
 
 ### 5. Nút chia sẻ trong bài
 
-- Đặt **cuối bài, ngay sau mục Nguồn**: "Share this post" (bản Việt "Chia sẻ bài này") và 4 nút chữ: **Facebook**, **LinkedIn**, **Zalo**, **Copy link** (bản Việt "Sao chép link").
+- Có **ở hai chỗ** (Nhi chốt 20/12/2026):
+  - **Đầu bài:** một hàng nút ngay dưới dòng thông tin (ngày, thời gian đọc), trước khung loạt bài nếu có.
+  - **Cuối bài:** ngay sau mục Nguồn, có tiêu đề "Share this post" (bản Việt "Chia sẻ bài này").
+  - Hai chỗ dùng chung một component, cùng 4 nút chữ: **Facebook**, **LinkedIn**, **Zalo**, **Copy link** (bản Việt "Sao chép link"). Hàng đầu bài có nhãn ẩn cho trình đọc màn hình "Share this post" để hai nhóm nút không trùng tên vùng (`aria-label` riêng: "Share this post (top)" / "Chia sẻ bài này (đầu bài)").
 - **Chỉ có chữ, không logo, không icon của bên thứ ba** (quy tắc brand; ngoại lệ logo chỉ áp dụng ở chân trang).
 - **Không tải script của Facebook, LinkedIn hay Zalo.** Không thêm cookie, không làm chậm trang.
   - Facebook, LinkedIn: link mở trang chia sẻ của mạng đó trong tab mới. Chạy cả khi tắt JavaScript.
-  - Zalo: Zalo không có link chia sẻ thường như Facebook; nút chia sẻ chính thức của Zalo cần tải script của họ và cần tài khoản Zalo Official Account. Vì vậy:
+  - Zalo: Zalo không có link chia sẻ thường như Facebook; nút chia sẻ chính thức của Zalo cần tải script của họ và cần tài khoản Zalo Official Account (OA). WingX Logistics đang xin OA, chưa có (20/12/2026). Trước mắt:
     - Điện thoại có bảng chia sẻ của máy (Web Share): bấm "Zalo" mở bảng đó, khách chọn Zalo.
     - Máy không có: sao chép link và hiện dòng "Link copied. Paste it into Zalo." (bản Việt "Đã sao chép link. Dán vào Zalo để gửi.").
     - Tắt JavaScript thì ẩn nút Zalo và Copy link.
+    - **Khi có OA, đổi bằng một dòng cấu hình.** Cách Zalo chia sẻ nằm một chỗ trong `web/src/lib/share.ts`: `ZALO_OA_ID` (để trống là dùng bảng chia sẻ của máy hoặc sao chép link). Điền mã OA thì nút Zalo chuyển sang nút chia sẻ chính thức của Zalo và chỉ lúc đó mới tải script Zalo, chỉ trên trang bài. Mã OA không phải bí mật. Unit test có cả hai trường hợp. Khi bật, chạy lại Lighthouse và xem Privacy có cần thêm Zalo không.
   - Copy link: sao chép địa chỉ bài, báo "Link copied" (bản Việt "Đã sao chép link") trong 3 giây, có `aria-live` cho trình đọc màn hình.
 - Link chia sẻ gắn UTM (Urchin Tracking Module, mã nguồn trên link) theo bảng mẫu R12: `utm_source=facebook|linkedin|zalo`, `utm_medium=social`, `utm_campaign=blog-share`. Lead đến từ bài được chia sẻ sẽ hiện nguồn trong sheet Leads. Copy link giữ địa chỉ gọn, không UTM.
-- Sự kiện mới `blog_share`, kèm `network` (facebook, linkedin, zalo, copy) và `slug`. Thêm vào bảng sự kiện R12 và test "chỉ có khóa trong bảng".
+- Sự kiện mới `blog_share`, kèm `network` (facebook, linkedin, zalo, copy), `place` (top, bottom) và `slug`. Thêm vào bảng sự kiện R12 và test "chỉ có khóa trong bảng".
 
 ### 6. Bài trước, bài sau
 
@@ -1458,7 +1462,7 @@ Vì vậy:
 - **(a) Dữ liệu bài:** 3 chủ đề mới, ô `updatedAt`, danh sách loạt bài và ô `series`/`seriesPart` (`packages/blog`, Studio, `post:check`, `post:publish`, truy vấn Sanity), `dateModified` và `lastmod`. Test: luật mới trong `validate.ts` có ca đạt và ca lỗi; đọc front matter; sitemap. Gộp xong: báo phiên nội dung blog tên ô và để gắn lại chủ đề bài 08 đến 12 cùng loạt bài đầu tiên.
 - **(b) Lượt đọc từ Umami lúc build:** file gọi API chỉ chạy lúc build, hàm xếp hạng, ngưỡng đủ dữ liệu, `deploy.yml` truyền `UMAMI_API_KEY`, `.env.example`. Chưa có giao diện. Test: xếp hạng, bằng lượt, ngưỡng, không có khóa, API lỗi hoặc chậm thì quay về Mới nhất; build không có khóa vẫn xanh.
 - **(c) Trang danh sách:** nút Mới nhất / Đọc nhiều, 5 bài và "Xem thêm", nút chủ đề trên điện thoại, khung "Follow WingX". Playwright: tắt JavaScript thấy đủ bài; bật JavaScript thấy 5, bấm thêm thấy 10; tìm kiếm ra bài thứ 12; đổi cách xếp; nút chủ đề ở 390 px; axe không lỗi mức serious.
-- **(d) Trang bài:** chia sẻ, bài trước/sau, dòng "Cập nhật", khung loạt bài, thanh tiến độ, khung "Follow WingX", sự kiện `blog_share`. Playwright: link chia sẻ có UTM đúng, Copy link báo đã sao chép, bài trước/sau đúng thứ tự, không tải script của bên thứ ba, axe không lỗi mức serious.
+- **(d) Trang bài:** chia sẻ, bài trước/sau, dòng "Cập nhật", khung loạt bài, thanh tiến độ, khung "Follow WingX", sự kiện `blog_share`. Playwright: hàng chia sẻ có ở cả đầu bài và cuối bài, link chia sẻ có UTM đúng ở cả hai chỗ, Copy link báo đã sao chép, `ZALO_OA_ID` trống thì không tải script Zalo, bài trước/sau đúng thứ tự, không tải script của bên thứ ba, axe không lỗi mức serious.
 - **(e) Trang chủ "Latest insights":** khối 4 bài mới nhất ở `/` và `/vi/`. Test: unit cho hàm chọn bài (đủ 4, ít hơn 4, không có bài); Playwright ở 1440 px và 390 px, ảnh bìa ở trên chữ, link "All posts" đúng ngôn ngữ, axe không lỗi mức serious.
 - CHANGELOG mỗi PR. Phát hành khi hosting vào được từ nước ngoài (lỗi AZDIGI từ 19/12/2026). Trước đó gộp vào `main` và xem trên staging khi staging chạy được.
 
@@ -1467,7 +1471,7 @@ Vì vậy:
 - Hiện số lượt đọc trên trang.
 - Trang riêng cho từng loạt bài (`/blog/series/<slug>/`).
 - Đăng ký nhận bài qua email (cần form mới và sửa Privacy).
-- Nút chia sẻ chính thức của Zalo (cần Zalo Official Account và script của Zalo).
+- Bật nút chia sẻ chính thức của Zalo và link Zalo trong khung "Follow WingX": làm khi WingX Logistics có OA (chỉ điền `ZALO_OA_ID` và thêm ô link Zalo trong cài đặt chung).
 - Đổi cách tính 75% của `blog_read`.
 
 ### Việc Nhi làm
@@ -1479,14 +1483,13 @@ Vì vậy:
 
 1. Thẻ lớn tính là 1 trong 5 bài đầu (thẻ lớn và 4 thẻ nhỏ).
 2. Mặc định xếp theo "Mới nhất". Nút "Đọc nhiều" chỉ xuất hiện khi đã có khóa API Umami.
+3. "Đọc nhiều" tính theo **lượt xem trang bài trong 90 ngày**, không dùng `blog_read`.
+4. Đã có khóa nhưng chưa đủ dữ liệu (dưới 100 lượt xem hoặc dưới 5 bài có lượt xem): **ẩn nút "Đọc nhiều"**. Nhi không trả lời câu này nên dùng mặc định Claude đề xuất.
+5. Zalo OA đang xin, chưa có. Trước mắt nút Zalo mở bảng chia sẻ của điện thoại hoặc sao chép link. Có OA thì đổi bằng một dòng cấu hình `ZALO_OA_ID` (mục 5).
+6. Nút chia sẻ có **ở cả đầu bài và cuối bài** (mục 5).
+7. Danh sách loạt bài nằm **trong code** (`packages/blog`), như chủ đề, để Nhi không phải quản lý gì thêm.
 
-### Nhi cần chốt
-
-1. **"Đọc nhiều" tính theo gì?** Mặc định: lượt xem trang bài trong 90 ngày. Cách khác: số lần đọc tới 75% (`blog_read`), sát hơn nhưng ít số hơn.
-2. **Đã có khóa nhưng chưa đủ dữ liệu thì làm gì với nút "Đọc nhiều"?** Mặc định: ẩn nút (dưới 100 lượt xem hoặc dưới 5 bài có lượt xem). Cách khác: hiện nút nhưng xếp như Mới nhất.
-3. **Zalo:** WingX Logistics có Zalo Official Account không? Mặc định: không dùng, nút Zalo mở bảng chia sẻ của điện thoại hoặc sao chép link (mục 5). Nếu có, khung "Follow WingX" có thể thêm link Zalo.
-4. **Chỗ đặt nút chia sẻ:** mặc định chỉ ở cuối bài. Cách khác: thêm một hàng dưới dòng thông tin đầu bài.
-5. **Loạt bài để ở đâu:** mặc định trong code (`packages/blog`, như chủ đề), thêm loạt là một PR nhỏ. Cách khác: loại nội dung riêng trong Sanity, phiên nội dung tạo trong Studio, nhưng phải sửa thêm `post:publish`.
+Không còn câu hỏi mở.
 
 Mặc định Claude đề xuất, Nhi không cần chốt nếu đồng ý: tên và slug 3 chủ đề mới, thứ tự chủ đề ở mục 3, 5 bài mỗi lần "Xem thêm", UTM `blog-share`, thanh tiến độ 3 px màu cam, "Mới nhất" xếp theo ngày đăng.
 
@@ -1496,7 +1499,7 @@ Mặc định Claude đề xuất, Nhi không cần chốt nếu đồng ý: tê
 - [ ] Có khóa Umami và đủ dữ liệu thì có nút "Đọc nhiều" xếp đúng; không có khóa thì build vẫn xanh và trang xếp Mới nhất. HTML không chứa số lượt xem, file gửi cho trình duyệt không chứa khóa.
 - [ ] 3 chủ đề mới có trong Studio và trên web; bài 08 đến 12 đã được gắn lại chủ đề.
 - [ ] Ở 390 px có hàng nút chủ đề ngay dưới ô tìm kiếm.
-- [ ] Trang bài có chia sẻ Facebook, LinkedIn, Zalo, Copy link bằng chữ, không tải script bên thứ ba; sự kiện `blog_share` ghi trong Umami.
+- [ ] Trang bài có hàng chia sẻ ở đầu bài và cuối bài: Facebook, LinkedIn, Zalo, Copy link bằng chữ, không tải script bên thứ ba khi chưa có `ZALO_OA_ID`; sự kiện `blog_share` ghi trong Umami.
 - [ ] Trang bài có bài trước/bài sau, dòng "Cập nhật" khi có `updatedAt`, khung loạt bài cho 2 bài "Customs rules 2027", thanh tiến độ đọc.
 - [ ] Khung "Follow WingX" có ở cột phải; mục "Stay in the loop" đã bỏ khỏi các bài.
 - [ ] Trang chủ có khối "Latest insights" với 4 bài mới nhất, ảnh bìa ở trên, chữ ở dưới, link tới `/blog/`; `/vi/` hiện bài tiếng Việt khi đã có.
