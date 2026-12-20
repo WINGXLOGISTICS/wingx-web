@@ -51,9 +51,9 @@ test('chân trang có link điều hướng đúng', async ({ page }) => {
     ['Tracking', '/tracking/'],
     // Fixture có 1 bài blog tiếng Anh nên có Blog (SPEC R9).
     ['Blog', '/blog/'],
-    ['About us', '/about/'],
-    // SPEC R15 mục 8.
+    // SPEC R15 mục 8: Careers trước About us (Nhi đổi 20/12/2026).
     ['Careers', '/careers/'],
+    ['About us', '/about/'],
     ['Get a quote', '/quote/'],
     // Fixture có bản nháp Privacy, dựng ở máy nên có link (web thật: chỉ khi đã duyệt).
     ['Privacy policy', '/privacy/'],

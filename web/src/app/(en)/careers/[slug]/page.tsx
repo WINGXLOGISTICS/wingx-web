@@ -12,6 +12,7 @@ import { site } from '@/lib/site';
 import { privacyState } from '@/lib/privacy';
 import { localizedPath } from '@/lib/i18n/routes';
 import { ApplyForm } from '@/components/careers/ApplyForm';
+import { ApplyDialog } from '@/components/careers/ApplyDialog';
 
 // SPEC R15 mục 4 (canvas Job.dc.html). Vị trí đã đóng không có trang ở lần build sau.
 interface Props {
@@ -133,11 +134,12 @@ export default async function JobPage({ params }: Props) {
         </aside>
       </div>
 
-      <section id="apply" className={`wrap ${styles.apply}`} aria-labelledby="apply-title">
-        <h2 id="apply-title" className="h2">
-          {t.applyTitle(job.title)}
-        </h2>
-        <p className="lead">{careers.form.intro}</p>
+      <ApplyDialog
+        title={t.applyTitle(job.title)}
+        intro={careers.form.intro}
+        close={careers.form.close}
+        sectionClass={`wrap ${styles.apply}`}
+      >
         <ApplyForm
           jobSlug={job.slug}
           email={email}
@@ -145,7 +147,7 @@ export default async function JobPage({ params }: Props) {
             privacyState(privacy, site.env) === 'hidden' ? null : localizedPath('privacy', 'en')
           }
         />
-      </section>
+      </ApplyDialog>
     </>
   );
 }
