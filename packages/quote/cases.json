@@ -73,6 +73,71 @@
       "errors": []
     },
     {
+      "name": "trọn gói: hải quan, kéo container, cảng Cát Lái (SPEC R18 mục 9b)",
+      "use": ["contact", "warehouse", "transport", "cargo"],
+      "set": {
+        "service": "all-in-one",
+        "wh_cargo": "",
+        "aio_customs": "yes",
+        "aio_haulage": "yes",
+        "aio_port": "Cát Lái"
+      },
+      "errors": []
+    },
+    {
+      "name": "trọn gói: kéo container, chưa chọn cảng (cảng không bắt buộc)",
+      "use": ["contact", "warehouse", "transport", "cargo"],
+      "set": {
+        "service": "all-in-one",
+        "wh_cargo": "",
+        "aio_haulage": "yes",
+        "aio_port": ""
+      },
+      "errors": []
+    },
+    {
+      "name": "trọn gói: cảng ngoài danh sách",
+      "use": ["contact", "warehouse", "transport", "cargo"],
+      "set": {
+        "service": "all-in-one",
+        "wh_cargo": "",
+        "aio_haulage": "yes",
+        "aio_port": "Vung Tau"
+      },
+      "errors": ["aio_port"]
+    },
+    {
+      "name": "trọn gói: ô tick có giá trị lạ",
+      "use": ["contact", "warehouse", "transport", "cargo"],
+      "set": {
+        "service": "all-in-one",
+        "wh_cargo": "",
+        "aio_customs": "maybe",
+        "aio_haulage": "1"
+      },
+      "errors": ["aio_customs", "aio_haulage"]
+    },
+    {
+      "name": "vận tải: ô hải quan, cảng gửi kèm bị bỏ qua",
+      "use": ["contact", "transport", "cargo"],
+      "set": {
+        "service": "transport",
+        "aio_customs": "maybe",
+        "aio_port": "x"
+      },
+      "errors": []
+    },
+    {
+      "name": "kho + vận tải: ô hải quan, cảng gửi kèm bị bỏ qua",
+      "use": ["contact", "warehouse", "transport", "cargo"],
+      "set": {
+        "service": "warehouse-transport",
+        "wh_cargo": "",
+        "aio_port": "x"
+      },
+      "errors": []
+    },
+    {
       "name": "kho + vận tải thiếu phần vận tải",
       "use": ["contact", "warehouse"],
       "set": {

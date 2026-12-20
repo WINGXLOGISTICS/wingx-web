@@ -16,6 +16,10 @@ export const OPTION_VI: Readonly<Record<string, string>> = {
   'Documents or e-commerce parcels': 'Chứng từ hoặc bưu kiện thương mại điện tử',
   'Dry food or F&B': 'Thực phẩm khô hoặc đồ ăn uống',
   Other: 'Khác',
+  // Cảng (SPEC R18 mục 9b): tên riêng, hai bản giống nhau.
+  'Cát Lái': 'Cát Lái',
+  'Cái Mép – Thị Vải': 'Cái Mép – Thị Vải',
+  'Hiệp Phước': 'Hiệp Phước',
   Fragile: 'Dễ vỡ',
   'High value, over 100 million VND per load': 'Giá trị cao, trên 100 triệu đồng mỗi chuyến',
   Oversized: 'Quá khổ',

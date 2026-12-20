@@ -622,6 +622,39 @@ export function QuoteForm({
         </div>
       </Step>
 
+      <Step className={styles.onlyAio} title={quote.aio.title} lead={quote.aio.lead}>
+        <div className={styles.chips}>
+          <label className={styles.chip}>
+            <input type="checkbox" name="aio_customs" value="yes" id="q-aio_customs" />
+            <span>{quote.aio.customs}</span>
+          </label>
+          {err('aio_customs')}
+          <label className={styles.chip}>
+            <input type="checkbox" name="aio_haulage" value="yes" id="q-aio_haulage" />
+            <span>{quote.aio.haulage}</span>
+          </label>
+          {err('aio_haulage')}
+        </div>
+        <div className={`${styles.grid} ${styles.forHaulage}`}>
+          <Field id="aio_port" label={quote.aio.port} error={err('aio_port')}>
+            <select
+              name="aio_port"
+              id="q-aio_port"
+              defaultValue=""
+              className={styles.input}
+              {...a11y('aio_port')}
+            >
+              <option value="">{quote.aio.portAny}</option>
+              {opt.aio_port.map((p) => (
+                <option key={p} value={p}>
+                  {L(p)}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+      </Step>
+
       <Step className={styles.needsTr} title={quote.need.title} lead={quote.need.lead}>
         <Field id="need" label={quote.need.label} req error={err('need')}>
           <textarea

@@ -225,6 +225,58 @@ final class LeadHandlerTest extends TestCase
         self::assertArrayNotHasKey('wh_cargo', $lead);
     }
 
+    /** SPEC R18 mục 9b (Nhi thêm 20/12/2026): trọn gói hỏi thêm hải quan và kéo container từ cảng. */
+    public function testAllInOneCustomsAndHaulage(): void
+    {
+        $aio = $this->post([
+            'service' => 'all-in-one', 'tr' => ['FCL'], 'fcl_from' => 'Ho Chi Minh City', 'fcl_to' => 'Hanoi',
+            'fcl_size' => '40ft', 'tr_start' => 'This month', 'tr_volume' => 'Not sure yet',
+            'need' => 'Electronics every week', 'cargo' => ['Dry food or F&B'], 'special' => [],
+        ]);
+
+        $this->handler()->handle(
+            $aio + ['aio_customs' => 'yes', 'aio_haulage' => 'yes', 'aio_port' => 'Cái Mép – Thị Vải'],
+            $this->server(),
+            $this->now,
+        );
+        $lead = $this->store->leads['WX-2026-0001'];
+        self::assertSame('yes', $lead['aio_customs']);
+        self::assertSame('yes', $lead['aio_haulage']);
+        self::assertSame('Cái Mép – Thị Vải', $lead['aio_port']);
+        self::assertSame('yes', $this->forwarder->sent[0]['aio_haulage']);
+
+        // Client cũ không gửi các ô mới: mặc định rỗng (không cần).
+        $this->handler()->handle($aio, $this->server(['REMOTE_ADDR' => '9.9.9.1']), $this->now);
+        $lead = $this->store->leads['WX-2026-0002'];
+        self::assertSame('', $lead['aio_customs']);
+        self::assertSame('', $lead['aio_haulage']);
+        self::assertSame('', $lead['aio_port']);
+
+        // Bỏ tick kéo container nhưng ô cảng (đang ẩn) vẫn gửi giá trị: không lưu cảng.
+        $this->handler()->handle($aio + ['aio_port' => 'Cát Lái'], $this->server(['REMOTE_ADDR' => '9.9.9.2']), $this->now);
+        self::assertSame('', $this->store->leads['WX-2026-0003']['aio_port']);
+
+        // Cảng ngoài danh sách: báo lỗi ô aio_port.
+        $r = $this->handler()->handle(
+            $aio + ['aio_haulage' => 'yes', 'aio_port' => 'Vung Tau'],
+            $this->server(['REMOTE_ADDR' => '9.9.9.3']),
+            $this->now,
+        );
+        self::assertSame(422, $r['status']);
+        self::assertSame(['aio_port'], $r['body']['fields']);
+
+        // Dịch vụ khác: không lưu các ô này.
+        $this->handler()->handle(
+            $this->post(['aio_customs' => 'yes', 'aio_haulage' => 'yes', 'aio_port' => 'Cát Lái']),
+            $this->server(['REMOTE_ADDR' => '9.9.9.4']),
+            $this->now,
+        );
+        $lead = $this->store->leads['WX-2026-0004'];
+        foreach (['aio_customs', 'aio_haulage', 'aio_port'] as $k) {
+            self::assertArrayNotHasKey($k, $lead);
+        }
+    }
+
     public function testStoresLanguageOfTheForm(): void
     {
         // SPEC R14 mục 6: lead ghi trang khách gửi là tiếng Anh hay tiếng Việt; giá trị lạ là en.

@@ -27,8 +27,9 @@ final class PdoLeadStore implements LeadStore
         $this->db->beginTransaction();
         try {
             $this->db->prepare(
-                'INSERT INTO leads (service, email, payload, consent_at, ip_hash, user_agent, created_at)
-                 VALUES (?, ?, ?, ?, ?, ?, ?)'
+                'INSERT INTO leads (service, email, payload, consent_at, ip_hash, user_agent, created_at,
+                 aio_customs, aio_haulage, aio_port)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
             )->execute([
                 $service,
                 $email,
@@ -37,6 +38,10 @@ final class PdoLeadStore implements LeadStore
                 $ipHash,
                 $userAgent === null ? null : mb_substr($userAgent, 0, 300),
                 $now->format(self::FMT),
+                // SPEC R18 mục 9b: thiếu ô (dịch vụ khác, client cũ) thì 0 và NULL.
+                ($payload['aio_customs'] ?? '') === 'yes' ? 1 : 0,
+                ($payload['aio_haulage'] ?? '') === 'yes' ? 1 : 0,
+                is_string($payload['aio_port'] ?? null) && $payload['aio_port'] !== '' ? mb_substr($payload['aio_port'], 0, 40) : null,
             ]);
             $id = (int) $this->db->lastInsertId();
             $ref = sprintf('WX-%s-%04d', $now->format('Y'), $id);

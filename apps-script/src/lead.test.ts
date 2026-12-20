@@ -9,6 +9,7 @@ import {
   utmLabel,
   type Lead,
   type SanityData,
+  aioNeeds,
 } from './lead';
 
 const data: SanityData = {
@@ -44,6 +45,42 @@ const base: Lead = {
 };
 
 const col = (row: string[], h: (typeof HEADERS)[number]) => row[HEADERS.indexOf(h)];
+
+describe('aioNeeds', () => {
+  const lead: Lead = {
+    service: 'all-in-one',
+    aio_customs: 'yes',
+    aio_haulage: 'yes',
+    aio_port: 'Hiệp Phước',
+  };
+
+  it('tiếng Việt và tiếng Anh', () => {
+    expect(aioNeeds(lead, 'vi')).toEqual([
+      'Thủ tục hải quan',
+      'Kéo container từ cảng Hiệp Phước về kho',
+    ]);
+    expect(aioNeeds(lead, 'en')).toEqual([
+      'Customs clearance',
+      'Container haulage from Hiệp Phước port to warehouse',
+    ]);
+  });
+
+  it('cảng Khác hoặc chưa chọn: không ghi tên cảng', () => {
+    for (const aio_port of ['Other', '', undefined]) {
+      expect(aioNeeds({ ...lead, aio_customs: '', aio_port }, 'vi')).toEqual([
+        'Kéo container từ cảng về kho',
+      ]);
+      expect(aioNeeds({ ...lead, aio_customs: '', aio_port }, 'en')).toEqual([
+        'Container haulage from port to warehouse',
+      ]);
+    }
+  });
+
+  it('lead cũ hoặc dịch vụ khác: rỗng', () => {
+    expect(aioNeeds({ service: 'all-in-one' }, 'vi')).toEqual([]);
+    expect(aioNeeds({ ...lead, service: 'warehouse-transport' }, 'vi')).toEqual([]);
+  });
+});
 
 describe('leadRow', () => {
   it('cột "Ngôn ngữ" theo trang khách gửi (SPEC R14 mục 6); lead cũ không có lang là tiếng Anh', () => {
@@ -134,6 +171,26 @@ describe('leadRow', () => {
     expect(col(whTr, 'Trạng thái')).toBe(STATUS.transport);
     expect(col(whTr, 'Ước tính (VND/tháng, chưa VAT)')).toBe('400,000');
     expect(col(whTr, 'Vận tải')).toContain('FCL Ho Chi Minh City → Hanoi, 40ft');
+  });
+
+  // SPEC R18 mục 9b (Nhi thêm 20/12/2026): trọn gói hỏi thêm hải quan, kéo container từ cảng.
+  it('trọn gói: hải quan và kéo container nằm trong cột Vận tải', () => {
+    const aio: Lead = {
+      ...base,
+      service: 'all-in-one',
+      tr: ['FTL'],
+      ftl_to: 'Dong Nai',
+      ftl_truck: '5 tonnes',
+      cargo: ['Other'],
+      aio_customs: 'yes',
+      aio_haulage: 'yes',
+      aio_port: 'Cát Lái',
+    };
+    expect(col(leadRow(aio, data), 'Vận tải')).toContain(
+      'Cần thêm: Thủ tục hải quan; Kéo container từ cảng Cát Lái về kho',
+    );
+    const old = { ...aio, aio_customs: undefined, aio_haulage: undefined, aio_port: undefined };
+    expect(col(leadRow(old, data), 'Vận tải')).not.toContain('Cần thêm');
   });
 
   it('chặn công thức trong ô', () => {
