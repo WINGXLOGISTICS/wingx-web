@@ -21,7 +21,7 @@ const plans = [
   { name: 'All in one', service: 'all-in-one' },
 ];
 
-for (const path of ['/warehouse/', '/all-in-one/']) {
+for (const path of ['/en/warehouse/', '/en/all-in-one/']) {
   test(`${path}: mỗi gói bấm 5 lần đều ra đúng form`, async ({ page }) => {
     await page.goto(path);
     for (const plan of plans) {
