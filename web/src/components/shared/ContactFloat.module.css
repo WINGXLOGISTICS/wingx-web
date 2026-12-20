@@ -11,9 +11,11 @@
   gap: var(--wx-space-12);
 }
 
+/* Ẩn khi có popup hoặc khi đè lên bảng, form, nút: mờ đi rồi mới hết chỗ bấm và hết focus. */
 .float[data-hidden] {
   visibility: hidden;
   opacity: 0;
+  pointer-events: none;
 }
 
 .list {
@@ -101,6 +103,19 @@
 .bubble .mask {
   width: 22px;
   height: 22px;
+}
+
+/* Điện thoại, máy tính bảng: nút gọn 48 px (vẫn trên 44 px), sát góc hơn. */
+@media (max-width: 1080px) {
+  .float {
+    right: var(--wx-space-12);
+    bottom: var(--wx-space-16);
+  }
+
+  .toggle {
+    width: 48px;
+    height: 48px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
