@@ -151,7 +151,7 @@ const query = `{
     ${POST_SUMMARY}
   },
   "jobs": *[_type == "jobOpening" && status == "open" && defined(slug.current) && defined(postedAt)] | order(postedAt desc, title asc) {
-    title, subtitle, "slug": slug.current, team, employmentType, experience, pay, hours, summary, about,
+    title, subtitle, "slug": slug.current, team, employmentType, experience, pay, hours, workMode, summary, about,
     "duties": coalesce(duties, []), "requirements": coalesce(requirements, []),
     "niceToHave": coalesce(niceToHave, []), "benefits": coalesce(benefits, []), postedAt
   },

@@ -13,6 +13,7 @@ export interface JobOpening {
   experience: string | null;
   pay: string | null;
   hours: string | null;
+  workMode?: string | null;
   summary: string;
   about: string;
   duties: string[];

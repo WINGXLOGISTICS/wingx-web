@@ -1298,6 +1298,7 @@ Document mới **"Job opening"**:
 | `experience` | Chữ ngắn, ví dụ "3+ years" |
 | `pay` | Chữ, ví dụ "Negotiable". Không bắt buộc có số |
 | `hours` | Ví dụ "Monday to Saturday, 9:00 to 18:00" |
+| `workMode` | Hình thức làm việc, hiện ở thẻ thông tin, ví dụ "Hybrid, 2 days a week from home" (Nhi thêm 20/12/2026) |
 | `summary` | 1 câu, hiện trên thẻ ở trang danh sách |
 | `about` | Đoạn "About the role" |
 | `duties`, `requirements`, `niceToHave`, `benefits` | Danh sách dòng ngắn. Thẻ ở trang danh sách lấy 3 dòng đầu của `duties` và `requirements` |

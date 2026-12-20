@@ -90,6 +90,9 @@ test.describe('/careers/<slug>/', () => {
     const facts = page.getByRole('complementary', { name: 'Role details' });
     await expect(facts).toContainText('3+ years');
     await expect(facts).toContainText('Negotiable');
+    // Nhi thêm 20/12/2026: hình thức làm việc ở thẻ thông tin.
+    await expect(facts).toContainText('Work mode');
+    await expect(facts).toContainText('Hybrid, 2 days a week from home');
     if (isMobile) return;
     await page.mouse.wheel(0, 900);
     await expect.poll(() => facts.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(200);

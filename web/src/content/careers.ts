@@ -63,6 +63,7 @@ export const careers = {
       experience: 'Experience',
       pay: 'Salary',
       hours: 'Hours',
+      workMode: 'Work mode',
       office: 'Office',
     },
     apply: 'Apply',

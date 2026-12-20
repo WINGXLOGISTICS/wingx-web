@@ -36,6 +36,7 @@ describe('jobOpening', () => {
       'experience',
       'pay',
       'hours',
+      'workMode',
       'summary',
       'about',
       'duties',

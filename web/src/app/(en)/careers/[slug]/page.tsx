@@ -49,6 +49,7 @@ export default async function JobPage({ params }: Props) {
     [t.facts.experience, job.experience],
     [t.facts.pay, job.pay],
     [t.facts.hours, job.hours],
+    [t.facts.workMode, job.workMode],
     [t.facts.office, office],
   ].filter((f): f is [string, string] => Boolean(f[1]));
 
