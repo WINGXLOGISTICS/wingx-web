@@ -1261,7 +1261,7 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 - [ ] Gửi form từ trang tiếng Việt: lead có `lang: vi`, khách nhận email báo giá tiếng Việt.
 - [ ] Search Console có các trang `/vi/` trong danh sách đã lập chỉ mục (kiểm tra sau phát hành khoảng 2 tuần).
 
-## R15: Trang tuyển dụng (Careers) (chờ Nhi duyệt)
+## R15: Trang tuyển dụng (Careers) (Nhi duyệt 20/12/2026)
 
 Demo đã chốt: canvas "WingX Careers: demo layout", **phương án B** (Nhi chọn 20/12/2026), kèm trang chi tiết vị trí, trang ứng tuyển và 2 email. Web đang toàn tiếng Anh, nên R15 làm tiếng Anh trước. Bản tiếng Việt dùng khung R14 khi R14 xong, không làm riêng.
 
@@ -1349,7 +1349,7 @@ Làm theo đường đi của lead báo giá (R5a), không thêm dịch vụ m�
 ### 8. Menu và liên kết
 
 - Chân trang: thêm "Careers" vào hàng link (lấy từ `routes`).
-- Menu chính: không thêm, để đầu trang tập trung vào báo giá. Xem mục "Nhi cần chốt".
+- Menu chính: thêm "Careers" (Nhi chốt 20/12/2026). Desktop nằm trước nút "Get a quote", mobile nằm trong menu mở ra. Nút báo giá vẫn là nút nổi bật duy nhất.
 - Trang About có một dòng "We are hiring" trỏ tới `/careers/` khi có vị trí mở.
 
 ### 9. Chia PR
@@ -1360,10 +1360,10 @@ Làm theo đường đi của lead báo giá (R5a), không thêm dịch vụ m�
 - (d) Xóa quá hạn + mục Privacy "Job applicants".
 - Mỗi PR có test trước (Vitest, PHPUnit, Playwright), cập nhật CHANGELOG. Lên web thật khi hosting AZDIGI truy cập được từ nước ngoài.
 
-### Nhi cần chốt
+### Nhi đã chốt (20/12/2026)
 
-- Menu chính có mục "Careers" không (mặc định: không, chỉ ở chân trang).
-- Nội dung 2 JD đưa vào Studio theo bản trên canvas. Đã sửa so với file gốc trên Drive: "WingX Express" thành "WingX Logistics"; bỏ email nhận CV ở tên miền cũ (ứng viên nộp qua form); bỏ "Long An" và "Express" vì chưa đúng với dịch vụ đang chạy. Nhi xác nhận hoặc sửa lại trong Studio.
+- "Careers" có ở cả menu chính và chân trang.
+- Nội dung 2 JD đưa vào Studio theo bản trên canvas. Đã sửa so với file gốc trên Drive: "WingX Express" thành "WingX Logistics"; bỏ email nhận CV ở tên miền cũ (ứng viên nộp qua form); bỏ "Long An" và "Express" vì chưa đúng với dịch vụ đang chạy.
 - Việc của Nhi: tạo thư mục Drive "Applicants" (mỗi vị trí một thư mục con), chia sẻ cho người tuyển; tạo trigger hằng tuần cho sheet Applicants theo RUNBOOK.
 
 ### Kiểm tra khi xong
