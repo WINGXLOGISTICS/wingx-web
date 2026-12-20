@@ -7,6 +7,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Trang chủ có khối "Latest insights": 4 bài blog mới nhất, ảnh bìa ở trên, chủ đề và ngày đăng ở dưới, link "All posts" tới /blog/. /vi/ hiện khối khi đã có bài tiếng Việt (SPEC R16 e).
 - Lúc build, web đọc lượt xem từng bài blog trong 90 ngày từ Umami (khóa API là GitHub secret, chỉ dùng lúc build) để chuẩn bị nút "Đọc nhiều". Chưa đổi giao diện (SPEC R16 b).
 - Studio: ô chữ của kho, dịch vụ vận tải, số liệu, địa chỉ công ty và Privacy có bản tiếng Anh và tiếng Việt cạnh nhau; thiếu bản tiếng Việt thì cảnh báo. Web tiếng Việt đọc bản tiếng Việt, thiếu thì dùng tạm bản tiếng Anh và ghi vào log dựng web. Trang /vi/chinh-sach-bao-mat/ (SPEC R14 d).
+- Script `scripts/i18n-migrate.mjs` chuyển dữ liệu Sanity sang ô hai ngôn ngữ, kèm bản dịch tiếng Việt; chạy lúc phát hành theo RUNBOOK (SPEC R14 d).
+
 - Web có bản tiếng Việt dưới /vi/: trang chủ, kho bãi, từng kho, vận tải, trọn gói, giới thiệu, tra cứu, báo giá (và trang đã gửi, trang lỗi), 404. Địa chỉ tiếng Anh không đổi. Nút EN | VI ở đầu trang dẫn sang đúng trang tương ứng; hreflang hai chiều, sitemap có cả hai bản (SPEC R14 a, b, c).
 - Form báo giá tiếng Việt: nhãn và lựa chọn tiếng Việt, lead ghi ngôn ngữ của trang; sheet Leads có cột "Ngôn ngữ" (đẩy Apps Script khi phát hành) (SPEC R14 c).
 - Trang tuyển dụng /careers/ (phương án B) và trang từng vị trí /careers/<slug>/: thẻ vị trí, thẻ thông tin dính khi cuộn, dải 5 bước, JobPosting cho Google. "Careers" có ở menu chính (trước nút báo giá) và chân trang; trang About có dòng "We are hiring" khi có vị trí mở; vị trí Open có trong sitemap. Form ứng tuyển ở PR sau, tạm thời mời gửi CV qua email (SPEC R15 mục 3, 4, 8).
