@@ -1,9 +1,29 @@
 // Câu đầu trang và mô tả trang có số (SPEC R13 mục 4–6). Mọi số lấy từ Sanity.
 import { dayLabel, freshArea } from './free-space';
-import { formatNumber } from './i18n/format';
+import { formatDate, formatNumber } from './i18n/format';
+import type { Locale } from './i18n/locales';
 
-const n = (v: number) => formatNumber(v, 'en');
-const price = (v: number) => `From ${n(v)} VND/m² a month`;
+/** Chữ theo ngôn ngữ (SPEC R14 mục 3). */
+const T = {
+  en: {
+    price: (v: string) => `From ${v} VND/m² a month`,
+    free: (a: string, d: string) => `${a} m² free as of ${d}`,
+    area: 'Ho Chi Minh City and Dong Nai',
+    noPrice: (c: number, area: string) =>
+      `${c} warehouses in ${area}, sized to what you store. Tell us your cargo and see which can take it.`,
+    withPrice: (c: number, area: string, price: string, d: string | null) =>
+      `${c} warehouses in ${area}. ${price}${d ? `, free space checked ${d}` : ''}.`,
+  },
+  vi: {
+    price: (v: string) => `Giá thuê từ ${v} đồng/m²/tháng`,
+    free: (a: string, d: string) => `Còn trống ${a} m², cập nhật ${d}`,
+    area: 'TP.HCM và Đồng Nai',
+    noPrice: (c: number, area: string) =>
+      `${c} kho tại ${area}, chọn diện tích theo lượng hàng của bạn. Cho WingX biết bạn cần lưu hàng gì để xem kho nào phù hợp.`,
+    withPrice: (c: number, area: string, price: string, d: string | null) =>
+      `${c} kho tại ${area}. ${price}${d ? `, diện tích trống cập nhật ${d}` : ''}.`,
+  },
+} as const;
 
 export interface LeadInput {
   area: number | null;
@@ -17,12 +37,14 @@ export interface LeadInput {
 }
 
 /** Câu đầu trang kho. Phần thiếu số, hoặc diện tích có ngày kiểm tra quá cũ, thì bỏ. */
-export function warehouseLead(w: LeadInput, now: Date): string {
+export function warehouseLead(w: LeadInput, now: Date, l: Locale = 'en'): string {
+  const t = T[l];
+  const n = (v: number) => formatNumber(v, l);
   const area = freshArea(w.area, w.asOf, now);
   const near = (w.distances ?? []).map((d) => d.trim()).filter(Boolean);
   return [
-    area != null && w.asOf ? `${n(area)} m² free as of ${dayLabel(w.asOf)}` : '',
-    w.priceFrom ? price(w.priceFrom) : '',
+    area != null && w.asOf ? t.free(n(area), l === 'vi' ? formatDate(w.asOf, 'vi') : dayLabel(w.asOf)) : '',
+    w.priceFrom ? t.price(n(w.priceFrom)) : '',
     w.place?.trim() ?? '',
     near.join(', '),
   ]
@@ -37,17 +59,15 @@ export function latestCheck(dates: (string | null)[]): string | null {
   return ok.at(-1) ?? null;
 }
 
-const AREA = 'Ho Chi Minh City and Dong Nai';
-
 /** Mô tả trang /warehouse/. */
 export function warehousesDescription(
   count: number,
   priceFrom: number | null,
   checked: string | null,
+  l: Locale = 'en',
 ): string {
-  if (!priceFrom) {
-    return `${count} warehouses in ${AREA}, sized to what you store. Tell us your cargo and see which can take it.`;
-  }
-  const tail = checked ? `, free space checked ${dayLabel(checked)}` : '';
-  return `${count} warehouses in ${AREA}. ${price(priceFrom)}${tail}.`;
+  const t = T[l];
+  if (!priceFrom) return t.noPrice(count, t.area);
+  const d = checked ? formatDate(checked, l) : null;
+  return t.withPrice(count, t.area, t.price(formatNumber(priceFrom, l)), d);
 }

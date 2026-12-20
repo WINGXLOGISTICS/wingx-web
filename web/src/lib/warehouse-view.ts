@@ -41,4 +41,5 @@ export const eyebrow = (w: { code: string; region: string }) =>
 export const matchWarehouses = <T extends { cargoTypes: string[] }>(list: T[], type: string) =>
   list.filter((w) => w.cargoTypes.includes(type));
 
-export const matchLine = (n: number) => (n === 1 ? '1 WAREHOUSE FITS' : `${n} WAREHOUSES FIT`);
+export const matchLine = (n: number, l: 'en' | 'vi' = 'en') =>
+  l === 'vi' ? `${n} KHO PHÙ HỢP` : n === 1 ? '1 WAREHOUSE FITS' : `${n} WAREHOUSES FIT`;
