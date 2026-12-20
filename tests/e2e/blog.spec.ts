@@ -128,7 +128,7 @@ test.describe('link tới blog', () => {
       'href',
       '/en/blog/',
     );
-    const footer = page.getByRole('navigation', { name: 'Footer' });
+    const footer = page.locator('footer').getByRole('navigation', { name: 'Footer' });
     await expect(footer.getByRole('link', { name: 'Blog', exact: true })).toHaveAttribute(
       'href',
       '/en/blog/',

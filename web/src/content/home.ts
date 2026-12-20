@@ -257,6 +257,9 @@ const chrome = {
   footer: 'Footer',
   contact: 'Contact',
   social: 'WingX on social media',
+  // Chân trang mẫu 1 (SPEC R18 mục 5): tiêu đề cột.
+  footerServices: 'Services',
+  footerCompany: 'Company',
   // Nút liên hệ nổi (SPEC R18 mục 4).
   float: 'Contact WingX',
   servicesFrom: (price: string) => `From ${price} VND/m²/month`,
@@ -506,6 +509,8 @@ const vi: HomeText = {
     footer: 'Chân trang',
     contact: 'Liên hệ',
     social: 'WingX trên mạng xã hội',
+    footerServices: 'Dịch vụ',
+    footerCompany: 'Công ty',
     float: 'Liên hệ WingX',
     servicesFrom: (price: string) => `Từ ${price} đồng/m²/tháng`,
   },
