@@ -130,6 +130,10 @@ describe('leadRow', () => {
     expect(col(both, 'Trạng thái')).toBe(STATUS.transport);
     expect(col(both, 'Ước tính (VND/tháng, chưa VAT)')).toBe('400,000');
     expect(col(both, 'Email nháp')).toBe('');
+    const whTr = leadRow({ ...transport, service: 'warehouse-transport' }, data);
+    expect(col(whTr, 'Trạng thái')).toBe(STATUS.transport);
+    expect(col(whTr, 'Ước tính (VND/tháng, chưa VAT)')).toBe('400,000');
+    expect(col(whTr, 'Vận tải')).toContain('FCL Ho Chi Minh City → Hanoi, 40ft');
   });
 
   it('chặn công thức trong ô', () => {

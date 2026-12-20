@@ -119,6 +119,12 @@ describe('customerFields', () => {
     ]);
   });
 
+  it('tên dịch vụ tiếng Việt, có Kho + vận tải (SPEC R18 mục 11)', () => {
+    const name = (service: string) => customerFields({ service })[0];
+    expect(name('warehouse-transport')).toEqual({ k: 'Dịch vụ', v: 'Kho + vận tải' });
+    expect(name('all-in-one')).toEqual({ k: 'Dịch vụ', v: 'Trọn gói' });
+  });
+
   it('bỏ ô trống', () => {
     expect(customerFields({ service: 'transport', tr: ['LTL'] }).map((f) => f.k)).toEqual([
       'Dịch vụ',

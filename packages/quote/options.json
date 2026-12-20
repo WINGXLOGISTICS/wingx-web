@@ -1,6 +1,8 @@
 {
   "_note": "Nguồn duy nhất cho các lựa chọn của form báo giá. Web (TypeScript) và api/lead.php (PHP) cùng đọc file này.",
-  "service": ["warehouse", "transport", "all-in-one"],
+  "service": ["warehouse", "transport", "all-in-one", "warehouse-transport"],
+  "service_warehouse": ["warehouse", "all-in-one", "warehouse-transport"],
+  "service_transport": ["transport", "all-in-one", "warehouse-transport"],
   "wh_unit": ["m2", "pallet"],
   "wh_cargo": [
     "General cargo",

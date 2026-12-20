@@ -29,6 +29,13 @@ describe('quoteHref', () => {
       '/en/quote/?service=all-in-one',
     );
   });
+
+  it('kho + vận tải có giá trị riêng (SPEC R18 mục 11)', () => {
+    const href = quoteHref({ service: 'warehouse-transport' });
+    expect(href).toBe('/en/quote/?service=warehouse-transport');
+    expect(readQuoteLink('?service=warehouse-transport', []).service).toBe('warehouse-transport');
+    expect(readQuoteLink('?service=warehouse-transport', []).service).not.toBe('all-in-one');
+  });
 });
 
 describe('readQuoteLink', () => {

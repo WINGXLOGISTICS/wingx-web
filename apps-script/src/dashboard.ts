@@ -47,7 +47,8 @@ export function addWorkHours(from: Date, hours: number): Date {
 const VI: Record<string, string> = {
   warehouse: 'Chỉ kho',
   transport: 'Chỉ vận tải',
-  'all-in-one': 'Kho + Vận tải',
+  'warehouse-transport': 'Kho + vận tải',
+  'all-in-one': 'Trọn gói',
   m2: 'm²',
   pallet: 'Pallet',
   'General cargo': 'Hàng thường',

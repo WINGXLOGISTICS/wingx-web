@@ -28,6 +28,13 @@ export const quote = {
         icon: 'one-invoice',
       },
     ],
+    /** Chỉ hiện khi vào từ gói "Warehouse + transport" (SPEC R18 mục 11), không nằm trong 3 lựa chọn. */
+    extra: {
+      value: 'warehouse-transport',
+      name: 'Warehouse + transport',
+      desc: 'Your storage and your trucks, planned together on one invoice.',
+      icon: 'route',
+    },
   },
   cargo: {
     title: 'Cargo',
@@ -196,6 +203,12 @@ const vi: QuoteText = {
         icon: 'one-invoice',
       },
     ],
+    extra: {
+      value: 'warehouse-transport',
+      name: 'Kho + vận tải',
+      desc: 'Kho và xe của bạn được lên kế hoạch cùng nhau, chung một hóa đơn.',
+      icon: 'route',
+    },
   },
   cargo: {
     title: 'Hàng hóa',

@@ -14,13 +14,34 @@
 
 /* ---------- Hiện/ẩn theo lựa chọn ---------- */
 .form:not(:has(input[name='service']:checked)) .needsService,
-.form:not(:has(input[name='service']:is([value='warehouse'], [value='all-in-one']):checked))
+.form:not(
+    :has(
+        input[name='service']:is(
+            [value='warehouse'],
+            [value='all-in-one'],
+            [value='warehouse-transport']
+          ):checked
+      )
+  )
   .needsWh,
-.form:not(:has(input[name='service']:is([value='transport'], [value='all-in-one']):checked))
+.form:not(
+    :has(
+        input[name='service']:is(
+            [value='transport'],
+            [value='all-in-one'],
+            [value='warehouse-transport']
+          ):checked
+      )
+  )
   .needsTr,
 .form:not(:has(input[name='service'][value='warehouse']:checked)) .onlyWarehouse,
 .form:not(:has(input[name='service'][value='transport']:checked)) .onlyTransport,
-.form:not(:has(input[name='service'][value='all-in-one']:checked)) .onlyBoth,
+.form:not(
+    :has(input[name='service']:is([value='all-in-one'], [value='warehouse-transport']):checked)
+  )
+  .onlyBoth,
+/* Thẻ "Kho + vận tải" chỉ hiện khi đã được chọn từ gói (SPEC R18 mục 11). */
+.form:not(:has(input[name='service'][value='warehouse-transport']:checked)) .cardExtra,
 .form:has(input[name='service']:checked) .pickNote,
 .form:not(:has(input[name='tr']:checked)) .needsRoute,
 .form:not(:has(input[name='tr'][value='FCL']:checked)) .forFCL,

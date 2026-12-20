@@ -248,8 +248,11 @@ export function QuoteForm({
         <legend className={styles.pickTitle}>{quote.pick.title}</legend>
         <p className="muted">{quote.pick.lead}</p>
         <div className={styles.cards}>
-          {quote.pick.options.map((o) => (
-            <label key={o.value} className={styles.card}>
+          {[...quote.pick.options, quote.pick.extra].map((o) => (
+            <label
+              key={o.value}
+              className={`${styles.card} ${o === quote.pick.extra ? styles.cardExtra : ''}`}
+            >
               <input
                 type="radio"
                 name="service"
