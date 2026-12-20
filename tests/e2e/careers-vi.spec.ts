@@ -42,7 +42,7 @@ test.describe('HTML (một lần)', () => {
 
 test('menu bản tiếng Việt dẫn tới /vi/tuyen-dung/', async ({ page, isMobile }) => {
   await page.goto('/vi/');
-  if (isMobile) await page.getByText('Menu', { exact: true }).click();
+  if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await expect(page.getByRole('link', { name: 'Tuyển dụng' }).first()).toHaveAttribute(
     'href',
     '/vi/tuyen-dung/',
@@ -72,11 +72,11 @@ test('trang danh sách tiếng Việt: chữ, thẻ vị trí, 5 bước', async
 
 test('nút EN | VI chuyển đúng trang vị trí, hai chiều', async ({ page, isMobile }) => {
   await page.goto('/careers/marketing-intern/');
-  if (isMobile) await page.getByText('Menu', { exact: true }).click();
+  if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await page.locator('a[hreflang="vi"]:visible').first().click();
   await expect(page).toHaveURL(/\/vi\/tuyen-dung\/marketing-intern\/$/);
   await expect(page.locator('h1')).toHaveText('Thực tập sinh Marketing');
-  if (isMobile) await page.getByText('Menu', { exact: true }).click();
+  if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await page.locator('a[hreflang="en"]:visible').first().click();
   await expect(page).toHaveURL(/\/careers\/marketing-intern\/$/);
 });

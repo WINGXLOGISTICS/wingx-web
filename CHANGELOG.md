@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Đầu trang trên điện thoại (đến 900 px): chữ "Menu" thành nút ba gạch 44 px (mở thì thành dấu ✕), bỏ nút "Get a quote" khỏi đầu trang; nút báo giá chuyển vào cuối menu, rộng hết khung, màu CTA. Máy tính giữ nguyên.
 - Hình trong bài blog (biểu đồ, infographic) nét hơn: hình PNG giữ định dạng PNG thay vì để CDN đổi sang WebP/AVIF chất lượng 75 làm mờ chữ. Hình JPG (ảnh chụp), ảnh kho và ảnh bìa giữ như cũ.
 - Trang chủ, khối "Latest insights" / "Bài viết mới": dải thẻ cuộn ngang 8 bài mới nhất của đúng ngôn ngữ (desktop thấy 4 thẻ, tablet 2, điện thoại 1 thẻ và lộ mép thẻ sau). Có chuột: 2 nút mũi tên trước/sau cuộn mỗi lần một thẻ, mờ ở đầu/cuối, dùng được bằng bàn phím; điện thoại vuốt ngang. Nút "All posts" / "Xem tất cả bài" lên góc trên bên phải, ngang tiêu đề. Dải thẻ dùng chung component với dải ảnh "Walk through every warehouse" ở trang kho; nút mũi tên ở trang kho khi mờ giờ vẫn giữ focus bàn phím (Nhi duyệt 20/12/2026).
 - `post:check` / `post:publish`: `post.vi.md` có thể ghi ảnh bìa riêng (`coverImage.file`, `coverImage.credit`) để bài tiếng Việt có ảnh bìa và ảnh chia sẻ chữ tiếng Việt; không ghi thì dùng ảnh bản Anh như trước (R14 h).
