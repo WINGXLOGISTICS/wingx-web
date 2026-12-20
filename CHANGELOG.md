@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.12.0 (20/12/2026)
+
 - Kiểu hover của link: thẻ bấm được (thẻ bài blog, bài nổi bật, Latest insights, bài liên quan, thẻ kho) không còn gạch chân, tiêu đề đổi sang màu CTA và ảnh phóng nhẹ (không phóng khi khách bật giảm chuyển động). Link trong bài và ở chân trang có gạch chân mảnh màu cam nhạt, hover thì đậm lên. Không thêm mũi tên.
 - Trang bài blog: link "Previous post" / "Next post" theo ngày đăng (có rel prev, next); dòng "Updated <ngày>" khi có ngày cập nhật; khung loạt bài "Part 1 of 2 · <tên loạt>" khi loạt có từ 2 bài; thanh tiến độ đọc màu cam dưới đầu trang (theo thân bài tới hết Nguồn); khung "Follow WingX Logistics" ở cột phải (SPEC R16 d).
 - Trang bài blog có nút chia sẻ chữ ở đầu bài và cuối bài (sau Nguồn): Facebook, LinkedIn (link có UTM blog-share), Zalo (bảng chia sẻ của máy, hoặc sao chép link khi máy không có), Copy link. Không tải script của Facebook, LinkedIn, Zalo. Sự kiện mới `blog_share` (SPEC R16 d).
@@ -18,7 +20,6 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Lúc build, web đọc lượt xem từng bài blog trong 90 ngày từ Umami (khóa API là GitHub secret, chỉ dùng lúc build) để chuẩn bị nút "Đọc nhiều". Chưa đổi giao diện (SPEC R16 b).
 - Studio: ô chữ của kho, dịch vụ vận tải, số liệu, địa chỉ công ty và Privacy có bản tiếng Anh và tiếng Việt cạnh nhau; thiếu bản tiếng Việt thì cảnh báo. Web tiếng Việt đọc bản tiếng Việt, thiếu thì dùng tạm bản tiếng Anh và ghi vào log dựng web. Trang /vi/chinh-sach-bao-mat/ (SPEC R14 d).
 - Script `scripts/i18n-migrate.mjs` chuyển dữ liệu Sanity sang ô hai ngôn ngữ, kèm bản dịch tiếng Việt; chạy lúc phát hành theo RUNBOOK (SPEC R14 d).
-
 - Web có bản tiếng Việt dưới /vi/: trang chủ, kho bãi, từng kho, vận tải, trọn gói, giới thiệu, tra cứu, báo giá (và trang đã gửi, trang lỗi), 404. Địa chỉ tiếng Anh không đổi. Nút EN | VI ở đầu trang dẫn sang đúng trang tương ứng; hreflang hai chiều, sitemap có cả hai bản (SPEC R14 a, b, c).
 - Form báo giá tiếng Việt: nhãn và lựa chọn tiếng Việt, lead ghi ngôn ngữ của trang; sheet Leads có cột "Ngôn ngữ" (đẩy Apps Script khi phát hành) (SPEC R14 c).
 - Trang tuyển dụng /careers/ (phương án B) và trang từng vị trí /careers/<slug>/: thẻ vị trí, thẻ thông tin dính khi cuộn, dải 5 bước, JobPosting cho Google. "Careers" có ở menu chính (trước nút báo giá) và chân trang; trang About có dòng "We are hiring" khi có vị trí mở; vị trí Open có trong sitemap. Form ứng tuyển ở PR sau, tạm thời mời gửi CV qua email (SPEC R15 mục 3, 4, 8).
