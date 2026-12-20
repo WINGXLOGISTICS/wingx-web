@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Wingx;
 
-/** Bảng contact_messages (db/migrations/004). Giờ lưu UTC như các bảng khác. */
+/** Bảng contact_messages (db/migrations/005_contact_messages.sql). Giờ lưu UTC như các bảng khác. */
 final class PdoContactStore implements ContactStore
 {
     private const FMT = 'Y-m-d H:i:s';

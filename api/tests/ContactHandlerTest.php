@@ -38,19 +38,19 @@ final class MemoryContactStore implements ContactStore
 /** Ghi lại cả nội dung thư để kiểm tra chữ. */
 final class RecordingMailer implements Mailer
 {
-    /** @var list<array{to: string, subject: string, text: string, html: string}> */
+    /** @var list<array{to: string, subject: string, text: string, html: string, replyTo: ?string}> */
     public array $sent = [];
 
     public function __construct(private readonly bool $ok = true, private readonly bool $throw = false)
     {
     }
 
-    public function send(string $to, string $subject, string $text, string $html): bool
+    public function send(string $to, string $subject, string $text, string $html, ?string $replyTo = null): bool
     {
         if ($this->throw) {
             throw new \RuntimeException('smtp down');
         }
-        $this->sent[] = ['to' => $to, 'subject' => $subject, 'text' => $text, 'html' => $html];
+        $this->sent[] = ['to' => $to, 'subject' => $subject, 'text' => $text, 'html' => $html, 'replyTo' => $replyTo];
         return $this->ok;
     }
 }
@@ -227,6 +227,9 @@ final class ContactHandlerTest extends TestCase
         self::assertStringContainsString("Đơn WX-123 chưa giao.\nNhờ kiểm tra giúp.", $internal['text']);
         self::assertStringContainsString('a@example.com', $internal['text']);
         self::assertStringContainsString('LH-2612-0001', $internal['text']);
+        // Bấm Trả lời trong hộp thư info@ là trả lời thẳng cho khách.
+        self::assertSame('a@example.com', $internal['replyTo']);
+        self::assertNull($ack['replyTo']);
         // Ngoài production, thư cho khách cũng về info@, không gửi tới địa chỉ khách nhập.
         self::assertSame(self::INFO, $ack['to']);
         self::assertStringStartsWith('[STAGING] ', $ack['subject']);

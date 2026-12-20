@@ -9,7 +9,7 @@ use Wingx\ContactRetention;
 use Wingx\PdoContactStore;
 
 /**
- * Bảng contact_messages (migration 004) và xóa sau 12 tháng (SPEC R18 mục 3).
+ * Bảng contact_messages (migration 005_contact_messages.sql) và xóa sau 12 tháng (SPEC R18 mục 3).
  * Chạy migration thật trên MySQL (CI). Không có WINGX_TEST_DSN thì bỏ qua.
  */
 final class PdoContactStoreTest extends TestCase

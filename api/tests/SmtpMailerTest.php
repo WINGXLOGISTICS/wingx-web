@@ -94,6 +94,38 @@ final class SmtpMailerTest extends TestCase
         self::assertFalse($connected);
     }
 
+    public function testReplyToDefaultsToSender(): void
+    {
+        $fake = new FakeSmtp(self::OK);
+        self::assertTrue($this->mailer($fake)->send('b@btrading.vn', 'S', 't', 'h'));
+        self::assertStringContainsString("Reply-To: info@wingx-logistics.vn\r\n", $fake->sent[7]);
+    }
+
+    public function testReplyToCustomer(): void
+    {
+        $fake = new FakeSmtp(self::OK);
+        self::assertTrue($this->mailer($fake)->send('info@wingx-logistics.vn', 'S', 't', 'h', 'a@example.com'));
+        self::assertStringContainsString("Reply-To: a@example.com\r\n", $fake->sent[7]);
+        self::assertStringNotContainsString('Reply-To: info@', $fake->sent[7]);
+    }
+
+    public function testReplyToStripsLineBreaks(): void
+    {
+        // Ô email đã được kiểm tra trước, nhưng vẫn bỏ CR/LF để không chèn được header.
+        $fake = new FakeSmtp(self::OK);
+        self::assertTrue($this->mailer($fake)->send('info@wingx-logistics.vn', 'S', 't', 'h', "a@example.com\r\nBcc: x@y.z"));
+        $headers = explode("\r\n\r\n", $fake->sent[7], 2)[0];
+        self::assertStringNotContainsString("\r\nBcc:", $headers);
+        self::assertStringContainsString("Reply-To: info@wingx-logistics.vn\r\n", $headers);
+    }
+
+    public function testReplyToInvalidFallsBackToSender(): void
+    {
+        $fake = new FakeSmtp(self::OK);
+        self::assertTrue($this->mailer($fake)->send('info@wingx-logistics.vn', 'S', 't', 'h', 'not an email'));
+        self::assertStringContainsString("Reply-To: info@wingx-logistics.vn\r\n", $fake->sent[7]);
+    }
+
     public function testNoHeaderInjection(): void
     {
         $fake = new FakeSmtp(self::OK);
