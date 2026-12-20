@@ -1261,7 +1261,7 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 - [ ] Gửi form từ trang tiếng Việt: lead có `lang: vi`, khách nhận email báo giá tiếng Việt.
 - [ ] Search Console có các trang `/vi/` trong danh sách đã lập chỉ mục (kiểm tra sau phát hành khoảng 2 tuần).
 
-## R16: Nâng cấp trang blog (nháp, đã chốt hết câu hỏi, chờ Nhi duyệt)
+## R16: Nâng cấp trang blog (Nhi duyệt 20/12/2026)
 
 Yêu cầu do phiên nội dung blog gửi, Nhi đồng ý chuyển cả hai nhóm ngày 20/12/2026.
 
