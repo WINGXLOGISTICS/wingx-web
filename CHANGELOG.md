@@ -7,6 +7,10 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Trang bài blog: khung chia sẻ đầu bài và cuối bài có câu mời "Share this article" / "Chia sẻ bài viết này" và icon Facebook, LinkedIn, Zalo, sao chép link thay cho 4 nút chữ. Bấm icon mở popup xem trước: ảnh chia sẻ (og:image) của bài, tiêu đề, mô tả, link bài và nút sao chép link, rồi mới tới nút "Share on <kênh>" / "Chia sẻ lên <kênh>". Đóng popup bằng Esc hoặc nút Close / Đóng. Vẫn không tải script của Facebook, LinkedIn, Zalo; sự kiện `blog_share` giữ nguyên (Nhi duyệt 20/12/2026).
 - Trang tiếng Việt không tự khai thẻ chia sẻ (404, đã gửi báo giá, lỗi báo giá) có mô tả và og:locale tiếng Việt thay cho bản tiếng Anh. Mọi loại trang đã kiểm có đủ og:image, og:title, og:description, twitter:card.
 - Trang chủ, khối "What you can hold us to" / "Những điều WingX cam kết": bỏ dòng gợi ý "Click a card to see the proof" (trên điện thoại là "Tap a card…") dưới 4 thẻ ở cả hai ngôn ngữ. Thẻ vẫn lật khi bấm hoặc rê chuột (Nhi duyệt 20/12/2026).
+
+## v1.13.0 (20/12/2026)
+
+- Sửa: web thật dựng lại được sau khi dữ liệu vị trí tuyển dụng trong Sanity đổi sang dạng hai ngôn ngữ (v1.12.0 lỗi "a.replace is not a function" ở /careers/<slug>/ từ 20/12/2026 13:39).
 - Trang bài blog hiện khối biểu đồ thanh (một cột, nhóm, chồng, khoảng) và thẻ có ảnh chụp. Biểu đồ là bảng số HTML, thanh vẽ bằng CSS theo số, không phải ảnh (SPEC R17 b2).
 - Trang bài blog hiện khối số liệu dạng chữ: thẻ số liệu, checklist, mốc thời gian, bảng. Số và chữ là chữ HTML thật (Google và công cụ AI đọc được), đánh số chung với hình ("Figure n."), có dòng Source. Bảng rộng cuộn ngang trong khung riêng trên điện thoại (SPEC R17 b1).
 - Studio: thân bài có thêm 6 loại khối số liệu dạng chữ (Thẻ số liệu, Checklist, Mốc thời gian, Biểu đồ thanh, Thẻ có ảnh chụp, Bảng) để sửa bài sau khi đăng, cùng luật kiểm tra với `post:check` (SPEC R17 a3).
