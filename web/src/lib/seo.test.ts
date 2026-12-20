@@ -168,6 +168,23 @@ describe('postOgImage', () => {
 });
 
 // SPEC R9: mỗi bài có schema Article.
+describe('articleJsonLd: dateModified (SPEC R16 mục 7)', () => {
+  const base = {
+    title: 'T',
+    description: 'D',
+    slug: 's',
+    publishedAt: '2026-12-18',
+    cover: null,
+  };
+  it('có ngày cập nhật thì dùng ngày cập nhật, không thì ngày đăng', () => {
+    const site = 'https://wingx-logistics.vn';
+    expect(articleJsonLd({ ...base, updatedAt: '2026-12-22' }, site).dateModified).toBe(
+      '2026-12-22',
+    );
+    expect(articleJsonLd({ ...base, updatedAt: null }, site).dateModified).toBe('2026-12-18');
+  });
+});
+
 describe('articleJsonLd', () => {
   const ld = articleJsonLd(
     {
@@ -187,6 +204,7 @@ describe('articleJsonLd', () => {
       headline: 'HCMC warehouses are 99.1% full',
       description: 'What to do before Tet.',
       datePublished: '2026-12-18',
+      dateModified: '2026-12-18',
       mainEntityOfPage: 'https://wingx-logistics.vn/blog/hcmc-full/',
       inLanguage: 'en',
       image: [

@@ -118,6 +118,8 @@ interface ArticleInput {
   description: string;
   slug: string;
   publishedAt: string;
+  /** Ngày cập nhật của bản này (SPEC R16 mục 7). */
+  updatedAt?: string | null | undefined;
   cover: { url: string; alt: string } | null;
 }
 
@@ -132,6 +134,7 @@ export function articleJsonLd(post: ArticleInput, siteUrl: string, l: Locale = '
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
     mainEntityOfPage: `${root}${PAGE_PATHS.blog[l]}${post.slug}/`,
     inLanguage: l,
     image: [abs(postOgImage(post.cover, post.title).url)],

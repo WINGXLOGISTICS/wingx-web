@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { bannedTerms, postText, validatePost, type PostDraft } from './validate';
+import { seriesBySlug, TOPICS } from './taxonomy';
+import { bannedTerms, postText, updatedAtIssue, validatePost, type PostDraft } from './validate';
 
 // SPEC R9b: lệnh post:check / post:publish kiểm tra bài trước khi ghi lên Sanity,
 // vì ghi qua API thì Sanity nhận cả bài thiếu ô.
@@ -191,5 +192,108 @@ describe('postText và bannedTerms', () => {
 
   it('đọc danh sách tên: bỏ dòng trống và dòng bắt đầu bằng #', () => {
     expect(bannedTerms('# ghi chú\n\n  Tên A \nTên B\n')).toEqual(['Tên A', 'Tên B']);
+  });
+});
+
+describe('chủ đề và loạt bài (SPEC R16 mục 3, 10)', () => {
+  it('9 chủ đề theo đúng thứ tự cột Topics', () => {
+    expect(TOPICS.map((t) => t.slug)).toEqual([
+      'market-news',
+      'e-commerce',
+      'customs-and-regulations',
+      'warehousing',
+      'costs-and-tips',
+      'by-industry',
+      'our-warehouses',
+      'why-wingx',
+      'glossary',
+    ]);
+  });
+
+  it('3 chủ đề mới nhận được trong post:check', () => {
+    for (const slug of ['e-commerce', 'customs-and-regulations', 'warehousing'])
+      expect(errorsOf((p) => (p.topic = slug))).toEqual([]);
+  });
+
+  it('loạt đầu tiên có tên hai ngôn ngữ', () => {
+    expect(seriesBySlug('customs-rules-2027')).toEqual({
+      slug: 'customs-rules-2027',
+      en: 'Customs rules 2027',
+      vi: 'Quy định hải quan 2027',
+    });
+    expect(seriesBySlug('nope')).toBeNull();
+  });
+});
+
+describe('validatePost: ngày cập nhật (SPEC R16 mục 7)', () => {
+  const opts = { today: '2026-12-22' };
+  it('không có ngày cập nhật vẫn đạt', () => {
+    expect(errorsOf(() => {}, opts)).toEqual([]);
+  });
+
+  it('bằng ngày đăng hoặc giữa ngày đăng và hôm nay thì đạt', () => {
+    expect(errorsOf((p) => (p.updatedAt = '2026-12-19'), opts)).toEqual([]);
+    expect(errorsOf((p) => (p.updatedAt = '2026-12-22'), opts)).toEqual([]);
+  });
+
+  it('sớm hơn ngày đăng thì lỗi', () => {
+    expect(errorsOf((p) => (p.updatedAt = '2026-12-18'), opts)).toEqual([
+      expect.stringMatching(/^updatedAt: .*sớm hơn ngày đăng/),
+    ]);
+  });
+
+  it('sau hôm nay thì lỗi', () => {
+    expect(errorsOf((p) => (p.updatedAt = '2026-12-23'), opts)).toEqual([
+      expect.stringMatching(/^updatedAt: .*sau hôm nay/),
+    ]);
+  });
+
+  it('ngày không có thật thì lỗi', () => {
+    expect(errorsOf((p) => (p.updatedAt = '2026-02-30'), opts)).toEqual([
+      expect.stringMatching(/^updatedAt: phải là ngày có thật/),
+    ]);
+  });
+
+  it('updatedAtIssue dùng chung cho Studio', () => {
+    expect(updatedAtIssue('2026-12-20', '2026-12-19', '2026-12-22')).toBeNull();
+    expect(updatedAtIssue('2026-12-18', '2026-12-19', '2026-12-22')).toMatch(/sớm hơn/);
+    expect(updatedAtIssue('', '2026-12-19', '2026-12-22')).toBeNull();
+  });
+});
+
+describe('validatePost: loạt bài (SPEC R16 mục 10)', () => {
+  it('có loạt và số phần thì đạt', () => {
+    expect(
+      errorsOf((p) => {
+        p.series = 'customs-rules-2027';
+        p.seriesPart = 2;
+      }),
+    ).toEqual([]);
+  });
+
+  it('loạt không có trong danh sách thì lỗi', () => {
+    expect(
+      errorsOf((p) => {
+        p.series = 'made-up';
+        p.seriesPart = 1;
+      }),
+    ).toEqual([expect.stringMatching(/^series: phải là một trong customs-rules-2027/)]);
+  });
+
+  it('có loạt mà thiếu số phần, hoặc ngược lại, thì lỗi', () => {
+    expect(errorsOf((p) => (p.series = 'customs-rules-2027'))).toEqual([
+      expect.stringMatching(/^seriesPart: /),
+    ]);
+    expect(errorsOf((p) => (p.seriesPart = 1))).toEqual([expect.stringMatching(/^series: /)]);
+  });
+
+  it('số phần phải là số nguyên từ 1', () => {
+    for (const n of [0, 1.5, -1])
+      expect(
+        errorsOf((p) => {
+          p.series = 'customs-rules-2027';
+          p.seriesPart = n;
+        }),
+      ).toEqual([expect.stringMatching(/^seriesPart: số nguyên từ 1/)]);
   });
 });

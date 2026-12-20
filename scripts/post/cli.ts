@@ -20,7 +20,8 @@ const SITE = 'https://wingx-logistics.vn';
 const BANNED_FILE = process.env.WINGX_BANNED_NAMES ?? resolve(ROOT, '..', '.blog-banned-names.txt');
 
 async function existingPosts(): Promise<ExistingPost[]> {
-  const query = '*[_type == "post" && language == "en"]{_id, "slug": slug.current}';
+  const query =
+    '*[_type == "post" && language == "en"]{_id, "slug": slug.current, series, seriesPart}';
   const url = `https://${PROJECT}.api.sanity.io/v2025-01-01/data/query/${DATASET}?query=${encodeURIComponent(query)}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Không đọc được danh sách bài trên Sanity (HTTP ${res.status})`);

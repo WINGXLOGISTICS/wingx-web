@@ -73,6 +73,49 @@ describe('readPostDir', () => {
   });
 });
 
+describe('readPostDir: ngày cập nhật và loạt bài (SPEC R16 mục 7, 10)', () => {
+  const withMeta = (file: string, lines: string) =>
+    variant(file, (s) => s.replace(/\n---\n/, `\n${lines}\n---\n`));
+
+  it('mỗi bản có ngày cập nhật riêng; bản Việt lấy loạt bài từ bản Anh', () => {
+    const dir = withMeta(
+      'post.md',
+      'updatedAt: 2026-12-19\nseries: customs-rules-2027\nseriesPart: 2',
+    );
+    writeFileSync(
+      join(dir, 'post.vi.md'),
+      readFileSync(join(dir, 'post.vi.md'), 'utf8').replace(
+        /\n---\n/,
+        '\nupdatedAt: 2026-12-20\n---\n',
+      ),
+    );
+    const { en, vi, errors } = readPostDir(dir);
+    expect(errors).toEqual([]);
+    expect(en).toMatchObject({
+      updatedAt: '2026-12-19',
+      series: 'customs-rules-2027',
+      seriesPart: 2,
+    });
+    expect(vi).toMatchObject({
+      updatedAt: '2026-12-20',
+      series: 'customs-rules-2027',
+      seriesPart: 2,
+    });
+  });
+
+  it('không có ngày cập nhật thì để trống, bản Việt không lấy ngày của bản Anh', () => {
+    const { en, vi } = readPostDir(withMeta('post.md', 'updatedAt: 2026-12-19'));
+    expect(en.updatedAt).toBe('2026-12-19');
+    expect(vi.updatedAt).toBeUndefined();
+    expect(readPostDir(FIXTURE).en).not.toHaveProperty('series');
+  });
+
+  it('bản Việt không được đặt loạt bài', () => {
+    const dir = withMeta('post.vi.md', 'series: customs-rules-2027');
+    expect(readPostDir(dir).errors).toEqual([expect.stringMatching(/post\.vi\.md.*series/)]);
+  });
+});
+
 describe('imageInfo', () => {
   it('đọc kích thước PNG', () => {
     expect(imageInfo(readFileSync(join(FIXTURE, 'cover.png')))).toEqual({
@@ -169,6 +212,24 @@ describe('checkPost', () => {
     ).toEqual([]);
   });
 
+  it('loạt bài: hai bài cùng loạt trùng số phần thì báo lỗi', () => {
+    const dir = variant('post.md', (s) =>
+      s.replace(/\n---\n/, '\nseries: customs-rules-2027\nseriesPart: 1\n---\n'),
+    );
+    const other = { _id: 'post-a-en', slug: 'a', series: 'customs-rules-2027', seriesPart: 1 };
+    expect(checkPost(dir, { ...opts, existing: [other] }).errors).toEqual([
+      expect.stringMatching(/seriesPart: .*phần 1.*"a"/),
+    ]);
+    expect(checkPost(dir, { ...opts, existing: [{ ...other, seriesPart: 2 }] }).errors).toEqual([]);
+  });
+
+  it('ngày cập nhật sớm hơn ngày đăng: lỗi ở bản đó', () => {
+    const dir = variant('post.vi.md', (s) =>
+      s.replace(/\n---\n/, '\nupdatedAt: 2026-12-01\n---\n'),
+    );
+    expect(checkPost(dir, opts).errors).toEqual([expect.stringMatching(/^vi: updatedAt: /)]);
+  });
+
   it('tên chủ kho: lỗi ở bản có tên', () => {
     const dir = variant('post.vi.md', (s) => s.replace('Phần một', 'Kho Acme Owner'));
     expect(checkPost(dir, { ...opts, bannedNames: ['Acme Owner'] }).errors).toEqual([
@@ -217,6 +278,26 @@ describe('toDocuments', () => {
       _key: 's0',
       _type: 'source',
     });
+  });
+
+  it('ghi ngày cập nhật và loạt bài khi có, không có thì không ghi ô (SPEC R16)', () => {
+    const plain = toDocuments(read(), FIXTURE);
+    for (const d of plain) {
+      expect(d).not.toHaveProperty('updatedAt');
+      expect(d).not.toHaveProperty('series');
+      expect(d).not.toHaveProperty('seriesPart');
+    }
+    const r = read();
+    Object.assign(r.en, { updatedAt: '2026-12-19', series: 'customs-rules-2027', seriesPart: 1 });
+    Object.assign(r.vi, { series: 'customs-rules-2027', seriesPart: 1 });
+    const [en, vi] = toDocuments(r, FIXTURE);
+    expect(en).toMatchObject({
+      updatedAt: '2026-12-19',
+      series: 'customs-rules-2027',
+      seriesPart: 1,
+    });
+    expect(vi).toMatchObject({ series: 'customs-rules-2027', seriesPart: 1 });
+    expect(vi).not.toHaveProperty('updatedAt');
   });
 
   it('bài nên đọc thành reference tới _id bài đã có', () => {

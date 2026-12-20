@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Blog có 3 chủ đề mới: E-commerce (Thương mại điện tử), Customs and regulations (Hải quan và quy định), Warehousing (Kho bãi). Cột Topics xếp lại theo thứ tự đã chốt; chủ đề chưa có bài vẫn ẩn (SPEC R16 a).
+- Bài blog có thêm 3 ô không bắt buộc trong Studio và post.md: ngày cập nhật (`updatedAt`, riêng từng bản ngôn ngữ), loạt bài (`series`) và phần thứ (`seriesPart`). post:check và Studio kiểm tra cùng luật. Google thấy ngày cập nhật qua `dateModified` và `lastmod` trong sitemap; thứ tự bài vẫn theo ngày đăng. Giao diện ngày cập nhật và khung loạt bài ở PR sau (SPEC R16 a).
 - Email báo giá gửi khách theo ngôn ngữ của trang khách đã gửi form: gửi từ trang tiếng Việt thì nhận email tiếng Việt (số dạng 1.000, ngày dạng 05/01/2027, viết tắt chuyên ngành viết đủ lần đầu). Email cho team giữ như cũ. Đẩy Apps Script khi phát hành (SPEC R14 f).
 - Blog tiếng Việt: /vi/blog/, /vi/blog/chu-de/<chủ đề>/ và từng bài, chỉ hiện bài tiếng Việt. Bài có bản dịch thì nút EN | VI dẫn thẳng sang bài kia, có hreflang hai chiều và cả hai bản trong sitemap (SPEC R14 e).
 - post:check: bài tiếng Việt viết tắt chuyên ngành lần đầu mà chưa viết đủ như bảng thuật ngữ thì báo lỗi (SPEC R14 e).
