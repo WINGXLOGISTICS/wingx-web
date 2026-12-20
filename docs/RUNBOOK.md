@@ -147,7 +147,37 @@ Không có file seed. Số trên trang (dải số ở Transport, About us) nh�
 - Duyệt: điền "Người duyệt" và "Ngày duyệt", bấm Publish, rồi dựng lại web thật (tag mới hoặc chạy workflow `deploy` với target production). Trang, link ở chân trang, link ở form báo giá và dòng trong sitemap cùng hiện.
 - Sửa nội dung sau này: sửa trong Studio, đổi "Ngày cập nhật", dựng lại web.
 
-## Xóa dữ liệu quá hạn (SPEC R8 Đợt 3, mục 3)
+## Chữ hai ngôn ngữ trong Sanity (SPEC R14 mục 4)
+
+Từ R14, ô chữ của kho, dịch vụ vận tải, số liệu, địa chỉ công ty và Privacy là ô `{ en, vi }`, hiện cạnh nhau trong Studio. Ô tiếng Việt trống thì Studio cảnh báo (vẫn Publish được), web tiếng Việt dùng tạm bản tiếng Anh, và log dựng web có dòng `i18n: N ô Sanity chưa có bản tiếng Việt: ...` để bổ sung.
+
+Dữ liệu cũ chuyển sang ô mới bằng `scripts/i18n-migrate.mjs`, một lần, lúc phát hành R14. **Thứ tự quan trọng**: web đang chạy bản cũ đọc ô cũ, nên chỉ chuyển dữ liệu sau khi web và Studio bản mới đã lên.
+
+1. Phát hành bản có R14 (web, Studio). Web và Studio bản mới đọc được cả dữ liệu cũ lẫn mới.
+2. Đẩy Apps Script bản mới (`clasp push`, cùng PR f). Email báo giá đọc địa chỉ ở cả hai dạng.
+3. Nhi tạo token Editor trong sanity.io/manage (project zr3zhc01, API, Tokens), chỉ dùng trong terminal, không lưu vào repo. Xóa token sau khi xong.
+4. Chạy thử trên bản sao dataset (Nhi tự gõ, token dán trong terminal):
+
+   ```bash
+   cd studio && npx sanity dataset copy production r14-copy
+   ```
+
+   ```bash
+   SANITY_WRITE_TOKEN=... node scripts/i18n-migrate.mjs --dataset r14-copy
+   ```
+
+   ```bash
+   SANITY_WRITE_TOKEN=... node scripts/i18n-migrate.mjs --dataset r14-copy --apply
+   ```
+
+   Lệnh không có `--apply` chỉ in những gì sẽ đổi. Chạy lại lần nữa phải ra "0 cần đổi".
+5. Chạy thật trên `production` (hai lệnh như trên, đổi `r14-copy` thành `production`), rồi dựng lại web (workflow `content-rebuild`). Xóa bản sao: `npx sanity dataset delete r14-copy`.
+
+Ghi chú:
+- Bản dịch lấy từ `scripts/i18n-vi.json` (khóa là chữ tiếng Anh). Chữ chưa có trong file thì chỉ có bản tiếng Anh; script in danh sách để bổ sung trong Studio.
+- Script chuyển cả bản nháp (`drafts.`) và kiểm tra `_rev`: document vừa sửa trong Studio lúc chạy thì bỏ qua, chạy lại là xong.
+- File seed cũ (`studio/seed/*.ndjson`) vẫn tạo ô dạng cũ. Nhập lại từ seed thì chạy lại script sau khi nhập.
+
 
 Đúng như trang Privacy: lead xóa sau 24 tháng từ lần liên hệ cuối (lúc nhận form hoặc lần gửi báo giá cuối), lượt gửi form (IP băm) xóa sau 1 ngày.
 
