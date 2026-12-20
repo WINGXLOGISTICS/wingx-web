@@ -218,6 +218,17 @@ final class ApplyHandlerTest extends TestCase
         self::assertNull(JobDirectory::fromFile($this->dir . '/khong-co.json')->title('marketing-intern'));
     }
 
+    public function testCvDirFromConfigOrBesideIt(): void
+    {
+        $config = $this->dir . '/wingx-config.php';
+        self::assertSame('/x/cv', CvStorage::dirFor(['cv_dir' => '/x/cv'], $config));
+        self::assertSame('', CvStorage::dirFor([], $config)); // chưa có thư mục cv/
+        mkdir($this->dir . '/cv');
+        self::assertSame($this->dir . '/cv', CvStorage::dirFor([], $config));
+        self::assertSame('', CvStorage::dirFor([], ''));
+        rmdir($this->dir . '/cv');
+    }
+
     public function testCvPathOnlyForRefs(): void
     {
         $this->expectException(\InvalidArgumentException::class);

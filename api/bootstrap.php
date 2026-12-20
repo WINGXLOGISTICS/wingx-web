@@ -7,12 +7,18 @@ foreach (['QuoteRules', 'LeadStore', 'PdoLeadStore', 'Forwarder', 'AppsScriptFor
     require_once __DIR__ . '/src/' . $class . '.php';
 }
 
-/** @return array<string, string> */
-function wingx_config(): array
+function wingx_config_path(): string
 {
     // Đường dẫn file cấu hình đặt bằng SetEnv trong .htaccess của từng môi trường.
     $path = getenv('WINGX_CONFIG') ?: ($_SERVER['WINGX_CONFIG'] ?? $_SERVER['REDIRECT_WINGX_CONFIG'] ?? '');
-    if (!is_string($path) || $path === '' || !is_file($path)) {
+    return is_string($path) ? $path : '';
+}
+
+/** @return array<string, string> */
+function wingx_config(): array
+{
+    $path = wingx_config_path();
+    if ($path === '' || !is_file($path)) {
         throw new RuntimeException('WINGX_CONFIG chưa đặt hoặc không có file');
     }
     $config = require $path;
