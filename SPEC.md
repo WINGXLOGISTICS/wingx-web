@@ -1475,14 +1475,18 @@ Vì vậy:
 - Tạo khóa API trong Umami Cloud (chỉ đọc nếu Umami cho chọn) và tự dán vào GitHub Secret `UMAMI_API_KEY` ở mức repo. Báo Claude "đã dán", không gửi khóa qua chat.
 - Duyệt chữ mới trong bảng "Chữ mới" (hoặc để Claude dùng như trên, theo cách R14 "không duyệt từng trang").
 
+### Nhi đã chốt (20/12/2026, qua phiên nội dung blog)
+
+1. Thẻ lớn tính là 1 trong 5 bài đầu (thẻ lớn và 4 thẻ nhỏ).
+2. Mặc định xếp theo "Mới nhất". Nút "Đọc nhiều" chỉ xuất hiện khi đã có khóa API Umami.
+
 ### Nhi cần chốt
 
-1. **Thẻ lớn có tính vào 5 bài đầu không?** Mặc định: có (thẻ lớn + 4 thẻ nhỏ).
-2. **"Đọc nhiều" tính theo gì?** Mặc định: lượt xem trang bài trong 90 ngày. Cách khác: số lần đọc tới 75% (`blog_read`), sát hơn nhưng ít số hơn.
-3. **Chưa đủ dữ liệu thì làm gì với nút "Đọc nhiều"?** Mặc định: ẩn nút (dưới 100 lượt xem hoặc dưới 5 bài có lượt xem). Cách khác: hiện nút nhưng xếp như Mới nhất.
-4. **Zalo:** WingX Logistics có Zalo Official Account không? Mặc định: không dùng, nút Zalo mở bảng chia sẻ của điện thoại hoặc sao chép link (mục 5). Nếu có, khung "Follow WingX" có thể thêm link Zalo.
-5. **Chỗ đặt nút chia sẻ:** mặc định chỉ ở cuối bài. Cách khác: thêm một hàng dưới dòng thông tin đầu bài.
-6. **Loạt bài để ở đâu:** mặc định trong code (`packages/blog`, như chủ đề), thêm loạt là một PR nhỏ. Cách khác: loại nội dung riêng trong Sanity, phiên nội dung tạo trong Studio, nhưng phải sửa thêm `post:publish`.
+1. **"Đọc nhiều" tính theo gì?** Mặc định: lượt xem trang bài trong 90 ngày. Cách khác: số lần đọc tới 75% (`blog_read`), sát hơn nhưng ít số hơn.
+2. **Đã có khóa nhưng chưa đủ dữ liệu thì làm gì với nút "Đọc nhiều"?** Mặc định: ẩn nút (dưới 100 lượt xem hoặc dưới 5 bài có lượt xem). Cách khác: hiện nút nhưng xếp như Mới nhất.
+3. **Zalo:** WingX Logistics có Zalo Official Account không? Mặc định: không dùng, nút Zalo mở bảng chia sẻ của điện thoại hoặc sao chép link (mục 5). Nếu có, khung "Follow WingX" có thể thêm link Zalo.
+4. **Chỗ đặt nút chia sẻ:** mặc định chỉ ở cuối bài. Cách khác: thêm một hàng dưới dòng thông tin đầu bài.
+5. **Loạt bài để ở đâu:** mặc định trong code (`packages/blog`, như chủ đề), thêm loạt là một PR nhỏ. Cách khác: loại nội dung riêng trong Sanity, phiên nội dung tạo trong Studio, nhưng phải sửa thêm `post:publish`.
 
 Mặc định Claude đề xuất, Nhi không cần chốt nếu đồng ý: tên và slug 3 chủ đề mới, thứ tự chủ đề ở mục 3, 5 bài mỗi lần "Xem thêm", UTM `blog-share`, thanh tiến độ 3 px màu cam, "Mới nhất" xếp theo ngày đăng.
 
