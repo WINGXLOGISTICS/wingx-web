@@ -8,7 +8,6 @@ import styles from './warehouse.module.css';
 /**
  * Thanh "Get a quote" dính đáy trên điện thoại (SPEC R8 Đợt 2, mục 3). Chỉ trang kho.
  * Ẩn khi nút báo giá trong trang (#quote-cta) đang hiện, để không có 2 nút giống nhau cùng lúc.
- * Bấm thì dùng link của nút trong trang, nên mang theo diện tích, số tháng đang nhập.
  */
 export function QuoteBar({
   name,
@@ -39,14 +38,7 @@ export function QuoteBar({
       hidden={!show}
     >
       <span className={styles.quoteBarName}>{name}</span>
-      <a
-        className="btn"
-        href={href}
-        onClick={(e) => {
-          const cta = document.getElementById('quote-cta') as HTMLAnchorElement | null;
-          if (cta) e.currentTarget.href = cta.href;
-        }}
-      >
+      <a className="btn" href={href}>
         {detail.quoteBar.cta}
       </a>
     </div>

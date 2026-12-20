@@ -32,13 +32,13 @@ export const tracking = {
       a: `Email ${email}${hotline ? ` or call ${hotline}` : ''} with your order number. Your coordinator replies as soon as possible.`,
     },
   ],
-  cards: (hasPrices: boolean) => [
+  cards: [
     {
       title: 'Prices and quotes',
-      // SPEC R8 Đợt 3, mục 6: không hứa bảng giá. Có bảng giá đã xác nhận thì mở máy tính giá.
-      text: 'Pick a warehouse to see a reference price for your space, or ask us for a full quote.',
-      cta: 'Estimate a price',
-      href: hasPrices ? '/#estimate' : (routes.quote as string),
+      // SPEC R18 mục 7: không còn khung ước tính giá; báo giá qua email.
+      text: 'Tell us what you need and we send a quote with every fee written out.',
+      cta: 'Get a quote',
+      href: routes.quote as string,
     },
     {
       title: 'Find a warehouse',
@@ -86,12 +86,12 @@ const vi: TrackingText = {
       a: `Gửi email tới ${email}${hotline ? ` hoặc gọi ${hotline}` : ''} kèm mã đơn hàng. Điều phối viên của bạn sẽ trả lời sớm nhất có thể.`,
     },
   ],
-  cards: (hasPrices: boolean) => [
+  cards: [
     {
       title: 'Giá và báo giá',
-      text: 'Chọn một kho để xem giá tham khảo cho diện tích bạn cần, hoặc nhờ WingX báo giá đầy đủ.',
-      cta: 'Ước tính giá',
-      href: hasPrices ? `${localizedPath('home', 'vi')}#estimate` : localizedPath('quote', 'vi'),
+      text: 'Cho WingX biết bạn cần gì, WingX gửi báo giá ghi rõ từng khoản phí.',
+      cta: 'Nhận báo giá',
+      href: localizedPath('quote', 'vi'),
     },
     {
       title: 'Tìm kho',

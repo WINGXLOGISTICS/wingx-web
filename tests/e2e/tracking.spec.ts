@@ -57,7 +57,10 @@ test('câu hỏi mở được, thẻ cuối trang dẫn đúng chỗ, không c�
     'href',
     '/en/quote/',
   );
-  await expect(page.getByText(/reference price for your space/)).toBeVisible();
+  await expect(page.locator('main').getByRole('link', { name: 'Get a quote' })).toHaveAttribute(
+    'href',
+    '/en/quote/',
+  );
   expect(await page.locator('body').innerText()).not.toMatch(/\[[A-Za-z0-9 ]+\]|\{\{/);
 });
 
@@ -67,15 +70,12 @@ test('không có lỗi axe serious hoặc critical', async ({ page }) => {
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
 });
 
-// SPEC R8 Đợt 3, mục 6: thẻ giá không hứa bảng giá, mở máy tính giá trang chủ.
-test('thẻ "Prices and quotes" trỏ máy tính giá', async ({ page }) => {
+// SPEC R8 Đợt 3, mục 6 và R18 mục 7: thẻ giá không hứa bảng giá, không mở máy tính giá.
+test('thẻ "Prices and quotes" dẫn tới báo giá', async ({ page }) => {
   await page.goto('/en/tracking/');
   await expect(page.getByText('Warehouse rates for all')).toHaveCount(0);
   await expect(
-    page.getByText('Pick a warehouse to see a reference price for your space'),
+    page.getByText('Tell us what you need and we send a quote with every fee written out.'),
   ).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Estimate a price' })).toHaveAttribute(
-    'href',
-    '/#estimate',
-  );
+  await expect(page.getByRole('link', { name: 'Estimate a price' })).toHaveCount(0);
 });

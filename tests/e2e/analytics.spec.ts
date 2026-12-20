@@ -11,7 +11,6 @@ const ALLOWED: Record<string, string[]> = {
   quote_start: ['service'],
   form_error: ['fields'],
   contact_click: ['channel', 'place'],
-  estimate_used: [],
   blog_read: ['slug'],
 };
 
@@ -37,15 +36,6 @@ function expectClean(list: Call[]) {
 test('web không phải production: không tải script Umami', async ({ page }) => {
   await page.goto('/en/');
   await expect(page.locator('script[src*="umami"]')).toHaveCount(0);
-});
-
-test('bảng giá ước tính: estimate_used một lần mỗi lần tải trang', async ({ page }) => {
-  await fakeUmami(page);
-  await page.goto('/en/');
-  const area = page.getByLabel('Area (m²)');
-  await area.fill('300');
-  await area.fill('400');
-  expect((await calls(page)).filter(([n]) => n === 'estimate_used')).toEqual([['estimate_used']]);
 });
 
 test('bấm email ở chân trang: contact_click', async ({ page }) => {
