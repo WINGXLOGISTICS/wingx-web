@@ -10,12 +10,11 @@ import {
   type ApplyInput,
   type CvInfo,
 } from '@wingx/careers';
-import { careers } from '@/content/careers';
-import { CAREERS_PATH } from '@/lib/careers';
+import { careersText } from '@/content/careers';
+import type { Locale } from '@/lib/i18n/locales';
+import { pagePath } from '@/lib/i18n/routes';
 import q from '@/components/quote/quote.module.css';
 import styles from './apply.module.css';
-
-const t = careers.form;
 
 /** Cỡ và 8 byte đầu của file, để kiểm tra PDF thật như PHP (ApplyRules::cvInfo). */
 async function readCv(file: File | undefined): Promise<CvInfo> {
@@ -52,11 +51,15 @@ export function ApplyForm({
   jobSlug,
   email,
   privacyHref,
+  locale = 'en',
 }: {
   jobSlug: string;
   email: string;
   privacyHref: string | null;
+  locale?: Locale;
 }) {
+  const t = careersText[locale].form;
+  const failed = careersText[locale].failed;
   const form = useRef<HTMLFormElement>(null);
   const [cv, setCv] = useState<CvInfo>(null);
   const [errors, setErrors] = useState<ApplyField[]>([]);
@@ -147,7 +150,10 @@ export function ApplyForm({
     }
   }
 
-  if (sent) return <SentPanel refCode={sent.ref} email={sent.email} headingRef={sentHeading} />;
+  if (sent)
+    return (
+      <SentPanel refCode={sent.ref} email={sent.email} headingRef={sentHeading} locale={locale} />
+    );
 
   const has = (f: ApplyField) => errors.includes(f);
   const cvMessage = () => {
@@ -176,6 +182,8 @@ export function ApplyForm({
         onChange={onChange}
       >
         <input type="hidden" name="job" value={jobSlug} />
+        {/* Ngôn ngữ của email xác nhận và trang đã gửi/lỗi (SPEC R15 mục 10). */}
+        <input type="hidden" name="lang" value={locale} />
         {/* Chống bot: người dùng không thấy ô này. */}
         <div className={q.trap} aria-hidden="true">
           <label>
@@ -301,7 +309,9 @@ export function ApplyForm({
           </label>
           <select className={q.input} id="apply-found_via" name="found_via" {...a11y('found_via')}>
             {FOUND_VIA.map((v) => (
-              <option key={v}>{v}</option>
+              <option key={v} value={v}>
+                {t.foundViaOptions[v] ?? v}
+              </option>
             ))}
           </select>
           {err('found_via')}
@@ -339,18 +349,17 @@ export function ApplyForm({
 
       {failure ? (
         <aside className={styles.failure} role="alert">
-          <p className={styles.failureTitle}>{careers.failed.title}</p>
+          <p className={styles.failureTitle}>{failed.title}</p>
           <p>
             {failure === 'rate' ? (
-              careers.failed.rate
+              failed.rate
             ) : failure === 'closed' ? (
               <>
-                {careers.failed.closed} <a href={CAREERS_PATH}>{careers.failed.back}</a>
+                {failed.closed} <a href={pagePath('careers', locale)}>{failed.back}</a>
               </>
             ) : (
               <>
-                {careers.failed.body[0]} <a href={`mailto:${email}`}>{email}</a>{' '}
-                {careers.failed.body[1]}
+                {failed.body[0]} <a href={`mailto:${email}`}>{email}</a> {failed.body[1]}
               </>
             )}
           </p>
@@ -367,12 +376,14 @@ export function SentPanel({
   refCode,
   email,
   headingRef,
+  locale = 'en',
 }: {
   refCode: string | null;
   email: string;
   headingRef?: Ref<HTMLHeadingElement>;
+  locale?: Locale;
 }) {
-  const s = careers.sent;
+  const s = careersText[locale].sent;
   return (
     <div className={styles.sent}>
       <h2 ref={headingRef} tabIndex={-1} className={styles.sentTitle}>
@@ -395,7 +406,7 @@ export function SentPanel({
         </div>
       ) : null}
       <p>{s.next}</p>
-      <a className={styles.textLink} href={CAREERS_PATH}>
+      <a className={styles.textLink} href={pagePath('careers', locale)}>
         {s.others}
       </a>
     </div>
@@ -403,10 +414,10 @@ export function SentPanel({
 }
 
 /** Trang /careers/sent/?id=…: đọc mã trên địa chỉ sau khi trang tải (trang tĩnh). */
-export function SentFromQuery() {
+export function SentFromQuery({ locale = 'en' }: { locale?: Locale }) {
   const [ref, setRef] = useState<string | null>(null);
   useEffect(() => {
     setRef(new URLSearchParams(window.location.search).get('id'));
   }, []);
-  return <SentPanel refCode={ref} email="" />;
+  return <SentPanel refCode={ref} email="" locale={locale} />;
 }

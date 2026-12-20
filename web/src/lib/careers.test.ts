@@ -5,6 +5,7 @@ import {
   jobDescriptionHtml,
   jobPath,
   jobPostingJsonLd,
+  jobSections,
   jobsIndex,
   sortJobs,
   type JobOpening,
@@ -129,5 +130,34 @@ describe('jobsIndex', () => {
       org: { legalName: 'WINGX Investment JSC', address: '22C Dong Xoai, Tan Binh Ward' },
     });
     expect(jobsIndex([]).org).toEqual({ legalName: '', address: '' });
+  });
+});
+
+// Bản tiếng Việt (SPEC R15 mục 10).
+describe('theo ngôn ngữ', () => {
+  it('nhãn hình thức và lương "Thỏa thuận" bằng tiếng Việt', () => {
+    expect(cardChips(job({ pay: 'Thỏa thuận', experience: 'Từ 3 năm' }), 'vi')).toEqual([
+      'Toàn thời gian',
+      'Từ 3 năm',
+      'Lương thỏa thuận',
+    ]);
+    expect(cardChips(job({ employmentType: 'internship', pay: 'Có lương' }), 'vi')[0]).toBe(
+      'Thực tập',
+    );
+  });
+
+  it('địa chỉ trang chi tiết và tên mục bản tiếng Việt', () => {
+    expect(jobPath('marketing-intern', 'vi')).toBe('/vi/tuyen-dung/marketing-intern/');
+    expect(jobSections(job(), 'vi').map((s) => s.title)).toEqual([
+      'Bạn sẽ làm',
+      'Bạn cần có',
+      'Quyền lợi',
+    ]);
+  });
+
+  it('JobPosting của trang tiếng Việt trỏ về địa chỉ tiếng Việt, mô tả dùng tên mục tiếng Việt', () => {
+    const ld = jobPostingJsonLd(job(), null, 'https://wingx-logistics.vn', 'vi');
+    expect(ld.url).toBe('https://wingx-logistics.vn/vi/tuyen-dung/marketing-intern/');
+    expect(ld.description).toContain('<h3>Bạn sẽ làm</h3>');
   });
 });
