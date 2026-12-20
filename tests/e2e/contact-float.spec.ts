@@ -156,3 +156,14 @@ for (const width of [390, 768, 1080]) {
     }
   });
 }
+
+// Nhi đổi 20/12/2026 (SPEC R18 mục 4): nút dùng icon chat (bóng thoại có 3 chấm) thay icon điện thoại.
+test('nút dùng icon chat, không còn icon điện thoại', async ({ page }) => {
+  await page.goto('/');
+  const icon = page
+    .getByRole('button', { name: 'Liên hệ WingX' })
+    .locator('span[aria-hidden="true"]');
+  await expect(icon).toHaveAttribute('style', /wingx-chat-white\.svg/);
+  const res = await page.request.get('/icons/wingx-chat-white.svg');
+  expect(res.status()).toBe(200);
+});
