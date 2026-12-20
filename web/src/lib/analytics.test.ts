@@ -1,5 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { EVENTS, contactType, eventData, readDone, track, umamiScript } from './analytics';
+import {
+  EVENTS,
+  contactPlace,
+  contactType,
+  eventData,
+  readDone,
+  track,
+  umamiScript,
+} from './analytics';
 
 // SPEC R12 Đợt 2: Umami Cloud, không gửi dữ liệu cá nhân.
 const ID = '3f2a1c9e-1b2d-4c5e-8f90-1234567890ab';
@@ -23,12 +31,12 @@ describe('umamiScript', () => {
 });
 
 describe('EVENTS', () => {
-  it('đúng 7 sự kiện và khóa trong SPEC (R12, R16 mục 5)', () => {
+  it('đúng 7 sự kiện và khóa trong SPEC (R12, R16 mục 5, R18 mục 4)', () => {
     expect(EVENTS).toEqual({
       lead_submitted: ['service'],
       quote_start: ['service'],
       form_error: ['fields'],
-      contact_click: ['type'],
+      contact_click: ['channel', 'place'],
       estimate_used: [],
       blog_read: ['slug'],
       blog_share: ['network', 'place', 'slug'],
@@ -67,9 +75,12 @@ describe('track', () => {
   it('gửi tên sự kiện và dữ liệu đã lọc', () => {
     const fn = vi.fn();
     (globalThis as { umami?: unknown }).umami = { track: fn };
-    track('contact_click', { type: 'hotline' });
+    track('contact_click', { channel: 'hotline', place: 'footer' });
     track('estimate_used');
-    expect(fn.mock.calls).toEqual([['contact_click', { type: 'hotline' }], ['estimate_used']]);
+    expect(fn.mock.calls).toEqual([
+      ['contact_click', { channel: 'hotline', place: 'footer' }],
+      ['estimate_used'],
+    ]);
   });
 
   it('Umami báo lỗi thì không làm hỏng trang', () => {
@@ -83,7 +94,8 @@ describe('track', () => {
 });
 
 describe('contactType', () => {
-  it('nhận ra hotline, email, LinkedIn, Facebook', () => {
+  it('nhận ra hotline, email, Zalo, LinkedIn, Facebook', () => {
+    expect(contactType('https://zalo.me/0389001004')).toBe('zalo');
     expect(contactType('tel:0389001004')).toBe('hotline');
     expect(contactType('mailto:info@wingx-logistics.vn')).toBe('email');
     expect(contactType('https://www.linkedin.com/company/wingx')).toBe('linkedin');
@@ -95,6 +107,17 @@ describe('contactType', () => {
     expect(contactType('/quote/')).toBeNull();
     expect(contactType('https://evil.example/?linkedin.com')).toBeNull();
     expect(contactType('https://notfacebook.com/')).toBeNull();
+    expect(contactType('https://zalo.me.evil.test/1')).toBeNull();
+  });
+});
+
+describe('contactPlace', () => {
+  it('chỉ nhận float, footer, contact (SPEC R18 mục 4)', () => {
+    expect(contactPlace('float')).toBe('float');
+    expect(contactPlace('footer')).toBe('footer');
+    expect(contactPlace('contact')).toBe('contact');
+    expect(contactPlace('header')).toBeUndefined();
+    expect(contactPlace(undefined)).toBeUndefined();
   });
 });
 

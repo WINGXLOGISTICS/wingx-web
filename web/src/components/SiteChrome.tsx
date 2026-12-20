@@ -4,6 +4,8 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { HtmlLang } from '@/components/i18n/HtmlLang';
 import { RevealOnScroll } from '@/components/shared/RevealOnScroll';
 import { ContactClicks } from '@/components/shared/ContactClicks';
+import { ContactFloat } from '@/components/shared/ContactFloat';
+import { contactChannels } from '@/lib/footer';
 import { SourceCapture } from '@/components/shared/SourceCapture';
 import type { Locale } from '@/lib/i18n/locales';
 import { homeText } from '@/content/home';
@@ -30,6 +32,7 @@ export async function SiteChrome({ locale, children }: { locale: Locale; childre
       <RevealOnScroll />
       <SourceCapture />
       <ContactClicks />
+      <ContactFloat links={contactChannels(settings)} label={homeText[locale].chrome.float} />
       <SiteFooter
         settings={settings}
         showPrivacy={showPrivacy}

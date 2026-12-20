@@ -1,0 +1,118 @@
+/* Nút liên hệ nổi (SPEC R18 mục 4): góc dưới cạnh phải, xổ dọc lên trên. */
+.float {
+  position: fixed;
+  right: var(--wx-space-16);
+  bottom: var(--wx-space-24);
+  z-index: 4;
+  display: flex;
+  /* Nút trước danh sách trong mã (Tab đi từ nút vào các kênh), danh sách hiện phía trên. */
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: var(--wx-space-12);
+}
+
+.float[data-hidden] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--wx-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.float[data-open] .list {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wx-space-8);
+  min-height: 44px;
+  padding: 0 4px 0 14px;
+  border: 1px solid var(--wx-line);
+  border-radius: 999px;
+  background: var(--wx-surface-raised);
+  box-shadow: var(--wx-shadow-e2);
+  color: var(--wx-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.item:hover,
+.item:focus-visible {
+  border-color: var(--wx-cta);
+  color: var(--wx-cta);
+}
+
+.bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--wx-cta);
+  box-shadow: var(--wx-shadow-e3);
+  color: var(--wx-on-cta);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--wx-cta-hover);
+}
+
+.item:focus-visible,
+.toggle:focus-visible {
+  outline: 2px solid var(--wx-focus);
+  outline-offset: 2px;
+}
+
+.mask {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.bubble .mask {
+  width: 22px;
+  height: 22px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float,
+  .list {
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease,
+      visibility 0.18s;
+  }
+
+  .toggle {
+    transition: background-color 0.15s;
+  }
+}

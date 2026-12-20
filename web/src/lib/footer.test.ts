@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { footerLines, socialLinks } from './footer';
+import { contactChannels, footerDetails, footerParent, footerLines, socialLinks } from './footer';
 
 const base = {
   email: 'info@wingx-logistics.vn',
   hotline: null,
   legalName: null,
+  legalNameVi: null,
   taxCode: null,
   address: null,
   headOffice: null,
@@ -56,5 +57,99 @@ describe('socialLinks', () => {
     expect(socialLinks({ ...base, facebookUrl: 'https://facebook.com.evil.test/' })).toEqual([]);
     expect(socialLinks({ ...base, facebookUrl: 'javascript:alert(1)' })).toEqual([]);
     expect(socialLinks(null)).toEqual([]);
+  });
+});
+
+// SPEC R18 mục 5: chân trang gọn, dòng thuộc về Công ty Cổ phần Đầu tư WingX.
+const real = {
+  ...base,
+  hotline: '0389 001 004',
+  legalName: 'WINGX INVESTMENT JOINT STOCK COMPANY',
+  taxCode: '0319776319',
+  address: '22C Đồng Xoài,\nPhường Tân Bình',
+  headOffice: 'Số 1 Đường A',
+  transportLicence: '792665629/GPKDVT',
+};
+
+describe('footerParent', () => {
+  it('bản Anh: legalName viết hoa chữ đầu, giữ WingX', () => {
+    expect(footerParent(real, 'en')).toBe(
+      'WingX Logistics is part of WingX Investment Joint Stock Company',
+    );
+    expect(footerParent({ ...real, legalName: 'WingX Investment JSC' }, 'en')).toBe(
+      'WingX Logistics is part of WingX Investment JSC',
+    );
+  });
+
+  it('bản Việt: dùng legalNameVi, chưa có thì dùng tên mặc định', () => {
+    expect(footerParent(real, 'vi')).toBe(
+      'WingX Logistics là thương hiệu thuộc Công ty Cổ phần Đầu tư WingX',
+    );
+    expect(footerParent({ ...real, legalNameVi: '  Công ty Mẫu ' }, 'vi')).toBe(
+      'WingX Logistics là thương hiệu thuộc Công ty Mẫu',
+    );
+    const old = { ...real } as Partial<typeof real>;
+    delete old.legalNameVi;
+    expect(footerParent(old as typeof real, 'vi')).toBe(
+      'WingX Logistics là thương hiệu thuộc Công ty Cổ phần Đầu tư WingX',
+    );
+  });
+
+  it('chưa có dữ liệu Sanity: vẫn có dòng thuộc về', () => {
+    expect(footerParent(null, 'en')).toBe(
+      'WingX Logistics is part of WingX Investment Joint Stock Company',
+    );
+  });
+});
+
+describe('footerDetails', () => {
+  it('văn phòng, mã số thuế, điện thoại, email; không có trụ sở chính và giấy phép', () => {
+    expect(footerDetails(real, 'en')).toEqual([
+      { key: 'office', text: 'Office: 22C Đồng Xoài, Phường Tân Bình' },
+      { key: 'tax', text: 'Tax code: 0319776319' },
+      { key: 'phone', text: 'Hotline: 0389 001 004', href: 'tel:0389001004' },
+      { key: 'email', text: 'info@wingx-logistics.vn', href: 'mailto:info@wingx-logistics.vn' },
+    ]);
+    expect(footerDetails(real, 'vi').map((d) => d.text)).toEqual([
+      'Văn phòng: 22C Đồng Xoài, Phường Tân Bình',
+      'Mã số thuế: 0319776319',
+      'Hotline: 0389 001 004',
+      'info@wingx-logistics.vn',
+    ]);
+    const all = JSON.stringify(footerDetails(real, 'vi'));
+    expect(all).not.toMatch(/GPKDVT|Số 1 Đường A|Trụ sở/);
+  });
+
+  it('ô trống thì bỏ; email luôn có', () => {
+    expect(footerDetails({ ...base, email: '' }, 'en')).toEqual([
+      { key: 'email', text: 'info@wingx-logistics.vn', href: 'mailto:info@wingx-logistics.vn' },
+    ]);
+    expect(footerDetails(null, 'en')).toHaveLength(1);
+  });
+});
+
+describe('contactChannels', () => {
+  it('Zalo theo hotline (bỏ khoảng trắng), email, LinkedIn, Facebook', () => {
+    expect(
+      contactChannels({
+        ...real,
+        linkedinUrl: 'https://www.linkedin.com/company/wingx-logistics/',
+        facebookUrl: 'https://www.facebook.com/wingxlogistics/',
+      }),
+    ).toEqual([
+      { channel: 'zalo', label: 'Zalo', href: 'https://zalo.me/0389001004' },
+      { channel: 'email', label: 'Email', href: 'mailto:info@wingx-logistics.vn' },
+      {
+        channel: 'linkedin',
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/company/wingx-logistics/',
+      },
+      { channel: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/wingxlogistics/' },
+    ]);
+  });
+
+  it('thiếu hotline hoặc link thì bỏ kênh đó', () => {
+    expect(contactChannels({ ...base, hotline: '  ' }).map((c) => c.channel)).toEqual(['email']);
+    expect(contactChannels(null).map((c) => c.channel)).toEqual(['email']);
   });
 });

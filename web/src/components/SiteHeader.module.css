@@ -21,9 +21,16 @@
   box-shadow: var(--wx-shadow-e2);
 }
 
+/* Logo to hơn (SPEC R18 mục 1): 40 px, điện thoại 34 px; thanh vẫn cao --wx-nav-height. */
 .logo {
   display: block;
-  height: 30px;
+  height: 40px;
+}
+
+@media (max-width: 767px) {
+  .logo {
+    height: 34px;
+  }
 }
 
 .links {

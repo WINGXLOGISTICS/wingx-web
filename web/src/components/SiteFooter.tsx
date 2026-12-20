@@ -1,13 +1,15 @@
 import type { SiteSettings } from '@/lib/sanity';
-import { footerLines, socialLinks } from '@/lib/footer';
+import { footerDetails, footerParent, socialLinks } from '@/lib/footer';
 import { homeText } from '@/content/home';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedPath } from '@/lib/i18n/routes';
-import { site } from '@/lib/site';
 import { withBlogLink } from '@/lib/blog';
 import styles from './SiteFooter.module.css';
 
-/** Chân trang. Thông tin pháp nhân lấy từ Sanity; mục nào trống thì không hiện. */
+/**
+ * Chân trang gọn (SPEC R18 mục 5): logo, link, mạng xã hội; một cụm chữ nhỏ (văn phòng, mã số
+ * thuế, điện thoại, email) và dòng thuộc Công ty Cổ phần Đầu tư WingX kèm logo WingX Holdings.
+ */
 export function SiteFooter({
   settings,
   showPrivacy = false,
@@ -22,27 +24,10 @@ export function SiteFooter({
   showBlog?: boolean;
 }) {
   const { nav, chrome } = homeText[locale];
-  const company = footerLines(settings, locale);
-  const email = settings?.email || site.email;
-  // Icon: SPEC R8, chân trang. Hotline từ bộ thương hiệu; email vẽ theo kiểu utility; logo hãng.
-  const social = { LinkedIn: 'linkedin-white.svg', Facebook: 'facebook-white.svg' } as const;
-  const contacts: { href: string; label: string; icon: string; rel?: string }[] = [
-    { href: `mailto:${email}`, label: email, icon: 'wingx-email-white.svg' },
-    ...(settings?.hotline
-      ? [
-          {
-            href: `tel:${settings.hotline.replace(/\s+/g, '')}`,
-            label: settings.hotline,
-            icon: 'wingx-hotline-white.svg',
-          },
-        ]
-      : []),
-    ...socialLinks(settings).map((l) => ({
-      ...l,
-      icon: social[l.label as keyof typeof social],
-      rel: 'me noopener',
-    })),
-  ];
+  const details = footerDetails(settings, locale);
+  // Logo hãng ở chân trang (SPEC R8, ngoại lệ icon trong CLAUDE.md).
+  const icons = { LinkedIn: 'linkedin-white.svg', Facebook: 'facebook-white.svg' } as const;
+  const social = socialLinks(settings);
 
   // Link điều hướng lấy từ menu (một nguồn), thêm nút báo giá (SPEC R8 Đợt 3, mục 4).
   const navLinks = [
@@ -53,17 +38,10 @@ export function SiteFooter({
   ];
 
   return (
-    <footer className={styles.footer} data-theme="dark">
+    <footer className={styles.footer} data-theme="dark" data-contact-place="footer">
       <img src="/ghost-x.svg" alt="" aria-hidden="true" className={styles.ghost} />
-      <div className={`wrap ${styles.row}`}>
+      <div className={`wrap ${styles.top}`}>
         <img src="/logo-reversed.svg" alt="WingX Logistics" className={styles.logo} />
-        {company.length > 0 && (
-          <div className={styles.legal}>
-            {company.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-        )}
         <nav className={styles.nav} aria-label={chrome.footer}>
           <ul>
             {navLinks.map((l) => (
@@ -75,21 +53,48 @@ export function SiteFooter({
             ))}
           </ul>
         </nav>
-        <ul className={styles.contact} aria-label={chrome.contact}>
-          {contacts.map((c) => (
-            <li key={c.href}>
-              <a className={styles.chip} href={c.href} {...(c.rel ? { rel: c.rel } : {})}>
-                <span
-                  data-icon
-                  aria-hidden="true"
-                  className={styles.icon}
-                  style={{ ['--icon' as string]: `url(/icons/${c.icon})` }}
-                />
-                {c.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {social.length > 0 && (
+          <ul className={styles.social} aria-label={chrome.social}>
+            {social.map((l) => (
+              <li key={l.href}>
+                <a className={styles.iconLink} href={l.href} rel="me noopener" aria-label={l.label}>
+                  <span
+                    data-icon
+                    aria-hidden="true"
+                    className={styles.icon}
+                    style={{
+                      ['--icon' as string]: `url(/icons/${icons[l.label as keyof typeof icons]})`,
+                    }}
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className="wrap">
+        <div className={styles.bottom}>
+          <address className={styles.details}>
+            <ul aria-label={chrome.contact}>
+              {details.map((d) => (
+                <li key={d.key}>{d.href ? <a href={d.href}>{d.text}</a> : d.text}</li>
+              ))}
+            </ul>
+          </address>
+          <p className={styles.parent}>
+            <picture>
+              <source srcSet="/brand/wingx-holdings.webp" type="image/webp" />
+              <img
+                src="/brand/wingx-holdings.png"
+                alt="WingX Holdings"
+                width={159}
+                height={64}
+                className={styles.holdings}
+              />
+            </picture>
+            <span>{footerParent(settings, locale)}</span>
+          </p>
+        </div>
       </div>
     </footer>
   );
