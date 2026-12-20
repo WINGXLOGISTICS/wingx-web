@@ -65,12 +65,12 @@ test('trang chủ tiếng Việt: chữ tiếng Việt, menu dẫn tới trang t
 
 test('nút EN | VI chuyển đúng trang kho, hai chiều', async ({ page, isMobile }) => {
   await page.goto('/warehouse/song-than-3/');
-  if (isMobile) await page.getByText('Menu', { exact: true }).click();
+  if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await page.locator('a[hreflang="vi"]:visible').first().click();
   await expect(page).toHaveURL(/\/vi\/kho-bai\/song-than-3\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
   await expect(page.locator('h1')).toContainText('Kho ');
-  if (isMobile) await page.getByText('Menu', { exact: true }).click();
+  if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
   await page.locator('a[hreflang="en"]:visible').first().click();
   await expect(page).toHaveURL(/\/warehouse\/song-than-3\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -183,7 +183,7 @@ test.describe('blog tiếng Việt', () => {
     expect(html).toMatch(/hrefLang="en" href="https?:\/\/[^"]+\/blog\/sample-post-for-tests\/"/);
     expect(html).toContain('"inLanguage":"vi"');
     await page.goto('/blog/sample-post-for-tests/');
-    if (isMobile) await page.getByText('Menu', { exact: true }).click();
+    if (isMobile) await page.locator('header').getByRole('button', { name: 'Menu' }).click();
     await page.locator('a[hreflang="vi"]:visible').first().click();
     await expect(page).toHaveURL(/\/vi\/blog\/bai-mau-de-test\/$/);
   });
