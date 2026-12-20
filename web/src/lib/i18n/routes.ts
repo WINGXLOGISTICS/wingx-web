@@ -29,6 +29,8 @@ export const VI_PAGES: ReadonlySet<PageKey> = new Set<PageKey>([
   'warehouse',
   'transport',
   'allInOne',
+  'about',
+  'tracking',
 ]);
 
 export const pagePath = (key: PageKey, l: Locale): string => PAGE_PATHS[key][l];

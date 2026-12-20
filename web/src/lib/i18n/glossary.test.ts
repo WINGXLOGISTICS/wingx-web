@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { aboutText } from '../../content/about';
 import { allInOneText } from '../../content/all-in-one';
+import { notFoundText } from '../../content/not-found';
+import { trackingText } from '../../content/tracking';
 import { homeText } from '../../content/home';
 import { transportText } from '../../content/transport';
 import { warehouseText } from '../../content/warehouse';
@@ -39,6 +42,9 @@ describe('chữ tiếng Việt trên các trang đúng quy tắc viết tắt', 
     warehouse: warehouseText.vi,
     transport: transportText.vi,
     allInOne: allInOneText.vi,
+    about: aboutText.vi,
+    tracking: trackingText.vi,
+    notFound: notFoundText.vi,
   };
   for (const [name, text] of Object.entries(pages)) {
     it(name, () => {
