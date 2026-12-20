@@ -8,7 +8,7 @@ import { trackingText } from '../../content/tracking';
 import { homeText } from '../../content/home';
 import { transportText } from '../../content/transport';
 import { warehouseText } from '../../content/warehouse';
-import { firstUseIssues, glossaryNote, GLOSSARY } from './glossary';
+import { firstUseIssues, glossaryEnglish, glossaryNote, GLOSSARY } from './glossary';
 
 /** Mọi chữ trong một object nội dung, theo thứ tự khai báo (gần với thứ tự trên trang). */
 function strings(v: unknown): string[] {
@@ -76,4 +76,17 @@ describe('chữ tiếng Việt trên các trang đúng quy tắc viết tắt', 
       expect(firstUseIssues(strings(text).join('\n'))).toEqual([]);
     });
   }
+});
+
+// SPEC R18 mục 9a: thẻ "Chỉ vận tải" ghi viết tắt trong <abbr>, title là tên tiếng Anh đầy đủ.
+describe('glossaryEnglish', () => {
+  it('lấy tên tiếng Anh đầy đủ trong bảng', () => {
+    expect(glossaryEnglish('FCL')).toBe('Full Container Load');
+    expect(glossaryEnglish('LTL')).toBe('Less than Truckload');
+  });
+
+  it('không có trong bảng hoặc không có tên tiếng Anh thì null', () => {
+    expect(glossaryEnglish('XYZ')).toBeNull();
+    expect(glossaryEnglish('KCN')).toBeNull();
+  });
 });
