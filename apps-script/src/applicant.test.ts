@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   APPLICANT_HEADERS,
+  applicantCutoff,
+  expiredApplicantRows,
   applicantRow,
   cvFileName,
   isRef,
@@ -47,5 +49,28 @@ describe('sheet Applicants', () => {
     expect(isRef('UV-2612-0418')).toBe(true);
     expect(isRef('WX-2026-0001')).toBe(false);
     expect(isRef('UV-2612-0418/../x')).toBe(false);
+  });
+});
+
+describe('xóa hồ sơ quá 12 tháng', () => {
+  const now = new Date('2027-12-21T03:00:00Z');
+
+  it('lùi đúng 12 tháng', () => {
+    expect(applicantCutoff(now).toISOString()).toBe('2026-12-21T03:00:00.000Z');
+  });
+
+  it('chọn dòng nộp trước mốc, từ dưới lên; bỏ qua ngày hỏng', () => {
+    const values = [
+      ['Mã hồ sơ', 'Nộp lúc', 'Email'],
+      ['UV-2612-0001', '2026-12-20T09:12:00+07:00', 'a@a.vn'], // quá hạn
+      ['UV-2612-0002', '2026-12-22T09:12:00+07:00', 'b@b.vn'], // còn hạn
+      ['UV-2612-0003', '', 'c@c.vn'], // không có ngày: giữ, Nhi xem tay
+      ['UV-2612-0004', '2026-12-01T09:12:00+07:00', 'd@d.vn'], // quá hạn
+    ];
+    expect(expiredApplicantRows(values, now)).toEqual([5, 2]);
+  });
+
+  it('sheet chưa có cột Nộp lúc thì không xóa gì', () => {
+    expect(expiredApplicantRows([['Email'], ['a@a.vn']], now)).toEqual([]);
   });
 });

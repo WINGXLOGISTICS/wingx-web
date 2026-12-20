@@ -13,6 +13,8 @@ import {
   APPLICANT_SHEET,
   applicantRow,
   cvFileName,
+  applicantCutoff,
+  expiredApplicantRows,
   isRef,
   roleFolderName,
   type Application,
@@ -107,18 +109,50 @@ function saveApplicant(app: Application, cv: string) {
   }
 }
 
-/** Chạy hằng tuần bằng trigger Nhi tạo trong giao diện Apps Script (RUNBOOK): xóa lead quá 24 tháng từ lần liên hệ cuối (trang Privacy, SPEC R8 Đợt 3, mục 3). */
+/**
+ * Chạy hằng tuần bằng trigger Nhi tạo trong giao diện Apps Script (RUNBOOK):
+ * - xóa lead quá 24 tháng từ lần liên hệ cuối (trang Privacy, SPEC R8 Đợt 3, mục 3);
+ * - xóa hồ sơ ứng tuyển quá 12 tháng: dòng tab Applicants và file CV trong Drive (SPEC R15 mục 7).
+ */
 export function purgeOld() {
   const props = PropertiesService.getScriptProperties();
+  const now = new Date();
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
+  let done = 0;
   try {
-    const sheet = SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getSheetByName('Leads');
-    if (!sheet || sheet.getLastRow() < 2) return 0;
-    const rows = expiredRows(sheet.getDataRange().getDisplayValues(), new Date());
-    rows.forEach((r) => sheet.deleteRow(r));
-    return rows.length;
+    const book = SpreadsheetApp.openById(props.getProperty('SHEET_ID'));
+    for (const [name, pick] of [
+      ['Leads', expiredRows],
+      [APPLICANT_SHEET, expiredApplicantRows],
+    ] as const) {
+      const sheet = book.getSheetByName(name);
+      if (!sheet || sheet.getLastRow() < 2) continue;
+      const rows = pick(sheet.getDataRange().getDisplayValues(), now);
+      rows.forEach((r) => sheet.deleteRow(r));
+      done += rows.length;
+    }
   } finally {
     lock.releaseLock();
   }
+  return done + purgeCvFiles(props.getProperty('APPLICANTS_FOLDER_ID'), now);
+}
+
+/** Bỏ vào thùng rác file CV tạo trước mốc 12 tháng, trong các thư mục vị trí của "Applicants". */
+function purgeCvFiles(folderId: string | null, now: Date): number {
+  if (!folderId) return 0;
+  const limit = applicantCutoff(now).getTime();
+  let n = 0;
+  const roles = DriveApp.getFolderById(folderId).getFolders();
+  while (roles.hasNext()) {
+    const files = roles.next().getFiles();
+    while (files.hasNext()) {
+      const f = files.next();
+      if (f.getDateCreated().getTime() < limit) {
+        f.setTrashed(true);
+        n++;
+      }
+    }
+  }
+  return n;
 }
