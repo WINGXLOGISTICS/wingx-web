@@ -27,6 +27,7 @@ declare const SpreadsheetApp: {
   openById(id: string | null): {
     getSheetByName(name: string): GasSheet | null;
     insertSheet(name: string): GasSheet;
+    getUrl(): string;
   };
   newDataValidation(): {
     requireValueInList(
@@ -62,4 +63,26 @@ declare const HtmlService: {
   createHtmlOutput(html: string): GasHtml;
   createHtmlOutputFromFile(name: string): GasHtml;
 };
-declare const Utilities: { formatDate(d: Date, tz: string, fmt: string): string };
+declare const Utilities: {
+  formatDate(d: Date, tz: string, fmt: string): string;
+  base64Decode(s: string): number[];
+  newBlob(data: number[], contentType: string, name: string): unknown;
+};
+interface GasFile {
+  getUrl(): string;
+  getName(): string;
+  getDateCreated(): Date;
+  setTrashed(trashed: boolean): GasFile;
+}
+interface GasIterator<T> {
+  hasNext(): boolean;
+  next(): T;
+}
+interface GasFolder {
+  getFoldersByName(name: string): GasIterator<GasFolder>;
+  getFolders(): GasIterator<GasFolder>;
+  getFiles(): GasIterator<GasFile>;
+  createFolder(name: string): GasFolder;
+  createFile(blob: unknown): GasFile;
+}
+declare const DriveApp: { getFolderById(id: string | null): GasFolder };

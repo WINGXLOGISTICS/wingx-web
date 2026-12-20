@@ -13,6 +13,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Luật kiểm tra form ứng tuyển (R15 b1): tên, điện thoại, email, CV là PDF thật tới 5 MB, link, lý do tối đa 500 ký tự, nguồn, đồng ý lưu 12 tháng. Web và PHP dùng chung một file luật và một bộ ca kiểm thử. Form chưa hiện trên web.
 - /api/apply.php nhận hồ sơ ứng tuyển (R15 b2): kiểm tra lại ở máy chủ, chống spam như form báo giá, cấp mã UV-<yymm>-<số>, lưu bảng `applications` và CV ngoài public_html. Chỉ nhận cho vị trí đang mở (api/jobs.json sinh lúc build). Form trên web làm ở PR sau.
 - Form ứng tuyển cuối trang từng vị trí (R15 b3): họ tên, điện thoại, email, CV PDF tới 5 MB, link, lý do, nguồn, đồng ý lưu 12 tháng. Kiểm tra ngay ở trình duyệt (đọc phần đầu file, không tin đuôi). Gửi xong hiện mã hồ sơ và nhắc xem spam; lỗi thì mời thử lại hoặc gửi CV qua info@. Có trang /careers/sent/ và /careers/error/ cho trình duyệt tắt JavaScript.
+- Apps Script nhận hồ sơ ứng tuyển (R15 c1): ghi 1 dòng vào tab "Applicants" và cất CV vào thư mục Drive của vị trí, trả link CV và link sheet. Cần Nhi đặt `APPLICANTS_FOLDER_ID` và cho phép quyền Drive (RUNBOOK).
 
 ## v1.11.0 (19/12/2026)
 
