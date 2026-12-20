@@ -5,6 +5,12 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 ## Unreleased
 
 - Bỏ hiệu ứng vệt cam chạy ngang tiêu đề khối khi cuộn (Nhi, 20/12/2026); tiêu đề khối đứng yên ở mọi trang, cả bản Việt và bản Anh.
+- Trang chủ, khối giá trị: tiêu đề mới "Đặt chữ tín lên hàng đầu." / "Trust comes first." (thay "Mỗi lời hứa đều có bằng chứng ở mặt sau." / "Every promise has proof on the back."). Vài câu tiếng Việt ở trang chủ và About viết lại cho tự nhiên hơn.
+- Trang chủ, khối "WingX khác biệt thế nào" / "How WingX is different": thẻ "Công nghệ" ngắn lại, có danh sách OMS – quản lý đơn hàng, WMS – quản lý kho, TMS – quản lý vận tải (bản Anh: order, warehouse, transport management). 3 thẻ cân nhau.
+- Điện thoại (đến 767 px): ẩn thẻ minh họa "một hóa đơn" ở trang chủ và hero trang Trọn gói, cả hai ngôn ngữ. Máy tính bảng và máy tính giữ nguyên.
+- About: trên điện thoại, 4 thẻ giá trị và 4 bước xếp 1 cột, tiêu đề như "Accountable", "Transparent", "Partner warehouses" không còn tràn ra ngoài thẻ.
+- Bỏ các câu còn sót từ trước R18: mô tả trang Kho không còn "diện tích trống cập nhật <ngày>"; "ảnh thật, diện tích trống thật" ở About và trang chủ bỏ phần diện tích trống; "được trả lời nhanh như nhau" / "the same reply time" đổi thành "được chăm sóc như nhau" / "the same care". Trang chủ (tên bài có CFS) và trang Trọn gói (tab LCL, LTL) viết đủ từ viết tắt ở lần đầu (rà sau phát hành R18).
+- Nút liên hệ nổi dùng icon chat (bóng thoại có 3 chấm) thay icon điện thoại.
 
 ## v1.14.1 (20/12/2026)
 

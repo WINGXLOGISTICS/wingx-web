@@ -355,3 +355,10 @@
     grid-auto-columns: 85%;
   }
 }
+
+/* Dòng viết đủ từ viết tắt lấy từ Sanity (SPEC R14 mục 8), cỡ như dòng ở bộ lọc trang Kho. */
+.gloss {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}

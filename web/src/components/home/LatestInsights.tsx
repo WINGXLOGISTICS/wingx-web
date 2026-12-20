@@ -3,6 +3,7 @@ import { Carousel } from '@/components/shared/Carousel';
 import { homeText } from '@/content/home';
 import { coverImage, type PostSummary } from '@/lib/blog';
 import { formatDate } from '@/lib/i18n/format';
+import { glossaryNote } from '@/lib/i18n/glossary';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedPath, postPath } from '@/lib/i18n/routes';
 import styles from './home.module.css';
@@ -15,6 +16,8 @@ import styles from './home.module.css';
  */
 export function LatestInsights({ posts, locale }: { posts: PostSummary[]; locale: Locale }) {
   const { latest } = homeText[locale];
+  // Tên bài lấy từ Sanity, có thể có từ viết tắt (CFS...): viết đủ trước các thẻ (SPEC R14 mục 8).
+  const note = locale === 'vi' ? glossaryNote(posts.map((p) => p.title)) : null;
   return (
     <section
       id="latest-insights"
@@ -33,6 +36,7 @@ export function LatestInsights({ posts, locale }: { posts: PostSummary[]; locale
               <h2 id="latest-insights-title" className="h2">
                 {latest.title}
               </h2>
+              {note && <p className={`muted ${styles.gloss}`}>{note}</p>}
             </div>
           }
           aside={

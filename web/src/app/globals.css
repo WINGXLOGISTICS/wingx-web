@@ -121,6 +121,15 @@ img {
   gap: var(--wx-space-12);
 }
 
+/* Thẻ minh họa (mock card) chỉ có nghĩa khi đứng cạnh chữ trên màn hình rộng: điện thoại (đến 767 px)
+   ẩn hẳn, không chiếm chỗ, không đọc, không focus (Nhi yêu cầu 20/12/2026, SPEC R18 mục 13).
+   Không dùng cho thứ có thông tin hay hành động thật: nút, form, bảng, bản đồ, số liệu. */
+@media (max-width: 767px) {
+  .mock-card {
+    display: none;
+  }
+}
+
 /* Chữ */
 .eb {
   margin: 0;

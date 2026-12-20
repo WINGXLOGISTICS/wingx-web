@@ -15,6 +15,8 @@ import { getSiteData } from '@/lib/sanity';
 import { BreadcrumbLd, JsonLd } from '@/components/shared/JsonLd';
 import { serviceJsonLd } from '@/lib/seo';
 import { site } from '@/lib/site';
+import { glossaryNote } from '@/lib/i18n/glossary';
+import { serviceTitle } from '@/lib/transport-view';
 
 // Thân trang trọn gói, dùng chung cho /all-in-one/ và /vi/tron-goi/ (SPEC R14).
 export const allInOneMeta = (locale: Locale): Metadata =>
@@ -29,6 +31,9 @@ export async function AllInOnePage({ locale }: { locale: Locale }) {
   const allInOne = allInOneText[locale];
   const { hero, invoice, warehouse, transport, port, plans } = allInOne;
   const path = pagePath('allInOne', locale);
+  // Tên dịch vụ vận tải lấy từ Sanity (FCL, LCL...): viết đủ ngay dưới tiêu đề khối Vận tải
+  // (SPEC R14 mục 8). Không dựa vào hóa đơn mẫu phía trên vì điện thoại ẩn hình đó.
+  const transportNote = locale === 'vi' ? glossaryNote(transportServices.map(serviceTitle)) : null;
 
   return (
     <>
@@ -88,6 +93,7 @@ export async function AllInOnePage({ locale }: { locale: Locale }) {
                   <div className={styles.stack12}>
                     <p className="eb">{transport.eyebrow}</p>
                     <h2 className="h2">{transport.title}</h2>
+                    {transportNote && <p className={`muted ${styles.gloss}`}>{transportNote}</p>}
                   </div>
                   <a className="lk" href={localizedPath('transport', locale)}>
                     {transport.more}

@@ -120,6 +120,7 @@
 }
 
 .value {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -131,6 +132,8 @@
 
 .valueTitle {
   margin: 0;
+  /* Phòng khi thẻ vẫn hẹp hơn từ dài ("Accountable", "Transparent"). */
+  overflow-wrap: anywhere;
   font-size: 25px;
   line-height: 1.3;
   font-weight: 600;
@@ -148,5 +151,13 @@
 
   .band .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Điện thoại: 4 thẻ giá trị và 4 bước xếp 1 cột; 2 cột làm tiêu đề ("Accountable", "Partner
+   warehouses") tràn khỏi thẻ ở 360–390 px (Nhi báo 20/12/2026). */
+@media (max-width: 599px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

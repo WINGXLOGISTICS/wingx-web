@@ -47,7 +47,38 @@ test('Home tiếng Việt: khối "WingX khác biệt thế nào" có 3 ý', asy
     'Giải pháp trọn gói',
     'Kết nối',
   ]);
-  await expect(block).toContainText('OMS (Order Management System');
+  // Nhi sửa 20/12/2026: danh sách ngắn, không giải nghĩa tiếng Anh (ngoại lệ R14 mục 8).
+  await expect(block.locator('li ul li')).toHaveText([
+    'OMS – quản lý đơn hàng',
+    'WMS – quản lý kho',
+    'TMS – quản lý vận tải',
+  ]);
+  await expect(block).not.toContainText('Order Management System');
+});
+
+// Nhi sửa 20/12/2026 (SPEC R18 mục 15): 3 thẻ cân nhau ở 1440 px, chênh không quá khoảng 15%.
+for (const l of LOCALES) {
+  test(`Home ${l}: 3 thẻ "khác biệt" cân nhau ở 1440 px`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'chỉ đo ở 1440 px');
+    await page.goto(pagePath('home', l));
+    const cards = page.locator('section[aria-labelledby="different"] > div > ul > li');
+    const heights = await cards.evaluateAll((els) =>
+      els.map((c) => c.getBoundingClientRect().height),
+    );
+    expect(heights).toHaveLength(3);
+    expect(Math.max(...heights) / Math.min(...heights)).toBeLessThanOrEqual(1.15);
+  });
+}
+
+test('Home tiếng Anh: thẻ Technology là danh sách', async ({ page }) => {
+  await page.goto(pagePath('home', 'en'));
+  const block = page.getByRole('region', { name: 'How WingX is different' });
+  await expect(block).toContainText('WingX has its own tech team building software for customers:');
+  await expect(block.locator('li ul li')).toHaveText([
+    'OMS – order management',
+    'WMS – warehouse management',
+    'TMS – transport management',
+  ]);
 });
 
 // Tìm chữ trong toàn bộ bản build (HTML, dữ liệu RSC, JS, sitemap): "Xong khi" của R18.
