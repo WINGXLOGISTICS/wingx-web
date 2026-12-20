@@ -217,12 +217,11 @@
   text-align: center;
 }
 
-/* Key facts + dịch vụ */
+/* Key facts, mẫu A (SPEC R18 mục 19): 4 ô số liệu, dưới là 2 thẻ trắng. */
 .below {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--wx-gutter);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-24);
   margin-top: var(--wx-space-48);
 }
 
@@ -238,10 +237,6 @@
   line-height: 1.5;
 }
 
-.services + .gloss {
-  margin: var(--wx-space-12) 0 0;
-}
-
 .h3 {
   margin: 0 0 20px;
   font-size: 25px;
@@ -250,14 +245,14 @@
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--wx-space-12);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--wx-space-16);
   margin: 0;
 }
 
 .fact {
-  padding: var(--wx-space-16);
-  border-radius: var(--wx-radius-card);
+  padding: 20px;
+  border-radius: var(--wx-radius-block);
   background: var(--wx-surface-raised);
 }
 
@@ -265,61 +260,191 @@
   font-size: 13px;
 }
 
-.fact dd {
-  margin: 6px 0 0;
+/* Icon utility ở trên nhãn: mặt nạ CSS, màu theo chữ chính. */
+.fact dt::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-bottom: var(--wx-space-12);
+  background: var(--wx-text);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
-.wide {
-  grid-column: 1 / -1;
+.fact dd {
+  margin: var(--wx-space-4) 0 0;
 }
 
 .value {
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.4;
 }
 
-.big {
-  font-size: 22px;
-}
-
-.fact .small {
-  margin-top: var(--wx-space-4);
+.small {
   font-size: 12px;
 }
 
-.services {
-  margin: 0;
-  padding: var(--wx-space-8) var(--wx-space-24);
-  list-style: none;
-  border-radius: var(--wx-radius-card);
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--wx-space-24);
+  align-items: start;
+}
+
+.card {
+  padding: var(--wx-space-24);
+  border-radius: var(--wx-radius-block);
   background: var(--wx-surface-raised);
 }
 
-.services li {
+.card .h3 {
+  font-size: 22px;
+}
+
+/* Dòng thuật ngữ đứng trước trong mã nhưng hiện dưới các nhãn. */
+.pillBox {
   display: flex;
-  justify-content: space-between;
-  gap: var(--wx-space-16);
-  padding: 14px 0;
-  border-bottom: 1px solid var(--wx-midnight-5);
+  flex-direction: column;
+}
+
+.pillBox .gloss {
+  order: 1;
+  margin: var(--wx-space-12) 0 0;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pills li {
+  padding: 6px 14px;
+  border: 1px solid var(--wx-orange-20);
+  border-radius: 999px;
+  background: var(--wx-orange-5);
+  color: var(--wx-orange-150);
+  font-size: 14px;
   font-weight: 500;
 }
 
-.services li:last-child {
-  border-bottom: 0;
-}
-
-.services .tag {
-  white-space: nowrap;
+.code {
+  font-size: 12px;
+  opacity: 0.8;
 }
 
 .note {
-  margin: var(--wx-space-12) 0 0;
+  margin: var(--wx-space-16) 0 0;
   padding: var(--wx-space-12) var(--wx-space-16);
   border: 1px solid var(--wx-orange-40);
   border-radius: var(--wx-radius-small);
   background: var(--wx-peach-20);
   font-size: 14px;
   line-height: 1.5;
+}
+
+.sub {
+  margin: var(--wx-space-24) 0 var(--wx-space-12);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: 28px;
+}
+
+.checks li::before {
+  content: '✓';
+  position: absolute;
+  top: 18px;
+  left: 2px;
+  color: var(--wx-cta);
+  font-weight: 700;
+}
+
+.checks .value {
+  font-size: 16px;
+}
+
+/* Khoảng cách: nhãn, thanh (trang trí), số km. */
+.dist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dist li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 7.5rem;
+  gap: var(--wx-space-16);
+  align-items: center;
+  padding: var(--wx-space-12) 0;
+  border-bottom: 1px solid var(--wx-line);
+}
+
+.dist li:last-child {
+  border-bottom: 0;
+}
+
+.bar {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--wx-midnight-5);
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--wx-orange-100);
+}
+
+.km {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dist + .gloss {
+  margin: var(--wx-space-12) 0 0;
+}
+
+@media (max-width: 768px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dist li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--wx-space-8);
+  }
+
+  .bar {
+    grid-column: 1 / -1;
+    order: 1;
+  }
 }
 
 /* Kho khác */
@@ -403,8 +528,7 @@
     font-size: 31px;
   }
 
-  .top,
-  .below {
+  .top {
     grid-template-columns: minmax(0, 1fr);
   }
 

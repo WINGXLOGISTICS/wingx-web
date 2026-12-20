@@ -1919,6 +1919,11 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
     - Thẻ kho chỉ hiện các dịch vụ kho đó làm (nhãn), không hiện thông số.
     - Bấm cả thẻ (ảnh, tên) đều vào trang kho, không chỉ nút "Xem kho". Một link bao trùm thẻ, không lồng link.
 19. **Kho Bình Chánh:** thêm "Thời gian thuê tối thiểu 3 tháng" / "Minimum lease: 3 months" ở phần thông tin chính (từ ô `minLeaseMonths`).
+    - **Bố cục "Thông tin chính" trang từng kho: mẫu A (Nhi chọn 20/12/2026).**
+      - Hàng 4 ô số liệu (dl/dt/dd): Diện tích, Thuê tối thiểu (không có thì "Thuê tối thiểu" theo bảng giá như cũ), Loại hàng, Bốc xếp; mỗi ô có icon utility (storage, schedule, pallet, trucking), nhãn mờ ở trên, giá trị chữ thường (không mono). Desktop 4 cột, ≤768 px 2 cột. Ô trống không hiện; diện tích số quá hạn vẫn ẩn như R8.
+      - Dưới là 2 thẻ trắng cạnh nhau (khoảng 1fr / 1.15fr, điện thoại xếp dọc), không thêm bóng, không glass.
+      - Thẻ trái "Dịch vụ tại kho" / "What this warehouse does": dịch vụ là nhãn tròn (nền orange-5, viền orange-20, chữ orange-150); dòng viết đủ thuật ngữ nằm ngay dưới các nhãn; ghi chú kho giữ nguyên; tiêu đề nhỏ "An toàn và hệ thống" / "Safety and systems" với danh sách ✓ (màu CTA) gồm PCCC, An ninh, Hệ thống, lấy nguyên chữ từ Sanity, mỗi dòng có nhãn nhỏ. Dòng trống bỏ; trống hết thì bỏ cả khối.
+      - Thẻ phải "Khoảng cách tới cảng và sân bay": mỗi dòng có nhãn, thanh ngang dài theo km / km lớn nhất (trang trí, aria-hidden) và chữ "khoảng … km"; điện thoại thì thanh xuống dòng riêng. Chú thích nguồn giữ dưới danh sách; không có dữ liệu thì ẩn thẻ.
 20. Giữ ảnh kho hiện tại; ảnh mới thay sau, không thuộc R18.
 
 ### 5. Trang khác
