@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import type { WarehousePriceTable } from '@wingx/pricing';
-import { estimateLines } from '../estimate-view';
 import { checkedLabel } from '../free-space';
 import { footerLines } from '../footer';
 import { warehouseLead, warehousesDescription } from '../page-lead';
@@ -38,38 +36,6 @@ describe('câu đầu trang và mô tả trang', () => {
 
   it('ngày kiểm tra ở ô Key facts', () => {
     expect(checkedLabel('2026-12-17', 'vi')).toBe('Cập nhật 17/12/2026');
-  });
-});
-
-describe('ước tính giá', () => {
-  const table: WarehousePriceTable = {
-    durationBands: [1, 3, 6, 12],
-    tiers: [
-      { minArea: 50, rates: [4, 3, 2, 1].map((n) => n * 10000) },
-      { minArea: 100, rates: [4, 3, 2, 1].map((n) => n * 9000) },
-    ],
-  };
-  const wh = { name: 'Sóng Thần 3', dangerousGoods: false };
-
-  it('có giá: đơn giá, tổng, ghi chú theo tiếng Việt', () => {
-    expect(estimateLines(table, wh, { area: 200, months: 6 }, 'home', 'vi')).toMatchObject({
-      rateLine: 'Sóng Thần 3: 18.000 đồng/m²/tháng × 200 m²',
-      total: '3.600.000 đồng',
-      perLine: 'mỗi tháng, giá tham khảo, chưa gồm thuế giá trị gia tăng',
-      hasPrice: true,
-    });
-  });
-
-  it('báo giá qua email và câu lỗi bằng tiếng Việt', () => {
-    expect(estimateLines(table, wh, { area: 20, months: 6 }, 'home', 'vi')).toMatchObject({
-      rateLine: 'Dưới 50 m²? WingX báo giá qua email.',
-      total: 'Liên hệ',
-      perLine: 'WingX trả lời qua email sớm nhất có thể',
-    });
-    expect(estimateLines(table, wh, { area: 1.5, months: 0 }, 'home', 'vi')).toMatchObject({
-      areaError: 'Nhập diện tích là số nguyên, ví dụ 200.',
-      monthsError: 'Nhập từ 1 đến 120 tháng.',
-    });
   });
 });
 

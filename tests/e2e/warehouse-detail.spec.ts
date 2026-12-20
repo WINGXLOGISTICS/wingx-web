@@ -39,20 +39,8 @@ test('ảnh: nút sau, nút trước quay vòng, ảnh nhỏ', async ({ page }) 
   );
 });
 
-test('ước tính giá cho kho đang xem', async ({ page }) => {
-  const result = page.locator('output');
-  await expect(result).toContainText('173,000 VND/m²/month × 200 m²');
-  await expect(result).toContainText('34,600,000 VND');
-  await page.getByLabel('Area (m²)').fill('20');
-  await expect(result).toContainText('Under 50 m²? We quote by email.');
-  await page.getByLabel('Duration (months)').fill('0');
-  await expect(page.getByText('Enter 1 to 120 months.')).toBeVisible();
-  await expect(result).not.toContainText('Under 50');
-});
-
-test('kho hàng nguy hiểm: báo giá qua email, có ghi chú MSDS', async ({ page }) => {
+test('kho hàng nguy hiểm: có ghi chú MSDS', async ({ page }) => {
   await page.goto('/en/warehouse/dangerous-goods/');
-  await expect(page.locator('output')).toContainText('quoted by email after we review your MSDS');
   await expect(page.getByText(/needs the MSDS of each product/)).toBeVisible();
 });
 

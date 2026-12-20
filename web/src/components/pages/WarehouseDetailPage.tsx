@@ -11,7 +11,6 @@ import { pagePath, warehousePath } from '@/lib/i18n/routes';
 import { FreeSpaceFact, WarehouseLeadLine } from '@/components/warehouse/FreeSpace';
 import { Gallery } from '@/components/warehouse/Gallery';
 import { PickScroll, QuoteBar } from '@/components/warehouse/QuoteBar';
-import { WarehouseEstimate } from '@/components/warehouse/WarehouseEstimate';
 import styles from '@/components/warehouse/warehouse.module.css';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { eyebrow, otherWarehouses, photoSrc, photoSrcSet } from '@/lib/warehouse-view';
@@ -112,7 +111,18 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
 
         <div className={`wrap ${styles.top}`}>
           <Gallery name={w.name} photos={w.photos} mapUrl={w.mapUrl} locale={locale} />
-          <WarehouseEstimate table={priceTable} warehouse={w} locale={locale} />
+          <aside className={styles.side}>
+            <h2 className={styles.sideTitle}>{detail.side.title}</h2>
+            <p className={`muted ${styles.sideText}`}>{detail.side.text}</p>
+            <a
+              id="quote-cta"
+              className={`btn ${styles.cta}`}
+              href={quoteHref({ service: 'warehouse', warehouse: w.slug }, locale)}
+            >
+              {detail.side.cta}
+            </a>
+            <p className={`muted ${styles.reply}`}>{detail.side.reply}</p>
+          </aside>
         </div>
         <PickScroll navId="warehouse-pick" />
         <QuoteBar

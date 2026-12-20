@@ -195,45 +195,16 @@
   box-shadow: var(--wx-shadow-e3);
 }
 
-.estimate {
-  display: flex;
-  flex-direction: column;
-  gap: var(--wx-space-8);
-}
-
-.estimateTitle {
-  margin: 0 0 var(--wx-space-8);
+.sideTitle {
+  margin: 0;
   font-size: 20px;
   font-weight: 600;
 }
 
-.label {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.field {
-  height: var(--wx-control-height-large);
-  margin-bottom: var(--wx-space-8);
-  padding: 0 14px;
-  border: 1px solid var(--wx-field-border);
-  border-radius: var(--wx-radius-small);
-  background: var(--wx-surface-raised);
-  color: var(--wx-text);
-  font-size: 17px;
-}
-
-.result {
-  display: flex;
-  flex-direction: column;
-  gap: var(--wx-space-4);
-  padding-top: var(--wx-space-16);
-  border-top: 1px solid var(--wx-midnight-20);
-  font-size: 13px;
-}
-
-.total {
-  font-size: 28px;
+.sideText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .cta {
@@ -447,18 +418,6 @@
   }
 }
 
-/* Câu lỗi dưới ô diện tích / số tháng (SPEC R8 Đợt 2, mục 2). */
-.err {
-  display: block;
-  margin-top: 4px;
-  color: var(--wx-error);
-  font-size: 13px;
-}
-
-.field[aria-invalid='true'] {
-  border-color: var(--wx-error);
-}
-
 /* Điện thoại: hàng chọn kho cuộn ngang, thanh báo giá dính đáy (SPEC R8 Đợt 2, mục 3). */
 .quoteBar {
   display: none;
@@ -503,7 +462,8 @@
   }
 
   /* Chừa chỗ để thanh không che chân trang (luôn chừa, để trang không nhảy khi thanh hiện). */
+  /* Đủ chỗ cho thanh: viền 1px + 2 x 12px + nút cao 48px + vùng an toàn, để thanh không che chân trang. */
   :global(body):has(.quoteBar) {
-    padding-bottom: 72px;
+    padding-bottom: calc(73px + env(safe-area-inset-bottom));
   }
 }

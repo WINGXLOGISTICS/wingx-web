@@ -31,13 +31,12 @@ describe('umamiScript', () => {
 });
 
 describe('EVENTS', () => {
-  it('đúng 7 sự kiện và khóa trong SPEC (R12, R16 mục 5, R18 mục 4)', () => {
+  it('đúng 6 sự kiện và khóa trong SPEC (R12, R16 mục 5, R18 mục 4; R18 mục 7 bỏ estimate_used)', () => {
     expect(EVENTS).toEqual({
       lead_submitted: ['service'],
       quote_start: ['service'],
       form_error: ['fields'],
       contact_click: ['channel', 'place'],
-      estimate_used: [],
       blog_read: ['slug'],
       blog_share: ['network', 'place', 'slug'],
     });
@@ -54,7 +53,7 @@ describe('eventData', () => {
         phone: '0903456218',
       } as never),
     ).toEqual({ service: 'warehouse' });
-    expect(eventData('estimate_used', { area: '200' } as never)).toBeUndefined();
+    expect(eventData('quote_start', { area: '200' } as never)).toBeUndefined();
   });
 
   it('cắt giá trị dài và bỏ giá trị rỗng', () => {
@@ -69,17 +68,17 @@ describe('track', () => {
   });
 
   it('chưa có Umami thì không làm gì', () => {
-    expect(() => track('estimate_used')).not.toThrow();
+    expect(() => track('quote_start')).not.toThrow();
   });
 
   it('gửi tên sự kiện và dữ liệu đã lọc', () => {
     const fn = vi.fn();
     (globalThis as { umami?: unknown }).umami = { track: fn };
     track('contact_click', { channel: 'hotline', place: 'footer' });
-    track('estimate_used');
+    track('quote_start');
     expect(fn.mock.calls).toEqual([
       ['contact_click', { channel: 'hotline', place: 'footer' }],
-      ['estimate_used'],
+      ['quote_start'],
     ]);
   });
 
@@ -89,7 +88,7 @@ describe('track', () => {
         throw new Error('blocked');
       },
     };
-    expect(() => track('estimate_used')).not.toThrow();
+    expect(() => track('quote_start')).not.toThrow();
   });
 });
 

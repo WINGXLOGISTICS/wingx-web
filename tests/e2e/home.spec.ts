@@ -17,7 +17,7 @@ test('không có chữ giữ chỗ và đủ các khối', async ({ page }) => {
   );
   for (const h of [
     'Store it, move it, with one team.',
-    'What would your space cost?',
+    'How WingX is different',
     'Warehouses close to your customers.',
     'How it works.',
     'Every promise has proof on the back.',
@@ -25,46 +25,6 @@ test('không có chữ giữ chỗ và đủ các khối', async ({ page }) => {
     await expect(page.getByRole('heading', { name: h })).toBeVisible();
   }
   await expect(page.getByRole('link', { name: 'info@wingx-logistics.vn' })).toBeVisible();
-});
-
-test('ước tính giá theo bảng giá và báo giá qua email khi cần', async ({ page }) => {
-  const result = page.locator('output');
-  const select = page.getByLabel('Warehouse', { exact: true });
-  // Mặc định ST3, 200 m², 6 tháng: bậc 100 m², cột 6 tháng = 173,000.
-  await expect(result).toContainText('Song Than 3: 173,000 VND/m²/month × 200 m²');
-  await expect(result).toContainText('34,600,000 VND');
-
-  await select.selectOption('DG');
-  await expect(result).toContainText('quoted by email after we review your MSDS');
-
-  await select.selectOption('AS');
-  await page.getByLabel('Area (m²)').fill('20');
-  await expect(result).toContainText('Under 50 m²? We quote by email.');
-});
-
-// SPEC R8 Đợt 2, mục 2: báo đúng ô đang sai.
-test('máy tính giá: số sai báo đúng ô, quá diện tích trống thì mời email', async ({ page }) => {
-  // Diện tích trống chỉ dùng khi ngày kiểm tra (fixture 18/12/2026) còn trong 60 ngày.
-  await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
-  await page.goto('/en/');
-  const result = page.locator('output');
-  const area = page.getByLabel('Area (m²)');
-  const months = page.getByLabel('Duration (months)');
-
-  await months.fill('0');
-  await expect(months).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.getByText('Enter 1 to 120 months.')).toBeVisible();
-  await expect(result).not.toContainText('Under 50');
-  await expect(result).not.toContainText('VND');
-
-  await months.fill('6');
-  await area.fill('50.5');
-  await expect(area).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.getByText('Enter a whole number of m², like 200.')).toBeVisible();
-
-  await area.fill('99999999');
-  await expect(area).not.toHaveAttribute('aria-invalid', 'true');
-  await expect(result).toContainText('For more than 1,000 m² at Song Than 3, we quote by email.');
 });
 
 test('bản đồ: bấm ghim thì hiện kho, nút toàn bản đồ thì quay lại', async ({ page }) => {
@@ -109,16 +69,6 @@ test('a11y: axe không có lỗi serious hoặc critical', async ({ page }) => {
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual(
     [],
   );
-});
-
-test('máy tính giá: ô chọn kho không có mã nội bộ', async ({ page }) => {
-  const options = await page
-    .locator('#estimate select')
-    .first()
-    .locator('option')
-    .evaluateAll((os) => os.map((o) => o.textContent ?? ''));
-  expect(options).toContain('Song Than 3 (Di An)');
-  for (const o of options) expect(o).not.toMatch(/^(AS|DG|HP|ST1|ST3|LD) /);
 });
 
 // SPEC R16 mục 11: bài mới nhất, ảnh bìa ở trên, chữ ở dưới. Dữ liệu mẫu có 12 bài tiếng Anh.

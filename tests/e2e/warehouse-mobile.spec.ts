@@ -37,14 +37,6 @@ test.describe('điện thoại', () => {
     const barBox = await bar(page).boundingBox();
     expect(footer!.y + footer!.height).toBeLessThanOrEqual(barBox!.y + 1);
   });
-
-  test('thanh báo giá mang theo diện tích đang nhập', async ({ page }) => {
-    await page.goto('/en/warehouse/song-than-3/');
-    await page.getByLabel('Area (m²)').fill('400');
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await bar(page).getByRole('link', { name: 'Get a quote' }).click();
-    await expect(page).toHaveURL(/warehouse=song-than-3&unit=m2&qty=400/);
-  });
 });
 
 test('desktop: không có thanh dính đáy', async ({ page, viewport }) => {

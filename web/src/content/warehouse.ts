@@ -16,14 +16,12 @@ export const detail = {
     thumb: (n: number, total: number) => `Photo ${n} of ${total}`,
     map: 'Open in Google Maps',
   },
-  estimate: {
-    title: (name: string) => `Estimate for ${name}`,
-    area: 'Area (m²)',
-    months: 'Duration (months)',
-    defaults: { area: 200, months: 6 },
+  // Khung bên ảnh: chỉ nút báo giá (SPEC R18 mục 7 bỏ khung ước tính giá).
+  side: {
+    title: 'Quote for this warehouse',
+    text: 'Tell us what you store, how much space and for how long. Your quote lists every fee.',
     cta: 'Get a quote for this warehouse',
     reply: 'We reply as soon as possible.',
-    final: 'Your final price comes in your quote.',
   },
   facts: {
     title: 'Key facts',
@@ -105,14 +103,11 @@ const vi: WarehouseText = {
       thumb: (n: number, total: number) => `Ảnh ${n} trên ${total}`,
       map: 'Mở trên Google Maps',
     },
-    estimate: {
-      title: (name: string) => `Ước tính giá ${khoName(name, true)}`,
-      area: 'Diện tích (m²)',
-      months: 'Thời gian thuê (tháng)',
-      defaults: { area: 200, months: 6 },
+    side: {
+      title: 'Báo giá cho kho này',
+      text: 'Cho WingX biết bạn lưu hàng gì, cần bao nhiêu diện tích và trong bao lâu. Báo giá ghi rõ từng khoản phí.',
       cta: 'Nhận báo giá cho kho này',
       reply: 'WingX trả lời sớm nhất có thể.',
-      final: 'Giá chính thức nằm trong báo giá WingX gửi bạn.',
     },
     facts: {
       title: 'Thông tin chính',

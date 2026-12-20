@@ -7,7 +7,6 @@ export const EVENTS = {
   quote_start: ['service'],
   form_error: ['fields'],
   contact_click: ['channel', 'place'],
-  estimate_used: [],
   blog_read: ['slug'],
   blog_share: ['network', 'place', 'slug'],
 } as const satisfies Record<string, readonly string[]>;
