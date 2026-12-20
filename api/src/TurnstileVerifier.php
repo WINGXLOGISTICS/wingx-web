@@ -6,7 +6,9 @@ namespace Wingx;
 
 /**
  * Kiểm tra mã Cloudflare Turnstile (SPEC R18 mục 10). Dùng chung cho lead.php và contact.php sau này.
- * Khóa bí mật rỗng (máy dev, test) thì bỏ qua bước này. Gọi Cloudflare lỗi thì coi như sai mã.
+ * Khóa bí mật rỗng (máy dev, test) thì bỏ qua bước này. Thiếu mã hoặc Cloudflare báo sai mã thì từ chối.
+ * Cloudflare không trả lời được (mạng lỗi, câu trả lời hỏng) thì vẫn nhận và ghi log, để không mất khách
+ * (Nhi chốt 20/12/2026); honeypot và thời gian điền tối thiểu vẫn chặn bot.
  */
 final class TurnstileVerifier
 {
@@ -54,14 +56,23 @@ final class TurnstileVerifier
         try {
             $body = ($this->post)(self::URL, $fields);
         } catch (\Throwable $e) {
-            error_log('wingx turnstile: ' . $e->getMessage());
-            return false;
+            return self::unreachable(get_class($e));
         }
         if (!is_string($body)) {
-            return false;
+            return self::unreachable('no answer');
         }
         $data = json_decode($body, true);
-        return is_array($data) && ($data['success'] ?? null) === true;
+        if (!is_array($data)) {
+            return self::unreachable('bad answer');
+        }
+        return ($data['success'] ?? null) === true;
+    }
+
+    /** Ghi log (không ghi mã hay khóa) rồi cho qua. */
+    private static function unreachable(string $why): bool
+    {
+        error_log('wingx turnstile: unreachable (' . $why . '), lead accepted without captcha');
+        return true;
     }
 
     /** @param array<string, string> $fields */
