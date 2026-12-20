@@ -88,7 +88,11 @@ final class ApplyHandlerTest extends TestCase
     {
         return new ApplyHandler(
             ApplyRules::fromFile(__DIR__ . '/../../packages/careers/apply.json'),
-            new JobDirectory(['marketing-intern' => 'Marketing Intern']),
+            new JobDirectory(
+                ['marketing-intern' => 'Marketing Intern'],
+                ['legalName' => '', 'address' => ''],
+                ['marketing-intern' => 'Thực tập sinh Marketing'],
+            ),
             $this->store,
             new CvStorage($cvDir === '' ? $this->dir : $cvDir),
             $this->forwarder,
@@ -202,6 +206,23 @@ final class ApplyHandlerTest extends TestCase
         self::assertSame('/careers/sent/?id=UV-2612-0001', ApplyHandler::redirectPath(true, 'UV-2612-0001'));
         self::assertSame('/careers/sent/', ApplyHandler::redirectPath(true, null));
         self::assertSame('/careers/error/', ApplyHandler::redirectPath(false, null));
+        // SPEC R15 mục 10: form tiếng Việt quay về trang tiếng Việt.
+        self::assertSame('/vi/tuyen-dung/da-gui/?id=UV-2612-0001', ApplyHandler::redirectPath(true, 'UV-2612-0001', 'vi'));
+        self::assertSame('/vi/tuyen-dung/loi/', ApplyHandler::redirectPath(false, null, 'vi'));
+        self::assertSame('vi', ApplyHandler::lang(['lang' => 'vi']));
+        self::assertSame('en', ApplyHandler::lang(['lang' => 'fr']));
+        self::assertSame('en', ApplyHandler::lang([]));
+    }
+
+    public function testVietnameseFormMailsInVietnameseAndKeepsEnglishTitleForRecruiter(): void
+    {
+        $this->handler()->handle(self::post(['lang' => 'vi']), self::upload(), self::server(), $this->now);
+        $row = $this->store->rows['UV-2612-0001'];
+        self::assertSame('vi', $row['lang']);
+        self::assertSame('Marketing Intern', $row['job_title']);
+        self::assertSame('vi', $this->forwarder->sent[0][0]['lang']);
+        self::assertSame('[STAGING] WingX Logistics đã nhận hồ sơ ứng tuyển Thực tập sinh Marketing của bạn', $this->mailer->sent[0][1]);
+        self::assertSame('[STAGING] [New applicant] Marketing Intern · Nguyen Van A', $this->mailer->sent[1][1]);
     }
 
     public function testJobDirectoryFromBuildFile(): void
@@ -209,10 +230,13 @@ final class ApplyHandlerTest extends TestCase
         $path = $this->dir . '/jobs.json';
         file_put_contents($path, json_encode([
             'jobs' => [['slug' => 'marketing-intern', 'title' => 'Marketing Intern']],
-            'org' => ['legalName' => 'WINGX Investment JSC', 'address' => '22C Dong Xoai'],
+            'org' => ['legalName' => 'WINGX Investment JSC', 'address' => '22C Dong Xoai', 'addressVi' => '22C Đồng Xoài'],
         ]));
         $jobs = JobDirectory::fromFile($path);
         self::assertSame('Marketing Intern', $jobs->title('marketing-intern'));
+        // Chưa có tên tiếng Việt thì dùng tên tiếng Anh.
+        self::assertSame('Marketing Intern', $jobs->title('marketing-intern', 'vi'));
+        self::assertSame('WINGX Investment JSC · 22C Đồng Xoài', $jobs->orgLine('vi'));
         self::assertNull($jobs->title('senior'));
         self::assertSame('WINGX Investment JSC · 22C Dong Xoai', $jobs->orgLine());
         self::assertNull(JobDirectory::fromFile($this->dir . '/khong-co.json')->title('marketing-intern'));

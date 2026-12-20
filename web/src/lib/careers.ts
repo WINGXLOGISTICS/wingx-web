@@ -139,15 +139,27 @@ export function jobPostingJsonLd(
  * Nội dung /api/jobs.json: apply.php chỉ nhận hồ sơ cho vị trí có trong file này (SPEC R15 mục 6),
  * và lấy tên pháp nhân, địa chỉ cho chân email ứng viên (một nguồn: "Thông tin chung" trong Sanity).
  */
+type OrgSettings = { legalName: string | null; address: string | null } | null;
+const oneLine = (s: string | null | undefined) => (s ?? '').replace(/\s*\n\s*/g, ', ').trim();
+
+/**
+ * `vi`: dữ liệu bản tiếng Việt, cho email gửi ứng viên nộp ở trang tiếng Việt (SPEC R15 mục 10):
+ * thêm `titleVi` cho từng vị trí và `org.addressVi`.
+ */
 export function jobsIndex(
   jobs: Pick<JobOpening, 'slug' | 'title'>[],
-  settings: { legalName: string | null; address: string | null } | null = null,
+  settings: OrgSettings = null,
+  vi?: { jobs: Pick<JobOpening, 'slug' | 'title'>[]; settings: OrgSettings },
 ) {
+  const titleVi = new Map(vi?.jobs.map((j) => [j.slug, j.title]));
   return {
-    jobs: jobs.map(({ slug, title }) => ({ slug, title })),
+    jobs: jobs.map(({ slug, title }) =>
+      vi ? { slug, title, titleVi: titleVi.get(slug) ?? title } : { slug, title },
+    ),
     org: {
       legalName: settings?.legalName ?? '',
-      address: (settings?.address ?? '').replace(/\s*\n\s*/g, ', ').trim(),
+      address: oneLine(settings?.address),
+      ...(vi ? { addressVi: oneLine(vi.settings?.address) } : {}),
     },
   };
 }

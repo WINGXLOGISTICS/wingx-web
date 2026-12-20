@@ -26,6 +26,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Trang Careers dùng chung cho hai ngôn ngữ, có sẵn chữ tiếng Việt (chưa mở trang /vi/tuyen-dung/); form ứng tuyển gửi kèm ngôn ngữ.
 - Trang Tuyển dụng tiếng Việt: /vi/tuyen-dung/, trang từng vị trí, trang đã gửi và lỗi; menu, chân trang, nút EN | VI, sitemap và hreflang trỏ đúng bản tiếng Việt.
 - Trang Careers: khối mới "Why WingX" sau Open roles với 5 điểm mạnh và 4 quyền lợi (hybrid, 12 ngày phép, bảo hiểm, phụ cấp xăng xe); khung đầu trang chỉ còn thông tin văn phòng và giờ làm.
+- Ứng viên nộp hồ sơ ở trang tiếng Việt nhận email xác nhận tiếng Việt (tên vị trí, địa chỉ tiếng Việt) và quay về trang đã gửi/lỗi tiếng Việt khi tắt JavaScript; email báo người tuyển ghi "Language: Vietnamese".
 
 ## v1.12.0 (20/12/2026)
 
