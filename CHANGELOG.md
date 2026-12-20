@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Địa chỉ `/en/...` không có nay hiện trang 404 tiếng Anh (trước hiện trang tiếng Việt), vẫn trả mã 404. Địa chỉ tiếng Anh cũ không có `/` cuối (`/warehouse`, `/about`...) chuyển thẳng tới `/en/warehouse/`, một lần thay vì hai (rà sau phát hành R18).
 - Trang Kho và trang Trọn gói: 3 gói là "Chỉ thuê kho", "Chỉ vận tải", "Trọn gói" (bản Anh: Warehouse only, Transport only, All in one), giống 3 lựa chọn của form báo giá. Gói giữa trước là "Kho + vận tải", nay chỉ nói vận tải và mở form Vận tải.
 
 ## v1.14.0 (20/12/2026)

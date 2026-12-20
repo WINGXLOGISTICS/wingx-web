@@ -1,0 +1,4 @@
+# Ghép vào /en/.htaccess của bản tải lên bởi scripts/release-files.mjs (SPEC R18 mục 2).
+# Địa chỉ /en/... không có: trang 404 tiếng Anh, vẫn trả mã 404. Luật chuyển hướng ở gốc vẫn chạy
+# vì file này không bật RewriteEngine.
+ErrorDocument 404 /en/404/index.html
