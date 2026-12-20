@@ -1618,3 +1618,163 @@ Mặc định Claude đề xuất, Nhi không cần chốt nếu đồng ý: tê
 - [ ] Khung "Follow WingX" có ở cột phải; mục "Stay in the loop" đã bỏ khỏi các bài.
 - [ ] Trang chủ có khối "Latest insights" với 4 bài mới nhất, ảnh bìa ở trên, chữ ở dưới, link tới `/blog/`; `/vi/` hiện bài tiếng Việt khi đã có.
 - [ ] Playwright + axe cho trang danh sách và trang bài, cả bản Anh và bản Việt, không lỗi mức serious.
+
+## R17: Biểu đồ và thẻ số liệu dạng chữ trong blog (nháp, chờ Nhi duyệt)
+
+Nhi hỏi ngày 20/12/2026: các biểu đồ trong blog có đổi sang dạng chữ, giữ nguyên kiểu dáng được không, vì hình làm mất SEO (Search Engine Optimization, tối ưu cho công cụ tìm kiếm).
+
+### Mục tiêu
+
+- Con số, mốc thời gian, checklist trong bài nằm trong **HTML dạng chữ thật** thay vì chữ vẽ trong ảnh PNG. Google đọc được và xếp hạng theo chữ đó. Công cụ AI (ChatGPT, Perplexity, AI Overviews của Google) trích được số kèm link về WingX Logistics.
+- **Giữ kiểu dáng** của các hình hiện nay: thẻ trắng, tiêu đề, số lớn kiểu chữ đơn cách (mono), nhãn cam nhỏ, đường kẻ chia dòng.
+- Bản tiếng Việt chỉ cần viết lại chữ trong `post.vi.md`, không phải làm thêm một bộ hình `-vi`.
+- Chữ nét trên điện thoại, phóng to không vỡ, trang nhẹ hơn.
+
+### Hình làm SEO yếu đi ở đâu
+
+- Google không dùng chữ nằm trong ảnh để xếp hạng trang. Con số trong hình không giúp bài lên khi khách tìm đúng con số đó.
+- Công cụ AI hiếm khi trích số từ ảnh.
+- Hình hiện nay đã có `alt` và chú thích chi tiết, nên Google vẫn hiểu hình nói gì. Vì vậy hình không làm "mất" SEO, chỉ yếu hơn chữ thật. Đổi sang chữ là nâng cấp, không phải sửa lỗi gấp.
+
+### Hiện trạng (20/12/2026)
+
+- 12 bài đã đăng có **57 hình đồ họa** (không tính ảnh bìa và 12 ảnh chụp). Mỗi hình có 2 file, `-en.png` và `-vi.png`.
+- Nội dung bài chỉ có 4 loại khối: đoạn văn và tiêu đề, `figure` (ảnh), `pullQuote`, `callout`. `post:check` cấm bảng Markdown và yêu cầu đưa bảng vào dạng hình.
+- Hình được đánh số tự động ("Figure 1.") và có dòng "Source:" bên dưới (`PostBody.tsx`).
+- Font đơn cách JetBrains Mono trong `packages/ui/tokens.css` mới khai báo phần chữ Latin, nên chữ có dấu tiếng Việt sẽ hiện bằng font khác. Gói hand-off đã có file `jetbrains-mono-vietnamese-500-normal.woff2`.
+
+Phân loại 57 hình:
+
+| Loại | Số hình | Ví dụ | Làm gì |
+|---|---|---|---|
+| Thẻ số liệu | 10 | 3 dự án của trung tâm logistics, tỉ lệ lấp đầy 99,1%, khảo sát chi phí, quy định hàng giá trị thấp | Đổi sang khối `stats` |
+| Checklist, danh sách việc | 12 | checklist trước Tết, câu hỏi trước khi ký hợp đồng kho, bộ hồ sơ hải quan | Đổi sang khối `checklist` |
+| Mốc thời gian | 11 | luật mới hiệu lực 1/3/2027, lịch nghỉ Tết, các bước sau khi mở tờ khai | Đổi sang khối `timeline` |
+| Biểu đồ thanh | 11 | phí DEM/DET (Demurrage/Detention, phí lưu container tại cảng/ngoài cảng) theo ngày, giá thuê theo tỉnh, phân luồng xanh/vàng/đỏ, giá dầu | Đổi sang khối `bars` |
+| Thẻ dịch vụ có ảnh chụp | 8 | FTL (Full Truckload, thuê nguyên xe), LTL (Less than Truckload, hàng lẻ ghép xe), kho lạnh, kho ngoại quan | Đổi sang khối `card`, giữ ảnh chụp |
+| Bảng so sánh | 2 | kho ngoại quan và CFS (Container Freight Station, kho gom và tách hàng lẻ), chọn FTL/LTL/chặng cuối | Đổi sang khối `table` |
+| Sơ đồ khó vẽ lại | 3 | đồng hồ phí DEM/DET, mặt cắt kho hiện đại, bản đồ loại hàng và loại kho | **Giữ là hình** |
+
+### 1. Sáu khối mới
+
+Mỗi khối là một **hình có số thứ tự** như `figure` hiện nay: đánh số chung với hình ảnh ("Figure 3."), bắt buộc có `caption` (chú thích) và `credit` (nguồn), hiện "Source: …" bên dưới. Toàn bộ chữ là chữ HTML, không có ảnh, trừ ảnh chụp trong `card`.
+
+| Khối | Gồm | HTML |
+|---|---|---|
+| `stats` | tiêu đề, dòng phụ (không bắt buộc), 1 đến 6 mục; mỗi mục có tên, số lớn, ghi chú (không bắt buộc), nhãn ngày (không bắt buộc) | danh sách định nghĩa `<dl>` |
+| `checklist` | tiêu đề, 2 đến 10 việc | danh sách đánh số `<ol>`, số kiểu "01" như cột Recommended |
+| `timeline` | tiêu đề, 2 đến 10 mốc; mỗi mốc có ngày hoặc nhãn và nội dung | `<ol>`, ngày đúng chuẩn thì dùng `<time datetime>` |
+| `bars` | tiêu đề, đơn vị, kiểu (`single`, `grouped`, `stacked`, `range`), tên các nhóm nếu có, 2 đến 12 dòng số | `<table>`; thanh vẽ bằng CSS trong ô, số là chữ thật |
+| `card` | ảnh chụp (file, alt, nguồn ảnh), tiêu đề, 2 đến 6 dòng "nhãn: nội dung" | `<figure>` có ảnh và `<dl>` |
+| `table` | dòng tiêu đề cột, 2 đến 8 dòng, 2 đến 4 cột | `<table>` có `<th scope>` |
+
+Ghi chú về `bars`:
+- Độ dài thanh tính từ số, lớn nhất là 100%. Chữ hiện trên thanh là chữ tác giả viết ("VND 0.45 million"), không tự định dạng lại, để giữ đúng cách viết trong bài.
+- Kiểu `range` vẽ thanh từ số nhỏ tới số lớn (ví dụ giá thuê USD 3 đến 4.5/m²).
+- Có `<caption>` cho trình đọc màn hình. Trình đọc màn hình đọc được cả bảng số mà không cần nhìn thanh.
+
+### 2. Viết trong `post.md`
+
+Thêm vào cú pháp `:::` của R9b. Mỗi dòng mục dùng dấu `|` để ngăn các phần. Ví dụ hình 2 bài "HCMC logistics hub":
+
+```text
+::: stats
+title: Three big projects behind the hub plan
+subtitle: Investment and size as reported
+item: Can Gio International Transshipment Port | about VND 128,873 billion (about USD 4.99 billion) | 571 ha, 7.5 km of main quay. Design capacity about 4.8 million TEU by 2030 and 16.9 million TEU by 2047. | Investors approved 29 Apr 2026
+item: Cai Mep Ha general and container terminal | nearly USD 2 billion | About 351 ha, one of the sub-zones inside the new Free Trade Zone. | Named at the 16 Dec 2026 forum
+item: Ho Chi Minh City Free Trade Zone | 4,174 ha | Ports, a logistics centre, rail terminals and industrial land around Cai Mep Ha. | Set up 23 Jul 2026
+caption: Three big projects behind the hub plan
+credit: WingX Logistics, from reports listed in sources 1 to 3.
+:::
+
+::: bars
+title: Asking rent, ready-built warehouses, Q3 2026
+unit: VND per m² per month
+type: single
+row: Ho Chi Minh City | 150000 | VND 150,000
+row: Dong Nai | 110000 | VND 110,000
+caption: ...
+credit: ...
+:::
+```
+
+(Số trong ví dụ `bars` chỉ minh họa cú pháp, không phải số thật.)
+
+- `post:check` kiểm tra:
+  - đủ ô bắt buộc và số mục nằm trong giới hạn ở bảng mục 1;
+  - mỗi dòng có đúng số phần; ô số của `bars` là số;
+  - `range` có số nhỏ không lớn hơn số lớn;
+  - bản Việt có đủ các khối như bản Anh, cùng loại và cùng thứ tự.
+- Bảng Markdown (`|` đầu dòng) vẫn bị cấm ngoài khối `::: table`. Thông báo lỗi đổi thành "dùng khối ::: table".
+- Các quy tắc nội dung áp dụng cho chữ trong khối như cho đoạn văn: không có "cheapest" hay "rẻ nhất", không tên chủ kho, thuật ngữ viết tắt trong bản Việt giải thích ở lần đầu (R14 mục 8).
+- Studio có 6 loại khối tương ứng để sửa sau khi đăng. Luật kiểm tra dùng chung một chỗ trong `packages/blog`, như R9b.
+
+### 3. Giao diện
+
+- Dựng theo kiểu các hình PNG hiện nay (ảnh Nhi gửi ngày 20/12/2026):
+  - thẻ nền trắng bo góc;
+  - tiêu đề đậm, dòng phụ màu nhạt;
+  - số lớn dùng font đơn cách, màu Midnight;
+  - nhãn ngày dùng font đơn cách cỡ nhỏ, màu cam #F24405 (điểm nhấn, đúng quy tắc màu);
+  - các mục cách nhau bằng đường kẻ mảnh.
+  Chỉ dùng token trong `packages/ui/tokens.css`. Không dùng thẻ glass, để không vượt giới hạn 1 thẻ glass mỗi màn hình.
+- Thêm phần chữ tiếng Việt của JetBrains Mono: chép file `jetbrains-mono-vietnamese-500-normal.woff2` từ gói hand-off sang `packages/ui`, thêm `@font-face` đúng cách token đang khai báo. Số và nhãn có dấu trong bản Việt hiện đúng font.
+- Ở 390 px:
+  - số lớn tự xuống dòng;
+  - nhãn ngày chuyển xuống dưới tên mục;
+  - `bars` giữ thanh trong khung;
+  - `table` cuộn ngang trong khung riêng, không làm cả trang cuộn ngang.
+- Không cần JavaScript. In trang ra giấy vẫn đủ số.
+
+### 4. Chuyển bài cũ
+
+- Phiên nội dung blog làm, bằng `post:publish --update`. Mỗi bài đổi cả `post.md` và `post.vi.md`.
+- **Bài đầu tiên làm mẫu:** "HCMC logistics hub: what changes and when" (4 hình: dự án, mốc thời gian, hai con số hôm nay, việc nên làm). Nhi xem trên staging, đồng ý kiểu dáng thì chuyển 11 bài còn lại.
+- 3 sơ đồ ở bảng phân loại giữ là hình.
+- File PNG cũ giữ trong thư mục `WINGX/blog/<slug>/`, không xóa. Ảnh trong Sanity không còn dùng thì để nguyên, không xóa.
+- Bài mới từ khi R17 lên web dùng khối chữ cho mọi loại trên. Chỉ sơ đồ mới vẽ thành hình.
+- Chỉ đổi cách trình bày. Số liệu, câu chữ và nguồn giữ đúng như bài đã duyệt. Phát hiện số sai thì báo Nhi, không tự sửa trong lúc chuyển.
+
+### Chồng lấn và thứ tự làm
+
+R17 sửa cùng chỗ với hai việc đang chờ:
+
+| File | Việc khác | R17 |
+|---|---|---|
+| `packages/blog/src/markdown.ts`, `validate.ts` | R14 (e) kiểm thuật ngữ; R16 (a) `updatedAt`, `series` | 6 khối mới, luật kiểm tra |
+| `studio/schemaTypes/post.ts` | R16 (a) ô mới | 6 loại khối |
+| `components/blog/PostBody.tsx`, `post.module.css`, `lib/post-body.ts` | R14 (e) trang bài tiếng Việt | hiện 6 khối, đánh số hình |
+
+Vì vậy R17 bắt đầu **sau khi R14 (e) và R16 (a) gộp**. Làm cùng lúc thì ba bên sửa chung một file, dễ ghi đè nhau.
+
+### Cách làm
+
+3 PR code và việc chuyển bài. Test viết trước, mỗi PR dưới khoảng 400 dòng:
+
+- **(a) Dữ liệu:** 6 khối trong schema Studio, đọc cú pháp `:::` mới, luật `post:check`, tạo NDJSON (bản dữ liệu nhập vào Sanity). Test: mỗi khối có ca đạt, ca thiếu ô, ca sai số phần, ca vượt giới hạn; bản Việt khác loại hoặc khác thứ tự khối thì báo lỗi.
+- **(b1) Giao diện `stats`, `checklist`, `timeline`, `table`** và font tiếng Việt. Playwright trên bài mẫu trong `tests/fixtures`: chữ có trong HTML, hình đánh số liên tục, ở 390 px không cuộn ngang cả trang; axe không lỗi mức serious.
+- **(b2) Giao diện `bars` và `card`.** Unit test hàm tính độ dài thanh (single, grouped, stacked, range, số 0). Playwright và axe như trên.
+- **(c) Chuyển bài:** phiên nội dung blog, theo mục 4. Không phải PR vào repo.
+- CHANGELOG mỗi PR. Lên staging tự động khi gộp. Web thật chỉ đổi khi Nhi đồng ý phát hành tag mới.
+
+### Ngoài R17
+
+- Biểu đồ đường, biểu đồ tròn, bản đồ.
+- Vẽ lại 3 sơ đồ còn giữ là hình.
+- Dữ liệu có cấu trúc riêng cho bảng số (Dataset).
+- Cho khách tải số liệu về (CSV).
+
+### Nhi cần chốt
+
+1. **Chuyển cả 12 bài cũ** hay chỉ áp dụng cho bài mới? Mặc định: chuyển cả 12 bài, làm bài mẫu trước.
+2. **Giữ 3 sơ đồ là hình** (đồng hồ phí DEM/DET, mặt cắt kho, bản đồ loại hàng và loại kho)? Mặc định: giữ.
+3. **Kiểu dáng:** dựng theo kiểu hình PNG hiện nay như ảnh Nhi gửi? Mặc định: có.
+
+### Xong khi (R17)
+
+- [ ] Studio và `post:check` nhận 6 khối mới, có test cho từng luật.
+- [ ] Bài mẫu "HCMC logistics hub" trên staging: con số, mốc và việc nên làm là chữ HTML, kiểu dáng giống hình cũ ở 1440 px và 390 px; Nhi xem và đồng ý.
+- [ ] 12 bài, cả bản Anh và bản Việt, đã chuyển. Chỉ còn ảnh chụp và 3 sơ đồ là hình.
+- [ ] Chữ tiếng Việt trong số và nhãn dùng đúng font đơn cách.
+- [ ] Playwright và axe cho trang bài có đủ 6 khối, không lỗi mức serious.
