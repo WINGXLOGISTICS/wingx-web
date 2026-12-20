@@ -5,6 +5,7 @@ import {
   jobDescriptionHtml,
   jobPath,
   jobPostingJsonLd,
+  jobsIndex,
   sortJobs,
   type JobOpening,
 } from './careers';
@@ -111,5 +112,16 @@ describe('JobPosting', () => {
     expect(html).toContain('<h3>What you will do</h3><ul><li>A</li>');
     expect(html).toContain('<h3>What you get</h3>');
     expect(html).not.toContain('Nice to have');
+  });
+});
+
+describe('jobsIndex', () => {
+  it('chỉ có slug và tên, để apply.php kiểm tra vị trí còn mở', () => {
+    expect(jobsIndex([job(), job({ slug: 'x', title: 'X' })])).toEqual({
+      jobs: [
+        { slug: 'marketing-intern', title: 'Marketing Intern' },
+        { slug: 'x', title: 'X' },
+      ],
+    });
   });
 });

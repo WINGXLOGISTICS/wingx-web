@@ -9,6 +9,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Trang tuyển dụng /careers/ (phương án B) và trang từng vị trí /careers/<slug>/: thẻ vị trí, thẻ thông tin dính khi cuộn, dải 5 bước, JobPosting cho Google. "Careers" có ở menu chính (trước nút báo giá) và chân trang; trang About có dòng "We are hiring" khi có vị trí mở; vị trí Open có trong sitemap. Form ứng tuyển ở PR sau, tạm thời mời gửi CV qua email (SPEC R15 mục 3, 4, 8).
 - Studio có loại "Vị trí tuyển dụng" (Job opening): tên, hình thức, kinh nghiệm, lương, giờ làm, mô tả, các danh sách việc và yêu cầu, ngày đăng, trạng thái Open hoặc Closed. Chưa có trang trên web (SPEC R15 mục 2).
 - Luật kiểm tra form ứng tuyển (R15 b1): tên, điện thoại, email, CV là PDF thật tới 5 MB, link, lý do tối đa 500 ký tự, nguồn, đồng ý lưu 12 tháng. Web và PHP dùng chung một file luật và một bộ ca kiểm thử. Form chưa hiện trên web.
+- /api/apply.php nhận hồ sơ ứng tuyển (R15 b2): kiểm tra lại ở máy chủ, chống spam như form báo giá, cấp mã UV-<yymm>-<số>, lưu bảng `applications` và CV ngoài public_html. Chỉ nhận cho vị trí đang mở (api/jobs.json sinh lúc build). Form trên web làm ở PR sau.
 
 ## v1.11.0 (19/12/2026)
 
