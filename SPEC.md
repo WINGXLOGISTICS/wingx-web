@@ -1268,6 +1268,7 @@ Yêu cầu do phiên nội dung blog gửi, Nhi đồng ý chuyển cả hai nh�
 ### Mục tiêu
 
 - Blog đã có 12 bài và mỗi ngày thêm 1 bài. Danh sách dài ra, nên khách cần **xem nhanh bài hay nhất** và **không phải cuộn qua cả chục bài** mới tới cuối trang.
+- Trang chủ dẫn khách vào blog bằng 4 bài mới nhất.
 - Người đọc xong một bài có đường đi tiếp: bài trước, bài sau, bài cùng loạt, chia sẻ cho đồng nghiệp, theo dõi WingX Logistics.
 - Mọi thứ mới chạy được cả ở `/blog/` và `/vi/blog/`, dùng chung một khung như R14.
 
@@ -1397,6 +1398,18 @@ Yêu cầu do phiên nội dung blog gửi, Nhi đồng ý chuyển cả hai nh�
 - Loạt đầu tiên: phần 1 `cross-border-ecommerce-customs-rules-march-2027`, phần 2 `bonded-warehouse-cfs-new-time-limits`. Phiên nội dung blog gắn bằng `post:publish --update` sau khi PR gộp.
 - Thêm loạt mới là sửa một dòng trong `packages/blog`, Claude làm bằng một PR nhỏ khi phiên nội dung cần.
 
+### 11. Trang chủ: khối "Latest insights" (Nhi yêu cầu 20/12/2026)
+
+- Khối mới trên trang chủ, tiêu đề **"Latest insights"** (bản Việt **"Bài viết mới"**), hiện **4 bài mới nhất** theo ngày đăng.
+- Mỗi thẻ: **ảnh bìa ở trên, chữ ở dưới** (ảnh bìa đã có chữ nên không đặt chữ đè lên ảnh), chủ đề, ngày đăng, tiêu đề bài. Cả thẻ dẫn tới bài.
+- Ảnh bìa giữ nguyên tỉ lệ 1200×630 của bìa, không cắt mất chữ trên bìa. Dùng hàm `coverImage` sẵn có trong `lib/blog.ts`, ảnh tải trễ (`loading="lazy"`).
+- Cuối khối có link **"All posts"** (bản Việt **"Xem tất cả bài"**) tới `/blog/` (bản Việt `/vi/blog/`).
+- Desktop 4 thẻ một hàng; tablet 2 cột; điện thoại 1 cột (hoặc vuốt ngang, chọn khi dựng theo mẫu B2).
+- Vị trí: gần cuối trang chủ, trước khối kêu gọi báo giá cuối trang.
+- `/` lấy bài tiếng Anh, `/vi/` lấy bài tiếng Việt. Ngôn ngữ đó chưa có bài nào thì ẩn khối (trước khi R14 (e) đăng bài tiếng Việt, `/vi/` chưa có khối này). Ít hơn 4 bài thì hiện số bài đang có.
+- Chữ mới nằm trong `content/home.ts` dạng `{ en, vi }`. Hàm chọn 4 bài là hàm thuần trong `lib/blog.ts`, có unit test.
+- Web chỉ dựng lại khi Publish hoặc lúc 6:00, nên khối tự cập nhật theo bài mới như trang blog.
+
 ### Chữ mới (bản Anh và bản Việt)
 
 Mọi chữ mới nằm trong `web/src/content/blog.ts` dạng `{ en, vi }` theo khung R14. Thiếu bản nào thì TypeScript báo lỗi, CI (Continuous Integration, kiểm tra tự động khi mở PR) đỏ.
@@ -1413,6 +1426,7 @@ Mọi chữ mới nằm trong `web/src/content/blog.ts` dạng `{ en, vi }` theo
 | Bài trước, sau | Previous post / Next post | Bài trước / Bài tiếp theo |
 | Cập nhật | Updated 22 Dec 2026 | Cập nhật 22/12/2026 |
 | Loạt bài | Part 1 of 2 | Phần 1/2 |
+| Trang chủ | Latest insights / All posts | Bài viết mới / Xem tất cả bài |
 | Theo dõi | Follow WingX Logistics / Get new posts and market updates on LinkedIn and Facebook. | Theo dõi WingX Logistics / Nhận bài mới và tin thị trường trên LinkedIn và Facebook. |
 
 Tên chủ đề và tên loạt bài tiếng Việt nằm trong `packages/blog`, không lặp trong `content/blog.ts`.
@@ -1433,17 +1447,19 @@ R14 đang làm (đã gộp a, b1, b2; c1 đang mở PR). Phần blog tiếng Vi�
 Vì vậy:
 
 - **R16 (b)** không chạm file của R14, làm được ngay sau khi Nhi duyệt và đã có khóa Umami.
+- **R16 (e)** (khối trang chủ) chạm `content/home.ts` và component trang chủ. Phần trang chủ tiếng Việt của R14 (b1, b2) đã gộp, nên làm được ngay sau khi Nhi duyệt. Trên `/vi/` khối tự ẩn cho tới khi R14 (e) đăng bài tiếng Việt.
 - **R16 (a), (c), (d)** chỉ bắt đầu **sau khi R14 (e) gộp** vào `main` (R14 (d) gộp trước (e) theo thứ tự R14). Làm trước thì hai bên sửa cùng chỗ, dễ ghi đè nhau.
 - Mọi phần R16 làm cho cả `/blog/` và `/vi/blog/` cùng lúc, không làm bản Anh trước rồi để bản Việt sau.
 
 ### Cách làm
 
-4 PR, test viết trước, mỗi PR dưới khoảng 400 dòng:
+5 PR, test viết trước, mỗi PR dưới khoảng 400 dòng:
 
 - **(a) Dữ liệu bài:** 3 chủ đề mới, ô `updatedAt`, danh sách loạt bài và ô `series`/`seriesPart` (`packages/blog`, Studio, `post:check`, `post:publish`, truy vấn Sanity), `dateModified` và `lastmod`. Test: luật mới trong `validate.ts` có ca đạt và ca lỗi; đọc front matter; sitemap. Gộp xong: báo phiên nội dung blog tên ô và để gắn lại chủ đề bài 08 đến 12 cùng loạt bài đầu tiên.
 - **(b) Lượt đọc từ Umami lúc build:** file gọi API chỉ chạy lúc build, hàm xếp hạng, ngưỡng đủ dữ liệu, `deploy.yml` truyền `UMAMI_API_KEY`, `.env.example`. Chưa có giao diện. Test: xếp hạng, bằng lượt, ngưỡng, không có khóa, API lỗi hoặc chậm thì quay về Mới nhất; build không có khóa vẫn xanh.
 - **(c) Trang danh sách:** nút Mới nhất / Đọc nhiều, 5 bài và "Xem thêm", nút chủ đề trên điện thoại, khung "Follow WingX". Playwright: tắt JavaScript thấy đủ bài; bật JavaScript thấy 5, bấm thêm thấy 10; tìm kiếm ra bài thứ 12; đổi cách xếp; nút chủ đề ở 390 px; axe không lỗi mức serious.
 - **(d) Trang bài:** chia sẻ, bài trước/sau, dòng "Cập nhật", khung loạt bài, thanh tiến độ, khung "Follow WingX", sự kiện `blog_share`. Playwright: link chia sẻ có UTM đúng, Copy link báo đã sao chép, bài trước/sau đúng thứ tự, không tải script của bên thứ ba, axe không lỗi mức serious.
+- **(e) Trang chủ "Latest insights":** khối 4 bài mới nhất ở `/` và `/vi/`. Test: unit cho hàm chọn bài (đủ 4, ít hơn 4, không có bài); Playwright ở 1440 px và 390 px, ảnh bìa ở trên chữ, link "All posts" đúng ngôn ngữ, axe không lỗi mức serious.
 - CHANGELOG mỗi PR. Phát hành khi hosting vào được từ nước ngoài (lỗi AZDIGI từ 19/12/2026). Trước đó gộp vào `main` và xem trên staging khi staging chạy được.
 
 ### Ngoài R16
@@ -1479,4 +1495,5 @@ Mặc định Claude đề xuất, Nhi không cần chốt nếu đồng ý: tê
 - [ ] Trang bài có chia sẻ Facebook, LinkedIn, Zalo, Copy link bằng chữ, không tải script bên thứ ba; sự kiện `blog_share` ghi trong Umami.
 - [ ] Trang bài có bài trước/bài sau, dòng "Cập nhật" khi có `updatedAt`, khung loạt bài cho 2 bài "Customs rules 2027", thanh tiến độ đọc.
 - [ ] Khung "Follow WingX" có ở cột phải; mục "Stay in the loop" đã bỏ khỏi các bài.
+- [ ] Trang chủ có khối "Latest insights" với 4 bài mới nhất, ảnh bìa ở trên, chữ ở dưới, link tới `/blog/`; `/vi/` hiện bài tiếng Việt khi đã có.
 - [ ] Playwright + axe cho trang danh sách và trang bài, cả bản Anh và bản Việt, không lỗi mức serious.
