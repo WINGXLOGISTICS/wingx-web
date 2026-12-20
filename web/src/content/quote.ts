@@ -102,6 +102,8 @@ export const quote = {
     tooFast: 'That was quick. Wait a few seconds, then send again.',
     rate: 'Too many requests from this connection. Try again in an hour, or email info@wingx-logistics.vn.',
     server: 'We could not send your request. Try again, or email info@wingx-logistics.vn.',
+    captcha:
+      'We could not confirm the security check. Reload the page and send again, or email info@wingx-logistics.vn.',
   },
   sent: {
     ref: 'REFERENCE',
@@ -262,6 +264,8 @@ const vi: QuoteText = {
     rate: 'Có quá nhiều yêu cầu từ kết nối này. Bạn thử lại sau một giờ, hoặc gửi email tới info@wingx-logistics.vn.',
     server:
       'WingX chưa nhận được yêu cầu của bạn. Bạn thử lại, hoặc gửi email tới info@wingx-logistics.vn.',
+    captcha:
+      'Bước kiểm tra bảo mật chưa hoàn tất. Bạn tải lại trang rồi gửi lại, hoặc gửi email tới info@wingx-logistics.vn.',
   },
   sent: {
     ref: 'MÃ YÊU CẦU',
