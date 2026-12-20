@@ -56,9 +56,9 @@ describe('pageMeta: hai ngôn ngữ (SPEC R14 mục 5)', () => {
       canonical: '/about/',
       languages: { en: '/about/', vi: '/vi/gioi-thieu/', 'x-default': '/about/' },
     });
-    // Trang báo giá chưa có bản tiếng Việt (PR c2).
-    expect(pageMeta({ title: 'A', description: 'd', path: '/quote/' }).alternates).toEqual({
-      canonical: '/quote/',
+    // Blog chưa có bản tiếng Việt (PR e).
+    expect(pageMeta({ title: 'A', description: 'd', path: '/blog/' }).alternates).toEqual({
+      canonical: '/blog/',
     });
   });
 });

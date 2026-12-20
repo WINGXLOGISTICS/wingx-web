@@ -123,10 +123,9 @@ export const quote = {
   },
   meta: {
     title: 'Get a quote',
-    description:
-      'Tell WingX Logistics what to store or move. We reply by email with every fee written out.',
+    description: 'Tell us what you need. We reply by email.',
     sentTitle: 'Request sent',
-    errorTitle: 'Check your answers',
+    errorTitle: 'Check your request',
   },
 };
 
@@ -242,7 +241,8 @@ const vi: QuoteText = {
     title: 'Chi tiết lô hàng',
     lead: 'Cho WingX biết bạn cần chở gì và bao lâu một lần.',
     label: 'Mô tả lô hàng',
-    placeholder: 'Ví dụ: hàng điện tử, khoảng 20 tấn mỗi tuần từ TP.HCM ra Hà Nội, bắt đầu từ tháng 1',
+    placeholder:
+      'Ví dụ: hàng điện tử, khoảng 20 tấn mỗi tuần từ TP.HCM ra Hà Nội, bắt đầu từ tháng 1',
   },
   contact: {
     title: 'Thông tin liên hệ',
@@ -266,7 +266,9 @@ const vi: QuoteText = {
   sent: {
     ref: 'MÃ YÊU CẦU',
     title: (name: string) =>
-      name ? `Cảm ơn ${name}. WingX đã nhận yêu cầu của bạn.` : 'Cảm ơn bạn. WingX đã nhận yêu cầu.',
+      name
+        ? `Cảm ơn ${name}. WingX đã nhận yêu cầu của bạn.`
+        : 'Cảm ơn bạn. WingX đã nhận yêu cầu.',
     lead: (email: string) =>
       email
         ? `Báo giá sẽ được gửi tới ${email} sớm nhất có thể.`
@@ -363,6 +365,7 @@ export const VI_UI: Readonly<Record<string, string>> = {
   'Best way to reach you': 'Cách liên hệ thuận tiện nhất',
   'How did you find WingX?': 'Bạn biết WingX qua đâu?',
   Choose: 'Chọn',
+  '(optional)': '(không bắt buộc)',
   // Gợi ý nhập
   'e.g. 200': 'ví dụ 200',
   'e.g. 6': 'ví dụ 6',
@@ -373,6 +376,8 @@ export const VI_UI: Readonly<Record<string, string>> = {
   'e.g. 800 kg or 3 m³': 'ví dụ 800 kg hoặc 3 m³',
   'Nguyen Van A': 'Nguyễn Văn A',
   'Company name': 'Tên công ty',
+  '0901 234 567': '0901 234 567',
+  'name@company.com': 'ten@congty.vn',
   // Lựa chọn (packages/quote/options.json)
   'General cargo': 'Hàng thông thường',
   'Dry food': 'Thực phẩm khô',
@@ -395,6 +400,8 @@ export const VI_UI: Readonly<Record<string, string>> = {
   'Ho Chi Minh City': 'TP.HCM',
   Hanoi: 'Hà Nội',
   'Hai Phong': 'Hải Phòng',
+  '20ft': '20 feet',
+  '40ft': '40 feet',
   Both: 'Cả hai',
   'Binh Duong': 'Bình Dương',
   'Dong Nai': 'Đồng Nai',
@@ -430,11 +437,13 @@ export const VI_UI: Readonly<Record<string, string>> = {
   'Someone recommended us': 'Được người quen giới thiệu',
 };
 
-export const quoteText: Record<Locale, { quote: QuoteText; fieldErrors: Record<QuoteField, string> }> =
-  {
-    en: { quote, fieldErrors },
-    vi: { quote: vi, fieldErrors: viFieldErrors },
-  };
+export const quoteText: Record<
+  Locale,
+  { quote: QuoteText; fieldErrors: Record<QuoteField, string> }
+> = {
+  en: { quote, fieldErrors },
+  vi: { quote: vi, fieldErrors: viFieldErrors },
+};
 
 /** Chữ hiển thị của một nhãn hoặc lựa chọn theo ngôn ngữ; thiếu bản dịch thì giữ chữ gốc. */
 export const uiText = (l: Locale, s: string) => (l === 'vi' ? (VI_UI[s] ?? s) : s);
