@@ -41,6 +41,14 @@
   font-weight: 500;
 }
 
+/* Có thêm mục Liên hệ (SPEC R18 mục 3): 1081 đến 1240 px, bản Việt cần khoảng cách hẹp hơn để
+   menu vẫn một dòng và logo không bị co. */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .links {
+    gap: 20px;
+  }
+}
+
 .link {
   color: var(--wx-text);
   text-decoration: none;

@@ -100,6 +100,8 @@ test('chân trang có link điều hướng đúng', async ({ page }) => {
     // SPEC R15 mục 8: Careers trước About us (Nhi đổi 20/12/2026).
     ['Careers', '/en/careers/'],
     ['About us', '/en/about/'],
+    // SPEC R18 mục 3.
+    ['Contact', '/en/contact/'],
     ['Get a quote', '/en/quote/'],
     // Fixture có bản nháp Privacy, dựng ở máy nên có link (web thật: chỉ khi đã duyệt).
     ['Privacy policy', '/en/privacy/'],

@@ -17,6 +17,10 @@ export const PAGE_PATHS = {
   careers: { en: '/en/careers/', vi: '/tuyen-dung/' },
   careersSent: { en: '/en/careers/sent/', vi: '/tuyen-dung/da-gui/' },
   careersError: { en: '/en/careers/error/', vi: '/tuyen-dung/loi/' },
+  // SPEC R18 mục 3: trang Liên hệ; đã gửi, lỗi là trang api/contact.php chuyển tới khi tắt JavaScript.
+  contact: { en: '/en/contact/', vi: '/lien-he/' },
+  contactSent: { en: '/en/contact/sent/', vi: '/lien-he/da-gui/' },
+  contactError: { en: '/en/contact/error/', vi: '/lien-he/loi/' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type PageKey = keyof typeof PAGE_PATHS;
@@ -43,6 +47,9 @@ export const VI_PAGES: ReadonlySet<PageKey> = new Set<PageKey>([
   'careers',
   'careersSent',
   'careersError',
+  'contact',
+  'contactSent',
+  'contactError',
 ]);
 
 export const pagePath = (key: PageKey, l: Locale): string => PAGE_PATHS[key][l];

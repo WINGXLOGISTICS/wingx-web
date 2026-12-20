@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { postLastmod, sitemapUrls, withLanguages, withLastmod } from './sitemap';
 
 describe('sitemapUrls', () => {
-  it('7 trang chính + trang kho, có dấu / cuối, không có Tracking', () => {
+  it('8 trang chính + trang kho, có dấu / cuối, không có Tracking', () => {
     expect(sitemapUrls('https://wingx-logistics.vn', ['an-suong', 'long-duc'])).toEqual([
       'https://wingx-logistics.vn/en/',
       'https://wingx-logistics.vn/en/warehouse/',
@@ -11,6 +11,8 @@ describe('sitemapUrls', () => {
       'https://wingx-logistics.vn/en/about/',
       'https://wingx-logistics.vn/en/quote/',
       'https://wingx-logistics.vn/en/careers/',
+      // SPEC R18 mục 3: trang Liên hệ; trang đã gửi, lỗi không có.
+      'https://wingx-logistics.vn/en/contact/',
       'https://wingx-logistics.vn/en/warehouse/an-suong/',
       'https://wingx-logistics.vn/en/warehouse/long-duc/',
     ]);
