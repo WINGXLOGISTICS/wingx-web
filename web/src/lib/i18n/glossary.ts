@@ -45,6 +45,22 @@ function firstIndex(text: string, term: string): number {
   return text.search(re);
 }
 
+/** Nghĩa tiếng Việt của từ viết tắt (phần sau dấu phẩy trong ngoặc), null nếu không có. */
+function glossaryVietnamese(term: string): string | null {
+  const m = /,\s*([^()]+)\)$/.exec(GLOSSARY[term] ?? '');
+  return m ? m[1]!.trim() : null;
+}
+
+/**
+ * Dạng ngắn "Viết tắt – nghĩa tiếng Việt" cho danh sách gạch đầu dòng (ngoại lệ SPEC R14 mục 8,
+ * Nhi duyệt 20/12/2026). Chỉ dùng ở chỗ ghi trong SHORT_FIRST_USE.
+ */
+export function shortForm(term: string): string {
+  const vi = glossaryVietnamese(term);
+  if (!vi) throw new Error(`Không có nghĩa tiếng Việt cho ${term} trong bảng thuật ngữ`);
+  return `${term} – ${vi}`;
+}
+
 /**
  * Ngoại lệ R14 mục 8 (Nhi chốt 20/12/2026): chữ ngắn trong thẻ hoặc danh sách được viết
  * "Viết tắt – nghĩa tiếng Việt" ở lần đầu. Chỉ những chỗ có tên ở đây; thêm chỗ mới phải được Nhi duyệt.
@@ -56,6 +72,8 @@ export const SHORT_FIRST_USE: Readonly<Record<string, readonly string[]>> = {
     'WMS – quản lý kho',
     'TMS – quản lý vận tải',
   ],
+  // Trang Vận tải, đầu trang: danh sách 4 dịch vụ (SPEC R18 mục 26).
+  'transport.hero': ['FCL', 'LCL', 'FTL', 'LTL'].map(shortForm),
 };
 
 /**

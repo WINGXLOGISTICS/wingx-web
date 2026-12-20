@@ -1,5 +1,6 @@
 // Chữ trang Transport & Express (TrLanding1.dc.html). Danh sách dịch vụ nằm trong Sanity.
 import type { Locale } from '../lib/i18n/locales';
+import { shortForm } from '../lib/i18n/glossary';
 
 export const transport = {
   // Mô tả trang (meta description), Nhi duyệt 19/12/2026 (SPEC R13 mục 6).
@@ -10,7 +11,15 @@ export const transport = {
   hero: {
     eyebrow: 'Transport',
     title: 'Full or shared containers, full or shared trucks. Priced before you book.',
-    lead: 'One transport team for the north to south corridor and the South. Send your route and get a price by email.',
+    // Câu ngắn, danh sách dịch vụ, câu mời báo giá (SPEC R18 mục 26, Nhi góp ý 20/12/2026).
+    lead: 'One transport team for the north to south corridor and the South:',
+    points: [
+      'FCL – full container',
+      'LCL – shared container',
+      'FTL – full truck',
+      'LTL – shared truck',
+    ] as string[],
+    after: 'Send your route and get a price by email.',
     cta: 'Get a transport quote',
     more: 'See all services',
     // Thẻ tóm tắt bên phải (SPEC R8 Đợt 4, mục 6). Câu mô tả lấy từ Sanity.
@@ -80,7 +89,11 @@ const vi: TransportText = {
   hero: {
     eyebrow: 'Vận tải',
     title: 'Nguyên container hay hàng lẻ, nguyên xe hay ghép xe. Biết giá trước khi đặt.',
-    lead: 'Một đội vận tải lo cả tuyến Bắc Nam lẫn khu vực phía Nam: FCL (Full Container Load, hàng nguyên container), LCL (Less than Container Load, hàng lẻ ghép container), FTL (Full Truckload, thuê nguyên xe) và LTL (Less than Truckload, hàng lẻ ghép xe). Gửi tuyến đường, WingX báo giá qua email.',
+    // Khoảng trắng không ngắt quanh dấu gạch: "Bắc – Nam" không bị tách dòng.
+    lead: 'Một đội vận tải lo cả tuyến Bắc\u00a0–\u00a0Nam lẫn khu vực phía Nam:',
+    // Ngoại lệ danh sách ngắn (SPEC R14 mục 8): viết tắt – nghĩa tiếng Việt, lấy từ bảng thuật ngữ.
+    points: ['FCL', 'LCL', 'FTL', 'LTL'].map(shortForm),
+    after: 'Gửi tuyến đường, WingX báo giá qua email.',
     cta: 'Nhận báo giá vận tải',
     more: 'Xem tất cả dịch vụ',
     glance: 'Tóm tắt dịch vụ vận tải',

@@ -58,7 +58,16 @@ export async function TransportPage({ locale }: { locale: Locale }) {
           <div className={styles.heroText}>
             <p className="eb eb-live">{transport.hero.eyebrow}</p>
             <h1 className={styles.h1}>{transport.hero.title}</h1>
-            <p className={`lead ${styles.dark}`}>{transport.hero.lead}</p>
+            {/* Câu ngắn, danh sách dịch vụ, câu mời (SPEC R18 mục 26). */}
+            <div className={`lead ${styles.dark} ${styles.intro}`}>
+              <p id="transport-intro">{transport.hero.lead}</p>
+              <ul className="bullets" aria-labelledby="transport-intro">
+                {transport.hero.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <p>{transport.hero.after}</p>
+            </div>
             <div className={styles.actions}>
               {/* Popup mở thẳng form Vận tải (SPEC R18 mục 8). */}
               <a className="btn" href={quoteHref({ service: 'transport' }, locale)}>

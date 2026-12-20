@@ -159,6 +159,31 @@ img {
   color: var(--wx-text-secondary);
 }
 
+/* Danh sách gạch đầu dòng dùng chung (gạch ngắn màu nhấn, như danh sách trang Careers).
+   Cỡ chữ và màu theo khối cha. */
+.bullets {
+  display: grid;
+  gap: var(--wx-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 8px;
+  height: 3px;
+  background: var(--wx-accent);
+}
+
 /* Không để một chữ lẻ ở dòng cuối, không đẩy cả vế câu xuống dòng (Nhi, 19/12/2026).
    Trình duyệt chưa hỗ trợ thì chia dòng như cũ. */
 h1,
