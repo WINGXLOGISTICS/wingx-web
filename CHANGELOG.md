@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.13.1 (20/12/2026)
+
 - Bảng thuật ngữ viết tắt (bản Việt, `post:check`): thêm B2B, CRM, KPI, SEO; test thuật ngữ kiểm cả chữ trang Tuyển dụng và Blog tiếng Việt (R14 i).
 - Đầu trang trên điện thoại (đến 900 px): chữ "Menu" thành nút ba gạch 44 px (mở thì thành dấu ✕), bỏ nút "Get a quote" khỏi đầu trang; nút báo giá chuyển vào cuối menu, rộng hết khung, màu CTA. Máy tính giữ nguyên.
 - Hình trong bài blog (biểu đồ, infographic) nét hơn: hình PNG giữ định dạng PNG thay vì để CDN đổi sang WebP/AVIF chất lượng 75 làm mờ chữ. Hình JPG (ảnh chụp), ảnh kho và ảnh bìa giữ như cũ.
@@ -15,6 +17,10 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Trang bài blog: khung chia sẻ đầu bài và cuối bài có câu mời "Share this article" / "Chia sẻ bài viết này" và icon Facebook, LinkedIn, Zalo, sao chép link thay cho 4 nút chữ. Bấm icon mở popup xem trước: ảnh chia sẻ (og:image) của bài, tiêu đề, mô tả, link bài và nút sao chép link, rồi mới tới nút "Share on <kênh>" / "Chia sẻ lên <kênh>". Đóng popup bằng Esc hoặc nút Close / Đóng. Vẫn không tải script của Facebook, LinkedIn, Zalo; sự kiện `blog_share` giữ nguyên (Nhi duyệt 20/12/2026).
 - Trang tiếng Việt không tự khai thẻ chia sẻ (404, đã gửi báo giá, lỗi báo giá) có mô tả và og:locale tiếng Việt thay cho bản tiếng Anh. Mọi loại trang đã kiểm có đủ og:image, og:title, og:description, twitter:card.
 - Trang chủ, khối "What you can hold us to" / "Những điều WingX cam kết": bỏ dòng gợi ý "Click a card to see the proof" (trên điện thoại là "Tap a card…") dưới 4 thẻ ở cả hai ngôn ngữ. Thẻ vẫn lật khi bấm hoặc rê chuột (Nhi duyệt 20/12/2026).
+- Trang Careers dùng chung cho hai ngôn ngữ, có sẵn chữ tiếng Việt (chưa mở trang /vi/tuyen-dung/); form ứng tuyển gửi kèm ngôn ngữ.
+- Trang Tuyển dụng tiếng Việt: /vi/tuyen-dung/, trang từng vị trí, trang đã gửi và lỗi; menu, chân trang, nút EN | VI, sitemap và hreflang trỏ đúng bản tiếng Việt.
+- Trang Careers: khối mới "Why WingX" sau Open roles với 5 điểm mạnh và 4 quyền lợi (hybrid, 12 ngày phép, bảo hiểm, phụ cấp xăng xe); khung đầu trang chỉ còn thông tin văn phòng và giờ làm.
+- Ứng viên nộp hồ sơ ở trang tiếng Việt nhận email xác nhận tiếng Việt (tên vị trí, địa chỉ tiếng Việt) và quay về trang đã gửi/lỗi tiếng Việt khi tắt JavaScript; email báo người tuyển ghi "Language: Vietnamese".
 
 ## v1.13.0 (20/12/2026)
 
@@ -25,10 +31,6 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - `post:check` và `post:publish` nhận thêm khối `::: bars` (biểu đồ thanh: single, grouped, stacked, range) và `::: card` (thẻ có ảnh chụp). Số trên thanh phải là số, range thì số nhỏ không lớn hơn số lớn, ảnh của card phải có trong thư mục bài (SPEC R17 a2).
 - `post:check` và `post:publish` nhận 4 khối số liệu dạng chữ trong post.md: `::: stats`, `::: checklist`, `::: timeline`, `::: table`. Có kiểm tra ô bắt buộc, số mục, số phần mỗi dòng, thuật ngữ bản Việt, và bản Việt phải có cùng các khối như bản Anh. Trang bài chưa hiện các khối này (SPEC R17 a1).
 - Studio: vị trí tuyển dụng có ô tiếng Anh và tiếng Việt cạnh nhau (tên, mô tả, việc, yêu cầu, quyền lợi), chuẩn bị cho trang /vi/tuyen-dung/.
-- Trang Careers dùng chung cho hai ngôn ngữ, có sẵn chữ tiếng Việt (chưa mở trang /vi/tuyen-dung/); form ứng tuyển gửi kèm ngôn ngữ.
-- Trang Tuyển dụng tiếng Việt: /vi/tuyen-dung/, trang từng vị trí, trang đã gửi và lỗi; menu, chân trang, nút EN | VI, sitemap và hreflang trỏ đúng bản tiếng Việt.
-- Trang Careers: khối mới "Why WingX" sau Open roles với 5 điểm mạnh và 4 quyền lợi (hybrid, 12 ngày phép, bảo hiểm, phụ cấp xăng xe); khung đầu trang chỉ còn thông tin văn phòng và giờ làm.
-- Ứng viên nộp hồ sơ ở trang tiếng Việt nhận email xác nhận tiếng Việt (tên vị trí, địa chỉ tiếng Việt) và quay về trang đã gửi/lỗi tiếng Việt khi tắt JavaScript; email báo người tuyển ghi "Language: Vietnamese".
 
 ## v1.12.0 (20/12/2026)
 
