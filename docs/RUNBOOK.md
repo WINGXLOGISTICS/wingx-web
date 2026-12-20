@@ -177,6 +177,7 @@ Ghi chú:
 - Bản dịch lấy từ `scripts/i18n-vi.json` (khóa là chữ tiếng Anh). Chữ chưa có trong file thì chỉ có bản tiếng Anh; script in danh sách để bổ sung trong Studio.
 - Script chuyển cả bản nháp (`drafts.`) và kiểm tra `_rev`: document vừa sửa trong Studio lúc chạy thì bỏ qua, chạy lại là xong.
 - File seed cũ (`studio/seed/*.ndjson`) vẫn tạo ô dạng cũ. Nhập lại từ seed thì chạy lại script sau khi nhập.
+- 20/12/2026 (R14 g): thêm tên kho (`name`) và khu vực ngắn (`locality`) vào danh sách ô hai ngôn ngữ. Thứ tự: phát hành web + Studio, đẩy Apps Script production (đọc được cả tên dạng cũ và mới), rồi chạy lại script trên `production` (Nhi dán token Editor trong Terminal) và `content-rebuild`. Tên đã bắt đầu bằng "Kho" (ví dụ "Kho hàng nguy hiểm") thì web không thêm chữ "Kho" lần nữa.
 
 
 Đúng như trang Privacy: lead xóa sau 24 tháng từ lần liên hệ cuối (lúc nhận form hoặc lần gửi báo giá cuối), lượt gửi form (IP băm) xóa sau 1 ngày.

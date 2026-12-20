@@ -148,6 +148,12 @@ export function figureNumbers(body: BodyBlock[]): Map<string, number> {
   return map;
 }
 
-/** Web tự ghi "Figure n."; bỏ phần người viết đã gõ sẵn để không lặp. */
+/** Web tự ghi "Figure n." / "Hình n."; bỏ phần người viết đã gõ sẵn (cả hai ngôn ngữ) để không lặp. */
 export const cleanCaption = (caption: string) =>
-  caption.replace(/^\s*fig(ure|\.)\s*\d+\s*[.:]\s*/i, '');
+  caption.replace(/^\s*(fig(ure|\.)|hình)\s*\d+\s*[.:]\s*/i, '');
+
+/** Chữ đứng trước số hình và nguồn, theo ngôn ngữ của bài. */
+export const FIGURE_TEXT = {
+  en: { figure: 'Figure', source: 'Source:', photo: 'Photo:' },
+  vi: { figure: 'Hình', source: 'Nguồn:', photo: 'Ảnh:' },
+} as const;

@@ -263,7 +263,7 @@ export function QuoteForm({
         </p>
         <fieldset className={styles.group}>
           <legend className={styles.label}>
-            Cargo type <Req />
+            {L('Cargo type')} <Req />
           </legend>
           <div className={styles.chips}>
             {opt.cargo.map((c, i) => (
