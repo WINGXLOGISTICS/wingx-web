@@ -148,26 +148,6 @@
   border-top: 1px solid var(--wx-line);
 }
 
-.hint {
-  margin: calc(var(--wx-space-24) * -1) 0 0;
-  font-size: 14px;
-  text-align: center;
-}
-
-.hintPointer {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hintPointer {
-    display: inline;
-  }
-
-  .hintTouch {
-    display: none;
-  }
-}
-
 @media (max-width: 900px) {
   .title {
     font-size: 28px;

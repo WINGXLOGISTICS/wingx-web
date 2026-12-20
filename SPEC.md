@@ -583,7 +583,7 @@ Hiện tiêu đề mờ (blur 12px) và nhạt dần theo thanh cuộn, nên lú
 
 ### 5. Thẻ giá trị: gợi ý lật, thấp hơn trên mobile (#18)
 
-- Dòng nhỏ dưới khối: "Tap a card to see the proof" (mobile) / "Click a card to see the proof" (desktop).
+- ~~Dòng nhỏ dưới khối: "Tap a card to see the proof" (mobile) / "Click a card to see the proof" (desktop).~~ Bỏ cả dòng ở hai ngôn ngữ (Nhi duyệt 20/12/2026).
 - Mobile: thẻ thấp hơn (khoảng 1/3 màn hình thay vì gần 1/2), giữ nền chung một dải (v1.2.2). Điện thoại (dưới 600px) xếp 1 cột, vì ở 2 cột mặt sau cần tới 448px mới đủ chữ; tablet giữ 2×2.
 
 ### 6. Phần đầu trang Transport có hình bên phải (#19)

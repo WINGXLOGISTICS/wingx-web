@@ -171,9 +171,6 @@ export const values = {
   eyebrow: 'What you can hold us to',
   title: 'Every promise has proof on the back.',
   lead: 'Fair, accountable, caring and transparent. Four values behind how we store, move and report on your goods, whatever your size.',
-  // Gợi ý lật thẻ (SPEC R8 Đợt 4, mục 5): màn cảm ứng "Tap", có chuột "Click".
-  hintTouch: 'Tap a card to see the proof',
-  hintPointer: 'Click a card to see the proof',
   cards: [
     {
       word: 'Fair',
@@ -389,8 +386,6 @@ const vi: HomeText = {
     eyebrow: 'Những điều WingX cam kết',
     title: 'Mỗi lời hứa đều có bằng chứng ở mặt sau.',
     lead: 'Công bằng, có trách nhiệm, tận tâm và minh bạch. Bốn giá trị này quyết định cách WingX lưu kho, vận chuyển và báo cáo hàng hóa cho bạn, dù doanh nghiệp lớn hay nhỏ.',
-    hintTouch: 'Chạm vào thẻ để xem bằng chứng',
-    hintPointer: 'Bấm vào thẻ để xem bằng chứng',
     cards: [
       {
         word: 'Công bằng',
