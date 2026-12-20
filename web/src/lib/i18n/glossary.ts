@@ -45,13 +45,33 @@ function firstIndex(text: string, term: string): number {
   return text.search(re);
 }
 
-/** Các từ viết tắt mà lần đầu xuất hiện trong `text` chưa viết đủ như bảng. */
-export function firstUseIssues(text: string): string[] {
+/**
+ * Ngoại lệ R14 mục 8 (Nhi chốt 20/12/2026): chữ ngắn trong thẻ hoặc danh sách được viết
+ * "Viết tắt – nghĩa tiếng Việt" ở lần đầu. Chỉ những chỗ có tên ở đây; thêm chỗ mới phải được Nhi duyệt.
+ */
+export const SHORT_FIRST_USE: Readonly<Record<string, readonly string[]>> = {
+  // Trang chủ, khối "WingX khác biệt thế nào", thẻ "Công nghệ" (SPEC R18 mục 15).
+  'home.different.technology': [
+    'OMS – quản lý đơn hàng',
+    'WMS – quản lý kho',
+    'TMS – quản lý vận tải',
+  ],
+};
+
+/**
+ * Các từ viết tắt mà lần đầu xuất hiện trong `text` chưa viết đủ như bảng. `short`: các dòng
+ * "Viết tắt – nghĩa" của một chỗ trong SHORT_FIRST_USE, được tính là viết đủ.
+ */
+export function firstUseIssues(text: string, short: readonly string[] = []): string[] {
   return Object.entries(GLOSSARY).flatMap(([term, full]) => {
     const first = firstIndex(text, term);
     if (first === -1) return [];
-    const at = text.indexOf(full);
-    return at !== -1 && at + full.indexOf(term) === first ? [] : [term];
+    const forms = [full, ...short.filter((s) => s.startsWith(`${term} – `))];
+    const ok = forms.some((f) => {
+      const at = text.indexOf(f);
+      return at !== -1 && at + f.indexOf(term) === first;
+    });
+    return ok ? [] : [term];
   });
 }
 

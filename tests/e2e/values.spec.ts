@@ -9,7 +9,7 @@ for (const width of [375, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/en/');
     const section = page.locator('section', {
-      has: page.getByRole('heading', { name: 'Every promise has proof on the back.' }),
+      has: page.getByRole('heading', { name: 'Trust comes first.' }),
     });
     // Mặt trước mỗi thẻ: button > mặt xoay > mặt trước > [hàng trên, từ giá trị].
     const words = section.locator('button[aria-pressed] > div > div:first-child > div:last-child');
@@ -36,7 +36,7 @@ test('4 thẻ dùng chung một dải nền', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/');
   const section = page.locator('section', {
-    has: page.getByRole('heading', { name: 'Every promise has proof on the back.' }),
+    has: page.getByRole('heading', { name: 'Trust comes first.' }),
   });
   const fronts = section.locator('button[aria-pressed] > div > div:first-child');
   const bg = await fronts.evaluateAll((els) =>
@@ -58,8 +58,8 @@ test('4 thẻ dùng chung một dải nền', async ({ page }) => {
 // SPEC R8 Đợt 4, mục 5: dòng gợi ý lật thẻ đã bỏ ở cả hai ngôn ngữ (Nhi duyệt 20/12/2026).
 test('không còn dòng gợi ý lật thẻ dưới 4 thẻ', async ({ page }) => {
   for (const [path, title] of [
-    ['/en/', 'Every promise has proof on the back.'],
-    ['/', 'Mỗi lời hứa đều có bằng chứng ở mặt sau.'],
+    ['/en/', 'Trust comes first.'],
+    ['/', 'Đặt chữ tín lên hàng đầu.'],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: title })).toBeVisible();

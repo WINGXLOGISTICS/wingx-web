@@ -28,10 +28,10 @@ describe('câu đầu trang và mô tả trang', () => {
   });
 
   it('/kho-bai/', () => {
-    expect(warehousesDescription(6, 150000, '2026-12-17', 'vi')).toBe(
-      '6 kho tại TP.HCM và Đồng Nai. Giá thuê từ 150.000 đồng/m²/tháng, diện tích trống cập nhật 17/12/2026.',
+    expect(warehousesDescription(6, 150000, 'vi')).toBe(
+      '6 kho tại TP.HCM và Đồng Nai. Giá thuê từ 150.000 đồng/m²/tháng.',
     );
-    expect(warehousesDescription(6, null, null, 'vi')).toMatch(/^6 kho tại TP.HCM và Đồng Nai/);
+    expect(warehousesDescription(6, null, 'vi')).toMatch(/^6 kho tại TP.HCM và Đồng Nai/);
   });
 
   it('ngày kiểm tra ở ô Key facts', () => {

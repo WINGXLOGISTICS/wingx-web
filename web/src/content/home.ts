@@ -1,4 +1,5 @@
 import { localizedPath, PAGE_PATHS } from '../lib/i18n/routes';
+import { SHORT_FIRST_USE } from '../lib/i18n/glossary';
 import { PIN_XY } from '../lib/map-view';
 import type { Point } from '../lib/map-routes';
 import { khoName } from '../lib/warehouse-label';
@@ -136,7 +137,9 @@ export const different = {
   points: [
     {
       title: 'Technology',
-      text: 'Our own in-house tech team builds the software we run for you: OMS (Order Management System), WMS (Warehouse Management System) and TMS (Transportation Management System).',
+      // Nhi sửa 20/12/2026: danh sách ngắn để 3 thẻ cân nhau (SPEC R18 mục 15).
+      text: 'WingX has its own tech team building software for customers:',
+      items: ['OMS – order management', 'WMS – warehouse management', 'TMS – transport management'],
       icon: 'wingx-tracking-light.svg',
     },
     {
@@ -203,7 +206,7 @@ export const steps = {
 
 export const values = {
   eyebrow: 'What you can hold us to',
-  title: 'Every promise has proof on the back.',
+  title: 'Trust comes first.',
   lead: 'Fair, accountable, caring and transparent. Four values behind how we store, deliver and report on your goods, whatever your size.',
   cards: [
     {
@@ -223,14 +226,14 @@ export const values = {
     {
       word: 'Caring',
       title: 'Fifty m² or five thousand, the same care.',
-      text: 'Every customer gets the same team, the same process and the same reply time. Your size never decides how you are treated.',
+      text: 'Every customer gets the same team and the same process. Your size never decides how you are treated.',
       tag: 'SAME TEAM, ANY SIZE',
       icon: 'wingx-2h-reply-light.svg',
     },
     {
       word: 'Transparent',
       title: 'See it all before you sign.',
-      text: 'Real warehouse photos, free space with the date we checked it, and a clear scope for every service.',
+      text: 'Real warehouse photos and a clear scope for every service.',
       tag: 'REAL PHOTOS, REAL SPACE',
       icon: 'wingx-location-light.svg',
     },
@@ -379,7 +382,9 @@ const vi: HomeText = {
     points: [
       {
         title: 'Công nghệ',
-        text: 'WingX có đội công nghệ riêng, tự phát triển phần mềm phục vụ khách hàng: OMS (Order Management System, hệ thống quản lý đơn hàng), WMS (Warehouse Management System, hệ thống quản lý kho) và TMS (Transportation Management System, hệ thống quản lý vận tải).',
+        text: 'WingX có đội công nghệ riêng, tự phát triển phần mềm cho khách hàng:',
+        // Ngoại lệ R14 mục 8: "Viết tắt – nghĩa tiếng Việt", không giải nghĩa tiếng Anh.
+        items: [...SHORT_FIRST_USE['home.different.technology']!],
         icon: 'wingx-tracking-light.svg',
       },
       {
@@ -468,8 +473,8 @@ const vi: HomeText = {
   },
   values: {
     eyebrow: 'Những điều WingX cam kết',
-    title: 'Mỗi lời hứa đều có bằng chứng ở mặt sau.',
-    lead: 'Công bằng, có trách nhiệm, tận tâm và minh bạch. Bốn giá trị này quyết định cách WingX lưu kho, giao hàng và báo cáo hàng hóa cho bạn, dù doanh nghiệp lớn hay nhỏ.',
+    title: 'Đặt chữ tín lên hàng đầu.',
+    lead: 'Công bằng, có trách nhiệm, tận tâm và minh bạch. Bốn giá trị này quyết định cách WingX lưu kho, giao hàng và báo cáo tình hình hàng hóa cho bạn, dù doanh nghiệp lớn hay nhỏ.',
     cards: [
       {
         word: 'Công bằng',
@@ -488,14 +493,14 @@ const vi: HomeText = {
       {
         word: 'Tận tâm',
         title: '50 m² hay 5.000 m², vẫn chăm chút như nhau.',
-        text: 'Khách hàng nào cũng làm việc với cùng một đội, cùng quy trình và được trả lời nhanh như nhau. Quy mô doanh nghiệp không quyết định cách bạn được phục vụ.',
+        text: 'Khách hàng nào cũng làm việc với cùng một đội và cùng một quy trình. Quy mô doanh nghiệp không quyết định cách bạn được phục vụ.',
         tag: 'CÙNG MỘT ĐỘI, MỌI QUY MÔ',
         icon: 'wingx-2h-reply-light.svg',
       },
       {
         word: 'Minh bạch',
         title: 'Thấy rõ mọi thứ trước khi ký.',
-        text: 'Ảnh kho thật, diện tích trống kèm ngày kiểm tra, và phạm vi rõ ràng cho từng dịch vụ.',
+        text: 'Ảnh kho thật và phạm vi rõ ràng cho từng dịch vụ.',
         tag: 'ẢNH THẬT, DIỆN TÍCH THẬT',
         icon: 'wingx-location-light.svg',
       },

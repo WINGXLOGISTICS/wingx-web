@@ -8,7 +8,13 @@ import { trackingText } from '../../content/tracking';
 import { homeText } from '../../content/home';
 import { transportText } from '../../content/transport';
 import { warehouseText } from '../../content/warehouse';
-import { firstUseIssues, glossaryEnglish, glossaryNote, GLOSSARY } from './glossary';
+import {
+  firstUseIssues,
+  glossaryEnglish,
+  glossaryNote,
+  GLOSSARY,
+  SHORT_FIRST_USE,
+} from './glossary';
 
 /** Mọi chữ trong một object nội dung, theo thứ tự khai báo (gần với thứ tự trên trang). */
 function strings(v: unknown): string[] {
@@ -35,6 +41,26 @@ describe('firstUseIssues (SPEC R14 mục 8)', () => {
 
   it('không nhầm chữ nằm trong từ khác', () => {
     expect(firstUseIssues('VATTU, HSBC, ICDx')).toEqual([]);
+  });
+});
+
+// Ngoại lệ R14 mục 8 (Nhi chốt 20/12/2026): "Viết tắt – nghĩa tiếng Việt" chỉ ở chỗ có tên.
+describe('firstUseIssues: ngoại lệ chữ ngắn trong thẻ', () => {
+  const tech = SHORT_FIRST_USE['home.different.technology']!;
+
+  it('thẻ Công nghệ: đúng 3 dòng Nhi duyệt', () => {
+    expect(tech).toEqual(['OMS – quản lý đơn hàng', 'WMS – quản lý kho', 'TMS – quản lý vận tải']);
+  });
+
+  it('chỉ chấp nhận khi truyền đúng danh sách của chỗ đó', () => {
+    const text = `Phần mềm:\n${tech.join('\n')}\nOMS chạy trên web.`;
+    expect(firstUseIssues(text)).toEqual(['OMS', 'WMS', 'TMS']);
+    expect(firstUseIssues(text, tech)).toEqual([]);
+  });
+
+  it('không nới quy tắc chung: dạng ngắn khác, hoặc dạng ngắn không ở lần đầu, vẫn báo lỗi', () => {
+    expect(firstUseIssues('DC – kho phân phối', tech)).toEqual(['DC']);
+    expect(firstUseIssues(`Dùng OMS.\n${tech[0]}`, tech)).toEqual(['OMS']);
   });
 });
 
@@ -71,9 +97,15 @@ describe('chữ tiếng Việt trên các trang đúng quy tắc viết tắt', 
     careers: careersText.vi,
     blog: blogText.vi,
   };
+  // Chỗ dùng ngoại lệ chữ ngắn (R14 mục 8), theo trang.
+  const allow: Partial<Record<keyof typeof pages, readonly string[]>> = {
+    home: SHORT_FIRST_USE['home.different.technology']!,
+  };
   for (const [name, text] of Object.entries(pages)) {
     it(name, () => {
-      expect(firstUseIssues(strings(text).join('\n'))).toEqual([]);
+      expect(firstUseIssues(strings(text).join('\n'), allow[name as keyof typeof pages])).toEqual(
+        [],
+      );
     });
   }
 });

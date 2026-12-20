@@ -3,6 +3,7 @@ import styles from './invoice.module.css';
 /**
  * Hình minh họa "một hóa đơn": các hóa đơn rời phía sau, hóa đơn WingX phía trước.
  * Không có số tiền: chưa có giá xác nhận (mockup để [PRICE], [TOTAL]).
+ * Thẻ minh họa: điện thoại ẩn hẳn (lớp chung .mock-card, SPEC R18 mục 13).
  */
 export function InvoiceStage({
   papers,
@@ -20,7 +21,7 @@ export function InvoiceStage({
   coordinator?: string;
 }) {
   return (
-    <div className={styles.invStage}>
+    <div className={`mock-card ${styles.invStage}`}>
       {papers.map((label, i) => (
         <div key={label} aria-hidden="true" className={`${styles.paper} ${styles[`paper${i}`]}`}>
           <div className="tag">{label}</div>
