@@ -13,6 +13,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Nút liên hệ nổi ở góc dưới bên phải mọi trang: bấm thì xổ Zalo, Email, LinkedIn, Facebook; Esc, bấm ra ngoài hoặc Tab ra ngoài thì đóng. Ẩn khi popup đang mở hoặc khi đè lên nút gửi form. Sự kiện Umami `contact_click` đổi khóa `type` thành `channel` và thêm `place` (float, footer) (R18 mục 4).
 - Trang Tuyển dụng: thẻ vị trí có hiệu ứng như thẻ bài blog: rê chuột hoặc focus bằng bàn phím thì thẻ nổi lên, icon phóng nhẹ, tên vị trí chuyển màu CTA; bật giảm chuyển động thì chỉ đổi màu (R18 mục 24).
 - Máy chủ form báo giá (`api/lead.php`) kiểm tra mã Cloudflare Turnstile khi hosting có khóa bí mật: thiếu hoặc sai mã thì từ chối (400, lỗi `captcha`); Cloudflare không trả lời được thì vẫn nhận lead và ghi log. Chưa có khóa thì bỏ qua như cũ; giữ bẫy honeypot và thời gian điền tối thiểu. RUNBOOK có các bước Nhi tạo widget và dán khóa (R18 f1).
+- Form báo giá có ô kiểm tra Cloudflare Turnstile (chế độ Managed, thường không cần bấm), hiện khi khách đã chọn dịch vụ; script Cloudflare chỉ tải lúc đó. Máy chủ từ chối thì form báo lỗi kèm email info@wingx-logistics.vn và lấy mã mới. Chưa có khóa site thì form chạy như cũ (R18 f2).
+- Sửa: gửi form báo giá lần hai sau khi báo lỗi không còn mất thời điểm mở form và nguồn khách (UTM, trang vào đầu tiên).
 - Đầu trang: nút ba gạch dùng đến 1080 px (trước là 900 px), cả hai ngôn ngữ. Từ 901 đến 1050 px, menu chữ bị xuống 2 dòng (bản Việt rõ nhất, bản Anh ở 901 đến 960 px). Từ 901 đến 1080 px, menu mở ra gọn ở bên phải, rộng 320 px. Máy tính từ 1081 px và điện thoại giữ nguyên.
 
 ## v1.13.1 (20/12/2026)
