@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getSiteData } from '@/lib/sanity';
+import { getPostTranslations, getSiteData } from '@/lib/sanity';
 import { site } from '@/lib/site';
 import { privacyState } from '@/lib/privacy';
 import { sitemapUrls, withLanguages } from '@/lib/sitemap';
@@ -18,5 +18,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     jobs.map((j) => j.slug),
   );
   // SPEC R14: có bản tiếng Việt thì thêm URL /vi/ và xhtml:link hai chiều.
-  return withLanguages(urls, site.url);
+  return withLanguages(urls, site.url, { posts: await getPostTranslations() });
 }

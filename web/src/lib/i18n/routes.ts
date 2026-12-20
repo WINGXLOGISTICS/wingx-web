@@ -38,6 +38,7 @@ export const VI_PAGES: ReadonlySet<PageKey> = new Set<PageKey>([
   'quoteSent',
   'quoteError',
   'privacy',
+  'blog',
 ]);
 
 export const pagePath = (key: PageKey, l: Locale): string => PAGE_PATHS[key][l];
@@ -76,7 +77,7 @@ const slugAfter = (path: string, prefix: string): string | null => {
 };
 
 export interface CounterpartOptions {
-  /** Slug bài → slug bản dịch, đủ cả hai chiều. */
+  /** Bản dịch bài: "en:slug" → slug bản vi, "vi:slug" → slug bản en (lib/blog postTranslations). */
   posts?: Readonly<Record<string, string>>;
   /** Mặc định VI_PAGES; test truyền vào. */
   viPages?: ReadonlySet<PageKey>;
@@ -103,7 +104,7 @@ export function counterpartPath(path: string, opts: CounterpartOptions = {}): st
   const post = slugAfter(p, PAGE_PATHS.blog[from]);
   if (post) {
     if (!vi.has('blog')) return null;
-    const translated = opts.posts?.[post];
+    const translated = opts.posts?.[`${from}:${post}`];
     if (translated) return postPath(translated, to);
     return opts.fallback ? PAGE_PATHS.blog[to] : null;
   }

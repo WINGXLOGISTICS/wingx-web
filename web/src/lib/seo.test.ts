@@ -56,9 +56,9 @@ describe('pageMeta: hai ngôn ngữ (SPEC R14 mục 5)', () => {
       canonical: '/about/',
       languages: { en: '/about/', vi: '/vi/gioi-thieu/', 'x-default': '/about/' },
     });
-    // Blog chưa có bản tiếng Việt (PR e).
-    expect(pageMeta({ title: 'A', description: 'd', path: '/blog/' }).alternates).toEqual({
-      canonical: '/blog/',
+    // Bài chưa có bản dịch: không có hreflang.
+    expect(pageMeta({ title: 'A', description: 'd', path: '/blog/only-en/' }).alternates).toEqual({
+      canonical: '/blog/only-en/',
     });
   });
 });
@@ -188,6 +188,7 @@ describe('articleJsonLd', () => {
       description: 'What to do before Tet.',
       datePublished: '2026-12-18',
       mainEntityOfPage: 'https://wingx-logistics.vn/blog/hcmc-full/',
+      inLanguage: 'en',
       image: [
         'https://cdn.sanity.io/images/p/production/c.jpg?w=1200&h=630&fit=crop&auto=format&q=80',
       ],

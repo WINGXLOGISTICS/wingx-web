@@ -3,7 +3,11 @@
 import { RECOMMENDED_MAX, TOPICS } from '@wingx/blog';
 import { SANITY_CDN } from './warehouse-view';
 import type { Locale } from './i18n/locales';
-import { localizedPath } from './i18n/routes';
+import {
+  localizedPath,
+  postPath as routePostPath,
+  topicPath as routeTopicPath,
+} from './i18n/routes';
 
 export const WORDS_PER_MINUTE = 200;
 
@@ -27,6 +31,28 @@ export interface PostSummary {
   text: string;
   /** Slug các bài "Recommended", theo thứ tự đã chọn trong Studio. */
   recommended: string[];
+  /** Ngôn ngữ bài; dữ liệu cũ không có thì là en. */
+  language?: Locale | undefined;
+  /** Slug bản dịch (ô "Bản dịch" trong Studio), không có thì null. */
+  translation?: string | null | undefined;
+}
+
+/** Slug bài → slug bản dịch, khóa có ngôn ngữ ("en:slug", "vi:slug") vì hai bản có thể trùng slug. */
+export type PostTranslations = Readonly<Record<string, string>>;
+
+/** Bảng bản dịch từ danh sách bài cả hai ngôn ngữ; chỉ giữ cặp nối được cả hai chiều hoặc một chiều có bài thật. */
+export function postTranslations(posts: PostSummary[]): PostTranslations {
+  const has = new Set(posts.map((p) => `${p.language ?? 'en'}:${p.slug}`));
+  const map: Record<string, string> = {};
+  for (const p of posts) {
+    const from = p.language ?? 'en';
+    const to = from === 'en' ? 'vi' : 'en';
+    if (p.translation && has.has(`${to}:${p.translation}`)) {
+      map[`${from}:${p.slug}`] = p.translation;
+      map[`${to}:${p.translation}`] ??= p.slug;
+    }
+  }
+  return map;
 }
 
 export function readingMinutes(text: string): number {
@@ -43,6 +69,7 @@ export function sortPosts<T extends PostSummary>(posts: T[]): T[] {
 export interface TopicCount {
   slug: string;
   en: string;
+  vi: string;
   count: number;
 }
 
@@ -51,6 +78,7 @@ export function topicCounts(posts: PostSummary[]): TopicCount[] {
   return TOPICS.map((t) => ({
     slug: t.slug as string,
     en: t.en as string,
+    vi: t.vi as string,
     count: posts.filter((p) => p.topic === t.slug).length,
   })).filter((t) => t.count > 0);
 }
@@ -107,8 +135,8 @@ export function coverImage(
   };
 }
 
-export const postPath = (slug: string) => `/blog/${slug}/`;
-export const topicPath = (slug: string) => `/blog/topic/${slug}/`;
+export const postPath = (slug: string, l: Locale = 'en') => routePostPath(slug, l);
+export const topicPath = (slug: string, l: Locale = 'en') => routeTopicPath(slug, l);
 
 /** Mục "Recommended" ở cột phải /blog/: bài gợi ý của bài mới nhất (Nhi chốt 18/12/2026, cách A). */
 export function blogRecommended<T extends PostSummary>(sorted: T[]): T[] {

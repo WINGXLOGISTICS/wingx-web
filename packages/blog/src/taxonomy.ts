@@ -3,8 +3,8 @@
 
 export const TOPICS = [
   { slug: 'market-news', en: 'Market news', vi: 'Tin thị trường' },
-  { slug: 'our-warehouses', en: 'Our warehouses', vi: 'Giới thiệu kho' },
-  { slug: 'why-wingx', en: 'Why WingX', vi: 'USP WingX' },
+  { slug: 'our-warehouses', en: 'Our warehouses', vi: 'Kho của WingX' },
+  { slug: 'why-wingx', en: 'Why WingX', vi: 'Vì sao chọn WingX' },
   { slug: 'glossary', en: 'Glossary', vi: 'Thuật ngữ' },
   { slug: 'by-industry', en: 'By industry', vi: 'Theo ngành hàng' },
   { slug: 'costs-and-tips', en: 'Costs and tips', vi: 'Chi phí và mẹo' },

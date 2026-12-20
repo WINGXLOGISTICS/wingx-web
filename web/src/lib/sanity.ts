@@ -1,5 +1,5 @@
 import { createClient } from '@sanity/client';
-import type { PostSummary } from './blog';
+import { postTranslations, type PostSummary, type PostTranslations } from './blog';
 import type { JobOpening } from './careers';
 import type { BodyBlock } from './post-body';
 import type { PrivacyPolicy } from './privacy';
@@ -102,16 +102,17 @@ export interface SiteData {
   stats: Stat[];
   settings: SiteSettings | null;
   privacy: PrivacyPolicy | null;
-  /** Bài blog tiếng Anh đã Publish, mới nhất trước (SPEC R9). */
+  /** Bài blog đã Publish của ngôn ngữ đang dựng (SPEC R9, R14). */
   posts: PostSummary[];
   /** Vị trí tuyển dụng đang "Open", mới đăng trước (SPEC R15). */
   jobs: JobOpening[];
 }
 
-// Bài blog tiếng Anh đã Publish (SPEC R9). Bài tiếng Việt lưu trong Studio, chưa lên web.
+// Bài blog đã Publish, cả hai ngôn ngữ (SPEC R9, R14). Mỗi trang lọc theo ngôn ngữ của trang.
 const POST_FILTER =
-  '_type == "post" && language == "en" && defined(slug.current) && defined(publishedAt)';
-const POST_SUMMARY = `title, "slug": slug.current, description, publishedAt, topic,
+  '_type == "post" && language in ["en", "vi"] && defined(slug.current) && defined(publishedAt)';
+const POST_SUMMARY = `title, "slug": slug.current, description, publishedAt, topic, language,
+    "translation": translation->slug.current,
     "cover": select(defined(coverImage.asset) => {
       "url": coverImage.asset->url, "alt": coverImage.alt, "credit": coverImage.credit,
       "width": coverImage.asset->metadata.dimensions.width,
@@ -174,7 +175,11 @@ const reported = new Set<string>();
  * tạm bản tiếng Anh và in tên ô ra log build để bổ sung trong Studio (SPEC R14 mục 4).
  */
 export async function getSiteData(locale: Locale = 'en'): Promise<SiteData> {
-  const { data, missing } = localizeSiteData(await fetchRaw(), locale);
+  const raw = await fetchRaw();
+  const { data, missing } = localizeSiteData(
+    { ...raw, posts: raw.posts.filter((p) => (p.language ?? 'en') === locale) },
+    locale,
+  );
   const fresh = missing.filter((m) => !reported.has(m));
   if (fresh.length > 0) {
     fresh.forEach((m) => reported.add(m));
@@ -195,7 +200,7 @@ export interface Post extends PostSummary {
   sources: PostSource[];
 }
 
-const postQuery = `*[${POST_FILTER} && slug.current == $slug][0]{
+const postQuery = `*[${POST_FILTER} && language == $lang && slug.current == $slug][0]{
   ${POST_SUMMARY},
   "body": coalesce(body[]{
     ...,
@@ -210,11 +215,20 @@ const postQuery = `*[${POST_FILTER} && slug.current == $slug][0]{
   "sources": coalesce(sources[]{ title, publisher, date, url }, [])
 }`;
 
-/** Một bài đủ nội dung, cho trang /blog/[slug]/. Không có thì null. */
-export async function getPost(slug: string): Promise<Post | null> {
+/**
+ * Bản dịch của mọi bài, đủ hai chiều: "en:slug" → slug bản vi, "vi:slug" → slug bản en.
+ * Dùng cho nút EN | VI, hreflang và sitemap (SPEC R14 mục 7).
+ */
+export async function getPostTranslations(): Promise<PostTranslations> {
+  const { posts } = await fetchRaw();
+  return postTranslations(posts);
+}
+
+/** Một bài đủ nội dung, cho trang bài. Không có thì null. */
+export async function getPost(slug: string, locale: Locale = 'en'): Promise<Post | null> {
   if (process.env.WINGX_FIXTURE === 'home') {
-    const { posts } = await getSiteData();
+    const { posts } = await getSiteData(locale);
     return ((posts as Post[]).find((p) => p.slug === slug) ?? null) as Post | null;
   }
-  return client.fetch<Post | null>(postQuery, { slug });
+  return client.fetch<Post | null>(postQuery, { slug, lang: locale });
 }
