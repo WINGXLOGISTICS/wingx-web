@@ -270,11 +270,31 @@ item: 2027-03-01 hoặc nhãn | nội dung
 head: | Cột 1 | Cột 2
 row: Dòng | ô | ô
 :::
+
+::: bars
+title: ...
+unit: VND per m² per month
+type: single (hoặc grouped, stacked, range)
+series: Nhóm 1 | Nhóm 2 (chỉ grouped và stacked)
+row: nhãn | số | chữ trên thanh                       (single)
+row: nhãn | số 1 | chữ 1 | số 2 | chữ 2               (grouped, stacked: mỗi nhóm một cặp)
+row: nhãn | số nhỏ | số lớn | chữ trên thanh          (range)
+:::
+
+::: card
+file: truck.jpg
+alt: ...
+imageCredit: ...
+title: ...
+row: nhãn | nội dung
+:::
 ```
 
-(Hai khối sau cũng có `caption:` và `credit:` như `stats`.)
+(Các khối từ `checklist` trở đi cũng có `caption:` và `credit:` như `stats`.)
 
-Giới hạn: `stats` 1 đến 6 mục, `checklist` và `timeline` 2 đến 10 mục, `table` 2 đến 4 cột và 2 đến 8 dòng; mỗi dòng của `table` có đúng số ô như `head`. Bản Việt phải có đủ các khối như bản Anh, cùng loại, cùng thứ tự. Bảng Markdown (`|` đầu dòng) ngoài khối `::: table` bị báo lỗi.
+Số trong `bars` viết không dấu phẩy (150000, 4.5). Chữ trên thanh là chữ hiện ra, viết đúng như trong bài ("VND 150,000"). Thanh dài nhất là 100%.
+
+Giới hạn: `stats` 1 đến 6 mục, `checklist` và `timeline` 2 đến 10 mục, `bars` 2 đến 12 dòng, `card` 2 đến 6 dòng, `table` 2 đến 4 cột và 2 đến 8 dòng; mỗi dòng của `table` có đúng số ô như `head`. Bản Việt phải có đủ các khối như bản Anh, cùng loại, cùng thứ tự. Bảng Markdown (`|` đầu dòng) ngoài khối `::: table` bị báo lỗi.
 
 Cú pháp khác (H1, H4, bảng Markdown, ảnh Markdown, HTML, `>`, code) bị báo lỗi.
 

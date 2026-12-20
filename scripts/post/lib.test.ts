@@ -367,4 +367,32 @@ describe('khối số liệu dạng chữ (SPEC R17)', () => {
     const dir = both(checklist, bare);
     expect(checkPost(dir, opts).errors).toEqual([expect.stringMatching(/^vi: thuật ngữ "FCL"/)]);
   });
+
+  const card = (title: string, file = 'cover.png') =>
+    `\n::: card\nfile: ${file}\nalt: A truck\nimageCredit: WingX\ntitle: ${title}\nrow: Best for | Full loads\nrow: Book | 2 days ahead\ncaption: ${title}\ncredit: WingX Logistics\n:::\n`;
+  const bars = `\n::: bars\ntitle: Rent\nunit: VND per m²\ntype: single\nrow: Ho Chi Minh City | 150000 | VND 150,000\nrow: Dong Nai | 110000 | VND 110,000\ncaption: Rent\ncredit: WingX Logistics\n:::\n`;
+
+  it('card: ảnh chụp thành ảnh Sanity, không còn ô file; bars có _key cho dòng', () => {
+    const dir = both(card('Full truck') + bars, card('Nguyên xe') + bars);
+    const r = checkPost(dir, opts);
+    expect(r.errors).toEqual([]);
+    const body = toDocuments(r, dir)[0]!.body as Record<string, unknown>[];
+    const c = body.find((b) => b._type === 'card')!;
+    expect(c).not.toHaveProperty('file');
+    expect(c.image).toEqual({
+      _type: 'image',
+      _sanityAsset: `image@${pathToFileURL(join(dir, 'cover.png')).href}`,
+    });
+    expect((c.rows as { _key: string }[]).every((x) => x._key)).toBe(true);
+    const b = body.find((x) => x._type === 'bars')!;
+    expect((b.rows as { _key: string; values: number[] }[])[0]).toMatchObject({
+      _key: `${b._key}r0`,
+      values: [150000],
+    });
+  });
+
+  it('ảnh của card phải có trong thư mục bài', () => {
+    const dir = both(card('Full truck', 'truck.jpg'), card('Nguyên xe', 'truck.jpg'));
+    expect(checkPost(dir, opts).errors).toEqual(['ảnh "truck.jpg": không có trong thư mục bài']);
+  });
 });
