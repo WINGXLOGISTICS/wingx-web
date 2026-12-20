@@ -44,7 +44,9 @@
   box-shadow: var(--wx-shadow-e3);
 }
 
-.finder[hidden] {
+/* Tắt JavaScript: không có lớp .js trên <html> (gắn từ <head>), bộ lọc không dùng được nên ẩn.
+   Có JavaScript: bộ lọc hiện ngay từ HTML tĩnh, giữ chỗ cho thẻ kho (rà sau phát hành R18). */
+:global(html:not(.js)) .finder {
   display: none;
 }
 

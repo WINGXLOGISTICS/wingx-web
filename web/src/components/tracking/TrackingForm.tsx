@@ -27,6 +27,7 @@ export function TrackingForm({
   const [code, setCode] = useState('');
   const [result, setResult] = useState<TrackResult | null>(null);
   const fields = trackingFields(type, locale);
+  const invalid = result?.kind === 'invalid';
 
   return (
     <form
@@ -62,7 +63,8 @@ export function TrackingForm({
             name="code"
             autoComplete="off"
             placeholder={fields.placeholder}
-            aria-describedby={`${id}-help`}
+            aria-invalid={invalid || undefined}
+            aria-describedby={invalid ? `${id}-help ${id}-error` : `${id}-help`}
             value={code}
             onChange={(e) => setCode(e.target.value)}
           />
@@ -77,7 +79,11 @@ export function TrackingForm({
         ))}
       </p>
       <div role="alert" className={styles.alertSlot}>
-        {result?.kind === 'invalid' && <p className={styles.invalid}>{tracking.invalid}</p>}
+        {invalid && (
+          <p id={`${id}-error`} className={styles.invalid}>
+            {tracking.invalid}
+          </p>
+        )}
         {result?.kind === 'not-open' && (
           <div className={styles.notOpen}>
             <p>{tracking.notOpen}</p>
