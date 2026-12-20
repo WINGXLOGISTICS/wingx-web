@@ -1,0 +1,66 @@
+{
+  "_note": "Bộ ca chung: packages/careers (Vitest) và api/tests (PHPUnit). 'errors' là các ô sai, đúng thứ tự. LONG<n> thành chuỗi n ký tự x; WIDE<n> thành n ký tự 'ệ' (đếm theo ký tự, không theo byte). cv null là không gửi file.",
+  "base": {
+    "name": "Nguyen Van A",
+    "phone": "0903 456 218",
+    "email": "a@example.com",
+    "link": "",
+    "why": "",
+    "found_via": "LinkedIn",
+    "consent": "yes",
+    "cv": { "size": 1048576, "head": "%PDF-1.7" }
+  },
+  "cases": [
+    { "name": "hợp lệ", "set": {}, "errors": [] },
+    {
+      "name": "hợp lệ, đủ ô không bắt buộc",
+      "set": {
+        "link": "https://www.linkedin.com/in/nguyen-van-a",
+        "why": "WIDE500",
+        "phone": "+84 903 456 218"
+      },
+      "errors": []
+    },
+    {
+      "name": "thiếu hết",
+      "set": { "name": "", "phone": "", "email": "", "found_via": "", "consent": "", "cv": null },
+      "errors": ["name", "phone", "email", "cv", "found_via", "consent"]
+    },
+    { "name": "tên quá dài", "set": { "name": "LONG101" }, "errors": ["name"] },
+    { "name": "tên chỉ có khoảng trắng", "set": { "name": "   " }, "errors": ["name"] },
+    { "name": "số điện thoại quá ngắn", "set": { "phone": "12345" }, "errors": ["phone"] },
+    { "name": "số điện thoại có chữ", "set": { "phone": "0903 ABC 218" }, "errors": ["phone"] },
+    { "name": "số điện thoại nước ngoài", "set": { "phone": "+65 6123 4567" }, "errors": [] },
+    { "name": "email sai", "set": { "email": "a@b" }, "errors": ["email"] },
+    {
+      "name": "CV không phải PDF (đổi đuôi)",
+      "set": { "cv": { "size": 2048, "head": "PK\u0003\u0004" } },
+      "errors": ["cv"]
+    },
+    {
+      "name": "CV đúng 5 MB",
+      "set": { "cv": { "size": 5242880, "head": "%PDF-1.4" } },
+      "errors": []
+    },
+    {
+      "name": "CV quá 5 MB",
+      "set": { "cv": { "size": 5242881, "head": "%PDF-1.4" } },
+      "errors": ["cv"]
+    },
+    { "name": "CV rỗng", "set": { "cv": { "size": 0, "head": "" } }, "errors": ["cv"] },
+    {
+      "name": "link không phải http",
+      "set": { "link": "javascript:alert(1)" },
+      "errors": ["link"]
+    },
+    {
+      "name": "link không có tên miền",
+      "set": { "link": "https://localhost" },
+      "errors": ["link"]
+    },
+    { "name": "link quá dài", "set": { "link": "https://a.vn/LONG300" }, "errors": ["link"] },
+    { "name": "lý do 501 ký tự", "set": { "why": "WIDE501" }, "errors": ["why"] },
+    { "name": "nguồn ngoài danh sách", "set": { "found_via": "TikTok" }, "errors": ["found_via"] },
+    { "name": "chưa đồng ý", "set": { "consent": "no" }, "errors": ["consent"] }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "_note": "Luật form ứng tuyển (SPEC R15 mục 5). Web (packages/careers/src/apply.ts) và PHP (api/src/ApplyRules.php) cùng đọc file này.",
+  "foundVia": ["WingX website", "LinkedIn", "Facebook", "A friend", "Other"],
+  "cvMaxBytes": 5242880,
+  "nameMax": 100,
+  "linkMax": 300,
+  "whyMax": 500
+}
