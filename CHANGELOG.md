@@ -4,6 +4,9 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Web có bản tiếng Việt dưới /vi/: trang chủ, kho bãi, từng kho, vận tải, trọn gói, giới thiệu, tra cứu, báo giá (và trang đã gửi, trang lỗi), 404. Địa chỉ tiếng Anh không đổi. Nút EN | VI ở đầu trang dẫn sang đúng trang tương ứng; hreflang hai chiều, sitemap có cả hai bản (SPEC R14 a, b, c).
+- Form báo giá tiếng Việt: nhãn và lựa chọn tiếng Việt, lead ghi ngôn ngữ của trang; sheet Leads có cột "Ngôn ngữ" (đẩy Apps Script khi phát hành) (SPEC R14 c).
+
 ## v1.11.0 (19/12/2026)
 
 - /warehouse/: câu đầu trang không còn ghi ngày kiểm tra trong ngoặc (Nhi, 19/12/2026).
