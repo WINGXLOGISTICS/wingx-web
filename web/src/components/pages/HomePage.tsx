@@ -3,7 +3,9 @@ import { jsonLdScript, organizationJsonLd, pageMeta, seoText } from '@/lib/seo';
 import { Estimate } from '@/components/home/Estimate';
 import { Network } from '@/components/home/Network';
 import { Hero, HowItWorks, Services, WhyOnePartner } from '@/components/home/StaticSections';
+import { LatestInsights } from '@/components/home/LatestInsights';
 import { Values } from '@/components/home/Values';
+import { latestPosts } from '@/lib/blog';
 import { lowestRate } from '@/lib/estimate-view';
 import type { Locale } from '@/lib/i18n/locales';
 import { pagePath } from '@/lib/i18n/routes';
@@ -20,7 +22,9 @@ export const homeMeta = (locale: Locale): Metadata =>
   });
 
 export async function HomePage({ locale }: { locale: Locale }) {
-  const { warehouses, priceTable, settings } = await getSiteData();
+  const { warehouses, priceTable, settings, posts } = await getSiteData();
+  // SPEC R16 mục 11: getSiteData chỉ có bài tiếng Anh; /vi/ ẩn khối tới khi R14 (e) có bài tiếng Việt.
+  const latest = locale === 'en' ? latestPosts(posts) : [];
 
   return (
     <>
@@ -40,6 +44,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       {warehouses.length > 0 && <Network warehouses={warehouses} locale={locale} />}
       <HowItWorks locale={locale} />
       <Values locale={locale} />
+      {latest.length > 0 && <LatestInsights posts={latest} locale={locale} />}
     </>
   );
 }

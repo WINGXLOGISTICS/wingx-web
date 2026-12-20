@@ -120,3 +120,31 @@ test('máy tính giá: ô chọn kho không có mã nội bộ', async ({ page }
   expect(options).toContain('Song Than 3 (Di An)');
   for (const o of options) expect(o).not.toMatch(/^(AS|DG|HP|ST1|ST3|LD) /);
 });
+
+// SPEC R16 mục 11: 4 bài mới nhất, ảnh bìa ở trên, chữ ở dưới. Dữ liệu mẫu có 1 bài.
+test('khối Latest insights: bài mới nhất, ảnh trên chữ dưới, link tới /blog/', async ({ page }) => {
+  const block = page.getByRole('region', { name: 'Latest insights' });
+  await expect(block).toBeVisible();
+  const cards = block.getByRole('article');
+  await expect(cards).toHaveCount(1);
+  const card = cards.first();
+  await expect(
+    card.getByRole('link', { name: 'Sample post for tests: preparing warehouse space before Tet' }),
+  ).toHaveAttribute('href', '/blog/sample-post-for-tests/');
+  await expect(card).toContainText('Costs and tips');
+  await expect(card).toContainText('18 Dec 2026');
+  const img = await card.locator('img').boundingBox();
+  const title = await card.getByRole('heading').boundingBox();
+  expect(img && title && img.y + img.height <= title.y).toBe(true);
+  await expect(block.getByRole('link', { name: 'All posts' })).toHaveAttribute('href', '/blog/');
+  const a11y = await new AxeBuilder({ page }).include('#latest-insights').analyze();
+  expect(a11y.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual(
+    [],
+  );
+});
+
+test('/vi/ chưa có bài tiếng Việt thì ẩn khối bài viết mới', async ({ page }) => {
+  await page.goto('/vi/');
+  await expect(page.getByRole('heading', { name: 'Bài viết mới' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Latest insights' })).toHaveCount(0);
+});

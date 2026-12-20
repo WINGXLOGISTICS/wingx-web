@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   blogRecommended,
   coverCrop,
+  latestPosts,
+  LATEST_MAX,
   withBlogLink,
   matchesQuery,
   postsInTopic,
@@ -183,5 +185,26 @@ describe('withBlogLink', () => {
 
   it('chưa có bài: giữ nguyên', () => {
     expect(withBlogLink(links, false)).toEqual(links);
+  });
+});
+
+// SPEC R16 mục 11: khối "Latest insights" trên trang chủ.
+describe('latestPosts', () => {
+  const days = ['2026-12-15', '2026-12-20', '2026-12-17', '2026-12-19', '2026-12-16', '2026-12-18'];
+  const all = days.map((d) => post({ slug: d, publishedAt: d }));
+
+  it(`lấy ${LATEST_MAX} bài mới nhất, mới trước`, () => {
+    expect(LATEST_MAX).toBe(4);
+    expect(latestPosts(all).map((p) => p.slug)).toEqual([
+      '2026-12-20',
+      '2026-12-19',
+      '2026-12-18',
+      '2026-12-17',
+    ]);
+  });
+
+  it('ít hơn 4 bài thì lấy đủ số đang có; không có bài thì rỗng', () => {
+    expect(latestPosts(all.slice(0, 2))).toHaveLength(2);
+    expect(latestPosts([])).toEqual([]);
   });
 });
