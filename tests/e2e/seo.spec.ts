@@ -35,6 +35,33 @@ test('mọi trang trong sitemap và Tracking có đủ thẻ chia sẻ', async (
   }
 });
 
+// Kiểm tra 20/12/2026: trang ngoài sitemap (404, đã gửi, lỗi) cũng có đủ thẻ chia sẻ; bản Việt có
+// mô tả và og:locale tiếng Việt.
+test('trang 404, đã gửi, lỗi có đủ thẻ chia sẻ, bản Việt có chữ tiếng Việt', async ({
+  request,
+}) => {
+  const pages = {
+    '/404.html': 'en_US',
+    '/quote/sent/': 'en_US',
+    '/quote/error/': 'en_US',
+    '/careers/sent/': 'en_US',
+    '/careers/error/': 'en_US',
+    '/vi/404/': 'vi_VN',
+    '/vi/bao-gia/da-gui/': 'vi_VN',
+    '/vi/bao-gia/loi/': 'vi_VN',
+  };
+  for (const [p, locale] of Object.entries(pages)) {
+    const html = await (await request.get(p)).text();
+    expect(meta(html, 'property', 'og:title'), p).toBe(html.match(/<title>([^<]*)<\/title>/)?.[1]);
+    expect(meta(html, 'property', 'og:image'), p).toMatch(/\/og\.png$/);
+    expect(meta(html, 'name', 'twitter:card'), p).toBe('summary_large_image');
+    expect(meta(html, 'property', 'og:locale'), p).toBe(locale);
+    const description = meta(html, 'property', 'og:description');
+    if (locale === 'vi_VN') expect(description, p).toMatch(/^Kho bãi và vận tải/);
+    else expect(description, p).toMatch(/^Warehousing and transport/);
+  }
+});
+
 test('trang chủ có tiêu đề mới', async ({ request }) => {
   const html = await (await request.get('/')).text();
   expect(html).toContain(

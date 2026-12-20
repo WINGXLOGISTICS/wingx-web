@@ -41,7 +41,7 @@ test('khung loạt bài: "Part 1 of 2 · Customs rules 2027", bài đang đọc 
   await expect(box.getByRole('link')).toHaveCount(1);
   await expect(box.getByRole('link')).toHaveAttribute('href', '/blog/fixture-post-05/');
   // Hàng chia sẻ đầu bài nằm trước khung loạt bài.
-  const share = await page.getByRole('region', { name: 'Share this post (top)' }).boundingBox();
+  const share = await page.getByRole('region', { name: 'Share this article (top)' }).boundingBox();
   const series = await box.boundingBox();
   expect(share && series && series.y > share.y).toBe(true);
   await page.goto('/blog/fixture-post-02/');
@@ -63,7 +63,7 @@ test('thanh tiến độ: chưa đầy ở đầu trang, đầy khi đọc hết
     Number((await bar.getAttribute('style'))?.match(/scaleX\(([\d.]+)\)/)?.[1]);
   await expect(bar).toHaveCount(1);
   expect(await scale()).toBeLessThan(0.5);
-  await page.getByRole('heading', { name: 'Share this post' }).scrollIntoViewIfNeeded();
+  await page.getByRole('heading', { name: 'Share this article' }).scrollIntoViewIfNeeded();
   await expect(bar).toHaveAttribute('style', /scaleX\(1\)/);
 });
 
