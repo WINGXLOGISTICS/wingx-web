@@ -1,7 +1,8 @@
 import { topicBySlug } from '@wingx/blog';
-import { blog } from '@/content/blog';
+import { blogText } from '@/content/blog';
+import { formatDate } from '@/lib/i18n/format';
+import type { Locale } from '@/lib/i18n/locales';
 import { coverImage, postPath, readingMinutes, type PostSummary } from '@/lib/blog';
-import { dayLabel } from '@/lib/free-space';
 
 /** Dữ liệu một thẻ bài, tính sẵn ở server: trình duyệt không nhận nội dung bài. */
 export interface PostCard {
@@ -16,17 +17,17 @@ export interface PostCard {
   cover: { src: string; srcSet: string | undefined; alt: string } | null;
 }
 
-export function toCard(post: PostSummary, featured: boolean): PostCard {
+export function toCard(post: PostSummary, featured: boolean, l: Locale = 'en'): PostCard {
   const c = post.cover;
   return {
     slug: post.slug,
-    href: postPath(post.slug),
+    href: postPath(post.slug, l),
     title: post.title,
     description: post.description,
-    topic: topicBySlug(post.topic)?.en ?? '',
+    topic: topicBySlug(post.topic)?.[l] ?? '',
     date: post.publishedAt,
-    dateLabel: dayLabel(post.publishedAt),
-    readLabel: blog.minRead(readingMinutes(post.text)),
+    dateLabel: formatDate(post.publishedAt, l),
+    readLabel: blogText[l].minRead(readingMinutes(post.text)),
     // Tỉ lệ ảnh và khung CSS khớp nhau: lib/blog.ts COVER, THUMB.
     cover: c && { ...coverImage(c.url, featured), alt: c.alt },
   };

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { blog } from '@/content/blog';
+import { blogText } from '@/content/blog';
+import type { Locale } from '@/lib/i18n/locales';
 import { matchesQuery } from '@/lib/blog';
 import type { PostCard } from './cards';
 import styles from './blog.module.css';
@@ -13,6 +14,7 @@ interface Props {
   /** Bài mới nhất trước; bài đầu là thẻ lớn khi ô tìm kiếm trống. */
   cards: PostCard[];
   sidebar: ReactNode;
+  locale?: Locale;
 }
 
 function Meta({ card }: { card: PostCard }) {
@@ -51,7 +53,8 @@ function Card({ card, featured }: { card: PostCard; featured: boolean }) {
 }
 
 /** Phần đầu trang có ô tìm kiếm, và danh sách bài lọc ngay trên trang. Tắt JavaScript vẫn đủ bài. */
-export function BlogBrowser({ title, decor, cards, sidebar }: Props) {
+export function BlogBrowser({ title, decor, cards, sidebar, locale = 'en' }: Props) {
+  const blog = blogText[locale];
   const [query, setQuery] = useState('');
   const shown = cards.filter((c) => matchesQuery(c, query));
   const searching = query.trim() !== '';

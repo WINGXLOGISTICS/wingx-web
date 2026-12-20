@@ -96,7 +96,7 @@ describe('counterpartPath', () => {
   });
 
   it('bài blog: sang bản dịch; chưa có bản dịch thì null, hoặc trang blog khi fallback', () => {
-    const o = { viPages: ALL, posts: { 'hcmc-full': 'kho-day', 'kho-day': 'hcmc-full' } };
+    const o = { viPages: ALL, posts: { 'en:hcmc-full': 'kho-day', 'vi:kho-day': 'hcmc-full' } };
     expect(counterpartPath('/blog/hcmc-full/', o)).toBe('/vi/blog/kho-day/');
     expect(counterpartPath('/vi/blog/kho-day/', o)).toBe('/blog/hcmc-full/');
     expect(counterpartPath('/blog/no-vi/', o)).toBeNull();

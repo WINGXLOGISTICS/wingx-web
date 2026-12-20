@@ -1,4 +1,5 @@
-// Chữ trang blog (SPEC R9, mẫu B2). Bài viết và chủ đề nằm trong Sanity và @wingx/blog.
+// Chữ trang blog (SPEC R9, mẫu B2; R14). Bài viết và chủ đề nằm trong Sanity và @wingx/blog.
+import type { Locale } from '../lib/i18n/locales';
 
 export const blog = {
   eyebrow: 'WingX blog',
@@ -30,3 +31,37 @@ export const blog = {
   topicDescription: (topic: string) =>
     `WingX blog posts on ${topic.toLowerCase()}: real numbers and hands-on tips on warehousing and transport.`,
 };
+
+const vi: typeof blog = {
+  eyebrow: 'Blog WingX',
+  title: 'Số liệu thật và kinh nghiệm thực tế về kho bãi, vận tải.',
+  description:
+    'Số liệu thật và kinh nghiệm thực tế về kho bãi, vận tải tại TP.HCM và Đồng Nai, do đội WingX Logistics chia sẻ.',
+  search: {
+    label: 'Tìm bài viết',
+    placeholder: 'Tìm bài, ví dụ phí lưu container',
+    empty: 'Không có bài nào khớp với từ khóa.',
+    clear: 'Xóa từ khóa',
+  },
+  minRead: (n: number) => `${n} phút đọc`,
+  topics: 'Chủ đề',
+  allPosts: 'Tất cả bài viết',
+  recommended: 'Nên đọc',
+  cta: {
+    title: 'Cần kho hoặc xe cho lô hàng sắp tới?',
+    body: 'Cho WingX biết loại hàng, khối lượng và nơi giao.',
+    button: 'Nhận báo giá',
+  },
+  breadcrumb: 'Đường dẫn',
+  contents: 'Nội dung',
+  sources: 'Nguồn',
+  related: 'Bài cùng chủ đề',
+  byline: 'WingX Logistics',
+  topicDescription: (topic: string) =>
+    `Các bài viết của WingX về ${topic.toLowerCase()}: số liệu thật và kinh nghiệm thực tế về kho bãi, vận tải.`,
+};
+
+export const blogText: Record<Locale, typeof blog> = { en: blog, vi };
+
+/** Tên chủ đề theo ngôn ngữ (@wingx/blog lưu cả hai). */
+export const topicName = (t: { en: string; vi: string }, l: Locale) => t[l];

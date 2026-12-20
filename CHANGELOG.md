@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Blog tiếng Việt: /vi/blog/, /vi/blog/chu-de/<chủ đề>/ và từng bài, chỉ hiện bài tiếng Việt. Bài có bản dịch thì nút EN | VI dẫn thẳng sang bài kia, có hreflang hai chiều và cả hai bản trong sitemap (SPEC R14 e).
+- post:check: bài tiếng Việt viết tắt chuyên ngành lần đầu mà chưa viết đủ như bảng thuật ngữ thì báo lỗi (SPEC R14 e).
 - Trang chủ có khối "Latest insights": 4 bài blog mới nhất, ảnh bìa ở trên, chủ đề và ngày đăng ở dưới, link "All posts" tới /blog/. /vi/ hiện khối khi đã có bài tiếng Việt (SPEC R16 e).
 - Lúc build, web đọc lượt xem từng bài blog trong 90 ngày từ Umami (khóa API là GitHub secret, chỉ dùng lúc build) để chuẩn bị nút "Đọc nhiều". Chưa đổi giao diện (SPEC R16 b).
 - Studio: ô chữ của kho, dịch vụ vận tải, số liệu, địa chỉ công ty và Privacy có bản tiếng Anh và tiếng Việt cạnh nhau; thiếu bản tiếng Việt thì cảnh báo. Web tiếng Việt đọc bản tiếng Việt, thiếu thì dùng tạm bản tiếng Anh và ghi vào log dựng web. Trang /vi/chinh-sach-bao-mat/ (SPEC R14 d).

@@ -122,7 +122,7 @@ interface ArticleInput {
 }
 
 /** Schema Article cho trang bài (SPEC R9). Địa chỉ đều tuyệt đối. */
-export function articleJsonLd(post: ArticleInput, siteUrl: string) {
+export function articleJsonLd(post: ArticleInput, siteUrl: string, l: Locale = 'en') {
   const root = siteUrl.replace(/\/+$/, '');
   const abs = (u: string) => (u.startsWith('http') ? u : root + u);
   const org = { '@id': orgId(root) };
@@ -132,7 +132,8 @@ export function articleJsonLd(post: ArticleInput, siteUrl: string) {
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
-    mainEntityOfPage: `${root}/blog/${post.slug}/`,
+    mainEntityOfPage: `${root}${PAGE_PATHS.blog[l]}${post.slug}/`,
+    inLanguage: l,
     image: [abs(postOgImage(post.cover, post.title).url)],
     author: org,
     publisher: org,

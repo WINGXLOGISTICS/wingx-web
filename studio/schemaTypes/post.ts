@@ -34,7 +34,7 @@ export const post = defineType({
     defineField({
       name: 'language',
       title: 'Ngôn ngữ',
-      description: 'R9 chỉ hiện bài English trên web. Bài tiếng Việt lưu sẵn cho sau.',
+      description: 'Bài English hiện ở /blog/, bài tiếng Việt hiện ở /vi/blog/. Nối hai bản bằng ô "Bản dịch".',
       type: 'string',
       options: { list: LANGUAGES.map((l) => ({ ...l })), layout: 'radio', direction: 'horizontal' },
       initialValue: 'en',
@@ -44,7 +44,7 @@ export const post = defineType({
     defineField({
       name: 'translation',
       title: 'Bản dịch',
-      description: 'Bài cùng nội dung ở ngôn ngữ kia.',
+      description: 'Bài cùng nội dung ở ngôn ngữ kia. Có ô này thì nút EN | VI dẫn thẳng sang bài đó.',
       type: 'reference',
       to: [{ type: 'post' }],
       options: {
