@@ -1,37 +1,33 @@
 import { EMPLOYMENT_TYPES, JOB_STATUSES } from '@wingx/careers';
-import { defineArrayMember, defineField, defineType } from 'sanity';
+import { defineField, defineType } from 'sanity';
+import { localeField } from './locale';
 
 // Vị trí tuyển dụng (SPEC R15 mục 2). Chỉ vị trí "Open" hiện trên /careers/.
 // Văn phòng và email lấy từ "Thông tin chung", không nhập ở đây.
 // Tên ô là hợp đồng với web (web/src/lib/sanity.ts): đổi tên thì sửa cả hai.
+// Chữ hiện trên trang có bản tiếng Anh và tiếng Việt (trang /vi/tuyen-dung/); thiếu bản tiếng Việt
+// thì Studio cảnh báo, web dùng tạm bản tiếng Anh.
 
 const lines = (name: string, title: string, description: string, required = false) =>
-  defineField({
-    name,
-    title,
-    description,
-    type: 'array',
-    of: [defineArrayMember({ type: 'string' })],
-    validation: (r) => (required ? r.required().min(1) : r),
-  });
+  localeField({ name, title, description, kind: 'lines', required });
 
 export const jobOpening = defineType({
   name: 'jobOpening',
   title: 'Vị trí tuyển dụng',
   type: 'document',
   fields: [
-    defineField({
+    localeField({
       name: 'title',
       title: 'Tên vị trí',
       description: 'Ví dụ "Senior Marketing Executive / Marketing Team Lead".',
-      type: 'string',
-      validation: (r) => r.required(),
+      kind: 'string',
+      required: true,
     }),
-    defineField({
+    localeField({
       name: 'subtitle',
       title: 'Dòng phụ',
       description: 'Một dòng dưới tên, ví dụ "Title depends on experience".',
-      type: 'string',
+      kind: 'string',
     }),
     defineField({
       name: 'slug',
@@ -41,11 +37,11 @@ export const jobOpening = defineType({
       options: { source: 'title', maxLength: 64 },
       validation: (r) => r.required(),
     }),
-    defineField({
+    localeField({
       name: 'team',
       title: 'Bộ phận',
       description: 'Ví dụ "Marketing". Hiện ở breadcrumb.',
-      type: 'string',
+      kind: 'string',
     }),
     defineField({
       name: 'employmentType',
@@ -58,45 +54,43 @@ export const jobOpening = defineType({
       },
       validation: (r) => r.required(),
     }),
-    defineField({
+    localeField({
       name: 'experience',
       title: 'Kinh nghiệm',
       description: 'Chữ ngắn, ví dụ "3+ years".',
-      type: 'string',
+      kind: 'string',
     }),
-    defineField({
+    localeField({
       name: 'pay',
       title: 'Lương',
       description: 'Chữ, ví dụ "Negotiable". Không bắt buộc có số.',
-      type: 'string',
+      kind: 'string',
     }),
-    defineField({
+    localeField({
       name: 'hours',
       title: 'Giờ làm',
       description: 'Ví dụ "Monday to Saturday, 9:00 to 18:00".',
-      type: 'string',
+      kind: 'string',
     }),
-    defineField({
+    localeField({
       name: 'workMode',
       title: 'Hình thức làm việc',
       description:
         'Hiện ở thẻ thông tin, ví dụ "Hybrid, 2 days a week from home". Trống thì không hiện.',
-      type: 'string',
+      kind: 'string',
     }),
-    defineField({
+    localeField({
       name: 'summary',
       title: 'Tóm tắt',
-      description: 'Một câu. Dùng cho mô tả trang khi chia sẻ link.',
-      type: 'text',
-      rows: 2,
-      validation: (r) => r.required().max(200),
+      description: 'Một câu, tối đa khoảng 200 ký tự. Dùng cho mô tả trang khi chia sẻ link.',
+      kind: 'text',
+      required: true,
     }),
-    defineField({
+    localeField({
       name: 'about',
       title: 'About the role',
-      type: 'text',
-      rows: 5,
-      validation: (r) => r.required(),
+      kind: 'text',
+      required: true,
     }),
     lines(
       'duties',
@@ -139,7 +133,7 @@ export const jobOpening = defineType({
     },
   ],
   preview: {
-    select: { title: 'title', status: 'status', postedAt: 'postedAt' },
+    select: { title: 'title.en', status: 'status', postedAt: 'postedAt' },
     prepare: ({ title, status, postedAt }) => ({
       title,
       subtitle: `${status === 'open' ? 'Open' : 'Closed'} · ${postedAt ?? ''}`,

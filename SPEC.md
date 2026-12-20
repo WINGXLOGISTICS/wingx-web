@@ -1364,6 +1364,16 @@ Làm theo đường đi của lead báo giá (R5a), không thêm dịch vụ m�
 - (d) Xóa quá hạn + mục Privacy "Job applicants".
 - Mỗi PR có test trước (Vitest, PHPUnit, Playwright), cập nhật CHANGELOG. Lên web thật khi hosting AZDIGI truy cập được từ nước ngoài.
 
+### 10. Bản tiếng Việt (Nhi duyệt chia việc 20/12/2026)
+
+Lỗi Nhi gặp: ở bản tiếng Việt, bấm "Tuyển dụng" thì ra `/careers/` tiếng Anh và trang đó không có nút đổi ngôn ngữ. Làm theo khung R14:
+
+- Trang: `/vi/tuyen-dung/`, `/vi/tuyen-dung/<slug>/` (cùng slug với bản tiếng Anh), `/vi/tuyen-dung/da-gui/`, `/vi/tuyen-dung/loi/`. Thêm `careers`, `careersSent`, `careersError` vào `VI_PAGES`: menu, chân trang, nút đổi ngôn ngữ, sitemap và hreflang tự có các trang này.
+- Sanity "Job opening": ô chữ hiện trên trang thành ô hai ngôn ngữ (`localeString`, `localeText`; các dòng việc, yêu cầu, quyền lợi dùng kiểu mới `localeLines`, không giới hạn số dòng). Slug, ngày đăng, hình thức, trạng thái giữ một bản. Thiếu bản tiếng Việt thì Studio cảnh báo, web dùng tạm bản tiếng Anh và in tên ô lúc build.
+- Chữ của 2 vị trí đang mở chuyển sang dạng hai ngôn ngữ ngay trong Sanity (có bản lưu trước khi sửa). Bản tiếng Việt do Claude dịch, Nhi đọc lại trong Studio. Từ viết tắt (SEO, KPI, CRM, B2B) viết đủ ở lần đầu.
+- Form ứng tuyển, trang đã gửi và lỗi, dải 5 bước bằng tiếng Việt. Form gửi kèm `lang`; email xác nhận cho ứng viên viết theo ngôn ngữ đó (như email báo giá R14). Email báo ứng viên mới cho người tuyển giữ tiếng Anh, có ghi ngôn ngữ ứng viên dùng.
+- Chia PR: (vi-a) dữ liệu hai ngôn ngữ; (vi-b) trang dùng chung cho hai ngôn ngữ; (vi-c) trang tiếng Việt và `VI_PAGES`; (vi-d) email theo ngôn ngữ.
+
 ### Nhi đã chốt (20/12/2026)
 
 - "Careers" có ở cả menu chính và chân trang.

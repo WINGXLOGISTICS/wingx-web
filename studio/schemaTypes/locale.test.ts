@@ -3,11 +3,12 @@ import { localeField, localeTypes, viGap } from './locale';
 
 // SPEC R14 mục 4: ô chữ hai ngôn ngữ { en, vi }, hiện cạnh nhau; thiếu vi thì cảnh báo, không chặn Publish.
 describe('ô hai ngôn ngữ', () => {
-  it('ba kiểu: chữ một dòng, đoạn văn, danh sách; en và vi cạnh nhau (2 cột)', () => {
+  it('bốn kiểu: chữ một dòng, đoạn văn, danh sách ngắn, danh sách dòng; en và vi cạnh nhau (2 cột)', () => {
     expect(localeTypes.map((t) => t.name)).toEqual([
       'localeString',
       'localeText',
       'localeStringList',
+      'localeLines',
     ]);
     for (const t of localeTypes) {
       expect((t as { options?: { columns?: number } }).options?.columns).toBe(2);

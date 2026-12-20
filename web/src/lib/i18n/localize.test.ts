@@ -118,3 +118,59 @@ describe('localizeSiteData', () => {
     expect(missing).toEqual([]);
   });
 });
+
+// Vị trí tuyển dụng hai ngôn ngữ (R15, bản tiếng Việt).
+describe('localizeSiteData: jobs', () => {
+  const raw = {
+    warehouses: [],
+    transportServices: [],
+    stats: [],
+    settings: null,
+    privacy: null,
+    posts: [],
+    jobs: [
+      {
+        title: { en: 'Marketing Intern', vi: 'Thực tập sinh Marketing' },
+        subtitle: null,
+        slug: 'marketing-intern',
+        team: { en: 'Marketing', vi: 'Marketing' },
+        employmentType: 'internship',
+        experience: { en: '2 months' },
+        pay: 'Paid',
+        hours: null,
+        workMode: null,
+        summary: { en: 'A paid internship.', vi: 'Thực tập có lương.' },
+        about: { en: 'About.', vi: 'Giới thiệu.' },
+        duties: { en: ['Write', ' '], vi: ['Viết bài'] },
+        requirements: ['Graduate'],
+        niceToHave: [],
+        benefits: { en: ['Leave'] },
+        postedAt: '2026-12-20',
+      },
+    ],
+  } as unknown as RawSiteData;
+
+  it('bản vi lấy chữ tiếng Việt; ô chưa dịch dùng tạm en và báo thiếu theo slug', () => {
+    const { data, missing } = localizeSiteData(raw, 'vi');
+    expect(data.jobs[0]).toMatchObject({
+      title: 'Thực tập sinh Marketing',
+      subtitle: null,
+      experience: '2 months',
+      pay: 'Paid',
+      summary: 'Thực tập có lương.',
+      duties: ['Viết bài'],
+      requirements: ['Graduate'],
+      niceToHave: [],
+      benefits: ['Leave'],
+      slug: 'marketing-intern',
+      employmentType: 'internship',
+    });
+    expect(missing).toEqual(['job-marketing-intern.experience', 'job-marketing-intern.benefits']);
+  });
+
+  it('bản en bỏ dòng trống trong danh sách', () => {
+    const { data, missing } = localizeSiteData(raw, 'en');
+    expect(data.jobs[0]).toMatchObject({ title: 'Marketing Intern', duties: ['Write'] });
+    expect(missing).toEqual([]);
+  });
+});

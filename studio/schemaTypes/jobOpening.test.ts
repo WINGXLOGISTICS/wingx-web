@@ -13,14 +13,22 @@ type Field = {
 const fields = jobOpening.fields as unknown as Field[];
 const field = (name: string) => fields.find((f) => f.name === name);
 
+/** Bắt buộc: r.required(), hoặc ô hai ngôn ngữ có luật chặn (error) khi thiếu bản tiếng Anh. */
 function isRequired(f: Field | undefined): boolean {
   let required = false;
   const rule: Record<string, unknown> = {};
-  for (const k of ['min', 'max', 'custom', 'error', 'warning', 'unique']) rule[k] = () => rule;
+  for (const k of ['min', 'max', 'error', 'warning', 'unique']) rule[k] = () => rule;
   rule.required = () => {
     required = true;
     return rule;
   };
+  rule.custom = () => ({
+    warning: () => rule,
+    error: () => {
+      required = true;
+      return rule;
+    },
+  });
   f?.validation?.(rule);
   return required;
 }
@@ -72,9 +80,19 @@ describe('jobOpening', () => {
     expect(field('status')?.options?.list?.map((o) => o.value)).toEqual(['open', 'closed']);
   });
 
-  it('danh sách dòng là mảng chữ', () => {
-    for (const name of ['duties', 'requirements', 'niceToHave', 'benefits']) {
-      expect(field(name)?.type).toBe('array');
-    }
+  // Bản tiếng Việt cho trang /vi/tuyen-dung/ (R15, chia việc với R14 ngày 20/12/2026).
+  it('chữ hiện trên trang là ô hai ngôn ngữ; slug, ngày, hình thức, trạng thái thì không', () => {
+    const types = Object.fromEntries(fields.map((f) => [f.name, f.type]));
+    for (const name of ['title', 'subtitle', 'team', 'experience', 'pay', 'hours', 'workMode'])
+      expect(types[name], name).toBe('localeString');
+    for (const name of ['summary', 'about']) expect(types[name], name).toBe('localeText');
+    for (const name of ['duties', 'requirements', 'niceToHave', 'benefits'])
+      expect(types[name], name).toBe('localeLines');
+    expect(types).toMatchObject({
+      slug: 'slug',
+      employmentType: 'string',
+      postedAt: 'date',
+      status: 'string',
+    });
   });
 });
