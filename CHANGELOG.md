@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Email báo giá gửi khách theo ngôn ngữ của trang khách đã gửi form: gửi từ trang tiếng Việt thì nhận email tiếng Việt (số dạng 1.000, ngày dạng 05/01/2027, viết tắt chuyên ngành viết đủ lần đầu). Email cho team giữ như cũ. Đẩy Apps Script khi phát hành (SPEC R14 f).
 - Blog tiếng Việt: /vi/blog/, /vi/blog/chu-de/<chủ đề>/ và từng bài, chỉ hiện bài tiếng Việt. Bài có bản dịch thì nút EN | VI dẫn thẳng sang bài kia, có hreflang hai chiều và cả hai bản trong sitemap (SPEC R14 e).
 - post:check: bài tiếng Việt viết tắt chuyên ngành lần đầu mà chưa viết đủ như bảng thuật ngữ thì báo lỗi (SPEC R14 e).
 - Trang chủ có khối "Latest insights": 4 bài blog mới nhất, ảnh bìa ở trên, chủ đề và ngày đăng ở dưới, link "All posts" tới /blog/. /vi/ hiện khối khi đã có bài tiếng Việt (SPEC R16 e).

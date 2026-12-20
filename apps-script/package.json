@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@wingx/pricing": "0.1.0"
+    "@wingx/pricing": "0.1.0",
+    "@wingx/quote": "0.1.0"
   },
   "devDependencies": {
     "esbuild": "^0.25.12"

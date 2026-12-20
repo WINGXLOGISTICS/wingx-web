@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildEmail, quoteFromLead } from './quote';
 import type { Lead } from './lead';
+import { firstUseIssues } from '../../web/src/lib/i18n/glossary';
 
 const settings = { hotline: '0900 000 000', legalName: 'Công ty Mẫu', address: 'Địa chỉ\nmẫu' };
 
@@ -46,7 +47,7 @@ describe('quoteFromLead', () => {
       { name: 'S1 Song Than 1', rate: 120000 },
     );
     expect(q.kind).toBe('both');
-    expect(q.lines[0]).toMatchObject({ en: 'Storage, S1 Song Than 1', qty: 300, price: 120000 });
+    expect(q.lines[0]).toMatchObject({ label: 'Storage, S1 Song Than 1', qty: 300, price: 120000 });
     expect(q.handlingIncluded).toBe(false);
   });
 });
@@ -87,5 +88,78 @@ describe('buildEmail', () => {
     expect(e.html).not.toContain('<b>Hack');
     expect(e.html).toContain('4,500,000 VND');
     expect(e.text).toContain('Total: 4,500,000 VND');
+  });
+});
+
+// SPEC R14 mục 6: khách gửi form từ trang tiếng Việt thì nhận email báo giá tiếng Việt.
+describe('buildEmail tiếng Việt', () => {
+  const vi = { ...transport, lang: 'vi' };
+
+  it('tiêu đề, lời chào, dòng giá, tổng và bước tiếp theo bằng tiếng Việt; số dạng 1.000', () => {
+    const q = quoteFromLead(vi, null);
+    const e = buildEmail(q, [15000000, 18000000, 3000000], settings)!;
+    expect(e.subject).toBe('Báo giá vận tải từ WingX Logistics, WX-2026-0010');
+    expect(e.text).toContain('Chào anh/chị Le Van C,');
+    expect(e.text).toContain(
+      'Thuê nguyên xe (FTL) 5 tấn, đi Đồng Nai: 3.000.000 VND/chuyến × 8 chuyến mỗi tháng = 24.000.000 VND',
+    );
+    expect(e.text).toContain('Tổng mỗi tháng: 24.000.000 VND');
+    expect(e.text).toContain('Phí một lần: 33.000.000 VND');
+    expect(e.text).toContain('Ngày lấy hàng đầu tiên: 05/01/2027');
+    expect(e.text).toContain('Hàng vận chuyển: Hàng tiêu dùng nhanh');
+    expect(e.text).toContain('01 Trả lời email này để xác nhận ngày lấy hàng.');
+    expect(e.html).toContain('<html lang="vi">');
+    expect(e.text).not.toMatch(/\b(Your|Monthly|Total|Hi)\b/);
+  });
+
+  it('viết tắt chuyên ngành lần đầu được viết đủ (quy tắc chữ R14)', () => {
+    const q = quoteFromLead(
+      {
+        ...vi,
+        tr: ['FCL', 'LCL', 'FTL', 'LTL'],
+        ltl_route: 'Other, tell us below',
+        lcl_from: 'Ho Chi Minh City',
+        lcl_to: 'Hanoi',
+        lcl_vol: '3',
+      },
+      null,
+    );
+    const e = buildEmail(
+      q,
+      q.lines.map(() => 1000000),
+      settings,
+    )!;
+    expect(firstUseIssues(e.text)).toEqual([]);
+  });
+
+  it('kho: dịch vụ, thời gian thuê, câu phí bốc xếp và VAT', () => {
+    const q = quoteFromLead(
+      {
+        ref: 'WX-2026-0011',
+        service: 'warehouse',
+        name: 'Tran B',
+        lang: 'vi',
+        wh_unit: 'pallet',
+        wh_qty: '1200',
+        wh_months: '6',
+        wh_cargo: 'Dry food',
+        wh_services: 'Storage only',
+      },
+      { name: '', rate: 150000 },
+    );
+    const e = buildEmail(q, [150000], settings)!;
+    expect(e.subject).toBe('Báo giá kho từ WingX Logistics, WX-2026-0011');
+    expect(e.text).toContain('Số pallet: 1.200 pallet');
+    expect(e.text).toContain('Thời gian thuê: 6 tháng');
+    expect(e.text).toContain('Dịch vụ kho: Chỉ lưu kho');
+    expect(e.text).toContain('Kho: WingX tư vấn');
+    expect(e.text).toContain('Lưu kho: 150.000 VND/pallet/tháng × 1.200 pallet = 180.000.000 VND');
+    expect(e.text).toContain('Phí bốc xếp báo riêng.');
+    expect(firstUseIssues(e.text)).toEqual([]);
+  });
+
+  it('lead không có lang hoặc lang en: email tiếng Anh như cũ', () => {
+    expect(quoteFromLead({ ...transport, lang: 'en' }, null).lang).toBe('en');
+    expect(quoteFromLead(transport, null).lang).toBe('en');
   });
 });
