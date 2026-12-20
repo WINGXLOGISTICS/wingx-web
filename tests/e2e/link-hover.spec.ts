@@ -63,9 +63,12 @@ test('link trong bài: gạch chân 1px, hover lên 2px và màu CTA', async ({ 
   expect(await style(link, 'text-decoration-color')).toBe(CTA);
 });
 
-test('link chân trang: có gạch chân mảnh, không chỉ dựa vào màu', async ({ page }) => {
+// Chân trang mẫu 1 (SPEC R18 mục 5): link trong cột có tiêu đề, trắng, gạch chân khi hover.
+test('link chân trang: trắng, hover thì gạch chân', async ({ page }) => {
   await page.goto('/en/');
   const link = page.locator('footer nav a').first();
-  expect(await style(link, 'text-decoration-line')).toBe('underline');
-  expect(await style(link, 'text-decoration-thickness')).toBe('1px');
+  expect(await style(link, 'color')).toBe('rgb(255, 255, 255)');
+  expect(await style(link, 'text-decoration-line')).toBe('none');
+  await link.hover();
+  await expect.poll(() => style(link, 'text-decoration-line')).toBe('underline');
 });

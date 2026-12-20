@@ -93,7 +93,10 @@ for (const p of PAGES) {
       p.path,
     );
     await expect(
-      page.getByRole('navigation', { name: p.footer }).getByRole('link', { name: p.nav }),
+      page
+        .locator('footer')
+        .getByRole('navigation', { name: p.footer })
+        .getByRole('link', { name: p.nav }),
     ).toHaveAttribute('href', p.path);
     const lang = p.other.startsWith('/en/') ? 'en' : 'vi';
     await expect(

@@ -1,8 +1,8 @@
-/* Chân trang gọn (SPEC R18 mục 5): hàng logo, link, mạng xã hội; hàng chữ nhỏ thông tin công ty. */
+/* Chân trang mẫu 1, 4 cột (SPEC R18 mục 5): logo, Dịch vụ, Công ty, Liên hệ; hàng dưới công ty mẹ. */
 .footer {
   position: relative;
   overflow: hidden;
-  padding: var(--wx-space-32) 0 var(--wx-space-24);
+  padding: var(--wx-space-48) 0 var(--wx-space-24);
   background: var(--wx-surface);
   color: var(--wx-text-secondary);
   font-size: 14px;
@@ -18,50 +18,112 @@
   pointer-events: none;
 }
 
-.top,
-.bottom {
+.top {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--wx-space-8) var(--wx-space-24);
+  display: grid;
+  grid-template-columns: 1.4fr 2fr 1.3fr;
+  grid-template-areas: 'brand nav contact';
+  gap: var(--wx-space-32) var(--wx-space-48);
+  padding-bottom: var(--wx-space-32);
 }
 
-.logo {
-  height: 40px;
-}
-
-.nav {
-  flex: 1 1 0;
+.top > * {
   min-width: 0;
 }
 
-.nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 var(--wx-space-24);
+.brand {
+  grid-area: brand;
+}
+
+.nav {
+  display: grid;
+  grid-area: nav;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wx-space-24) var(--wx-space-48);
+}
+
+.nav > * {
+  min-width: 0;
+}
+
+.contact {
+  grid-area: contact;
+}
+
+.logo {
+  display: block;
+  height: 40px;
+}
+
+.brand .social {
+  margin-top: var(--wx-space-16);
+}
+
+/* Tiêu đề cột: chữ nhỏ viết hoa, màu periwinkle trên nền midnight. */
+.cap {
+  margin: 0 0 var(--wx-space-8);
+  color: var(--wx-periwinkle-100);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.col ul,
+.contact ul,
+.social {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.nav a {
+.contact address {
+  font-style: normal;
+}
+
+.col a,
+.contact a,
+.bottom > a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 36px;
+  color: var(--wx-text);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.col a {
+  font-size: 15px;
+}
+
+.contact li {
+  padding: var(--wx-space-8) 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.contact li:has(a) {
+  padding: 0;
+}
+
+.muted {
   color: var(--wx-text-secondary);
 }
 
-.nav a:hover,
-.nav a:focus-visible,
-.details a:hover,
-.details a:focus-visible {
-  color: var(--wx-text);
+.col a:hover,
+.col a:focus-visible,
+.contact a:hover,
+.contact a:focus-visible,
+.bottom > a:hover,
+.bottom > a:focus-visible {
+  text-decoration-line: underline;
 }
 
-.nav a:focus-visible,
-.details a:focus-visible,
+.col a:focus-visible,
+.contact a:focus-visible,
+.bottom > a:focus-visible,
 .iconLink:focus-visible {
   outline: 2px solid var(--wx-focus);
   outline-offset: 2px;
@@ -70,9 +132,6 @@
 .social {
   display: flex;
   gap: var(--wx-space-8);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 /* Logo LinkedIn, Facebook (SPEC R8, chân trang). Icon lấy màu chữ qua mask. */
@@ -105,33 +164,19 @@
 }
 
 .bottom {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  margin-top: var(--wx-space-16);
+  gap: var(--wx-space-8) var(--wx-space-24);
   padding-top: var(--wx-space-16);
   border-top: 1px solid var(--wx-line);
   font-size: 13px;
   line-height: 1.6;
 }
 
-.details {
-  flex: 1 1 420px;
-  min-width: 0;
-  font-style: normal;
-}
-
-.details ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--wx-space-16);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.details a {
-  display: inline-block;
-  padding: 10px 0;
-  margin: -10px 0;
+.bottom > a {
   color: var(--wx-text-secondary);
 }
 
@@ -139,48 +184,63 @@
   display: flex;
   align-items: center;
   gap: var(--wx-space-12);
+  min-width: 0;
   margin: 0;
 }
 
+.parent picture {
+  flex-shrink: 0;
+}
+
+/* Giữ tỉ lệ logo WingX Holdings: cao cố định, rộng tự động, không bị co. */
 .holdings {
   display: block;
+  flex-shrink: 0;
   width: auto;
   height: 32px;
 }
 
-/* Tới 1080 px: chừa chỗ ở cuối trang để link chân trang cuộn lên khỏi nút liên hệ nổi. */
+/* Tới 1080 px: lưới 2×2; chừa chỗ ở cuối trang để link cuộn lên khỏi nút liên hệ nổi. */
 @media (max-width: 1080px) {
   .footer {
     padding-bottom: var(--wx-space-96);
   }
 
-  .nav {
-    flex-basis: 100%;
-    order: 3;
-  }
-
-  .nav ul {
-    justify-content: flex-start;
-  }
-
-  .social {
-    margin-left: auto;
+  .top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'brand contact'
+      'nav nav';
   }
 }
 
-/* Điện thoại: link 2 cột, mỗi thông tin một dòng. */
+/* Điện thoại: cột logo và Liên hệ trải hết chiều ngang, Dịch vụ và Công ty cạnh nhau. */
+@media (max-width: 800px) {
+  .footer {
+    padding-top: var(--wx-space-32);
+  }
+
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'brand'
+      'nav'
+      'contact';
+    gap: var(--wx-space-24);
+  }
+
+  .nav {
+    gap: var(--wx-space-24) var(--wx-space-16);
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (max-width: 767px) {
   .logo {
     height: 34px;
-  }
-
-  .nav ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--wx-space-16);
-  }
-
-  .details ul {
-    flex-direction: column;
   }
 }
