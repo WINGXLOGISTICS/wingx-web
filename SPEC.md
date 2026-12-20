@@ -1967,7 +1967,7 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
     - Trên 900 px giữ tab như cũ. Một component (`ServicePicker`), một nguồn dữ liệu, mỗi lúc chỉ một cây DOM. Không có JavaScript: hiện đủ các khung như cũ. Khối này chưa có link sâu chọn sẵn dịch vụ (hash hay tham số), nên không có gì phải giữ.
 26. **Trang Vận tải, đầu trang** (Nhi góp ý 20/12/2026: "Page vận tải phần giới thiệu trên cùng nên có bullet point các dịch vụ"). Câu giới thiệu dài một dòng với 4 thuật ngữ viết đủ đổi thành một câu ngắn, danh sách gạch đầu dòng (`<ul>`) rồi câu mời báo giá. Nút báo giá và link "Xem tất cả dịch vụ" giữ nguyên.
     - Bản Việt: "Một đội vận tải lo cả tuyến Bắc – Nam lẫn khu vực phía Nam:" / FCL – hàng nguyên container / LCL – hàng lẻ ghép container / FTL – thuê nguyên xe / LTL – hàng lẻ ghép xe / "Gửi tuyến đường, WingX báo giá qua email." Dùng ngoại lệ danh sách ngắn ở R14 mục 8.
-    - Bản Anh: "One transport team for the north to south corridor and the South:" / FCL – full container / LCL – shared container / FTL – full truck / LTL – shared truck / "Send your route and get a price by email."
+    - Bản Anh: "One transport team for NorthâSouth routes and across southern Vietnam:" / FCL – full container / LCL – shared container / FTL – full truck / LTL – shared truck / "Send your route and get a price by email."
 
 ### Nhi đã chốt (20/12/2026, "Duyệt, theo mặc định")
 

@@ -12,7 +12,7 @@ export const transport = {
     eyebrow: 'Transport',
     title: 'Full or shared containers, full or shared trucks. Priced before you book.',
     // Câu ngắn, danh sách dịch vụ, câu mời báo giá (SPEC R18 mục 26, Nhi góp ý 20/12/2026).
-    lead: 'One transport team for the north to south corridor and the South:',
+    lead: 'One transport team for NorthâSouth routes and across southern Vietnam:',
     points: [
       'FCL – full container',
       'LCL – shared container',
