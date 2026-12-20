@@ -73,6 +73,20 @@
 }
 
 /* ---------- Chọn dịch vụ ---------- */
+/* SPEC R18 mục 9: đã chọn dịch vụ (có JavaScript) thì ẩn khối chọn, chỉ còn dòng đổi dịch vụ. */
+.pick[hidden] {
+  display: none;
+}
+
+.change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--wx-space-16);
+  padding-bottom: var(--wx-space-16);
+  border-bottom: 1px solid var(--wx-midnight-20);
+}
+
 .pick {
   display: flex;
   flex-direction: column;
@@ -520,4 +534,11 @@
   .sentTitle {
     font-size: 31px;
   }
+}
+
+/* Form trong popup báo giá (SPEC R18 mục 8): khung popup đã có nền và bóng. */
+dialog .form {
+  padding: 0;
+  box-shadow: none;
+  background: transparent;
 }

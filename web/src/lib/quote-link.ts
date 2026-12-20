@@ -2,7 +2,7 @@
 // Chỉ chứa lựa chọn dịch vụ, không có thông tin cá nhân. Test: quote-link.test.ts.
 import { isValidArea, isValidMonths, MAX_AREA, MAX_MONTHS } from '@wingx/pricing';
 import { quoteOptions } from '@wingx/quote';
-import type { Locale } from './i18n/locales';
+import { LOCALES, type Locale } from './i18n/locales';
 import { localizedPath } from './i18n/routes';
 
 type Service = (typeof quoteOptions.service)[number];
@@ -67,3 +67,7 @@ export function readQuoteLink(search: string, warehouseSlugs: readonly string[])
     Object.entries(out).filter(([k, v]) => k === 'tr' || v !== undefined),
   ) as unknown as QuotePrefill;
 }
+
+/** Địa chỉ (pathname) là trang báo giá của một ngôn ngữ nào đó (popup báo giá, SPEC R18 mục 8). */
+export const isQuotePath = (pathname: string): boolean =>
+  LOCALES.some((l) => localizedPath('quote', l) === pathname);

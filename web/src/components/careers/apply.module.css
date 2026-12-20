@@ -168,70 +168,8 @@
   margin-top: var(--wx-space-24);
 }
 
-/* Popup form ứng tuyển (SPEC R15 mục 4). Nền tối không phải glass: trang vẫn chỉ có 1 thẻ glass. */
-.dialog {
-  width: min(880px, calc(100% - 2 * var(--wx-space-16)));
-  max-height: calc(100dvh - 2 * var(--wx-space-32));
-  padding: 0;
-  border: 0;
-  border-radius: var(--wx-radius-block);
-  background: var(--wx-surface);
-  color: var(--wx-text);
-  box-shadow: var(--wx-shadow-e3);
-}
-
-.dialog::backdrop {
-  background: color-mix(in srgb, var(--wx-midnight-100) 56%, transparent);
-}
-
-.dialogBody {
-  position: relative;
-  padding: var(--wx-space-48) var(--wx-space-32) var(--wx-space-32);
-}
-
-.dialogBody > h2 {
-  margin-bottom: var(--wx-space-16);
-  padding-right: 96px;
-}
-
-.close {
-  position: absolute;
-  top: var(--wx-space-16);
-  right: var(--wx-space-16);
-  min-height: 44px;
-  padding: 0 var(--wx-space-16);
-  border: 1px solid var(--wx-line);
-  border-radius: var(--wx-radius-button);
-  background: var(--wx-surface-raised);
-  color: var(--wx-text);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.close:focus-visible {
-  outline: 2px solid var(--wx-focus);
-  outline-offset: 2px;
-}
-
 @media (max-width: 600px) {
-  .dialog {
-    width: 100%;
-    max-width: none;
-    max-height: 100dvh;
-    height: 100dvh;
-    border-radius: 0;
-  }
-
-  .dialogBody {
-    padding: 72px var(--wx-space-16) var(--wx-space-24);
-  }
-
-  .dialogBody > h2 {
-    padding-right: 0;
-  }
-
-  .dialogBody .form {
+  dialog .form {
     padding: var(--wx-space-24);
   }
 }

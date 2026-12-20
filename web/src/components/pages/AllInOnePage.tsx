@@ -4,6 +4,7 @@ import { homeText } from '@/content/home';
 import { allInOneText } from '@/content/all-in-one';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedPath, pagePath } from '@/lib/i18n/routes';
+import { quoteHref } from '@/lib/quote-link';
 import { WarehouseCards } from '@/components/aio/WarehouseCards';
 import styles from '@/components/aio/aio.module.css';
 import { InvoiceStage } from '@/components/shared/InvoiceStage';
@@ -51,7 +52,8 @@ export async function AllInOnePage({ locale }: { locale: Locale }) {
             <h1 className={styles.h1}>{hero.title}</h1>
             <p className={`lead ${styles.dark}`}>{hero.lead}</p>
             <div>
-              <a className="btn" href={localizedPath('quote', locale)}>
+              {/* Popup mở thẳng form Trọn gói (SPEC R18 mục 8). */}
+              <a className="btn" href={quoteHref({ service: 'all-in-one' }, locale)}>
                 {hero.cta}
               </a>
             </div>
