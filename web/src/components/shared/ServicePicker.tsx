@@ -5,8 +5,12 @@ import { quoteHref } from '@/lib/quote-link';
 import type { TransportService } from '@/lib/sanity';
 import { serviceCta, serviceRows, serviceTitle } from '@/lib/transport-view';
 import styles from './picker.module.css';
+import type { Locale } from '@/lib/i18n/locales';
 
-const TAG = { live: 'LIVE', soon: 'COMING SOON' } as const;
+const TAGS = {
+  en: { live: 'LIVE', soon: 'COMING SOON' },
+  vi: { live: 'ĐANG CHẠY', soon: 'SẮP CÓ' },
+} as const;
 
 /**
  * Chọn dịch vụ vận tải (Transport, All in one). Tab theo mẫu ARIA, phím mũi tên để đổi.
@@ -17,12 +21,15 @@ export function ServicePicker({
   page,
   label,
   reply,
+  locale = 'en',
 }: {
+  locale?: Locale;
   services: TransportService[];
   page: 'transport' | 'all-in-one';
   label: string;
   reply?: string;
 }) {
+  const TAG = TAGS[locale];
   const id = useId();
   const [current, setCurrent] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -95,7 +102,7 @@ export function ServicePicker({
             <img src={`/icons/wingx-${s.icon}-light.svg`} alt="" width={80} height={80} />
           </div>
           <dl className={styles.rows}>
-            {serviceRows(s).map(([k, v]) => (
+            {serviceRows(s, locale).map(([k, v]) => (
               <div key={k}>
                 <dt className="eb">{k}</dt>
                 <dd>{v}</dd>
@@ -105,12 +112,15 @@ export function ServicePicker({
           <div className={styles.panelCta}>
             <a
               className="btn"
-              href={quoteHref({
-                service: page,
-                tr: s.status === 'live' ? s.code : undefined,
-              })}
+              href={quoteHref(
+                {
+                  service: page,
+                  tr: s.status === 'live' ? s.code : undefined,
+                },
+                locale,
+              )}
             >
-              {serviceCta(s, page)}
+              {serviceCta(s, page, locale)}
             </a>
             {reply && <span className="muted">{reply}</span>}
           </div>

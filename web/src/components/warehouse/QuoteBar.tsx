@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { detail } from '@/content/warehouse';
+import { warehouseText } from '@/content/warehouse';
+import type { Locale } from '@/lib/i18n/locales';
 import styles from './warehouse.module.css';
 
 /**
@@ -9,7 +10,16 @@ import styles from './warehouse.module.css';
  * Ẩn khi nút báo giá trong trang (#quote-cta) đang hiện, để không có 2 nút giống nhau cùng lúc.
  * Bấm thì dùng link của nút trong trang, nên mang theo diện tích, số tháng đang nhập.
  */
-export function QuoteBar({ name, href }: { name: string; href: string }) {
+export function QuoteBar({
+  name,
+  href,
+  locale = 'en',
+}: {
+  name: string;
+  href: string;
+  locale?: Locale;
+}) {
+  const { detail } = warehouseText[locale];
   const [show, setShow] = useState(false);
 
   useEffect(() => {

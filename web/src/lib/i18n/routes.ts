@@ -24,7 +24,12 @@ const TOPIC: Record<Locale, string> = { en: '/blog/topic/', vi: '/vi/blog/chu-de
  * Trang đã có bản tiếng Việt trong bản build. Thêm dần theo từng PR của R14.
  * 'warehouse' gồm cả trang từng kho; 'blog' gồm cả chủ đề và bài.
  */
-export const VI_PAGES: ReadonlySet<PageKey> = new Set<PageKey>([]);
+export const VI_PAGES: ReadonlySet<PageKey> = new Set<PageKey>([
+  'home',
+  'warehouse',
+  'transport',
+  'allInOne',
+]);
 
 export const pagePath = (key: PageKey, l: Locale): string => PAGE_PATHS[key][l];
 export const warehousePath = (slug: string, l: Locale) => `${PAGE_PATHS.warehouse[l]}${slug}/`;

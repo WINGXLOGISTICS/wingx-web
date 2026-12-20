@@ -1,14 +1,24 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { landing } from '@/content/warehouse';
+import { warehouseText } from '@/content/warehouse';
+import type { Locale } from '@/lib/i18n/locales';
 import styles from './landing.module.css';
 
 /**
  * Dải ảnh "Walk through every warehouse". Có chuột: 2 nút cuộn mỗi lần một thẻ, mờ khi tới đầu/cuối.
  * Màn cảm ứng: ẩn nút, giữ vuốt. SPEC R8 Đợt 4, mục 3.
  */
-export function WalkStrip({ count, children }: { count: number; children: ReactNode }) {
+export function WalkStrip({
+  count,
+  children,
+  locale = 'en',
+}: {
+  count: number;
+  children: ReactNode;
+  locale?: Locale;
+}) {
+  const { landing } = warehouseText[locale];
   const car = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);

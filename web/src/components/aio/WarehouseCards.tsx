@@ -1,16 +1,24 @@
 import type { Warehouse } from '@/lib/sanity';
 import { eyebrow, photoSrc, photoSrcSet } from '@/lib/warehouse-view';
 import styles from './aio.module.css';
+import type { Locale } from '@/lib/i18n/locales';
+import { localizedWarehousePath } from '@/lib/i18n/routes';
 
 /** Thẻ kho nhỏ (ảnh trái, chữ phải), lấy từ Sanity. */
-export function WarehouseCards({ warehouses }: { warehouses: Warehouse[] }) {
+export function WarehouseCards({
+  warehouses,
+  locale = 'en',
+}: {
+  warehouses: Warehouse[];
+  locale?: Locale;
+}) {
   return (
     <ul className={`g3 ${styles.cards}`}>
       {warehouses.map((w) => {
         const photo = w.photos[0];
         return (
           <li key={w.slug}>
-            <a className={styles.card} href={`/warehouse/${w.slug}/`}>
+            <a className={styles.card} href={localizedWarehousePath(w.slug, locale)}>
               {photo ? (
                 <img
                   src={photoSrc(photo.url, 240)}

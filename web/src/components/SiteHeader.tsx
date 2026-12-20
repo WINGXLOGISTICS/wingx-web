@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { nav, routes } from '@/content/home';
+import { homeText } from '@/content/home';
+import type { Locale } from '@/lib/i18n/locales';
+import { localizedPath } from '@/lib/i18n/routes';
 import { withBlogLink } from '@/lib/blog';
 import { LanguageSwitch } from '@/components/i18n/LanguageSwitch';
 import styles from './SiteHeader.module.css';
@@ -10,12 +12,16 @@ import styles from './SiteHeader.module.css';
 export function SiteHeader({
   showBlog = false,
   posts = {},
+  locale = 'en',
 }: {
   showBlog?: boolean;
+  locale?: Locale;
   /** Slug bài → slug bản dịch, cho nút EN | VI (SPEC R14). */
   posts?: Readonly<Record<string, string>>;
 }) {
-  const links = withBlogLink(nav.links, showBlog);
+  const { nav, chrome } = homeText[locale];
+  const home = localizedPath('home', locale);
+  const links = withBlogLink(nav.links, showBlog, locale);
   // Menu "Our services" (desktop): mở bằng nút, Esc đóng và trả focus. SPEC R8 Đợt 4, mục 4.
   const [servicesOpen, setServicesOpen] = useState(false);
   const ddRef = useRef<HTMLDivElement>(null);
@@ -53,8 +59,8 @@ export function SiteHeader({
   return (
     <header className={styles.header}>
       <div className="wrap">
-        <nav className={styles.bar} aria-label="Main">
-          <Link href="/" aria-label="WingX Logistics home">
+        <nav className={styles.bar} aria-label={chrome.mainNav}>
+          <Link href={home} aria-label={chrome.homeLink}>
             <img src="/logo.svg" alt="WingX Logistics" className={styles.logo} />
           </Link>
           <div className={styles.links}>
@@ -109,7 +115,7 @@ export function SiteHeader({
           </div>
           <div className={styles.right}>
             <LanguageSwitch posts={posts} className={styles.lang} />
-            <a className={`btn ${styles.cta}`} href={routes.quote}>
+            <a className={`btn ${styles.cta}`} href={localizedPath('quote', locale)}>
               {nav.cta}
             </a>
             {/* Màn hình nhỏ: menu thu gọn (Website-guidelines, 768–1023 và dưới 768) */}
@@ -121,7 +127,7 @@ export function SiteHeader({
             >
               <summary>{mobileOpen ? nav.close : nav.menu}</summary>
               <div className={styles.mobilePanel}>
-                {[{ label: nav.home, href: '/' }, ...nav.serviceLinks, ...links].map((l) => (
+                {[{ label: nav.home, href: home }, ...nav.serviceLinks, ...links].map((l) => (
                   <a key={l.href} href={l.href}>
                     {l.label}
                   </a>

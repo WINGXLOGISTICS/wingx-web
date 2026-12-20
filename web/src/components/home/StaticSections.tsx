@@ -1,11 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { hero, routes, services, steps, whyOne } from '@/content/home';
+import { homeText } from '@/content/home';
+import type { Locale } from '@/lib/i18n/locales';
+import { localizedPath } from '@/lib/i18n/routes';
 import { InvoiceStage } from '@/components/shared/InvoiceStage';
 import { formatNumber } from '@/lib/i18n/format';
 import styles from './home.module.css';
 
-export async function Hero() {
+export async function Hero({ locale }: { locale: Locale }) {
+  const { hero } = homeText[locale];
   // Ghost X nhúng thẳng lúc build: hiện cùng HTML, không phải tải thêm, không thành LCP.
   const ghost = await readFile(path.join(process.cwd(), 'public/ghost-x.svg'), 'utf8');
   return (
@@ -21,7 +24,7 @@ export async function Hero() {
           <h1 className={styles.h1}>{hero.title}</h1>
           <p className="lead">{hero.lead}</p>
           <div>
-            <a className="btn" href={routes.quote}>
+            <a className="btn" href={localizedPath('quote', locale)}>
               {hero.cta}
             </a>
           </div>
@@ -31,7 +34,8 @@ export async function Hero() {
   );
 }
 
-export function WhyOnePartner() {
+export function WhyOnePartner({ locale }: { locale: Locale }) {
+  const { whyOne } = homeText[locale];
   return (
     <section className={`section ${styles.white}`}>
       <div className={`wrap g2 ${styles.whyGrid}`}>
@@ -55,13 +59,15 @@ export function WhyOnePartner() {
           title={whyOne.invoiceTitle}
           lines={whyOne.invoiceLines.map((label) => ({ label }))}
           reply={whyOne.coordinatorReply}
+          coordinator={whyOne.coordinator}
         />
       </div>
     </section>
   );
 }
 
-export function Services({ fromRate }: { fromRate: number | undefined }) {
+export function Services({ fromRate, locale }: { fromRate: number | undefined; locale: Locale }) {
+  const { services, chrome } = homeText[locale];
   return (
     <section className={`section ${styles.services}`}>
       <div className="wrap">
@@ -72,7 +78,7 @@ export function Services({ fromRate }: { fromRate: number | undefined }) {
             const note =
               c.key === 'warehouse'
                 ? fromRate
-                  ? `From ${formatNumber(fromRate)} VND/m²/month`
+                  ? chrome.servicesFrom(formatNumber(fromRate, locale))
                   : null
                 : c.note;
             return (
@@ -100,7 +106,8 @@ export function Services({ fromRate }: { fromRate: number | undefined }) {
   );
 }
 
-export function HowItWorks() {
+export function HowItWorks({ locale }: { locale: Locale }) {
+  const { steps } = homeText[locale];
   return (
     <section className={`${styles.white} ${styles.steps}`}>
       <div className="wrap">
