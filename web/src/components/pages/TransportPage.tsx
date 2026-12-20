@@ -23,7 +23,7 @@ export const transportMeta = (locale: Locale): Metadata =>
   });
 
 export async function TransportPage({ locale }: { locale: Locale }) {
-  const { transportServices, stats } = await getSiteData();
+  const { transportServices, stats } = await getSiteData(locale);
   const transport = transportText[locale];
   const path = pagePath('transport', locale);
   const pageStats = statsFor(stats, 'transport');

@@ -22,7 +22,7 @@ export const homeMeta = (locale: Locale): Metadata =>
   });
 
 export async function HomePage({ locale }: { locale: Locale }) {
-  const { warehouses, priceTable, settings, posts } = await getSiteData();
+  const { warehouses, priceTable, settings, posts } = await getSiteData(locale);
   // SPEC R16 mục 11: getSiteData chỉ có bài tiếng Anh; /vi/ ẩn khối tới khi R14 (e) có bài tiếng Việt.
   const latest = locale === 'en' ? latestPosts(posts) : [];
 

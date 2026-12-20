@@ -22,7 +22,7 @@ export const quoteMeta = (locale: Locale): Metadata =>
   });
 
 export async function QuotePage({ locale }: { locale: Locale }) {
-  const { warehouses, settings, privacy } = await getSiteData();
+  const { warehouses, settings, privacy } = await getSiteData(locale);
   const { quote } = quoteText[locale];
   return (
     <>
@@ -58,7 +58,7 @@ export const quoteSentMeta = (locale: Locale): Metadata => ({
 });
 
 export async function QuoteSentPage({ locale }: { locale: Locale }) {
-  const { settings } = await getSiteData();
+  const { settings } = await getSiteData(locale);
   return (
     <div className={`wrap ${styles.page}`}>
       <div className={styles.head}>

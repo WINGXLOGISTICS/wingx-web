@@ -224,9 +224,14 @@
       "locality": "Di An",
       "short": "Fulfillment and distribution",
       "dangerousGoods": false,
-      "area": "Song Than 3 Industrial Park, Di An",
+      "area": {
+        "en": "Song Than 3 Industrial Park, Di An",
+        "vi": "KCN Sóng Thần 3, Dĩ An"
+      },
       "mapUrl": "https://maps.app.goo.gl/CPbgSXYwhwsZuf9R6",
-      "fire": "Automatic fire protection",
+      "fire": {
+        "en": "Automatic fire protection"
+      },
       "security": "CCTV and guards 24/7",
       "loading": "Loading docks with dock levelers",
       "cargo": "General cargo",
@@ -244,14 +249,20 @@
           "code": "Retail FFM"
         },
         {
-          "name": "Distribution center",
+          "name": {
+            "en": "Distribution center",
+            "vi": "Trung tâm phân phối"
+          },
           "code": "DC"
         }
       ],
       "photos": [
         {
           "url": "/home-map.svg",
-          "alt": "Numbered pallets on the floor",
+          "alt": {
+            "en": "Numbered pallets on the floor",
+            "vi": "Pallet đánh số trên sàn kho"
+          },
           "width": 500,
           "height": 400
         },
@@ -368,7 +379,10 @@
   },
   "transportServices": [
     {
-      "name": "Full container",
+      "name": {
+        "en": "Full container",
+        "vi": "Hàng nguyên container"
+      },
       "code": "FCL",
       "status": "live",
       "summary": "A whole 20ft or 40ft container for your goods.",
@@ -459,7 +473,10 @@
     "approvedAt": null,
     "sections": [
       {
-        "heading": "What this policy covers",
+        "heading": {
+          "en": "What this policy covers",
+          "vi": "Phạm vi của chính sách"
+        },
         "body": "This policy explains what personal data WingX Logistics collects through this website, why, where it is kept, for how long, and how you can ask us to change or delete it. It applies to the quote form and to emails you send us from this site."
       },
       {

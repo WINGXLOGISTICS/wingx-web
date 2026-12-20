@@ -5,6 +5,8 @@ import type { BodyBlock } from './post-body';
 import type { PrivacyPolicy } from './privacy';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { site } from './site';
+import type { Locale } from './i18n/locales';
+import { localizeSiteData, type RawSiteData } from './i18n/localize';
 
 // Đọc lúc build (trang tĩnh). Dataset công khai nên không cần token.
 const client = createClient({
@@ -120,13 +122,13 @@ const POST_SUMMARY = `title, "slug": slug.current, description, publishedAt, top
 
 const query = `{
   "warehouses": *[_type == "warehouse" && defined(slug.current)] | order(order asc) {
-    code, name, "slug": slug.current, region, locality, short,
+    _id, code, name, "slug": slug.current, region, locality, short,
     "dangerousGoods": coalesce(dangerousGoods, false),
     area, mapUrl, fire, security, loading, cargo, systems, note,
     "cargoTypes": coalesce(cargoTypes, []),
     "availableArea": select(defined(availableAreaAsOf) => availableArea, null),
     "availableAreaAsOf": select(defined(availableArea) => availableAreaAsOf, null),
-    "distances": distances[defined(@)],
+    distances,
     "services": coalesce(services[]{ name, code }, []),
     "photos": coalesce(photos[defined(asset)]{
       alt,
@@ -137,10 +139,10 @@ const query = `{
   },
   "priceTable": *[_id == "warehousePriceTable" && defined(confirmedAt)][0]{ durationBands, "tiers": tiers[]{ minArea, maxArea, rates } },
   "transportServices": *[_type == "transportService" && defined(icon)] | order(order asc) {
-    name, code, "status": coalesce(status, "live"), summary, coverage, vehicle, pricing, bestFor, icon
+    _id, name, code, "status": coalesce(status, "live"), summary, coverage, vehicle, pricing, bestFor, icon
   },
   "stats": *[_type == "stat" && defined(source) && defined(asOf) && defined(value)] | order(order asc) {
-    page, value, unit, label
+    _id, page, value, unit, label
   },
   "privacy": *[_id == "privacyPolicy"][0]{ updatedAt, approvedAt, "sections": coalesce(sections[]{ heading, body }, []) },
   "posts": *[${POST_FILTER}] | order(publishedAt desc) {
@@ -154,15 +156,31 @@ const query = `{
   "settings": *[_id == "siteSettings"][0]{ email, hotline, legalName, taxCode, address, headOffice, transportLicence, linkedinUrl, facebookUrl, gbpUrl }
 }`;
 
-/** Mọi dữ liệu Sanity của web, đọc một lần mỗi trang lúc build. */
-export async function getSiteData(): Promise<SiteData> {
+async function fetchRaw(): Promise<RawSiteData> {
   // Chỉ cho test và xem thử ở máy: dữ liệu mẫu, giá lấy từ mockup, chưa phải giá đã duyệt.
   if (process.env.WINGX_FIXTURE === 'home') {
     if (site.env !== 'local') throw new Error('WINGX_FIXTURE chỉ dùng ở máy (SITE_ENV=local).');
     const fixture = await import('../../../tests/fixtures/home.json');
-    return fixture.default as SiteData;
+    return fixture.default as unknown as RawSiteData;
   }
-  return client.fetch<SiteData>(query);
+  return client.fetch<RawSiteData>(query);
+}
+
+/** Ô đã báo thiếu bản tiếng Việt, để mỗi ô chỉ in một lần trong log build. */
+const reported = new Set<string>();
+
+/**
+ * Mọi dữ liệu Sanity của web theo ngôn ngữ, đọc lúc build. Ô chưa có bản tiếng Việt thì dùng
+ * tạm bản tiếng Anh và in tên ô ra log build để bổ sung trong Studio (SPEC R14 mục 4).
+ */
+export async function getSiteData(locale: Locale = 'en'): Promise<SiteData> {
+  const { data, missing } = localizeSiteData(await fetchRaw(), locale);
+  const fresh = missing.filter((m) => !reported.has(m));
+  if (fresh.length > 0) {
+    fresh.forEach((m) => reported.add(m));
+    console.warn(`i18n: ${fresh.length} ô Sanity chưa có bản tiếng Việt: ${fresh.join(', ')}`);
+  }
+  return data;
 }
 
 export interface PostSource {

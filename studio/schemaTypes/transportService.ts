@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity';
+import { localeField } from './locale';
 
 // Dịch vụ vận tải, dùng ở trang Transport và All in one.
 // Dữ liệu ban đầu: studio/seed/transport-services.ndjson (npm run seed:transport).
@@ -7,7 +8,7 @@ export const transportService = defineType({
   title: 'Dịch vụ vận tải',
   type: 'document',
   fields: [
-    defineField({ name: 'name', title: 'Tên', type: 'string', validation: (r) => r.required() }),
+    localeField({ name: 'name', title: 'Tên', kind: 'string', required: true }),
     defineField({
       name: 'code',
       title: 'Mã',
@@ -29,16 +30,16 @@ export const transportService = defineType({
       initialValue: 'live',
       validation: (r) => r.required(),
     }),
-    defineField({ name: 'summary', title: 'Mô tả 1 dòng', type: 'string' }),
-    defineField({
+    localeField({ name: 'summary', title: 'Mô tả 1 dòng', kind: 'string' }),
+    localeField({
       name: 'coverage',
       title: 'Phạm vi (Coverage)',
       description: 'Để trống nếu chưa chốt tuyến. Trang không hiện dòng trống.',
-      type: 'string',
+      kind: 'string',
     }),
-    defineField({ name: 'vehicle', title: 'Phương tiện (Vehicle)', type: 'string' }),
-    defineField({ name: 'pricing', title: 'Cách tính giá (Priced)', type: 'string' }),
-    defineField({ name: 'bestFor', title: 'Phù hợp cho (Best for)', type: 'string' }),
+    localeField({ name: 'vehicle', title: 'Phương tiện (Vehicle)', kind: 'string' }),
+    localeField({ name: 'pricing', title: 'Cách tính giá (Priced)', kind: 'string' }),
+    localeField({ name: 'bestFor', title: 'Phù hợp cho (Best for)', kind: 'string' }),
     defineField({
       name: 'icon',
       title: 'Icon',
@@ -54,5 +55,5 @@ export const transportService = defineType({
     defineField({ name: 'order', title: 'Thứ tự hiển thị', type: 'number' }),
   ],
   orderings: [{ title: 'Thứ tự', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
-  preview: { select: { title: 'name', subtitle: 'code' } },
+  preview: { select: { title: 'name.en', subtitle: 'code' } },
 });

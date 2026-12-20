@@ -25,9 +25,9 @@ export async function warehouseParams() {
   return warehouses.map((w) => ({ slug: w.slug }));
 }
 
-async function find(params: Props['params']) {
+async function find(params: Props['params'], locale: Locale) {
   const { slug } = await params;
-  const data = await getSiteData();
+  const data = await getSiteData(locale);
   const warehouse = data.warehouses.find((w) => w.slug === slug);
   if (!warehouse) notFound();
   return { ...data, warehouse };
@@ -42,7 +42,7 @@ const leadInput = (w: Warehouse, table: WarehousePriceTable | null): LeadInput =
 });
 
 export async function warehouseMeta({ params }: Props, locale: Locale): Promise<Metadata> {
-  const { warehouse: w, priceTable } = await find(params);
+  const { warehouse: w, priceTable } = await find(params, locale);
   const { detail } = warehouseText[locale];
   // SPEC R13 mục 6: câu có số; chưa có số nào thì giữ mô tả cũ.
   const lead = warehouseLead(leadInput(w, priceTable), new Date(), locale);
@@ -55,7 +55,7 @@ export async function warehouseMeta({ params }: Props, locale: Locale): Promise<
 }
 
 export async function WarehouseDetailPage({ params, locale }: Props & { locale: Locale }) {
-  const { warehouse: w, warehouses, priceTable } = await find(params);
+  const { warehouse: w, warehouses, priceTable } = await find(params, locale);
   const { detail, month } = warehouseText[locale];
   const home = pagePath('warehouse', locale);
   const here = (slug: string) => warehousePath(slug, locale);

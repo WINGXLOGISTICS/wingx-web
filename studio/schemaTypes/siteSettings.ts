@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity';
+import { localeField } from './locale';
 
 export const siteSettings = defineType({
   name: 'siteSettings',
@@ -15,18 +16,16 @@ export const siteSettings = defineType({
     defineField({ name: 'hotline', title: 'Hotline', type: 'string' }),
     defineField({ name: 'legalName', title: 'Tên pháp nhân', type: 'string' }),
     defineField({ name: 'taxCode', title: 'Mã số thuế', type: 'string' }),
-    defineField({
+    localeField({
       name: 'headOffice',
       title: 'Trụ sở chính (theo giấy đăng ký doanh nghiệp)',
-      type: 'text',
-      rows: 2,
+      kind: 'text',
     }),
-    defineField({
+    localeField({
       name: 'address',
       title: 'Địa chỉ văn phòng',
       description: 'Hiện ở chân trang và chân email báo giá.',
-      type: 'text',
-      rows: 2,
+      kind: 'text',
     }),
     defineField({
       name: 'transportLicence',

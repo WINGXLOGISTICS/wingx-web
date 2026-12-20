@@ -37,6 +37,7 @@ export const VI_PAGES: ReadonlySet<PageKey> = new Set<PageKey>([
   'quote',
   'quoteSent',
   'quoteError',
+  'privacy',
 ]);
 
 export const pagePath = (key: PageKey, l: Locale): string => PAGE_PATHS[key][l];
