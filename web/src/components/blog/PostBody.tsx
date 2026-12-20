@@ -8,13 +8,15 @@ import {
   type TextBlock,
 } from '@/lib/post-body';
 import type { Locale } from '@/lib/i18n/locales';
+import { contentHref } from '@/lib/i18n/routes';
 import { graphicSrc, graphicSrcSet } from '@/lib/warehouse-view';
 import { DataBlockView } from './DataBlocks';
 import styles from './post.module.css';
 
 // Hiển thị nội dung bài (Portable Text) theo mẫu T2-v6. Chỉ các khối schema post cho phép.
 
-function Spans({ block }: { block: TextBlock }) {
+// Link nội bộ trong bài sửa theo địa chỉ R18 của trang đang xem (contentHref).
+function Spans({ block, locale }: { block: TextBlock; locale: Locale }) {
   const links = new Map((block.markDefs ?? []).map((d) => [d._key, d.href]));
   return block.children.map((span, i) => {
     let node: ReactNode = span.text;
@@ -22,7 +24,7 @@ function Spans({ block }: { block: TextBlock }) {
       if (mark === 'strong') node = <strong>{node}</strong>;
       else if (mark === 'em') node = <em>{node}</em>;
       else if (links.has(mark)) {
-        const href = links.get(mark)!;
+        const href = contentHref(links.get(mark)!, locale);
         const external = /^https?:\/\//.test(href);
         node = (
           <a
@@ -57,7 +59,7 @@ export function PostBody({ body, headingIds, locale }: Props) {
           <Tag key={b._key} className={styles.list}>
             {b.items.map((item) => (
               <li key={item._key}>
-                <Spans block={item} />
+                <Spans block={item} locale={locale} />
               </li>
             ))}
           </Tag>
@@ -67,18 +69,18 @@ export function PostBody({ body, headingIds, locale }: Props) {
         if (b.style === 'h2')
           return (
             <h2 key={b._key} id={headingIds.get(b._key)} className={styles.h2}>
-              <Spans block={b} />
+              <Spans block={b} locale={locale} />
             </h2>
           );
         if (b.style === 'h3')
           return (
             <h3 key={b._key} className={styles.h3}>
-              <Spans block={b} />
+              <Spans block={b} locale={locale} />
             </h3>
           );
         return (
           <p key={b._key}>
-            <Spans block={b} />
+            <Spans block={b} locale={locale} />
           </p>
         );
       case 'figure':

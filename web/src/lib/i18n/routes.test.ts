@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  contentHref,
   counterpartPath,
   jobPath,
   localeOfPath,
@@ -126,5 +127,58 @@ describe('localizedPath', () => {
     expect(localizedPath('quote', 'en', new Set(['quote']))).toBe('/en/quote/');
     expect(localizedPath('quote', 'vi', new Set(['quote']))).toBe('/bao-gia/');
     expect(localizedPath('quote', 'vi', new Set())).toBe('/en/quote/');
+  });
+});
+
+// SPEC R18 mục 2: link trong nội dung Sanity (bài blog) còn viết theo địa chỉ cũ (/blog/x/, /quote/,
+// /vi/kho-bai/). Sửa khi hiện trang, không sửa dữ liệu.
+describe('contentHref', () => {
+  it('trang tiếng Anh: địa chỉ cũ không có /en thì thêm /en', () => {
+    expect(contentHref('/blog/some-post/', 'en')).toBe('/en/blog/some-post/');
+    expect(contentHref('/blog/', 'en')).toBe('/en/blog/');
+    expect(contentHref('/', 'en')).toBe('/en/');
+    expect(contentHref('/quote/?service=warehouse#form', 'en')).toBe(
+      '/en/quote/?service=warehouse#form',
+    );
+    expect(contentHref('/warehouse/song-than-3/', 'en')).toBe('/en/warehouse/song-than-3/');
+    expect(contentHref('/blog/topic/customs/', 'en')).toBe('/en/blog/topic/customs/');
+  });
+
+  it('trang tiếng Việt: /vi/... về gốc; /blog/ và / giữ nguyên', () => {
+    expect(contentHref('/vi/kho-bai/', 'vi')).toBe('/kho-bai/');
+    expect(contentHref('/vi/', 'vi')).toBe('/');
+    expect(contentHref('/vi/blog/bai-x/', 'vi')).toBe('/blog/bai-x/');
+    expect(contentHref('/blog/bai-x/', 'vi')).toBe('/blog/bai-x/');
+    expect(contentHref('/', 'vi')).toBe('/');
+    expect(contentHref('/kho-bai/', 'vi')).toBe('/kho-bai/');
+  });
+
+  it('địa chỉ tiếng Anh cũ (trang chỉ có bản Anh ở /en/) thêm /en ở cả hai ngôn ngữ', () => {
+    expect(contentHref('/quote/', 'vi')).toBe('/en/quote/');
+    expect(contentHref('/careers/marketing-intern/', 'vi')).toBe('/en/careers/marketing-intern/');
+    expect(contentHref('/blog/topic/customs/', 'vi')).toBe('/en/blog/topic/customs/');
+  });
+
+  it('trang tiếng Anh: /vi/... về địa chỉ tiếng Việt ở gốc', () => {
+    expect(contentHref('/vi/kho-bai/', 'en')).toBe('/kho-bai/');
+  });
+
+  it('giữ nguyên link ngoài, mailto, tel, neo, file tĩnh và địa chỉ đã đúng', () => {
+    for (const l of ['en', 'vi'] as const) {
+      for (const href of [
+        'https://example.com/blog/x/',
+        '//cdn.example.com/x',
+        'mailto:info@wingx-logistics.vn',
+        'tel:0389001004',
+        '#section-2',
+        '/en/quote/',
+        '/og.png',
+        '/icons/wingx-route-light.svg',
+        'relative/path',
+      ]) {
+        expect(contentHref(href, l), `${l} ${href}`).toBe(href);
+      }
+    }
+    expect(contentHref('/kho-bai/', 'en')).toBe('/kho-bai/');
   });
 });
