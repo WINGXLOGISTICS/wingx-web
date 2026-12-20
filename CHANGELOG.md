@@ -9,6 +9,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Logo WingX Logistics to hơn: đầu trang và chân trang cao 40 px (điện thoại 34 px, trước là 30 px); đầu trang không cao thêm (R18 mục 1).
 - Chân trang gọn hơn (ở 1440 px còn khoảng một nửa chiều cao cũ): một hàng logo, link và LinkedIn, Facebook; một cụm chữ nhỏ gồm văn phòng, mã số thuế, hotline, email; dòng "WingX Logistics là thương hiệu thuộc Công ty Cổ phần Đầu tư WingX" / "WingX Logistics is part of WingX Investment Joint Stock Company" kèm logo WingX Holdings. Bỏ số giấy phép vận tải và trụ sở chính khỏi chân trang (ô trong Sanity giữ nguyên, trang Privacy vẫn hiện) (R18 mục 5).
 - Nút liên hệ nổi ở góc dưới bên phải mọi trang: bấm thì xổ Zalo, Email, LinkedIn, Facebook; Esc, bấm ra ngoài hoặc Tab ra ngoài thì đóng. Ẩn khi popup đang mở hoặc khi đè lên nút gửi form. Sự kiện Umami `contact_click` đổi khóa `type` thành `channel` và thêm `place` (float, footer) (R18 mục 4).
+- Trang Tuyển dụng: thẻ vị trí có hiệu ứng như thẻ bài blog: rê chuột hoặc focus bằng bàn phím thì thẻ nổi lên, icon phóng nhẹ, tên vị trí chuyển màu CTA; bật giảm chuyển động thì chỉ đổi màu (R18 mục 24).
 - Đầu trang: nút ba gạch dùng đến 1080 px (trước là 900 px), cả hai ngôn ngữ. Từ 901 đến 1050 px, menu chữ bị xuống 2 dòng (bản Việt rõ nhất, bản Anh ở 901 đến 960 px). Từ 901 đến 1080 px, menu mở ra gọn ở bên phải, rộng 320 px. Máy tính từ 1081 px và điện thoại giữ nguyên.
 
 ## v1.13.1 (20/12/2026)

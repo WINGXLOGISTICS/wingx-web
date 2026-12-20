@@ -89,9 +89,11 @@ export async function CareersPage({ locale }: { locale: Locale }) {
           ) : (
             <div className={`g2 ${styles.cards}`}>
               {open.map((job) => (
-                <article key={job.slug} className={styles.card}>
+                <article key={job.slug} className={`card-hover ${styles.card}`}>
                   <div className={styles.cardHead}>
-                    <img src="/icons/wingx-job-light.svg" alt="" width={48} height={48} />
+                    <span className="zoom">
+                      <img src="/icons/wingx-job-light.svg" alt="" width={48} height={48} />
+                    </span>
                     <div>
                       <h3 className={styles.cardTitle}>{job.title}</h3>
                       {job.subtitle && <p className={styles.sub}>{job.subtitle}</p>}
