@@ -57,10 +57,9 @@ test('trang chủ tiếng Việt: chữ tiếng Việt, menu dẫn tới trang t
     'href',
     '/vi/van-tai/',
   );
-  // Trang báo giá chưa có bản tiếng Việt (PR c): dẫn bản tiếng Anh.
   await expect(footer.getByRole('link', { name: 'Nhận báo giá' })).toHaveAttribute(
     'href',
-    '/quote/',
+    '/vi/bao-gia/',
   );
 });
 
@@ -102,7 +101,7 @@ test('form báo giá tiếng Việt: nhãn tiếng Việt, gửi lang=vi và gi�
   await page.getByLabel('Diện tích (m²)').fill('200');
   await page.getByLabel('Thời gian thuê (tháng)').fill('6');
   await page.getByLabel('Họ tên').fill('Trần Thị B');
-  await page.getByLabel('Công ty', { exact: true }).fill('B Trading');
+  await page.getByLabel(/^Công ty/).fill('B Trading');
   await page.getByLabel('Điện thoại').fill('0903 456 218');
   await page.getByLabel('Email công việc').fill('b@btrading.vn');
   await page.getByLabel(/Tôi đồng ý để WingX Logistics lưu/).check();
