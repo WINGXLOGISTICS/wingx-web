@@ -217,7 +217,7 @@ function Bars({ b }: { b: BarsBlock }) {
   );
 }
 
-function Card({ b }: { b: CardBlock }) {
+function Card({ b, locale }: { b: CardBlock; locale: Locale }) {
   return (
     <div className={`${styles.panel} ${styles.card}`}>
       {b.image && (
@@ -232,7 +232,9 @@ function Card({ b }: { b: CardBlock }) {
             loading="lazy"
             decoding="async"
           />
-          <p className={styles.photoCredit}>Photo: {b.imageCredit}</p>
+          <p className={styles.photoCredit}>
+            {FIGURE_TEXT[locale].photo} {b.imageCredit}
+          </p>
         </div>
       )}
       <div>
@@ -266,7 +268,7 @@ export function DataBlockView({
   else if (b._type === 'timeline') inner = <Timeline b={b} locale={locale} />;
   else if (b._type === 'table') inner = <Table b={b} />;
   else if (b._type === 'bars') inner = <Bars b={b} />;
-  else inner = <Card b={b} />;
+  else inner = <Card b={b} locale={locale} />;
   return (
     <Frame block={b} n={n} locale={locale}>
       {inner}
