@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang bài blog có nút chia sẻ chữ ở đầu bài và cuối bài (sau Nguồn): Facebook, LinkedIn (link có UTM blog-share), Zalo (bảng chia sẻ của máy, hoặc sao chép link khi máy không có), Copy link. Không tải script của Facebook, LinkedIn, Zalo. Sự kiện mới `blog_share` (SPEC R16 d).
 - Trang /blog/, trang chủ đề và bản /vi/: hiện 5 bài, nút "Load more posts (n left)" hiện thêm 5 bài mỗi lần; tìm kiếm trong mọi bài. Nút Newest | Most read xếp theo lượt xem 90 ngày khi đủ dữ liệu, mặc định Newest. Trên điện thoại có hàng nút chủ đề dưới ô tìm kiếm. Cột phải có khung "Follow WingX Logistics" với link LinkedIn, Facebook. Tắt JavaScript vẫn thấy đủ bài (SPEC R16 c).
 - Sửa: nút EN | VI, hreflang và sitemap không còn trỏ sang trang chủ đề chưa có bài ở ngôn ngữ kia (lỗi từ R14 e, phát hiện khi làm SPEC R16 c).
 - Blog có 3 chủ đề mới: E-commerce (Thương mại điện tử), Customs and regulations (Hải quan và quy định), Warehousing (Kho bãi). Cột Topics xếp lại theo thứ tự đã chốt; chủ đề chưa có bài vẫn ẩn (SPEC R16 a).
