@@ -2,7 +2,7 @@
  * Báo giá cho 1 lead: các dòng giá và email gửi khách (bản chữ + HTML).
  * Dùng chung cho email nháp trong sheet (R5a) và dashboard (R5b). Mẫu: artboard Dashboard trong demo.
  */
-import { needsTransport, needsWarehouse, optionLabel } from '@wingx/quote';
+import { needsAio, needsTransport, needsWarehouse, optionLabel } from '@wingx/quote';
 import type { Lead, SiteSettings } from './lead';
 
 export type Kind = 'wh' | 'tr' | 'both';
@@ -46,6 +46,26 @@ export const fmt = (n: number, lang: Lang = 'en') =>
   String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'vi' ? '.' : ',');
 const plural = (n: number, one: string, many: string) => `${fmt(n)} ${n === 1 ? one : many}`;
 
+/**
+ * Trọn gói cần thêm gì (SPEC R18 mục 9b): hải quan, kéo container từ cảng về kho.
+ * Lead cũ (thiếu ô) và dịch vụ khác: rỗng. Cảng "Other" hoặc chưa chọn thì không ghi tên cảng.
+ */
+export function aioNeeds(lead: Lead, lang: Lang): string[] {
+  if (!needsAio(str(lead.service))) return [];
+  const port = str(lead.aio_port);
+  const named = port !== '' && port !== 'Other';
+  const out: string[] = [];
+  if (str(lead.aio_customs) === 'yes')
+    out.push(lang === 'vi' ? 'Thủ tục hải quan' : 'Customs clearance');
+  if (str(lead.aio_haulage) === 'yes')
+    out.push(
+      lang === 'vi'
+        ? `Kéo container từ cảng ${named ? `${port} ` : ''}về kho`
+        : `Container haulage from ${named ? `${port} ` : ''}port to warehouse`,
+    );
+  return out;
+}
+
 /** Chữ phần "yêu cầu" và các dòng giá. Giá trị lựa chọn (tiếng Anh) đổi sang tiếng Việt qua OPTION_VI. */
 const WORDS = {
   en: {
@@ -63,6 +83,7 @@ const WORDS = {
     months: (m: string) => `${m} months`,
     cargo: 'Cargo',
     trCargo: 'Cargo',
+    alsoNeeded: 'Also needed',
     services: 'Services',
     warehouse: 'Warehouse',
     weAdvise: 'We advise',
@@ -106,6 +127,7 @@ const WORDS = {
     months: (m: string) => `${m} tháng`,
     cargo: 'Hàng lưu kho',
     trCargo: 'Hàng vận chuyển',
+    alsoNeeded: 'Cần thêm',
     services: 'Dịch vụ kho',
     warehouse: 'Kho',
     weAdvise: 'WingX tư vấn',
@@ -258,6 +280,8 @@ export function quoteFromLead(lead: Lead, wh: WarehouseQuoteInput | null): Quote
     const cargo = [...list(lead.cargo), ...list(lead.special)].map(w.opt).join(', ');
     if (cargo) request.push({ k: w.trCargo, v: cargo });
   }
+  const extras = aioNeeds(lead, lang);
+  if (extras.length) request.push({ k: w.alsoNeeded, v: extras.join('; ') });
 
   return {
     ref: str(lead.ref),

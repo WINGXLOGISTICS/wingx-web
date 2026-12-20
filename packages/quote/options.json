@@ -3,6 +3,8 @@
   "service": ["warehouse", "transport", "all-in-one", "warehouse-transport"],
   "service_warehouse": ["warehouse", "all-in-one", "warehouse-transport"],
   "service_transport": ["transport", "all-in-one", "warehouse-transport"],
+  "service_aio": ["all-in-one"],
+  "aio_port": ["Cát Lái", "Cái Mép – Thị Vải", "Hiệp Phước", "Other"],
   "wh_unit": ["m2", "pallet"],
   "wh_cargo": [
     "General cargo",

@@ -73,6 +73,45 @@ describe('quoteFromLead', () => {
   });
 });
 
+// SPEC R18 mục 9b (Nhi thêm 20/12/2026).
+describe('quoteFromLead: trọn gói có hải quan, kéo container', () => {
+  const aio: Lead = {
+    ...transport,
+    service: 'all-in-one',
+    wh_unit: 'm2',
+    wh_qty: '300',
+    wh_months: '12',
+    wh_services: 'Storage only',
+    aio_customs: 'yes',
+    aio_haulage: 'yes',
+    aio_port: 'Cát Lái',
+  };
+
+  it('email báo giá liệt kê trong phần yêu cầu, theo ngôn ngữ', () => {
+    expect(quoteFromLead(aio, null).request).toContainEqual({
+      k: 'Also needed',
+      v: 'Customs clearance; Container haulage from Cát Lái port to warehouse',
+    });
+    expect(quoteFromLead({ ...aio, lang: 'vi' }, null).request).toContainEqual({
+      k: 'Cần thêm',
+      v: 'Thủ tục hải quan; Kéo container từ cảng Cát Lái về kho',
+    });
+    const q = quoteFromLead(aio, null);
+    const mail = buildEmail(
+      q,
+      q.lines.map(() => 1000),
+      settings,
+    );
+    expect(mail?.text).toContain('Also needed: Customs clearance; Container haulage');
+    expect(mail?.html).toContain('Container haulage from Cát Lái port to warehouse');
+  });
+
+  it('lead cũ không có các ô này: không thêm dòng', () => {
+    const old = { ...aio, aio_customs: undefined, aio_haulage: undefined, aio_port: undefined };
+    expect(quoteFromLead(old, null).request.map((r) => r.k)).not.toContain('Also needed');
+  });
+});
+
 describe('buildEmail', () => {
   it('còn dòng chưa có giá thì không dựng email', () => {
     const q = quoteFromLead(transport, null);

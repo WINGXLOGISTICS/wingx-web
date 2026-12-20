@@ -35,6 +35,9 @@ export const FIELD_ORDER = [
   'tr_start',
   'tr_volume',
   'need',
+  'aio_customs',
+  'aio_haulage',
+  'aio_port',
   'name',
   'department',
   'company',
@@ -61,6 +64,10 @@ export const isEmail = (v: string) => v.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s
 /** Dịch vụ có phần kho / phần vận tải: danh sách trong options.json, chung với PHP và Apps Script. */
 export const needsWarehouse = (service: string) => oneOf(service, options.service_warehouse);
 export const needsTransport = (service: string) => oneOf(service, options.service_transport);
+/** Dịch vụ hỏi thêm hải quan, kéo container từ cảng (SPEC R18 mục 9b): danh sách service_aio. */
+export const needsAio = (service: string) => oneOf(service, options.service_aio);
+/** Ô tick: không gửi (client cũ) hoặc rỗng là không cần, "yes" là cần. */
+const flag = (v: string) => v === '' || v === 'yes';
 
 /** Trả về các ô sai theo FIELD_ORDER; rỗng là hợp lệ. */
 export function validateQuote(input: QuoteInput): QuoteField[] {
@@ -119,6 +126,12 @@ export function validateQuote(input: QuoteInput): QuoteField[] {
     }
     if (!list(input.special).every((c) => oneOf(c, options.special))) bad.add('special');
     if (s('need').length < 10 || s('need').length > MAX_TEXT) bad.add('need');
+  }
+
+  if (needsAio(service)) {
+    if (!flag(s('aio_customs'))) bad.add('aio_customs');
+    if (!flag(s('aio_haulage'))) bad.add('aio_haulage');
+    if (s('aio_port') !== '' && !oneOf(s('aio_port'), options.aio_port)) bad.add('aio_port');
   }
 
   if (s('name').length < 2 || s('name').length > 100) bad.add('name');

@@ -23,6 +23,7 @@ describe('form báo giá tiếng Việt', () => {
             'service',
             'service_warehouse',
             'service_transport',
+            'service_aio',
             'wh_unit',
             'tr',
             'source_fields',
@@ -50,6 +51,7 @@ describe('form báo giá tiếng Việt', () => {
       ),
       quote.pick.extra.desc,
       quote.cargo.leadBoth,
+      ...Object.values(quote.aio),
       ...Object.values(VI_UI),
     ].join('\n');
     expect(firstUseIssues(text)).toEqual([]);

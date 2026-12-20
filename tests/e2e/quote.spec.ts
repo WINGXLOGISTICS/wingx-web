@@ -114,6 +114,7 @@ test('all in one: thứ tự bước và lỗi từ máy chủ', async ({ page }
     'Cargo',
     'Warehouse space',
     'Transport service',
+    'Customs and port haulage',
     'Shipment details',
     'Contact',
   ]);
