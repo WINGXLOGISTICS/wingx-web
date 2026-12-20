@@ -4,12 +4,18 @@ import { useState } from 'react';
 import { homeText } from '@/content/home';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedWarehousePath } from '@/lib/i18n/routes';
-import type { MapWarehouse } from '@/lib/sanity';
+import type { MapWarehouse, Warehouse } from '@/lib/sanity';
+import { distanceView } from '@/lib/distance-view';
+import { warehouseName } from '@/lib/warehouse-label';
 import { FULL_VIEW, clampView, mapTransform, zoomBy, type MapView } from '@/lib/map-view';
 import styles from './WarehouseMap.module.css';
 
 const ZOOM_STEP = 1.6;
 const PIN_ZOOM = 3;
+
+/** Kho trên bản đồ, kèm khoảng cách tới 4 điểm (SPEC R18 mục 16). */
+export type MapPinWarehouse = MapWarehouse &
+  Partial<Pick<Warehouse, 'hubDistances' | 'distancesAsOf'>>;
 
 export function WarehouseMap({
   warehouses,
@@ -17,7 +23,7 @@ export function WarehouseMap({
   locale,
 }: {
   locale: Locale;
-  warehouses: MapWarehouse[];
+  warehouses: MapPinWarehouse[];
   /** Mã SVG của /home-map.svg, nhúng thẳng để chữ trên bản đồ dùng font của trang. */
   art: string;
 }) {
@@ -32,6 +38,7 @@ export function WarehouseMap({
     return pos ? [{ ...w, ...pos }] : [];
   });
   const sel = pins.find((p) => p.code === selected) ?? null;
+  const dist = sel && distanceView(sel, locale);
 
   return (
     <div className={styles.root}>
@@ -118,6 +125,23 @@ export function WarehouseMap({
           </button>
         </div>
       </div>
+
+      {sel && dist && (
+        <div className={styles.distances}>
+          <p className={styles.distTitle}>
+            {network.distancesFrom(warehouseName(sel.name, locale))}
+          </p>
+          <dl className={styles.distList}>
+            {dist.rows.map((r) => (
+              <div key={r.target}>
+                <dt>{r.label}</dt>
+                <dd>{r.km}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={styles.distNote}>{dist.note}</p>
+        </div>
+      )}
 
       <div className={styles.chips} role="group" aria-label={network.filter}>
         {network.regions.map((r) => (

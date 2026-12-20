@@ -16,8 +16,8 @@ import styles from '@/components/warehouse/warehouse.module.css';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { eyebrow, otherWarehouses, photoSrc, photoSrcSet } from '@/lib/warehouse-view';
 import { warehouseName } from '@/lib/warehouse-label';
-import { hubLabel, serviceLabel } from '@/lib/warehouse-services';
-import { approxKm, formatDate } from '@/lib/i18n/format';
+import { serviceLabel } from '@/lib/warehouse-services';
+import { distanceView } from '@/lib/distance-view';
 import { glossaryNote } from '@/lib/i18n/glossary';
 import { BreadcrumbLd } from '@/components/shared/JsonLd';
 
@@ -66,6 +66,7 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
   const here = (slug: string) => warehousePath(slug, locale);
   const rentFrom = priceTable?.durationBands[0];
   const name = detail.title(w.name);
+  const dist = distanceView(w, locale);
   // Dịch vụ: ô mới serviceTags; dữ liệu cũ chưa có thì dùng danh sách cũ.
   const services = w.serviceTags.length
     ? w.serviceTags.map((c) => ({ name: serviceLabel(c, locale), code: null }))
@@ -183,22 +184,20 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
                 {w.note && <p className={styles.note}>{w.note}</p>}
               </section>
             )}
-            {w.distancesAsOf && w.hubDistances.length > 0 && (
+            {dist && (
               <section aria-labelledby="distances">
                 <h2 id="distances" className={styles.h3}>
                   {detail.distances.title}
                 </h2>
                 <ul className={styles.services}>
-                  {w.hubDistances.map((d) => (
-                    <li key={d.target}>
-                      <span>{hubLabel(d.target, locale)}</span>
-                      <span className="mono">{approxKm(d.km, locale)}</span>
+                  {dist.rows.map((r) => (
+                    <li key={r.target}>
+                      <span>{r.label}</span>
+                      <span className="mono">{r.km}</span>
                     </li>
                   ))}
                 </ul>
-                <p className={`muted ${styles.gloss}`}>
-                  {detail.distances.note(formatDate(w.distancesAsOf, locale))}
-                </p>
+                <p className={`muted ${styles.gloss}`}>{dist.note}</p>
               </section>
             )}
           </div>
