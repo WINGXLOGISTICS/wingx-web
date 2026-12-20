@@ -193,6 +193,7 @@ Ghi chú:
   - MySQL và file CV: cùng cron `api/purge.php` ở trên (`api/src/ApplicationRetention.php`). Xóa dòng `applications`, file `<mã>.pdf` của hồ sơ đó, và file CV mồ côi sửa lần cuối trước mốc 12 tháng.
   - Tab Applicants và CV trong Drive: cùng trigger `purgeOld` hằng tuần ở trên (`apps-script/src/applicant.ts`). File CV tạo trước mốc 12 tháng bị bỏ vào thùng rác Drive (Drive tự xóa hẳn sau 30 ngày).
   - Ứng viên xin xóa sớm (qua info@): xóa dòng trong tab Applicants, file CV trong Drive, và nhờ người quản trị xóa dòng `applications` cùng file trong thư mục CV trên hosting.
+- Tin nhắn trang Liên hệ (SPEC R18 mục 3): `api/contact.php` lưu bảng `contact_messages` (migration `005_contact_messages.sql`) và gửi email về info@ (không qua Apps Script); email có Reply-To là địa chỉ khách, bấm Trả lời là trả lời thẳng cho khách. Cùng cron `api/purge.php` xóa dòng quá 12 tháng từ ngày gửi (`api/src/ContactRetention.php`). Khách xin xóa sớm (qua info@): nhờ người quản trị xóa dòng theo mã `LH-...` hoặc email.
 
 ## Blog: tự dựng lại khi Publish (SPEC R9, làm 1 lần)
 

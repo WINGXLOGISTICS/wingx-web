@@ -1,0 +1,28 @@
+{
+  "_note": "Luật form liên hệ (SPEC R18 mục 3), một nguồn cho web (packages/contact/src/contact.ts) và PHP (api/src/ContactRules.php): chủ đề (giá trị gửi lên và tên hiện cho khách, trong email), độ dài tối đa.",
+  "topics": [
+    {
+      "value": "quote",
+      "en": "Quote",
+      "vi": "Báo giá"
+    },
+    {
+      "value": "order-support",
+      "en": "Order support",
+      "vi": "Hỗ trợ đơn hàng"
+    },
+    {
+      "value": "partnership",
+      "en": "Partnership",
+      "vi": "Hợp tác"
+    },
+    {
+      "value": "other",
+      "en": "Other",
+      "vi": "Khác"
+    }
+  ],
+  "nameMax": 100,
+  "companyMax": 200,
+  "messageMax": 2000
+}

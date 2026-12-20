@@ -18,10 +18,11 @@ cp -R studio/dist/. "$out/studio/"
 node scripts/release-files.mjs "$target" "$out"
 # PHP nhận form: chỉ file cần chạy, kèm danh sách lựa chọn dùng chung và migration.
 mkdir -p "$out/api/src" "$out/api/migrations"
-cp api/lead.php api/send-quote.php api/apply.php api/migrate.php api/purge.php api/bootstrap.php api/.htaccess api/.user.ini "$out/api/"
+cp api/lead.php api/send-quote.php api/apply.php api/contact.php api/migrate.php api/purge.php api/bootstrap.php api/.htaccess api/.user.ini "$out/api/"
 cp api/src/*.php "$out/api/src/"
 cp packages/quote/options.json "$out/api/options.json"
 cp packages/careers/apply.json "$out/api/apply.json"
+cp packages/contact/contact.json "$out/api/contact.json"
 # api/jobs.json (vị trí đang mở) do web build sinh ra, đã nằm trong web/out/api/.
 test -f "$out/api/jobs.json" || { echo "Thiếu api/jobs.json từ web build" >&2; exit 1; }
 cp db/migrations/*.sql "$out/api/migrations/"

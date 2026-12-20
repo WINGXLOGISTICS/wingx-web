@@ -44,7 +44,7 @@ final class FakeMailer implements Mailer
     {
     }
 
-    public function send(string $to, string $subject, string $text, string $html): bool
+    public function send(string $to, string $subject, string $text, string $html, ?string $replyTo = null): bool
     {
         $this->sent[] = [$to, $subject];
         return $this->ok;

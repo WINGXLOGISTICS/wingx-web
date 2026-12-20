@@ -150,7 +150,8 @@ final class ApplicationMails
         return ['subject' => $subject, 'text' => $text, 'html' => $html];
     }
 
-    private static function shell(string $body, string $footer, string $lang = 'en'): string
+    /** Khung HTML chung của email WingX (dùng lại ở ContactMails). */
+    public static function shell(string $body, string $footer, string $lang = 'en'): string
     {
         return '<!doctype html><html lang="' . $lang . '"><body style="margin:0;background:#F4F3EF">'
             . '<div style="max-width:600px;margin:0 auto;background:#FFFFFF;font-family:\'Be Vietnam Pro\',Arial,sans-serif;font-size:15px;line-height:1.6;color:#0E1430">'
@@ -160,7 +161,7 @@ final class ApplicationMails
             . $body . '</div>' . $footer . '</div></body></html>';
     }
 
-    private static function e(string $s): string
+    public static function e(string $s): string
     {
         return htmlspecialchars($s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
