@@ -3,6 +3,9 @@
 //   hubDistances theo bảng khoảng cách Nhi duyệt 20/12/2026 (mục 16).
 // - Bước B (ngay sau khi tag phát hành lên web thật): đổi tên, khu vực, phần mềm, PCCC kho DG;
 //   slug kho DG đổi thành binh-chanh (mã kho giữ DG).
+// - Bước C (Nhi chốt 20/12/2026): mã kho Bình Chánh (warehouse-dg) đổi DG thành BC. _id, slug và ảnh
+//   giữ nguyên; mã dịch vụ hàng nguy hiểm (serviceTags dg-chemical, services[].code "DG") không đổi.
+// Mỗi kho tìm theo _id (warehouse-dg → khóa DG trong bảng dưới), không theo mã kho, vì bước C đổi mã.
 // Mặc định chạy thử: in thay đổi, không ghi. Ghi thật cần --write và SANITY_WRITE_TOKEN (token Editor,
 // Nhi dán vào terminal, không lưu vào repo). Trước khi ghi, lưu bản sao các document vào backups/.
 // Mỗi document ghi kèm kiểm tra _rev; chạy lại lần hai không đổi gì thêm. Sửa cả bản nháp (drafts.).
@@ -10,6 +13,7 @@
 //   node scripts/r18-warehouses.mjs --step A                       (chạy thử trên production)
 //   SANITY_WRITE_TOKEN=... node scripts/r18-warehouses.mjs --step A --write
 //   node scripts/r18-warehouses.mjs --step B --dataset r18-copy     (chạy thử trên bản sao)
+//   node scripts/r18-warehouses.mjs --step C                       (chạy thử đổi mã DG → BC)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -142,7 +146,13 @@ export const STEP_B = {
   siteSettings: {},
 };
 
-export const STEPS = { A: STEP_A, B: STEP_B };
+/** Bước C: mã kho Bình Chánh DG → BC (Nhi chốt 20/12/2026). Chỉ đổi ô `code` của warehouse-dg. */
+export const STEP_C = {
+  warehouse: { DG: { code: 'BC' } },
+  siteSettings: {},
+};
+
+export const STEPS = { A: STEP_A, B: STEP_B, C: STEP_C };
 
 /** JSON với khóa xếp theo thứ tự, để so hai giá trị không phụ thuộc thứ tự khóa. */
 function canon(v) {
@@ -155,11 +165,18 @@ function canon(v) {
   return JSON.stringify(v ?? null);
 }
 
+/**
+ * Khóa của kho trong các bảng trên, lấy từ _id (warehouse-dg → DG), không lấy từ ô `code`:
+ * bước C đổi mã DG thành BC, còn _id không bao giờ đổi.
+ */
+export const warehouseKey = (id) =>
+  /^warehouse-([a-z0-9]+)$/.exec(id.replace(/^drafts\./, ''))?.[1]?.toUpperCase();
+
 /** Giá trị cần ghi cho một document (bản đăng hoặc bản nháp), theo bước. */
 function targetFor(doc, step) {
   const base = doc._id.replace(/^drafts\./, '');
   if (base === 'siteSettings') return step.siteSettings;
-  if (doc._type === 'warehouse') return step.warehouse[doc.code];
+  if (doc._type === 'warehouse') return step.warehouse[warehouseKey(doc._id)];
   return undefined;
 }
 
@@ -169,7 +186,7 @@ function targetFor(doc, step) {
  */
 export function plan(docs, stepName) {
   const step = STEPS[stepName];
-  if (!step) throw new Error(`Bước không hợp lệ: ${stepName} (A hoặc B)`);
+  if (!step) throw new Error(`Bước không hợp lệ: ${stepName} (A, B hoặc C)`);
   const changes = [];
   for (const doc of docs) {
     const target = targetFor(doc, step);
@@ -215,7 +232,7 @@ export function parseArgs(argv) {
     return v && !v.startsWith('--') ? v : undefined;
   };
   const step = get('--step')?.toUpperCase();
-  if (step !== 'A' && step !== 'B') throw new Error('Cần --step A hoặc --step B.');
+  if (!['A', 'B', 'C'].includes(step)) throw new Error('Cần --step A, --step B hoặc --step C.');
   return { step, dataset: get('--dataset') ?? 'production', write: argv.includes('--write') };
 }
 

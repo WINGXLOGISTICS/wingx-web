@@ -4,6 +4,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Kho Bình Chánh đổi mã từ DG thành BC ở thẻ và trang kho, ô chọn kho, ghim bản đồ trang chủ, email báo giá và dashboard (sau khi chạy `scripts/r18-warehouses.mjs --step C`); nhãn dịch vụ "Hóa chất nguy hiểm (DG)" giữ nguyên.
 - Trang Kho và trang Trọn gói: 3 gói là "Chỉ thuê kho", "Chỉ vận tải", "Trọn gói" (bản Anh: Warehouse only, Transport only, All in one), giống 3 lựa chọn của form báo giá. Gói giữa trước là "Kho + vận tải", nay chỉ nói vận tải và mở form Vận tải.
 
 ## v1.14.0 (20/12/2026)

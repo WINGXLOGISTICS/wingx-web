@@ -19,6 +19,9 @@ const client = createClient({
 });
 
 export interface MapWarehouse {
+  /** _id trong Sanity, ví dụ "warehouse-dg". Không đổi khi mã kho đổi (DG → BC): logic theo kho dùng ô này. */
+  id: string;
+  /** Mã kho hiện trên trang (thẻ, ghim, ô chọn kho). Chỉ để hiện, không dùng làm khóa. */
   code: string;
   name: string;
   slug: string;

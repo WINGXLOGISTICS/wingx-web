@@ -55,7 +55,7 @@ type R18Fields =
   | 'areaNote';
 
 export type RawWarehouse = Raw<
-  Omit<Warehouse, 'photos' | 'services' | R18Fields>,
+  Omit<Warehouse, 'id' | 'photos' | 'services' | R18Fields>,
   | 'name'
   | 'locality'
   | 'region'
@@ -132,6 +132,7 @@ export function localizeSiteData(
     const distances = hubDistances(w.hubDistances, w.distancesAsOf);
     return {
       ...rest,
+      id,
       name: t(w.name, f('name')) ?? '',
       locality: t(w.locality, f('locality')),
       region: t(w.region, f('region')) ?? '',

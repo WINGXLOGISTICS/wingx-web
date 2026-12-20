@@ -9,6 +9,7 @@ import {
   SERVICE_TAGS,
   STEP_A,
   STEP_B,
+  STEP_C,
   formatDiff,
   parseArgs,
   plan,
@@ -89,7 +90,7 @@ const quiet = () => {};
 const DIST_KEYS = ['areaNote', 'distancesAsOf', 'distancesSource', 'hubDistances'];
 
 describe('r18-warehouses: tham số', () => {
-  it('cần --step A hoặc B; mặc định chạy thử trên production', () => {
+  it('cần --step A, B hoặc C; mặc định chạy thử trên production', () => {
     expect(parseArgs(['--step', 'a'])).toEqual({ step: 'A', dataset: 'production', write: false });
     expect(parseArgs(['--step', 'B', '--dataset', 'r18-copy', '--write'])).toEqual({
       step: 'B',
@@ -97,7 +98,8 @@ describe('r18-warehouses: tham số', () => {
       write: true,
     });
     expect(() => parseArgs([])).toThrow(/--step/);
-    expect(() => parseArgs(['--step', 'C'])).toThrow(/--step/);
+    expect(parseArgs(['--step', 'c']).step).toBe('C');
+    expect(() => parseArgs(['--step', 'D'])).toThrow(/--step/);
   });
 });
 
@@ -263,5 +265,103 @@ describe('r18-warehouses: bước B', () => {
       expect(fields.locality!.en.length).toBeLessThanOrEqual(20);
       expect(fields.locality!.vi.length).toBeLessThanOrEqual(20);
     }
+  });
+});
+
+/** Dữ liệu như production sau bước A và B: kho Bình Chánh đã có slug mới, mã còn DG. */
+function afterB(): Doc[] {
+  const docs = before();
+  const dg = docs.find((d) => d._id === 'warehouse-dg')!;
+  Object.assign(dg, {
+    slug: { _type: 'slug', current: 'binh-chanh' },
+    name: { _type: 'localeString', en: 'Binh Chanh', vi: 'Bình Chánh' },
+    serviceTags: ['dg-chemical'],
+    services: [{ _key: 'dg', name: 'Dangerous and controlled chemicals storage', code: 'DG' }],
+  });
+  return docs;
+}
+
+describe('r18-warehouses: bước C (mã Bình Chánh DG → BC)', () => {
+  it('chỉ đổi ô code của warehouse-dg, từ DG thành BC', () => {
+    expect(STEP_C.warehouse).toEqual({ DG: { code: 'BC' } });
+    const changes = plan(afterB(), 'C') as { id: string; set: Record<string, unknown> }[];
+    expect(changes.map((c) => [c.id, c.set])).toEqual([['warehouse-dg', { code: 'BC' }]]);
+  });
+
+  it('bản nháp đang mở của kho Bình Chánh cũng được đổi', () => {
+    const docs = afterB();
+    docs.push({ ...docs.find((d) => d._id === 'warehouse-dg')!, _id: 'drafts.warehouse-dg' });
+    expect((plan(docs, 'C') as { id: string }[]).map((c) => c.id)).toEqual([
+      'drafts.warehouse-dg',
+      'warehouse-dg',
+    ]);
+  });
+
+  it('chạy thử: in DG -> BC, không ghi', async () => {
+    const docs = afterB();
+    const client = fakeClient(docs);
+    const out: string[] = [];
+    const { backup } = await run({
+      client,
+      step: 'C',
+      dataset: 'production',
+      write: false,
+      log: (m: string) => out.push(m),
+    });
+    expect(client.commits).toEqual([]);
+    expect(backup).toBeNull();
+    expect(out.join('\n')).toContain('warehouse-dg\n  code: "DG"\n    -> "BC"');
+    expect(docs.find((d) => d._id === 'warehouse-dg')!.code).toBe('DG');
+  });
+
+  it('ghi thật: giữ _id, slug, mã dịch vụ DG; chạy lại không đổi gì', async () => {
+    const docs = afterB();
+    const client = fakeClient(docs);
+    const dir = mkdtempSync(join(tmpdir(), 'r18-'));
+    const first = await run({
+      client,
+      step: 'C',
+      dataset: 'production',
+      write: true,
+      backupDir: dir,
+      now: new Date('2026-12-20T10:00:00Z'),
+      log: quiet,
+    });
+    expect(first.backup).toBe(
+      join(dir, 'r18-warehouses-C-production-2026-12-20T10-00-00-000Z.json'),
+    );
+    const saved = JSON.parse(readFileSync(first.backup, 'utf8')) as Doc[];
+    expect(saved.map((d) => [d._id, d.code])).toEqual([['warehouse-dg', 'DG']]);
+    const bc = docs.find((d) => d._id === 'warehouse-dg')!;
+    expect(bc.code).toBe('BC');
+    expect(bc.slug).toEqual({ _type: 'slug', current: 'binh-chanh' });
+    expect(bc.serviceTags).toEqual(['dg-chemical']);
+    expect((bc.services as { code: string }[])[0]!.code).toBe('DG');
+    expect(docs.filter((d) => d.code === 'DG')).toEqual([]);
+
+    const second = await run({ client, step: 'C', dataset: 'production', write: true, log: quiet });
+    expect(second.changes).toEqual([]);
+    expect(client.commits).toHaveLength(1);
+  });
+
+  it('sau bước C, bước A và B vẫn nhận ra kho Bình Chánh (tìm theo _id, không theo mã)', async () => {
+    const docs = afterB();
+    const client = fakeClient(docs);
+    for (const step of ['A', 'B', 'C'])
+      await run({
+        client,
+        step,
+        dataset: 'production',
+        write: true,
+        backupDir: mkdtempSync(join(tmpdir(), 'r18-')),
+        log: quiet,
+      });
+    expect(docs.find((d) => d._id === 'warehouse-dg')!.code).toBe('BC');
+    expect(plan(docs, 'A')).toEqual([]);
+    expect(plan(docs, 'B')).toEqual([]);
+    // Bước A, B không đổi mã ngược lại DG.
+    for (const step of ['A', 'B'])
+      for (const c of plan(before(), step) as { set: Record<string, unknown> }[])
+        expect(c.set).not.toHaveProperty('code');
   });
 });

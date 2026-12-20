@@ -34,10 +34,10 @@ export function WarehouseMap({
   const [region, setRegion] = useState<string>(ALL);
 
   const pins = warehouses.flatMap((w) => {
-    const pos = network.pins[w.code];
+    const pos = network.pins[w.id];
     return pos ? [{ ...w, ...pos }] : [];
   });
-  const sel = pins.find((p) => p.code === selected) ?? null;
+  const sel = pins.find((p) => p.id === selected) ?? null;
   const dist = sel && distanceView(sel, locale);
 
   return (
@@ -47,15 +47,15 @@ export function WarehouseMap({
           <div className={styles.art} dangerouslySetInnerHTML={{ __html: art }} />
           {pins.map((p) => (
             <button
-              key={p.code}
+              key={p.id}
               type="button"
               className={styles.pin}
               style={{ left: `${p.x / 5}%`, top: `${p.y / 4}%`, scale: `${1 / view.z}` }}
               aria-label={network.zoomTo(p.name, p.region)}
-              aria-pressed={selected === p.code}
+              aria-pressed={selected === p.id}
               onClick={() => {
                 setView(clampView({ z: PIN_ZOOM, cx: p.x, cy: p.y }));
-                setSelected(p.code);
+                setSelected(p.id);
                 setRegion(p.chip);
               }}
             >

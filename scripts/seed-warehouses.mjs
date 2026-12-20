@@ -22,6 +22,13 @@ export const SLUGS = {
   LD: 'long-duc',
 };
 
+/**
+ * Mã kho hiện trên trang, khi khác mã trong hand-off. Nhi chốt 20/12/2026 (SPEC R18): kho Bình Chánh
+ * đổi mã DG thành BC. _id, slug và đường dẫn ảnh vẫn theo mã hand-off. Mã dịch vụ DG (hàng nguy hiểm)
+ * trong `services` giữ nguyên.
+ */
+export const CODES = { DG: 'BC' };
+
 /** "1,000 m2, or sized to your needs" -> 1000 */
 function parseArea(space) {
   const m = /^([\d,]+)\s*m2/.exec(space ?? '');
@@ -48,7 +55,7 @@ export function buildDocuments(warehouses) {
     return {
       _id: `warehouse-${w.code.toLowerCase()}`,
       _type: 'warehouse',
-      code: w.code,
+      code: CODES[w.code] ?? w.code,
       name: w.name,
       slug: { _type: 'slug', current: slug },
       region: w.region,
@@ -78,7 +85,7 @@ export function buildDocuments(warehouses) {
           _sanityAsset: PHOTO_BASE + p.file,
           alt: p.alt,
         })),
-      dangerousGoods: w.code === 'DG',
+      dangerousGoods: cargoTypes(w).includes('chemicals'),
       order: i + 1,
     };
   });

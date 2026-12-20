@@ -9,20 +9,20 @@ const open = async (page: Page, path: string) => {
   await page.waitForLoadState('networkidle');
 };
 
-test('ghim Bình Chánh (DG) và Sóng Thần 3 ở vị trí mới, tuyến từ cảng đi tới đúng ghim', async ({
+test('ghim Bình Chánh (BC) và Sóng Thần 3 ở vị trí mới, tuyến từ cảng đi tới đúng ghim', async ({
   page,
 }) => {
   await open(page, '/en/');
   // Toạ độ trên hình 500 x 400, ghim đặt theo phần trăm.
-  const dg = page.getByRole('button', { name: /^Zoom to Dangerous goods/ });
-  await expect(dg).toHaveAttribute('style', /left: ?21%; ?top: ?72\.5%/);
+  const bc = page.getByRole('button', { name: /^Zoom to Dangerous goods/ });
+  await expect(bc).toHaveAttribute('style', /left: ?21%; ?top: ?72\.5%/);
   const st3 = page.getByRole('button', { name: /^Zoom to Song Than 3/ });
   await expect(st3).toHaveAttribute('style', /left: ?52%; ?top: ?39%/);
 
   const ends = await page
     .locator('path.rt')
     .evaluateAll((ps) => ps.map((p) => p.getAttribute('d')?.split(' ').slice(-2).join(' ')));
-  // Thứ tự AS, DG, HP, ST1, ST3, LD.
+  // Thứ tự AS, BC, HP, ST1, ST3, LD.
   expect(ends).toEqual(['140 245', '105 290', '215 338', '243 200', '260 156', '402 262']);
 });
 

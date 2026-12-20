@@ -4,7 +4,7 @@ import { firstUseIssues } from '../../web/src/lib/i18n/glossary';
 
 // SPEC R18 mục 17, 18, 19: trang Kho (bộ lọc dịch vụ, thẻ chỉ có dịch vụ, cả thẻ là link) và trang
 // từng kho (tên "Kho + địa danh", diện tích bằng chữ, thuê tối thiểu, khoảng cách).
-// Fixture: 5 kho có ô mới; Song Than 3 là dữ liệu cũ (chưa có ô R18), kho DG có thuê tối thiểu 3 tháng.
+// Fixture: 5 kho có ô mới; Song Than 3 là dữ liệu cũ (chưa có ô R18), kho Bình Chánh (mã BC, slug cũ dangerous-goods) có thuê tối thiểu 3 tháng.
 
 const cards = (page: Page) =>
   page.getByRole('region', { name: /All warehouses|Tất cả các kho/ }).locator('article');
@@ -122,7 +122,7 @@ test('thẻ kho: chỉ nhãn dịch vụ, một link duy nhất phủ cả thẻ
 });
 
 test.describe('trang từng kho', () => {
-  test('kho DG: diện tích bằng chữ, thuê tối thiểu 3 tháng, khoảng cách tới 4 điểm', async ({
+  test('kho Bình Chánh: diện tích bằng chữ, thuê tối thiểu 3 tháng, khoảng cách tới 4 điểm', async ({
     page,
   }) => {
     await page.goto('/en/warehouse/dangerous-goods/');
@@ -150,7 +150,7 @@ test.describe('trang từng kho', () => {
     const dist = page.getByRole('region', { name: 'Khoảng cách tới cảng và sân bay' });
     await expect(dist.locator('li').first()).toHaveText('cảng Cát Láikhoảng 40 km');
     await expect(dist).toContainText('Khoảng cách đường bộ ước tính, Google Maps, 20/12/2026');
-    // Mã kho ở dòng nhỏ và ô chọn kho ("DG · ...") là mã nội bộ, không phải thuật ngữ: xét từ Thông tin chính.
+    // Mã kho ở dòng nhỏ và ô chọn kho ("BC · ...") là mã nội bộ, không phải thuật ngữ: xét từ Thông tin chính.
     const text = (
       await page.locator('[aria-labelledby="facts"], [aria-labelledby="services"]').allInnerTexts()
     ).join('\n');

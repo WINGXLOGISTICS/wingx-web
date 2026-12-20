@@ -30,8 +30,16 @@ describe('file kho cho Sanity', () => {
     expect(docs.every((d) => d._type === 'warehouse')).toBe(true);
   });
 
-  it('chỉ kho DG là hàng nguy hiểm', () => {
-    expect(docs.filter((d) => d.dangerousGoods).map((d) => d.code)).toEqual(['DG']);
+  it('chỉ kho Bình Chánh là hàng nguy hiểm', () => {
+    expect(docs.filter((d) => d.dangerousGoods).map((d) => d._id)).toEqual(['warehouse-dg']);
+  });
+
+  it('kho Bình Chánh mang mã BC (Nhi chốt 20/12/2026); _id và mã dịch vụ DG giữ nguyên', () => {
+    expect(docs.map((d) => d.code)).toEqual(['AS', 'BC', 'HP', 'ST1', 'ST3', 'LD']);
+    const bc = docs.find((d) => d._id === 'warehouse-dg')!;
+    expect(bc.code).toBe('BC');
+    expect((bc.services as { code: string }[]).map((s) => s.code)).toContain('DG');
+    expect(readFileSync(OUT, 'utf8')).not.toContain('"code":"DG","name"');
   });
 
   it('đủ trường cho Home và trang Chi tiết kho, mô tả ngắn không quá 60 ký tự', () => {
@@ -74,7 +82,7 @@ describe('file kho cho Sanity', () => {
   it('loại hàng nhận suy ra từ dữ liệu kho', () => {
     expect(Object.fromEntries(docs.map((d) => [d.code, d.cargoTypes]))).toEqual({
       AS: ['general'],
-      DG: ['chemicals'],
+      BC: ['chemicals'],
       HP: ['general'],
       ST1: ['general'],
       ST3: ['general'],
@@ -88,7 +96,8 @@ describe('file kho cho Sanity', () => {
     );
     expect(photos.map((p) => p.length)).toEqual([5, 6, 5, 7, 2, 6]);
     for (const [i, list] of photos.entries()) {
-      const code = docs[i]!.code as string;
+      // Ảnh theo mã trong hand-off (thư mục DG), không theo mã hiện trên trang.
+      const code = handoff[i]!.code;
       expect(list[0]!._sanityAsset).toBe(
         `image@file://./../../design/handoff-2026-12-17/02-photos/warehouses/${code}/${code}-01.jpg`,
       );
@@ -109,7 +118,7 @@ describe('file kho cho Sanity', () => {
       'BONDED',
       'CBEC',
     ]);
-    expect(docs.filter((d) => d.note).map((d) => d.code)).toEqual(['DG']);
+    expect(docs.filter((d) => d.note).map((d) => d.code)).toEqual(['BC']);
   });
 
   it('báo lỗi nếu hand-off có kho chưa có slug trong SPEC', () => {

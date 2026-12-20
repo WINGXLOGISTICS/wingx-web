@@ -3,11 +3,11 @@ import { PIN_XY } from '../lib/map-view';
 import type { Point } from '../lib/map-routes';
 import { khoName } from '../lib/warehouse-label';
 
-type PinCode = keyof typeof PIN_XY;
-/** Ghim theo mã kho: toạ độ chung (PIN_XY) và khu vực theo ngôn ngữ. */
-const pinsIn = (chips: Record<PinCode, string>): Record<string, Point & { chip: string }> =>
+type PinId = keyof typeof PIN_XY;
+/** Ghim theo _id kho trong Sanity: toạ độ chung (PIN_XY) và khu vực theo ngôn ngữ. */
+const pinsIn = (chips: Record<PinId, string>): Record<string, Point & { chip: string }> =>
   Object.fromEntries(
-    (Object.keys(PIN_XY) as PinCode[]).map((c) => [c, { ...PIN_XY[c], chip: chips[c] }]),
+    (Object.keys(PIN_XY) as PinId[]).map((c) => [c, { ...PIN_XY[c], chip: chips[c] }]),
   );
 
 /**
@@ -167,14 +167,14 @@ export const network = {
     { name: 'Former Binh Duong', x: 275, y: 160, z: 2.2 },
     { name: 'Dong Nai', x: 390, y: 225, z: 2.2 },
   ],
-  /** Khu vực (nút lọc) của từng ghim, theo mã kho. Toạ độ ghim: PIN_XY trong lib/map-view.ts. */
+  /** Khu vực (nút lọc) của từng ghim, theo _id kho. Toạ độ ghim: PIN_XY trong lib/map-view.ts. */
   pins: pinsIn({
-    AS: 'Ho Chi Minh City',
-    DG: 'Ho Chi Minh City',
-    HP: 'Ho Chi Minh City',
-    ST1: 'Former Binh Duong',
-    ST3: 'Former Binh Duong',
-    LD: 'Dong Nai',
+    'warehouse-as': 'Ho Chi Minh City',
+    'warehouse-dg': 'Ho Chi Minh City',
+    'warehouse-hp': 'Ho Chi Minh City',
+    'warehouse-st1': 'Former Binh Duong',
+    'warehouse-st3': 'Former Binh Duong',
+    'warehouse-ld': 'Dong Nai',
   }),
   legend: ['Warehouse', 'Port', 'Route from port', 'Road', 'River', 'Province'],
   /** Chữ trên hình /home-map.svg đổi theo ngôn ngữ (khóa là chữ trong hình). Bản tiếng Anh giữ nguyên hình. */
@@ -407,12 +407,12 @@ const vi: HomeText = {
       { name: 'Đồng Nai', x: 390, y: 225, z: 2.2 },
     ],
     pins: pinsIn({
-      AS: 'TP.HCM',
-      DG: 'TP.HCM',
-      HP: 'TP.HCM',
-      ST1: 'Bình Dương cũ',
-      ST3: 'Bình Dương cũ',
-      LD: 'Đồng Nai',
+      'warehouse-as': 'TP.HCM',
+      'warehouse-dg': 'TP.HCM',
+      'warehouse-hp': 'TP.HCM',
+      'warehouse-st1': 'Bình Dương cũ',
+      'warehouse-st3': 'Bình Dương cũ',
+      'warehouse-ld': 'Đồng Nai',
     }),
     legend: ['Kho', 'Cảng', 'Tuyến từ cảng', 'Đường bộ', 'Sông', 'Ranh giới tỉnh'],
     mapText: {

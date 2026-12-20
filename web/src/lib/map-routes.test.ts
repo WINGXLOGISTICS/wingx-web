@@ -45,17 +45,17 @@ describe('tuyến từ cảng tới ghim', () => {
 
 // SPEC R18 mục 16: Bình Chánh ở KCN Lê Minh Xuân 3, Sóng Thần 3 ở KCN VSIP 2 (Tân Uyên).
 describe('vị trí ghim', () => {
-  it('Bình Chánh (DG) ở phía tây nam, tây đường An Sương – Hiệp Phước', () => {
-    const { AS, HP, DG } = PIN_XY;
-    expect(DG.y).toBeGreaterThan(AS.y);
-    expect(DG.x).toBeLessThan(HP.x);
-    // Điểm trên đường AS–HP cùng độ cao với DG.
-    const lineX = AS.x + ((DG.y - AS.y) / (HP.y - AS.y)) * (HP.x - AS.x);
-    expect(DG.x).toBeLessThan(lineX);
+  it('Bình Chánh (BC) ở phía tây nam, tây đường An Sương – Hiệp Phước', () => {
+    const { 'warehouse-as': AS, 'warehouse-hp': HP, 'warehouse-dg': BC } = PIN_XY;
+    expect(BC.y).toBeGreaterThan(AS.y);
+    expect(BC.x).toBeLessThan(HP.x);
+    // Điểm trên đường AS–HP cùng độ cao với BC.
+    const lineX = AS.x + ((BC.y - AS.y) / (HP.y - AS.y)) * (HP.x - AS.x);
+    expect(BC.x).toBeLessThan(lineX);
   });
 
   it('Sóng Thần 3 ở phía bắc – đông bắc Sóng Thần 1, xa hơn vị trí cũ', () => {
-    const { ST1, ST3 } = PIN_XY;
+    const { 'warehouse-st1': ST1, 'warehouse-st3': ST3 } = PIN_XY;
     expect(ST3.y).toBeLessThan(178);
     expect(ST3.x).toBeGreaterThan(ST1.x);
     // Hướng bắc – đông bắc: lệch đông ít hơn lệch bắc.

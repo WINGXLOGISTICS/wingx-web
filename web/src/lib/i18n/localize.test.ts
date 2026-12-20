@@ -118,6 +118,13 @@ describe('localizeSiteData', () => {
     expect(missing).toEqual([]);
   });
 
+  it('kho giữ _id của Sanity ở ô id (khóa ổn định, mã kho có thể đổi)', () => {
+    const w = localizeSiteData(raw, 'en').data.warehouses[0]!;
+    expect(w.id).toBe('warehouse-as');
+    expect(w.code).toBe('AS');
+    expect(w).not.toHaveProperty('_id');
+  });
+
   // SPEC R18 mục 17: web mới chạy được với dữ liệu trước và sau bước A.
   it('dữ liệu cũ (chưa có ô R18): giá trị rỗng, không lỗi', () => {
     const w = localizeSiteData(raw, 'vi').data.warehouses[0]!;

@@ -1,6 +1,7 @@
 {
   "warehouses": [
     {
+      "_id": "warehouse-as",
       "code": "AS",
       "name": "An Suong",
       "slug": "an-suong",
@@ -86,7 +87,8 @@
       "distancesAsOf": "2026-12-20"
     },
     {
-      "code": "DG",
+      "_id": "warehouse-dg",
+      "code": "BC",
       "name": {
         "_type": "localeString",
         "en": "Dangerous goods",
@@ -176,6 +178,7 @@
       "minLeaseMonths": 3
     },
     {
+      "_id": "warehouse-hp",
       "code": "HP",
       "name": "Hiep Phuoc",
       "slug": "hiep-phuoc",
@@ -261,6 +264,7 @@
       "distancesAsOf": "2026-12-20"
     },
     {
+      "_id": "warehouse-st1",
       "code": "ST1",
       "name": "Song Than 1",
       "slug": "song-than-1",
@@ -342,6 +346,7 @@
       "distancesAsOf": "2026-12-20"
     },
     {
+      "_id": "warehouse-st3",
       "code": "ST3",
       "name": {
         "_type": "localeString",
@@ -410,6 +415,7 @@
       "distances": null
     },
     {
+      "_id": "warehouse-ld",
       "code": "LD",
       "name": "Long Duc",
       "slug": "long-duc",
