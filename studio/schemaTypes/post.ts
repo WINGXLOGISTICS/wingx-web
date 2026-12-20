@@ -11,6 +11,7 @@ import {
   updatedAtIssue,
 } from '@wingx/blog';
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { dataBlocks } from './postDataBlocks';
 
 // Bài viết blog (SPEC R9). Ô bắt buộc dùng validation required: thiếu thì Studio không cho Publish.
 // Tên ô (name) là hợp đồng với lệnh post:publish (SPEC R9b): đổi tên thì báo Nhi.
@@ -210,7 +211,7 @@ export const post = defineType({
         }),
         defineArrayMember({
           name: 'figure',
-          title: 'Hình (ảnh hoặc biểu đồ)',
+          title: 'Hình (ảnh hoặc sơ đồ)',
           type: 'object',
           fields: [
             defineField({
@@ -272,6 +273,7 @@ export const post = defineType({
           ],
           preview: { select: { title: 'title', subtitle: 'text' } },
         }),
+        ...dataBlocks,
       ],
     }),
     defineField({

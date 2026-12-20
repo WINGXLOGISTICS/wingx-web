@@ -187,3 +187,88 @@ describe('post: cùng luật với lệnh post:check (SPEC R9b)', () => {
     expect(required(field('sources').of?.[0]?.fields ?? [])).toEqual(REQUIRED.source);
   });
 });
+
+// SPEC R17 mục 2: Studio có 6 loại khối số liệu để sửa sau khi đăng, cùng luật với post:check.
+describe('post: khối số liệu dạng chữ (SPEC R17)', () => {
+  const names = (m: Field) => (m.fields ?? []).map((f) => f.name);
+  const sub = (m: Field, name: string) =>
+    names(field(name, m.fields ?? []).of?.[0] ?? { name: '', type: '' });
+  const check = (name: string, value: unknown) => {
+    const [fn] = rules(member(name).validation).custom;
+    return fn!(value, {});
+  };
+  const tail = { caption: 'Cap', credit: 'WingX Logistics' };
+
+  it('đủ 6 khối, tên ô khớp dữ liệu lệnh post:publish tạo ra', () => {
+    expect(names(member('stats'))).toEqual(['title', 'subtitle', 'items', 'caption', 'credit']);
+    expect(sub(member('stats'), 'items')).toEqual(['label', 'value', 'note', 'date']);
+    expect(names(member('checklist'))).toEqual(['title', 'items', 'caption', 'credit']);
+    expect(names(member('timeline'))).toEqual(['title', 'items', 'caption', 'credit']);
+    expect(sub(member('timeline'), 'items')).toEqual(['when', 'text']);
+    expect(names(member('bars'))).toEqual([
+      'title',
+      'unit',
+      'kind',
+      'series',
+      'rows',
+      'caption',
+      'credit',
+    ]);
+    expect(sub(member('bars'), 'rows')).toEqual(['label', 'values', 'texts']);
+    expect(field('kind', member('bars').fields).options?.list?.map((o) => o.value)).toEqual([
+      'single',
+      'grouped',
+      'stacked',
+      'range',
+    ]);
+    expect(names(member('card'))).toEqual([
+      'image',
+      'alt',
+      'imageCredit',
+      'title',
+      'rows',
+      'caption',
+      'credit',
+    ]);
+    expect(sub(member('card'), 'rows')).toEqual(['label', 'text']);
+    expect(names(member('table'))).toEqual(['head', 'rows', 'caption', 'credit']);
+    expect(sub(member('table'), 'rows')).toEqual(['cells']);
+  });
+
+  it('kiểm tra bằng luật chung: đạt thì true, sai thì báo lỗi tiếng Việt', () => {
+    const stats = { _type: 'stats', title: 'T', items: [{ label: 'L', value: '1' }], ...tail };
+    expect(check('stats', stats)).toBe(true);
+    expect(check('stats', { ...stats, items: [] })).toBe('items: có 0 mục, cần từ 1 đến 6 mục');
+    const range = {
+      _type: 'bars',
+      title: 'T',
+      unit: 'USD',
+      kind: 'range',
+      rows: [
+        { label: 'A', values: [3, 4.5], texts: ['USD 3 to 4.5'] },
+        { label: 'B', values: [5, 4], texts: ['USD 5 to 4'] },
+      ],
+      ...tail,
+    };
+    expect(check('bars', range)).toBe('rows[1]: số nhỏ (5) lớn hơn số lớn (4)');
+    // Card trong Studio có ô image thay cho file.
+    const card = {
+      _type: 'card',
+      image: { asset: { _ref: 'image-x' } },
+      alt: 'A truck',
+      imageCredit: 'WingX',
+      title: 'Full truck',
+      rows: [
+        { label: 'Best for', text: 'Full loads' },
+        { label: 'Book', text: '2 days ahead' },
+      ],
+      ...tail,
+    };
+    expect(check('card', card)).toBe(true);
+    expect(rules(field('image', member('card').fields).validation).required).toBe(true);
+  });
+
+  it('khối còn trống (vừa thêm) không báo lỗi tới khi bấm Publish', () => {
+    expect(check('table', undefined)).toBe(true);
+  });
+});
