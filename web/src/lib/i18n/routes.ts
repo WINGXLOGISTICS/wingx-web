@@ -77,7 +77,10 @@ const slugAfter = (path: string, prefix: string): string | null => {
 };
 
 export interface CounterpartOptions {
-  /** Bản dịch bài: "en:slug" → slug bản vi, "vi:slug" → slug bản en (lib/blog postTranslations). */
+  /**
+   * Bản dịch bài: "en:slug" → slug bản vi, "vi:slug" → slug bản en; chủ đề có bài:
+   * "topic:vi:slug" (lib/blog postTranslations).
+   */
   posts?: Readonly<Record<string, string>>;
   /** Mặc định VI_PAGES; test truyền vào. */
   viPages?: ReadonlySet<PageKey>;
@@ -96,7 +99,13 @@ export function counterpartPath(path: string, opts: CounterpartOptions = {}): st
     if (PAGE_PATHS[key][from] === p) return vi.has(key) ? PAGE_PATHS[key][to] : null;
   }
   const topic = slugAfter(p, TOPIC[from]);
-  if (topic) return vi.has('blog') ? topicPath(topic, to) : null;
+  if (topic) {
+    if (!vi.has('blog')) return null;
+    // Có bảng bài thì chỉ sang chủ đề đã có bài ở ngôn ngữ kia (khóa topic:, lib/blog).
+    if (opts.posts && !opts.posts[`topic:${to}:${topic}`])
+      return opts.fallback ? PAGE_PATHS.blog[to] : null;
+    return topicPath(topic, to);
+  }
   const warehouse = slugAfter(p, PAGE_PATHS.warehouse[from]);
   if (warehouse) return vi.has('warehouse') ? warehousePath(warehouse, to) : null;
   const job = slugAfter(p, PAGE_PATHS.careers[from]);
