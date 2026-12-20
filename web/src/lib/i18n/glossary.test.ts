@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { allInOneText } from '../../content/all-in-one';
+import { homeText } from '../../content/home';
+import { transportText } from '../../content/transport';
+import { warehouseText } from '../../content/warehouse';
+import { firstUseIssues, GLOSSARY } from './glossary';
+
+/** Mọi chữ trong một object nội dung, theo thứ tự khai báo (gần với thứ tự trên trang). */
+function strings(v: unknown): string[] {
+  if (typeof v === 'string') return [v];
+  if (typeof v === 'function') {
+    const out = (v as (...a: unknown[]) => unknown)(6, 150000, 1000);
+    return typeof out === 'string' ? [out] : [];
+  }
+  if (Array.isArray(v)) return v.flatMap(strings);
+  if (v && typeof v === 'object') return Object.values(v).flatMap(strings);
+  return [];
+}
+
+describe('firstUseIssues (SPEC R14 mục 8)', () => {
+  it('lần đầu viết đủ, lần sau viết tắt: không lỗi', () => {
+    expect(firstUseIssues(`Dịch vụ ${GLOSSARY.FCL}. Giá FCL theo tuyến.`)).toEqual([]);
+    expect(firstUseIssues(`Tra ${GLOSSARY.HS} cho lô hàng, mã HS gồm 8 số.`)).toEqual([]);
+  });
+
+  it('lần đầu chỉ viết tắt: báo lỗi, kể cả khi sau đó có viết đủ', () => {
+    expect(firstUseIssues('Giá FCL rẻ.')).toEqual(['FCL']);
+    expect(firstUseIssues(`Giá LCL, rồi ${GLOSSARY.LCL}.`)).toEqual(['LCL']);
+  });
+
+  it('không nhầm chữ nằm trong từ khác', () => {
+    expect(firstUseIssues('VATTU, HSBC, ICDx')).toEqual([]);
+  });
+});
+
+describe('chữ tiếng Việt trên các trang đúng quy tắc viết tắt', () => {
+  const pages = {
+    home: homeText.vi,
+    warehouse: warehouseText.vi,
+    transport: transportText.vi,
+    allInOne: allInOneText.vi,
+  };
+  for (const [name, text] of Object.entries(pages)) {
+    it(name, () => {
+      expect(firstUseIssues(strings(text).join('\n'))).toEqual([]);
+    });
+  }
+});

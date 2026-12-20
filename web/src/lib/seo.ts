@@ -3,8 +3,8 @@
 import type { Metadata } from 'next';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { SANITY_CDN } from './warehouse-view';
-import { OG_LOCALE } from './i18n/locales';
-import { counterpartPath, localeOfPath } from './i18n/routes';
+import { OG_LOCALE, type Locale } from './i18n/locales';
+import { counterpartPath, localeOfPath, PAGE_PATHS } from './i18n/routes';
 
 export const SITE_NAME = 'WingX Logistics';
 
@@ -12,6 +12,16 @@ export const siteDescription =
   'Warehousing and transport for SMEs in Ho Chi Minh City and Dong Nai. See warehouse prices instantly, or talk to a real person.';
 
 export const homeTitle = 'Warehouse & transport in Ho Chi Minh City | WingX Logistics';
+
+/** Tiêu đề và mô tả trang chủ theo ngôn ngữ (SPEC R14 mục 5). */
+export const seoText: Record<Locale, { homeTitle: string; siteDescription: string }> = {
+  en: { homeTitle, siteDescription },
+  vi: {
+    homeTitle: 'Cho thuê kho bãi và vận tải tại TP.HCM | WingX Logistics',
+    siteDescription:
+      'Kho bãi và vận tải cho doanh nghiệp vừa và nhỏ tại TP.HCM và Đồng Nai. Xem ngay giá thuê kho, hoặc trao đổi trực tiếp với nhân viên WingX.',
+  },
+};
 
 export interface OgImage {
   url: string;
@@ -187,9 +197,10 @@ export interface Crumb {
 }
 
 /** BreadcrumbList (SPEC R13): Home rồi các bậc trong `trail`; địa chỉ tuyệt đối. */
-export function breadcrumbJsonLd(trail: Crumb[], siteUrl: string) {
+export function breadcrumbJsonLd(trail: Crumb[], siteUrl: string, l: Locale = 'en') {
   const root = siteUrl.replace(/\/+$/, '');
-  const items = [{ name: 'Home', path: '/' }, ...trail];
+  const home = { name: l === 'vi' ? 'Trang chủ' : 'Home', path: PAGE_PATHS.home[l] };
+  const items = [home, ...trail];
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -218,8 +229,9 @@ interface ServiceInput {
 }
 
 /** Schema Service cho trang dịch vụ (SPEC R13), trỏ về Organization qua @id. */
-export function serviceJsonLd(s: ServiceInput, siteUrl: string) {
+export function serviceJsonLd(s: ServiceInput, siteUrl: string, l: Locale = 'en') {
   const root = siteUrl.replace(/\/+$/, '');
+  const areas = l === 'vi' ? ['TP. Hồ Chí Minh', 'Đồng Nai'] : ['Ho Chi Minh City', 'Dong Nai'];
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -227,10 +239,11 @@ export function serviceJsonLd(s: ServiceInput, siteUrl: string) {
     serviceType: s.serviceType,
     url: root + s.path,
     description: s.description,
+    inLanguage: l,
     provider: { '@id': orgId(root) },
     areaServed: [
-      { '@type': 'City', name: 'Ho Chi Minh City' },
-      { '@type': 'AdministrativeArea', name: 'Dong Nai' },
+      { '@type': 'City', name: areas[0] },
+      { '@type': 'AdministrativeArea', name: areas[1] },
     ],
     ...(s.priceFrom
       ? {

@@ -357,6 +357,7 @@ describe('serviceJsonLd (SPEC R13)', () => {
       serviceType: 'Warehousing',
       url: 'https://wingx-logistics.vn/warehouse/',
       description: 'Warehouses in Ho Chi Minh City and Dong Nai.',
+      inLanguage: 'en',
       provider: { '@id': 'https://wingx-logistics.vn/#organization' },
       areaServed: [
         { '@type': 'City', name: 'Ho Chi Minh City' },

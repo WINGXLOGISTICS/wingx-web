@@ -1,3 +1,5 @@
+import { localizedPath } from '../lib/i18n/routes';
+
 /**
  * Chữ quảng cáo của trang Home, lấy nguyên văn từ mockup Main.dc.html.
  * Dữ liệu hay đổi (kho, giá, liên hệ, pháp nhân) không nằm ở đây mà ở Sanity.
@@ -23,7 +25,9 @@ export const pageNames = {
   quote: 'Get a quote',
   privacy: 'Privacy policy',
   blog: 'Blog',
-} as const;
+};
+
+type NavLink = { label: string; href: string };
 
 export const nav = {
   services: 'Our services',
@@ -31,11 +35,11 @@ export const nav = {
     { label: 'Warehouse', href: routes.warehouse },
     { label: 'Transport & Express', href: routes.transport },
     { label: 'All in one', href: routes.allInOne },
-  ],
+  ] as NavLink[],
   links: [
     { label: 'Tracking', href: routes.tracking },
     { label: 'About us', href: routes.about },
-  ],
+  ] as NavLink[],
   cta: 'Get a quote',
   menu: 'Menu',
   close: 'Close',
@@ -62,6 +66,7 @@ export const whyOne = {
   invoiceTitle: 'One invoice, every month',
   invoiceLines: ['Storage, 200 m²', 'Transport, FTL', 'Handling'],
   coordinatorReply: 'Replies as soon as possible',
+  coordinator: 'Your coordinator',
 };
 
 export const services = {
@@ -74,7 +79,7 @@ export const services = {
       text: 'Rent by m² or by pallet, from 1 month. General cargo. Price shown instantly.',
       note: null, // Dòng giá "From … VND/m²/month" lấy từ bảng giá trong Sanity.
       link: 'View warehouses',
-      href: routes.warehouse,
+      href: routes.warehouse as string,
       icons: ['wingx-warehouse-light.svg'],
     },
     {
@@ -83,7 +88,7 @@ export const services = {
       text: 'Full and shared containers (FCL, LCL) between Ho Chi Minh City, Hanoi and Hai Phong. Full and shared truckloads in the South.',
       note: 'Last mile and Express: coming soon',
       link: 'See routes',
-      href: routes.transport,
+      href: routes.transport as string,
       icons: ['wingx-trucking-light.svg'],
     },
     {
@@ -92,7 +97,7 @@ export const services = {
       text: 'Warehouse, Transport & Express and customs clearance for imports. One contract, one invoice and one contact from inbound to delivery.',
       note: 'One quote for storage, transport and customs',
       link: 'Get a bundled quote',
-      href: routes.allInOne,
+      href: routes.allInOne as string,
       icons: ['wingx-warehouse-light.svg', 'wingx-trucking-light.svg'],
     },
   ],
@@ -138,6 +143,12 @@ export const network = {
     LD: { x: 402, y: 262, chip: 'Dong Nai' },
   } as Record<string, { x: number; y: number; chip: string }>,
   legend: ['Warehouse', 'Port', 'Route from port', 'Road', 'River', 'Province'],
+  zoomTo: (name: string, region: string) => `Zoom to ${name}, ${region}`,
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  zoomAll: 'Show the whole map',
+  filter: 'Filter by region',
+  legendLabel: 'Map legend',
 };
 
 export const steps = {
@@ -190,3 +201,206 @@ export const values = {
     },
   ],
 };
+
+/** Chữ chung của khung trang (đầu trang, chân trang). */
+const chrome = {
+  skip: 'Skip to content',
+  mainNav: 'Main',
+  homeLink: 'WingX Logistics home',
+  privacy: 'Privacy policy',
+  footer: 'Footer',
+  contact: 'Contact',
+  servicesFrom: (price: string) => `From ${price} VND/m²/month`,
+};
+
+const en = { pageNames, nav, hero, whyOne, services, estimate, network, steps, values, chrome };
+export type HomeText = typeof en;
+
+const vp = (k: Parameters<typeof localizedPath>[0]) => localizedPath(k, 'vi');
+
+// Bản tiếng Việt (SPEC R14 mục 3 và 8). Viết lại cho người Việt đọc, không dịch từng câu.
+const vi: HomeText = {
+  pageNames: {
+    warehouse: 'Kho bãi',
+    transport: 'Vận tải',
+    allInOne: 'Trọn gói',
+    tracking: 'Tra cứu đơn hàng',
+    about: 'Giới thiệu',
+    quote: 'Nhận báo giá',
+    privacy: 'Chính sách bảo mật',
+    blog: 'Blog',
+  },
+  nav: {
+    services: 'Dịch vụ',
+    serviceLinks: [
+      { label: 'Kho bãi', href: vp('warehouse') },
+      { label: 'Vận tải', href: vp('transport') },
+      { label: 'Trọn gói', href: vp('allInOne') },
+    ],
+    links: [
+      { label: 'Tra cứu đơn hàng', href: vp('tracking') },
+      { label: 'Giới thiệu', href: vp('about') },
+    ],
+    cta: 'Nhận báo giá',
+    menu: 'Menu',
+    close: 'Đóng',
+    home: 'Trang chủ',
+  },
+  hero: {
+    eyebrow: 'Logistics trọn gói cho doanh nghiệp vừa và nhỏ',
+    title: 'Hàng của bạn về tới nơi, phần còn lại để WingX lo.',
+    lead: 'Kho bãi và vận tải cho doanh nghiệp vừa và nhỏ tại TP.HCM (gồm cả Bình Dương cũ) và Đồng Nai. Xem ngay giá thuê kho, hoặc trao đổi trực tiếp với nhân viên WingX.',
+    cta: 'Nhận báo giá',
+  },
+  whyOne: {
+    eyebrow: 'Vì sao chỉ cần một đối tác',
+    title: 'Ba nhà cung cấp, ba hợp đồng, ba cuộc gọi mỗi khi có sự cố.',
+    lead: 'Nhiều doanh nghiệp vừa và nhỏ phải làm việc cùng lúc với chủ kho, nhà xe và đơn vị khai báo hải quan. WingX gom tất cả về một đầu mối và một hóa đơn.',
+    points: [
+      { title: 'Một đầu mối.', text: 'Bạn biết rõ ai đang lo đơn hàng của mình.' },
+      { title: 'Một hóa đơn.', text: 'Lưu kho và vận chuyển chung một hóa đơn.' },
+      { title: 'Giá công khai.', text: 'Giá thuê kho có sẵn trên trang này.' },
+    ],
+    papers: ['HÓA ĐƠN · KHO', 'HÓA ĐƠN · NHÀ XE', 'HÓA ĐƠN · HẢI QUAN'],
+    invoiceTitle: 'Một hóa đơn mỗi tháng',
+    invoiceLines: ['Lưu kho, 200 m²', 'Vận tải, thuê nguyên xe', 'Bốc xếp'],
+    coordinatorReply: 'Trả lời sớm nhất có thể',
+    coordinator: 'Điều phối viên của bạn',
+  },
+  services: {
+    eyebrow: 'Dịch vụ',
+    title: 'Lưu kho và vận chuyển, chỉ với một đội.',
+    cards: [
+      {
+        key: 'warehouse',
+        title: 'Kho bãi',
+        text: 'Thuê theo m² hoặc theo pallet, từ 1 tháng. Hàng thông thường. Xem giá ngay trên web.',
+        note: null,
+        link: 'Xem các kho',
+        href: vp('warehouse'),
+        icons: ['wingx-warehouse-light.svg'],
+      },
+      {
+        key: 'transport',
+        title: 'Vận tải',
+        text: 'Hàng nguyên container và hàng lẻ ghép container giữa TP.HCM, Hà Nội và Hải Phòng. Thuê nguyên xe hoặc ghép xe trong khu vực phía Nam.',
+        note: 'Giao hàng chặng cuối (last-mile) và chuyển phát nhanh: sắp ra mắt',
+        link: 'Xem tuyến vận chuyển',
+        href: vp('transport'),
+        icons: ['wingx-trucking-light.svg'],
+      },
+      {
+        key: 'all-in-one',
+        title: 'Trọn gói',
+        text: 'Kho bãi, vận tải và thông quan hàng nhập khẩu. Một hợp đồng, một hóa đơn và một đầu mối từ lúc hàng về kho tới khi giao cho khách.',
+        note: 'Một báo giá cho lưu kho, vận tải và hải quan',
+        link: 'Nhận báo giá trọn gói',
+        href: vp('allInOne'),
+        icons: ['wingx-warehouse-light.svg', 'wingx-trucking-light.svg'],
+      },
+    ],
+  },
+  estimate: {
+    eyebrow: 'Ước tính nhanh',
+    title: 'Thuê kho cho lô hàng của bạn hết bao nhiêu?',
+    lead: 'Chọn một kho để xem giá tham khảo. Giá chính thức nằm trong báo giá WingX gửi bạn. Giá chưa gồm VAT (Value Added Tax, thuế giá trị gia tăng). Dưới 50 m², thuê theo pallet hoặc cần bốc xếp: WingX báo giá qua email.',
+    warehouseLabel: 'Kho',
+    areaLabel: 'Diện tích (m²)',
+    monthsLabel: 'Thời gian thuê (tháng)',
+    defaults: { warehouse: 'ST3', area: 200, months: 6 },
+    cta: 'Nhận báo giá chi tiết qua email',
+  },
+  network: {
+    eyebrow: 'Mạng lưới kho',
+    title: 'Kho gần khách hàng của bạn.',
+    lead: 'Sáu kho tại TP.HCM (gồm cả Bình Dương cũ) và Đồng Nai, trong đó có một kho được cấp phép lưu hàng nguy hiểm. Bạn tự chọn, hoặc để WingX tư vấn.',
+    cta: 'Xem tất cả các kho',
+    hint: 'Chạm vào ghim hoặc khu vực để phóng to',
+    viewWarehouse: 'Xem kho',
+    mapLabel:
+      'Bản đồ minh họa vị trí các kho, đường bộ, sông và các quận, huyện, kèm tuyến đường từ cảng Cát Lái',
+    regions: [
+      { name: 'Tất cả', x: 250, y: 200, z: 1 },
+      { name: 'TP.HCM', x: 165, y: 285, z: 2.2 },
+      { name: 'Bình Dương cũ', x: 275, y: 160, z: 2.2 },
+      { name: 'Đồng Nai', x: 390, y: 225, z: 2.2 },
+    ],
+    pins: {
+      AS: { x: 140, y: 245, chip: 'TP.HCM' },
+      DG: { x: 168, y: 300, chip: 'TP.HCM' },
+      HP: { x: 215, y: 338, chip: 'TP.HCM' },
+      ST1: { x: 243, y: 200, chip: 'Bình Dương cũ' },
+      ST3: { x: 268, y: 178, chip: 'Bình Dương cũ' },
+      LD: { x: 402, y: 262, chip: 'Đồng Nai' },
+    },
+    legend: ['Kho', 'Cảng', 'Tuyến từ cảng', 'Đường bộ', 'Sông', 'Ranh giới tỉnh'],
+    zoomTo: (name: string, region: string) => `Phóng to kho ${name}, ${region}`,
+    zoomIn: 'Phóng to',
+    zoomOut: 'Thu nhỏ',
+    zoomAll: 'Xem toàn bộ bản đồ',
+    filter: 'Lọc theo khu vực',
+    legendLabel: 'Chú thích bản đồ',
+  },
+  steps: {
+    title: 'Cách WingX làm việc.',
+    items: [
+      {
+        title: 'Cho WingX biết bạn cần gì',
+        text: 'Diện tích, loại hàng, tuyến đường và thời gian. Điền form chỉ mất hai phút.',
+      },
+      { title: 'Nhận báo giá qua email', text: 'Báo giá gửi qua email, ghi rõ từng khoản phí.' },
+      {
+        title: 'WingX lưu kho và vận chuyển',
+        text: 'Một đầu mối theo bạn suốt hành trình, từ lúc nhập kho tới khi giao hàng.',
+      },
+    ],
+  },
+  values: {
+    eyebrow: 'Những điều WingX cam kết',
+    title: 'Mỗi lời hứa đều có bằng chứng ở mặt sau.',
+    lead: 'Công bằng, có trách nhiệm, tận tâm và minh bạch. Bốn giá trị này quyết định cách WingX lưu kho, vận chuyển và báo cáo hàng hóa cho bạn, dù doanh nghiệp lớn hay nhỏ.',
+    hintTouch: 'Chạm vào thẻ để xem bằng chứng',
+    hintPointer: 'Bấm vào thẻ để xem bằng chứng',
+    cards: [
+      {
+        word: 'Công bằng',
+        title: 'Biết giá trước khi hàng rời kệ.',
+        text: 'Giá có trên web ngay từ đầu và đúng với dịch vụ bạn dùng. Không có khoản phí bất ngờ trên hóa đơn.',
+        tag: 'GIÁ CÔNG KHAI TRƯỚC',
+        icon: 'wingx-instant-quote-light.svg',
+      },
+      {
+        word: 'Trách nhiệm',
+        title: 'Một người cụ thể, không phải tổng đài.',
+        text: 'Một điều phối viên theo đơn hàng của bạn từ lúc nhận tới lúc giao.',
+        tag: 'MỘT ĐẦU MỐI RIÊNG',
+        icon: 'wingx-coordinator-light.svg',
+      },
+      {
+        word: 'Tận tâm',
+        title: '50 m² hay 5.000 m², vẫn chăm chút như nhau.',
+        text: 'Khách hàng nào cũng làm việc với cùng một đội, cùng quy trình và được trả lời nhanh như nhau. Quy mô doanh nghiệp không quyết định cách bạn được phục vụ.',
+        tag: 'CÙNG MỘT ĐỘI, MỌI QUY MÔ',
+        icon: 'wingx-2h-reply-light.svg',
+      },
+      {
+        word: 'Minh bạch',
+        title: 'Thấy rõ mọi thứ trước khi ký.',
+        text: 'Ảnh kho thật, diện tích trống kèm ngày kiểm tra, và danh sách rõ ràng những việc WingX chưa làm được.',
+        tag: 'ẢNH THẬT, DIỆN TÍCH THẬT',
+        icon: 'wingx-location-light.svg',
+      },
+    ],
+  },
+  chrome: {
+    skip: 'Bỏ qua, tới nội dung chính',
+    mainNav: 'Điều hướng chính',
+    homeLink: 'Trang chủ WingX Logistics',
+    privacy: 'Chính sách bảo mật',
+    footer: 'Chân trang',
+    contact: 'Liên hệ',
+    servicesFrom: (price: string) => `Từ ${price} đồng/m²/tháng`,
+  },
+};
+
+export const homeText = { en, vi };

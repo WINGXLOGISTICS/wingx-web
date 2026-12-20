@@ -9,7 +9,7 @@ import styles from './landing.module.css';
 
 /** "What do you store?": chọn loại hàng, hiện kho nhận được. Không có JavaScript thì hiện kho hàng thường. */
 export function Finder({ warehouses }: { warehouses: Warehouse[] }) {
-  const [type, setType] = useState<string>(landing.finder.kinds[0].type);
+  const [type, setType] = useState<string>(landing.finder.kinds[0]?.type ?? 'general');
   const matches = matchWarehouses(warehouses, type);
 
   return (

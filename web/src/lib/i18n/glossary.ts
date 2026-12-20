@@ -1,0 +1,40 @@
+// Bảng thuật ngữ viết tắt cho bản tiếng Việt (SPEC R14 mục 8). Dùng chung cho web và post:check.
+// Lần đầu xuất hiện trên mỗi trang hoặc bài: viết đủ như cột phải. Từ lần sau: chỉ viết tắt.
+// Gặp thuật ngữ mới thì thêm vào đây trước khi dùng.
+
+export const GLOSSARY: Readonly<Record<string, string>> = {
+  FCL: 'FCL (Full Container Load, hàng nguyên container)',
+  LCL: 'LCL (Less than Container Load, hàng lẻ ghép container)',
+  FTL: 'FTL (Full Truckload, thuê nguyên xe)',
+  LTL: 'LTL (Less than Truckload, hàng lẻ ghép xe)',
+  DEM: 'DEM (Demurrage, phí lưu container tại bãi cảng)',
+  DET: 'DET (Detention, phí lưu giữ container ngoài cảng)',
+  CFS: 'CFS (Container Freight Station, kho gom và tách hàng lẻ)',
+  ICD: 'ICD (Inland Container Depot, cảng cạn)',
+  '3PL': '3PL (Third-Party Logistics, dịch vụ logistics thuê ngoài)',
+  'C/O': 'C/O (Certificate of Origin, giấy chứng nhận xuất xứ)',
+  'B/L': 'B/L (Bill of Lading, vận đơn đường biển)',
+  HS: 'mã HS (Harmonized System, mã phân loại hàng hóa)',
+  VAT: 'VAT (Value Added Tax, thuế giá trị gia tăng)',
+  MSDS: 'MSDS (Material Safety Data Sheet, phiếu an toàn hóa chất)',
+  PCCC: 'PCCC (phòng cháy chữa cháy)',
+  KCN: 'KCN (khu công nghiệp)',
+};
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+
+/** Vị trí đầu tiên của từ viết tắt đứng riêng (không nằm trong từ khác), -1 nếu không có. */
+function firstIndex(text: string, term: string): number {
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])${escape(term)}(?![\\p{L}\\p{N}])`, 'u');
+  return text.search(re);
+}
+
+/** Các từ viết tắt mà lần đầu xuất hiện trong `text` chưa viết đủ như bảng. */
+export function firstUseIssues(text: string): string[] {
+  return Object.entries(GLOSSARY).flatMap(([term, full]) => {
+    const first = firstIndex(text, term);
+    if (first === -1) return [];
+    const at = text.indexOf(full);
+    return at !== -1 && at + full.indexOf(term) === first ? [] : [term];
+  });
+}

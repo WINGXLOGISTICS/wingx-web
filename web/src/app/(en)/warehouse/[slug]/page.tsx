@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // SPEC R13 mục 6: câu có số; chưa có số nào thì giữ mô tả cũ.
   const lead = warehouseLead(leadInput(w, priceTable), new Date());
   return pageMeta({
-    title: `${w.name} ${detail.titleSuffix}`,
+    title: detail.title(w.name),
     description: lead || [w.short, w.area].filter(Boolean).join('. ') + '.',
     path: `${routes.warehouse}${w.slug}/`,
     image: warehouseOgImage(w.photos, w.name),
@@ -82,9 +82,7 @@ export default async function WarehouseDetail({ params }: Props) {
             ))}
           </nav>
           <p className={`tag ${styles.accent}`}>{eyebrow(w)}</p>
-          <h1 className={styles.h1}>
-            {w.name} {detail.titleSuffix}
-          </h1>
+          <h1 className={styles.h1}>{detail.title(w.name)}</h1>
           <WarehouseLeadLine className="muted" input={leadInput(w, priceTable)} />
         </div>
 

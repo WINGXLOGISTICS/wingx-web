@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   counterpartPath,
   localeOfPath,
+  localizedPath,
   PAGE_PATHS,
   pagePath,
   postPath,
@@ -91,5 +92,13 @@ describe('counterpartPath', () => {
   it('địa chỉ lạ thì null', () => {
     expect(counterpartPath('/khong-co/', { viPages: ALL })).toBeNull();
     expect(counterpartPath('/warehouse/a/b/', { viPages: ALL })).toBeNull();
+  });
+});
+
+describe('localizedPath', () => {
+  it('tiếng Anh luôn là địa chỉ tiếng Anh; tiếng Việt chỉ khi trang đã có bản vi', () => {
+    expect(localizedPath('quote', 'en', new Set(['quote']))).toBe('/quote/');
+    expect(localizedPath('quote', 'vi', new Set(['quote']))).toBe('/vi/bao-gia/');
+    expect(localizedPath('quote', 'vi', new Set())).toBe('/quote/');
   });
 });

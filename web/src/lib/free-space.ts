@@ -2,6 +2,7 @@
 // nên việc ẩn số cũ chạy lại trên trình duyệt khách (xem components/warehouse/FreeSpace.tsx).
 
 import { formatDate } from './i18n/format';
+import type { Locale } from './i18n/locales';
 
 export const MAX_AGE_DAYS = 60;
 const DAY = 24 * 60 * 60 * 1000;
@@ -18,8 +19,8 @@ export function dayLabel(date: string): string {
   return formatDate(date, 'en');
 }
 
-export function checkedLabel(asOf: string): string {
-  return `Checked ${dayLabel(asOf)}`;
+export function checkedLabel(asOf: string, l: Locale = 'en'): string {
+  return l === 'vi' ? `Cập nhật ${formatDate(asOf, 'vi')}` : `Checked ${dayLabel(asOf)}`;
 }
 
 /** Con số diện tích nếu còn mới (tối đa 60 ngày), không thì null. */
