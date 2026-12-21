@@ -2009,3 +2009,13 @@ PR nhỏ, test viết trước, mỗi PR dưới khoảng 400 dòng (không tín
 - [ ] 6 kho đúng tên, khu vực, dịch vụ, PCCC theo sheet ở mọi chỗ; `/en/warehouse/dangerous-goods/` chuyển về `binh-chanh`.
 - [ ] Chân trang thấp hơn, có dòng thuộc Công ty Cổ phần Đầu tư WingX và logo WingX Holdings, không còn giấy phép vận tải và trụ sở chính.
 - [ ] axe không lỗi mức serious; Lighthouse không thấp hơn v1.13.1 quá 3 điểm ở mục nào.
+
+## Thư báo lead mới cho info@ (Nhi giao 21/12/2026)
+
+Người trực info@ xem dashboard và webmail lúc 9:00, 13:30, 16:30; lead mới chưa có báo hiệu nào. Hướng dẫn nội bộ ghi việc này là đề xuất cần dev.
+
+- Sau khi lead báo giá lưu MySQL thành công (`api/lead.php`), gửi 1 email tới info@: tiêu đề `[New lead] <WX-YYYY-NNNN> · <công ty, không có thì tên>`, Reply-To là email khách nếu có.
+- Nội dung (chữ tiếng Anh như thư báo liên hệ, ứng viên): mã, dịch vụ, tóm tắt yêu cầu (kho, vận tải, hàng hóa, cần thêm, ghi chú cắt ở 400 ký tự), ước tính VND/tháng chưa VAT nếu Apps Script tính được (doPost trả về cột "Ước tính"), nút "Mở dashboard duyệt báo giá".
+- Địa chỉ dashboard lấy từ ô không bắt buộc `dashboard_url` trong `wingx-config.php`; trống thì thư không có nút.
+- Email lỗi chỉ ghi log; lead vẫn lưu và khách vẫn nhận "đã gửi". Ngoài production tiêu đề có `[STAGING]`.
+- Không đổi thư gửi khách: báo giá vẫn gửi từ dashboard.

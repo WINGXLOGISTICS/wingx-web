@@ -5,6 +5,7 @@ import {
   STATUS,
   alignRow,
   leadRow,
+  rowEstimate,
   safeCell,
   utmLabel,
   type Lead,
@@ -145,6 +146,11 @@ describe('leadRow', () => {
   it('chưa có bảng giá → Cần xem lại', () => {
     const row = leadRow(base, { ...data, priceTable: null });
     expect(col(row, 'Lý do')).toBe('Chưa có bảng giá trên Sanity');
+  });
+
+  it('rowEstimate: ước tính trả về cho thư báo lead mới, rỗng khi không tính được', () => {
+    expect(rowEstimate(leadRow(base, data))).toBe('400,000');
+    expect(rowEstimate(leadRow(base, { ...data, priceTable: null }))).toBe('');
   });
 
   it('vận tải và all in one → Chờ báo giá, không có nháp', () => {

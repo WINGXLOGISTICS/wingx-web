@@ -21,7 +21,7 @@ import {
   roleFolderName,
   type Application,
 } from './applicant';
-import { OUTCOMES, alignRow, leadRow, type Lead } from './lead';
+import { OUTCOMES, alignRow, leadRow, rowEstimate, type Lead } from './lead';
 import { expiredRows } from './retention';
 import { sanityData } from './sanity';
 
@@ -76,7 +76,7 @@ export function doPost(e: { postData?: { contents?: string } }) {
   } finally {
     lock.releaseLock();
   }
-  return json({ ok: true });
+  return json({ ok: true, estimate: rowEstimate(row) });
 }
 
 /** Thư mục con theo tên vị trí trong "Applicants"; chưa có thì tạo. */

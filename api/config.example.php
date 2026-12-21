@@ -20,4 +20,7 @@ return [
     // Khóa bí mật (Secret Key) của widget Cloudflare Turnstile, SPEC R18 mục 10. Nhi tự dán trên hosting
     // (docs/RUNBOOK.md, mục Turnstile). Để trống thì form không kiểm tra captcha (chỉ dùng ở máy dev).
     'turnstile_secret' => '',
+    // Không bắt buộc. Địa chỉ web app dashboard "Duyệt báo giá" (Apps Script); có thì thư báo lead mới
+    // gửi info@ có nút "Mở dashboard duyệt báo giá", để trống thì thư không có nút.
+    'dashboard_url' => '',
 ];

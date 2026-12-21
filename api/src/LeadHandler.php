@@ -31,6 +31,11 @@ final class LeadHandler
         private readonly string $env,
         /** Captcha Turnstile (SPEC R18 mục 10); null hoặc khóa rỗng thì bỏ qua. */
         private readonly ?TurnstileVerifier $captcha = null,
+        /** Gửi thư báo lead mới cho info@; null thì không gửi. */
+        private readonly ?Mailer $mailer = null,
+        private readonly string $internalEmail = 'info@wingx-logistics.vn',
+        /** Địa chỉ dashboard "Duyệt báo giá" (ô dashboard_url trong cấu hình); rỗng thì thư không có nút. */
+        private readonly string $dashboardUrl = '',
     ) {
     }
 
@@ -116,8 +121,33 @@ final class LeadHandler
             // Lead đã nằm trong MySQL; gửi lại sau.
             error_log('wingx lead forward failed for ' . $ref . ': ' . $e->getMessage());
         }
+        $this->notify($lead);
 
         return ['status' => 200, 'body' => ['ok' => true, 'ref' => $ref]];
+    }
+
+    /**
+     * Thư báo lead mới cho info@, Reply-To là email khách. Ngoài production tiêu đề có [STAGING] (như thư liên hệ).
+     * Thư lỗi thì chỉ ghi log: lead đã nằm trong MySQL, khách vẫn nhận "đã gửi".
+     *
+     * @param array<string, mixed> $lead
+     */
+    private function notify(array $lead): void
+    {
+        if ($this->mailer === null) {
+            return;
+        }
+        $ref = (string) $lead['ref'];
+        try {
+            $mail = LeadMails::internal($lead, $this->forwarder->lastEstimate(), $this->dashboardUrl);
+            $tag = $this->env === 'production' ? '' : '[' . strtoupper($this->env) . '] ';
+            $email = is_string($lead['email'] ?? null) ? $lead['email'] : '';
+            if (!$this->mailer->send($this->internalEmail, $tag . $mail['subject'], $mail['text'], $mail['html'], $email !== '' ? $email : null)) {
+                error_log('wingx lead mail not sent for ' . $ref);
+            }
+        } catch (\Throwable $e) {
+            error_log('wingx lead mail failed for ' . $ref . ': ' . $e->getMessage());
+        }
     }
 
     /** Ngôn ngữ của form: 'vi' hoặc 'en' (mặc định, kể cả giá trị lạ). */

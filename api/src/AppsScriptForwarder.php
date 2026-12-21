@@ -7,12 +7,15 @@ namespace Wingx;
 /** Đẩy lead sang Apps Script (web app doPost), kèm mã bí mật dùng chung. */
 final class AppsScriptForwarder implements Forwarder
 {
+    private string $estimate = '';
+
     public function __construct(private readonly string $url, private readonly string $secret)
     {
     }
 
     public function send(array $lead): bool
     {
+        $this->estimate = '';
         if ($this->url === '' || $this->secret === '') {
             return false;
         }
@@ -35,6 +38,16 @@ final class AppsScriptForwarder implements Forwarder
             return false;
         }
         $data = json_decode($body, true);
-        return is_array($data) && ($data['ok'] ?? false) === true;
+        if (!is_array($data) || ($data['ok'] ?? false) !== true) {
+            return false;
+        }
+        $estimate = $data['estimate'] ?? '';
+        $this->estimate = is_string($estimate) && preg_match('/^[0-9][0-9,]*$/', $estimate) ? $estimate : '';
+        return true;
+    }
+
+    public function lastEstimate(): string
+    {
+        return $this->estimate;
     }
 }

@@ -232,6 +232,14 @@ export function leadRow(lead: Lead, data: SanityData): string[] {
 }
 
 /**
+ * Ước tính VND/tháng của một dòng (cột "Ước tính"), dạng "36,000,000"; rỗng nếu không tính được.
+ * doPost trả về cho api/lead.php để thư báo lead mới gửi info@ có dòng ước tính.
+ */
+export function rowEstimate(row: string[]): string {
+  return row[HEADERS.indexOf('Ước tính (VND/tháng, chưa VAT)')] ?? '';
+}
+
+/**
  * Xếp dòng theo tiêu đề đang có trong sheet, theo tên cột chứ không theo vị trí.
  * Sheet cũ thiếu cột mới (ví dụ "Biết WingX qua", SPEC R10) thì thêm cột đó vào cuối,
  * để không đè lên cột của dashboard. Sheet trống thì tiêu đề là HEADERS.
