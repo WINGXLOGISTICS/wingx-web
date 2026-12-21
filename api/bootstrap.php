@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 // Nạp class (hosting không chạy composer). Không gọi trực tiếp từ web: .htaccess chỉ mở lead.php, send-quote.php, apply.php và contact.php.
-foreach (['QuoteRules', 'LeadStore', 'PdoLeadStore', 'Forwarder', 'AppsScriptForwarder', 'TurnstileVerifier', 'LeadHandler', 'QuoteSendStore', 'PdoQuoteSendStore', 'Mailer', 'SmtpConnection', 'TlsSmtpConnection', 'SmtpMailer', 'QuoteSendHandler', 'Retention', 'ApplyRules', 'ApplicationStore', 'PdoApplicationStore', 'JobDirectory', 'CvStorage', 'ApplicantForwarder', 'AppsScriptApplicantForwarder', 'ApplicationMails', 'ApplyHandler', 'ApplicationRetention', 'ContactRules', 'ContactStore', 'PdoContactStore', 'ContactMails', 'ContactHandler', 'ContactRetention'] as $class) {
+foreach (['QuoteRules', 'LeadStore', 'PdoLeadStore', 'Forwarder', 'AppsScriptForwarder', 'TurnstileVerifier', 'LeadSource', 'LeadHandler', 'QuoteSendStore', 'PdoQuoteSendStore', 'Mailer', 'SmtpConnection', 'TlsSmtpConnection', 'SmtpMailer', 'QuoteSendHandler', 'Retention', 'ApplyRules', 'ApplicationStore', 'PdoApplicationStore', 'JobDirectory', 'CvStorage', 'ApplicantForwarder', 'AppsScriptApplicantForwarder', 'ApplicationMails', 'ApplyHandler', 'ApplicationRetention', 'ContactRules', 'ContactStore', 'PdoContactStore', 'ContactMails', 'ContactHandler', 'ContactRetention'] as $class) {
     require_once __DIR__ . '/src/' . $class . '.php';
 }
 
