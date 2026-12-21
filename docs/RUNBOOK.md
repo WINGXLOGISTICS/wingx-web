@@ -195,32 +195,35 @@ Ghi chú:
   - Ứng viên xin xóa sớm (qua info@): xóa dòng trong tab Applicants, file CV trong Drive, và nhờ người quản trị xóa dòng `applications` cùng file trong thư mục CV trên hosting.
 - Tin nhắn trang Liên hệ (SPEC R18 mục 3): `api/contact.php` lưu bảng `contact_messages` (migration `005_contact_messages.sql`) và gửi email về info@ (không qua Apps Script); email có Reply-To là địa chỉ khách, bấm Trả lời là trả lời thẳng cho khách. Cùng cron `api/purge.php` xóa dòng quá 12 tháng từ ngày gửi (`api/src/ContactRetention.php`). Khách xin xóa sớm (qua info@): nhờ người quản trị xóa dòng theo mã `LH-...` hoặc email.
 
-## Blog: tự dựng lại khi Publish (SPEC R9, làm 1 lần)
+## Tự dựng lại khi Publish (SPEC R9, R19, làm 1 lần)
 
-Publish bài tiếng Anh trong Studio thì Sanity gọi GitHub, workflow `content-rebuild` dựng lại web thật (tag phát hành mới nhất) và staging với nội dung mới. Ngoài ra workflow tự chạy mỗi ngày 6:00. Một lần dựng mất khoảng 2 phút.
+Publish nội dung trong Studio thì Sanity gọi GitHub, workflow `content-rebuild` đợi 60 giây rồi dựng lại web thật (tag phát hành mới nhất, không bao giờ từ `main`) và staging (`main`) với nội dung mới. Gồm mọi loại web đọc: bài blog (Anh và Việt), vị trí tuyển dụng, kho, bảng giá kho, dịch vụ vận tải, số liệu, chính sách bảo mật, Thông tin chung. Bản nháp không gọi dựng lại. Publish liền nhiều lần, mỗi lần cách nhau dưới 1 phút, thì chỉ dựng 1 lần sau lần cuối (lần trước hiện "cancelled" trong Actions). Ngoài ra workflow tự chạy mỗi ngày 6:00. Publish xong khoảng 3–4 phút sau thấy trên web thật.
 
-Nhi làm (Claude không tạo token và không xem giá trị token):
+Bộ lọc chuẩn nằm ở `scripts/sanity-webhook.mjs` (`node scripts/sanity-webhook.mjs` in ra chuỗi filter). Thêm loại tài liệu mới trong Studio thì test đỏ cho tới khi thêm vào file đó, sửa dòng Filter dưới đây, rồi Nhi dán lại vào Sanity.
+
+Nhi làm (Claude không tạo token, không xem giá trị token, không vào Sanity manage):
 
 1. GitHub → ảnh đại diện → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
    - Resource owner: WINGXLOGISTICS. Repository access: Only select repositories → `wingx-web`.
    - Permissions → Repository permissions → Contents: Read and write. Không chọn quyền nào khác.
    - Expiration: tối đa cho phép; ghi ngày hết hạn vào lịch để tạo lại.
-2. sanity.io/manage → project WingX → API → Webhooks → Create webhook:
-   - Name: `GitHub rebuild (blog)`
+2. sanity.io/manage → project WingX → API → Webhooks → Create webhook (webhook đã có thì bấm vào webhook → Edit, chỉ sửa Name và Filter):
+   - Name: `GitHub rebuild (all content)`
    - URL: `https://api.github.com/repos/WINGXLOGISTICS/wingx-web/dispatches`
    - Dataset: `production`. Trigger on: Create, Update, Delete.
-   - Filter: `_type == "post" && language == "en"`
+   - Filter (xóa hết chữ cũ, dán đúng 1 dòng): `_type in ["post", "jobOpening", "warehouse", "warehousePriceTable", "transportService", "stat", "privacyPolicy", "siteSettings"] && !(_id in path("drafts.**")) && !(_id in path("versions.**"))`
    - Projection: `{"event_type": "sanity-publish"}`
    - HTTP method: POST. HTTP headers: `Authorization` = `Bearer ` + token ở bước 1; `Accept` = `application/vnd.github+json`.
    - Bỏ chọn "Trigger webhook when drafts are modified".
-3. Thử: Publish một thay đổi nhỏ ở bài tiếng Anh, mở GitHub → Actions: thấy `content-rebuild` rồi 2 lần `deploy` (production, staging).
+   - Bấm Save.
+3. Thử: trong Studio mở một kho, sửa 1 chữ, Publish. Mở GitHub → Actions: thấy `content-rebuild` (đợi 60 giây) rồi 2 lần `deploy` (production trên tag `v*`, staging trên `main`). Khoảng 3–4 phút sau trang kho trên web thật đổi theo. Sửa lại như cũ, Publish lần nữa.
 
 Dựng lại bằng tay: GitHub → Actions → content-rebuild → Run workflow.
 Token hết hạn thì webhook báo lỗi 401 trong Sanity (mục Webhooks → Attempts): tạo token mới, dán lại ở bước 2. Lần chạy 6:00 vẫn chạy vì không cần token.
 
 ## Đăng bài blog (SPEC R9b)
 
-Phiên nội dung (Claude Code, thư mục WINGX) soạn bài, Nhi duyệt trong chat, rồi một lệnh đăng cả 2 bản lên Sanity. Webhook ở mục trên dựng lại web, khoảng 2 phút sau bài lên wingx-logistics.vn.
+Phiên nội dung (Claude Code, thư mục WINGX) soạn bài, Nhi duyệt trong chat, rồi một lệnh đăng cả 2 bản lên Sanity. Webhook ở mục trên dựng lại web, khoảng 3–4 phút sau bài lên wingx-logistics.vn.
 
 **Thư mục bài:** `WINGX/blog/<slug>/`, cạnh repo, không đưa lên GitHub. Mẫu đầy đủ: `tests/fixtures/blog-post/` (bài mẫu chỉ dùng cho test, không đăng).
 
