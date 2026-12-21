@@ -8,6 +8,8 @@ use Wingx\AppsScriptForwarder;
 use Wingx\LeadHandler;
 use Wingx\PdoLeadStore;
 use Wingx\QuoteRules;
+use Wingx\SmtpMailer;
+use Wingx\TlsSmtpConnection;
 use Wingx\TurnstileVerifier;
 
 $wantsJson = str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
@@ -23,6 +25,16 @@ try {
         $c['env'],
         // Khóa bí mật chỉ nằm trong file cấu hình trên hosting (SPEC R18 mục 10); rỗng thì bỏ qua.
         new TurnstileVerifier((string) ($c['turnstile_secret'] ?? '')),
+        // Thư báo lead mới cho info@, gửi như thư liên hệ; lỗi thư không làm lead lỗi.
+        new SmtpMailer(
+            static fn () => new TlsSmtpConnection($c['smtp_host'] ?? 'mail.wingx-logistics.vn', (int) ($c['smtp_port'] ?? 465)),
+            'info@wingx-logistics.vn',
+            (string) ($c['smtp_pass'] ?? ''),
+            'info@wingx-logistics.vn',
+            'WingX Logistics',
+        ),
+        'info@wingx-logistics.vn',
+        (string) ($c['dashboard_url'] ?? ''),
     );
     $result = $handler->handle($_POST, $_SERVER, new DateTimeImmutable('now', new DateTimeZone('UTC')));
 } catch (Throwable $e) {

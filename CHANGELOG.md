@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Mỗi lead báo giá mới lưu xong, info@ nhận email "[New lead] <mã WX-…> · <công ty hoặc tên khách>" (staging có "[STAGING]" ở đầu): mã, dịch vụ, tóm tắt yêu cầu (kho, vận tải, hàng hóa, ghi chú), ước tính giá nếu tính được, và nút "Mở dashboard duyệt báo giá" khi đã cấu hình `dashboard_url`. Bấm Trả lời là trả lời thẳng cho khách. Email lỗi không làm lead lỗi: lead vẫn lưu, khách vẫn thấy "đã gửi" (Nhi giao 21/12/2026).
+
 ## v1.14.4 (21/12/2026)
 
 - Form báo giá có ô kiểm tra Cloudflare Turnstile trên web thật (khóa site đặt trong GitHub 21/12/2026; máy chủ kiểm tra khi hosting có khóa bí mật).

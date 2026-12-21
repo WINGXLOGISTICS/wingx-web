@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Wingx\Forwarder;
 use Wingx\LeadHandler;
 use Wingx\LeadStore;
+use Wingx\Mailer;
 use Wingx\QuoteRules;
 use Wingx\TurnstileVerifier;
 
@@ -44,7 +45,7 @@ final class FakeForwarder implements Forwarder
     /** @var list<array<string, mixed>> */
     public array $sent = [];
 
-    public function __construct(private readonly bool $ok = true, private readonly bool $throw = false)
+    public function __construct(private readonly bool $ok = true, private readonly bool $throw = false, private readonly string $estimate = '')
     {
     }
 
@@ -55,6 +56,11 @@ final class FakeForwarder implements Forwarder
         }
         $this->sent[] = $lead;
         return $this->ok;
+    }
+
+    public function lastEstimate(): string
+    {
+        return $this->ok && !$this->throw ? $this->estimate : '';
     }
 }
 
@@ -73,7 +79,7 @@ final class LeadHandlerTest extends TestCase
         $this->now = new \DateTimeImmutable('2026-12-18T03:00:00Z');
     }
 
-    private function handler(?FakeForwarder $f = null, ?TurnstileVerifier $captcha = null): LeadHandler
+    private function handler(?FakeForwarder $f = null, ?TurnstileVerifier $captcha = null, ?Mailer $mailer = null, string $env = 'staging', string $dashboardUrl = ''): LeadHandler
     {
         return new LeadHandler(
             QuoteRules::fromFile(__DIR__ . '/../../packages/quote/options.json'),
@@ -81,8 +87,11 @@ final class LeadHandlerTest extends TestCase
             $f ?? $this->forwarder,
             self::ORIGIN,
             'salt',
-            'staging',
+            $env,
             $captcha,
+            $mailer,
+            'info@wingx-logistics.vn',
+            $dashboardUrl,
         );
     }
 
@@ -407,5 +416,59 @@ final class LeadHandlerTest extends TestCase
         // Bẫy chặn trước, không tốn lượt gọi Cloudflare.
         self::assertSame([], $http->calls);
         self::assertSame([], $this->store->leads);
+    }
+
+    public function testMailsInfoAboutNewLead(): void
+    {
+        $mailer = new RecordingMailer();
+        $f = new FakeForwarder(true, false, '400,000');
+        $url = 'https://script.google.com/macros/s/x/exec';
+        $r = $this->handler($f, null, $mailer, 'staging', $url)->handle($this->post(), $this->server(), $this->now);
+
+        self::assertSame(['ok' => true, 'ref' => 'WX-2026-0001'], $r['body']);
+        self::assertCount(1, $mailer->sent);
+        $m = $mailer->sent[0];
+        self::assertSame('info@wingx-logistics.vn', $m['to']);
+        self::assertSame('[STAGING] [New lead] WX-2026-0001 · B Trading', $m['subject']);
+        // Bấm Trả lời là trả lời thẳng cho khách.
+        self::assertSame('b@btrading.vn', $m['replyTo']);
+        self::assertStringContainsString('Estimate: 400,000 VND/month, excl. VAT', $m['text']);
+        self::assertStringContainsString('Mở dashboard duyệt báo giá: ' . $url, $m['text']);
+    }
+
+    public function testProductionSubjectHasNoTag(): void
+    {
+        $mailer = new RecordingMailer();
+        $this->handler(null, null, $mailer, 'production')->handle($this->post(), $this->server(), $this->now);
+        self::assertSame('[New lead] WX-2026-0001 · B Trading', $mailer->sent[0]['subject']);
+        self::assertStringNotContainsString('Mở dashboard', $mailer->sent[0]['html']);
+    }
+
+    public function testMailWithoutAppsScriptHasNoEstimate(): void
+    {
+        $mailer = new RecordingMailer();
+        $this->handler(new FakeForwarder(false, false, '400,000'), null, $mailer)->handle($this->post(), $this->server(), $this->now);
+        self::assertCount(1, $mailer->sent);
+        self::assertStringNotContainsString('Estimate', $mailer->sent[0]['text']);
+    }
+
+    public function testMailFailureDoesNotFailLead(): void
+    {
+        foreach ([new RecordingMailer(false), new RecordingMailer(true, true)] as $mailer) {
+            $this->store = new MemoryStore();
+            $r = $this->handler(null, null, $mailer)->handle($this->post(), $this->server(), $this->now);
+            self::assertSame(200, $r['status']);
+            self::assertSame(['ok' => true, 'ref' => 'WX-2026-0001'], $r['body']);
+            self::assertCount(1, $this->store->leads);
+        }
+    }
+
+    public function testNoMailForRejectedOrTrappedLead(): void
+    {
+        $mailer = new RecordingMailer();
+        $h = $this->handler(null, null, $mailer);
+        $h->handle($this->post(['name' => '']), $this->server(), $this->now);
+        $h->handle($this->post(['website' => 'x']), $this->server(), $this->now);
+        self::assertSame([], $mailer->sent);
     }
 }
