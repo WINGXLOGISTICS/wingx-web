@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.14.5 (21/12/2026)
+
 - Mỗi lead báo giá mới lưu xong, info@ nhận email "[New lead] <mã WX-…> · <công ty hoặc tên khách>" (staging có "[STAGING]" ở đầu): mã, dịch vụ, tóm tắt yêu cầu (kho, vận tải, hàng hóa, ghi chú), ước tính giá nếu tính được, và nút "Mở dashboard duyệt báo giá" khi đã cấu hình `dashboard_url`. Bấm Trả lời là trả lời thẳng cho khách. Email lỗi không làm lead lỗi: lead vẫn lưu, khách vẫn thấy "đã gửi" (Nhi giao 21/12/2026).
 - Web tự dựng lại khi Publish mọi nội dung trong Sanity, không chỉ bài blog tiếng Anh: bài tiếng Việt, vị trí tuyển dụng, kho, bảng giá kho, dịch vụ vận tải, số liệu, chính sách bảo mật, Thông tin chung. Bản nháp không gọi dựng lại; Publish liền nhiều lần trong 1 phút chỉ dựng 1 lần; web thật đổi khoảng 3–4 phút sau lần Publish cuối. Cần Nhi sửa filter webhook trong Sanity (xem RUNBOOK, mục "Tự dựng lại khi Publish") (SPEC R19).
 
