@@ -17,7 +17,7 @@ describe('contactInfo (SPEC R18 mục 3)', () => {
     expect(c.hotline).toEqual({
       text: '0389 001 004',
       tel: 'tel:0389001004',
-      zalo: 'https://zalo.me/0389001004',
+      zalo: 'https://zalo.me/2893928297919693138',
     });
     expect(c.office).toBe('22C Đồng Xoài, Phường Tân Bình, Thành phố Hồ Chí Minh');
     // Chỉ link https đúng tên miền (socialLinks của chân trang).

@@ -4,7 +4,7 @@ import { site } from './site';
 
 export interface ContactInfo {
   email: string;
-  /** Hotline và Zalo dùng chung một số (Nhi sửa mẫu A, 20/12/2026). */
+  /** Hotline và nút Zalo nằm chung một dòng (mẫu A, 20/12/2026); Zalo mở Zalo OA. */
   hotline: { text: string; tel: string; zalo: string } | null;
   office: string | null;
   social: { label: string; href: string }[];
@@ -12,7 +12,7 @@ export interface ContactInfo {
 
 /**
  * Thông tin ở thẻ bên trái trang Liên hệ (SPEC R18 mục 3). Cùng nguồn với chân trang và nút liên hệ
- * nổi: Sanity "Thông tin chung"; link Zalo theo số hotline như contactChannels.
+ * nổi: Sanity "Thông tin chung"; link Zalo là Zalo OA như contactChannels.
  */
 export function contactInfo(s: SiteSettings | null): ContactInfo {
   const phone = s?.hotline?.trim();

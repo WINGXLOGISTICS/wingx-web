@@ -129,7 +129,7 @@ describe('footerDetails', () => {
 });
 
 describe('contactChannels', () => {
-  it('Zalo theo hotline (bỏ khoảng trắng), email, LinkedIn, Facebook', () => {
+  it('Zalo OA, email, LinkedIn, Facebook', () => {
     expect(
       contactChannels({
         ...real,
@@ -137,7 +137,7 @@ describe('contactChannels', () => {
         facebookUrl: 'https://www.facebook.com/wingxlogistics/',
       }),
     ).toEqual([
-      { channel: 'zalo', label: 'Zalo', href: 'https://zalo.me/0389001004' },
+      { channel: 'zalo', label: 'Zalo', href: 'https://zalo.me/2893928297919693138' },
       { channel: 'email', label: 'Email', href: 'mailto:info@wingx-logistics.vn' },
       {
         channel: 'linkedin',
@@ -148,8 +148,11 @@ describe('contactChannels', () => {
     ]);
   });
 
-  it('thiếu hotline hoặc link thì bỏ kênh đó', () => {
-    expect(contactChannels({ ...base, hotline: '  ' }).map((c) => c.channel)).toEqual(['email']);
-    expect(contactChannels(null).map((c) => c.channel)).toEqual(['email']);
+  it('Zalo OA không phụ thuộc hotline; thiếu link mạng xã hội thì bỏ kênh đó', () => {
+    expect(contactChannels({ ...base, hotline: '  ' }).map((c) => c.channel)).toEqual([
+      'zalo',
+      'email',
+    ]);
+    expect(contactChannels(null).map((c) => c.channel)).toEqual(['zalo', 'email']);
   });
 });
