@@ -1318,7 +1318,7 @@ Document mới **"Job opening"**:
 
 - Không có ô hạn nộp: hiện "Open until filled". Nhi đóng vị trí bằng cách đổi `status` thành Closed.
 - Văn phòng và email lấy từ "Thông tin chung", không nhập lại ở từng vị trí.
-- Đổi nội dung trong Studio thì web build lại như blog (webhook R9b có sẵn).
+- Đổi nội dung trong Studio thì web build lại như blog (webhook R9b có sẵn; từ R19 webhook gồm cả vị trí tuyển dụng).
 
 ### 3. Trang danh sách `/careers/` (phương án B)
 
@@ -2019,3 +2019,21 @@ Người trực info@ xem dashboard và webmail lúc 9:00, 13:30, 16:30; lead m�
 - Địa chỉ dashboard lấy từ ô không bắt buộc `dashboard_url` trong `wingx-config.php`; trống thì thư không có nút.
 - Email lỗi chỉ ghi log; lead vẫn lưu và khách vẫn nhận "đã gửi". Ngoài production tiêu đề có `[STAGING]`.
 - Không đổi thư gửi khách: báo giá vẫn gửi từ dashboard.
+
+## R19: Web tự dựng lại khi Publish mọi nội dung trong Sanity (Nhi duyệt 21/12/2026)
+
+Trước R19 chỉ bài blog tiếng Anh gọi dựng lại (R9). Kho, vị trí tuyển dụng, "Thông tin chung", bài tiếng Việt, chính sách bảo mật phải chờ lần chạy 6:00 hoặc bấm tay.
+
+1. **Loại gọi dựng lại:** mọi loại tài liệu web đọc: `post` (Anh và Việt), `jobOpening`, `warehouse`, `warehousePriceTable`, `transportService`, `stat`, `privacyPolicy`, `siteSettings`. Gồm Tạo, Sửa, Xóa và Unpublish. Không gồm ảnh tải lên riêng (`sanity.imageAsset`): ảnh chỉ hiện khi tài liệu chứa nó được Publish.
+   - Danh sách và chuỗi filter chỉ ở `scripts/sanity-webhook.mjs`. Test so danh sách với loại tài liệu trong `studio/schemaTypes` và kiểm tra RUNBOOK ghi đúng chuỗi filter.
+2. **Chỉ bản đã Publish:** webhook bỏ chọn "Trigger webhook when drafts are modified"; filter bỏ `drafts.**` và `versions.**` (bản trong Content Release chưa phát hành).
+3. **Gộp lần Publish liền nhau:** khi nhận webhook, `content-rebuild` đợi 60 giây rồi mới gọi dựng; concurrency `content-rebuild` có `cancel-in-progress: true`, nên Publish mới hủy lần đang đợi. Publish liền nhiều lần, mỗi lần cách nhau dưới 1 phút, thì chỉ dựng 1 lần. Lần 6:00 và chạy tay không đợi. Workflow `deploy` giữ như cũ.
+4. **Web thật chỉ dựng từ tag:** như R9, web thật dựng từ tag `v*` mới nhất, không bao giờ từ `main`. Staging dựng từ `main`.
+5. **Nhi sửa webhook trong Sanity manage** (đổi Name và Filter, giữ token): các bước và chuỗi filter ở docs/RUNBOOK.md, mục "Tự dựng lại khi Publish". Claude không vào Sanity manage, không xem token.
+
+Tiêu chí xong:
+
+- [ ] Publish kho, vị trí tuyển dụng, Thông tin chung, bài tiếng Việt: trong vòng 5 phút web thật đổi theo.
+- [ ] Gõ bản nháp không gọi dựng lại.
+- [ ] Publish liền nhiều lần trong 1 phút chỉ dựng 1 lần.
+- [ ] Web thật luôn dựng từ tag `v*` mới nhất.

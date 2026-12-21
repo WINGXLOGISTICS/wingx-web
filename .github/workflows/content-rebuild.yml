@@ -1,11 +1,12 @@
 name: content-rebuild
 
-# Dựng lại web với nội dung mới nhất từ Sanity (SPEC R9, mục Đăng bài):
-# - Publish bài trong Studio: webhook Sanity gửi repository_dispatch "sanity-publish".
+# Dựng lại web với nội dung mới nhất từ Sanity (SPEC R9, R19):
+# - Publish nội dung trong Studio: webhook Sanity gửi repository_dispatch "sanity-publish".
+#   Bộ lọc webhook: scripts/sanity-webhook.mjs (mọi loại tài liệu web đọc, không bản nháp).
 # - Mỗi ngày 6:00 giờ Việt Nam (23:00 UTC hôm trước): một lần dự phòng.
 # Web thật chỉ nhận bản dựng từ tag v* (environment production), nên workflow này không tự tải lên:
 # nó gọi workflow deploy cho tag phát hành mới nhất (code không đổi, nội dung Sanity mới),
-# và cho main trên staging. Cách cài webhook: docs/RUNBOOK.md, mục "Blog: tự dựng lại khi Publish".
+# và cho main trên staging. Cách cài webhook: docs/RUNBOOK.md, mục "Tự dựng lại khi Publish".
 on:
   repository_dispatch:
     types: [sanity-publish]
@@ -17,16 +18,19 @@ permissions:
   contents: read
   actions: write
 
-# Publish liền nhiều bài: chỉ giữ một lần chạy đang chờ.
+# Publish liền nhiều lần: lần mới hủy lần đang đợi, nên chỉ dựng 1 lần sau lần Publish cuối (SPEC R19).
 concurrency:
   group: content-rebuild
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   rebuild:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Đợi gộp các lần Publish liền nhau
+        if: github.event_name == 'repository_dispatch'
+        run: sleep 60
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
