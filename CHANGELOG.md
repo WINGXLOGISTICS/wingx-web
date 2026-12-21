@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Sửa lỗi form báo giá: máy chủ thiếu nạp class `LeadSource` (từ R12), nên mọi yêu cầu báo giá hợp lệ đều báo "WingX chưa nhận được yêu cầu của bạn". Thêm test kiểm tra `api/bootstrap.php` nạp đủ mọi class trong `api/src` khi không có composer.
+
 ## v1.14.3 (21/12/2026)
 
 - Nút "Nhắn Zalo" (nút liên hệ nổi, chân trang, trang Liên hệ) mở Zalo OA WingX Logistics đã xác thực (`zalo.me/2893928297919693138`) thay Zalo của số hotline. Nút Zalo hiện cả khi chưa có hotline. Nút chia sẻ bài blog lên Zalo giữ như cũ (Nhi, 21/12/2026).
