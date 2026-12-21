@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Nút "Nhắn Zalo" (nút liên hệ nổi, chân trang, trang Liên hệ) mở Zalo OA WingX Logistics đã xác thực (`zalo.me/2893928297919693138`) thay Zalo của số hotline. Nút Zalo hiện cả khi chưa có hotline. Nút chia sẻ bài blog lên Zalo giữ như cũ (Nhi, 21/12/2026).
+
 ## v1.14.2 (21/12/2026)
 
 - Khối chọn dịch vụ vận tải trên điện thoại và máy tính bảng (tới 900 px), ở trang Vận tải và phần vận tải của trang Trọn gói: bấm dịch vụ nào thì chi tiết xổ xuống ngay dưới dòng đó, mỗi lúc một mục, mục đầu mở sẵn, bấm lại thì đóng; nhãn "Đang chạy" / "Sắp có" giữ trên từng dòng. Màn rộng giữ tab như cũ (R18 mục 27).

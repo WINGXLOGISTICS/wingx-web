@@ -122,18 +122,16 @@ export function footerDetails(s: SiteSettings | null, l: Locale = 'en'): FooterD
 }
 
 /**
- * Kênh của nút liên hệ nổi (SPEC R18 mục 4): Zalo theo số hotline cho tới khi có OA
- * (ZALO_OA_ID trong share.ts giữ nguyên), email, LinkedIn, Facebook như chân trang.
+ * Kênh của nút liên hệ nổi (SPEC R18 mục 4): Zalo mở Zalo OA (site.zaloOa, từ 21/12/2026; trước đó
+ * theo số hotline), email, LinkedIn, Facebook như chân trang. ZALO_OA_ID trong share.ts là chuyện nút
+ * chia sẻ bài blog, giữ nguyên.
  */
 export function contactChannels(
   s: SiteSettings | null,
 ): { channel: Exclude<ContactChannel, 'hotline'>; label: string; href: string }[] {
-  const digits = s?.hotline?.replace(/\D/g, '');
   const email = s?.email?.trim() || site.email;
   return [
-    ...(digits
-      ? [{ channel: 'zalo' as const, label: 'Zalo', href: `https://zalo.me/${digits}` }]
-      : []),
+    { channel: 'zalo' as const, label: 'Zalo', href: site.zaloOa },
     { channel: 'email' as const, label: 'Email', href: `mailto:${email}` },
     ...socialLinks(s).map((l) => ({
       channel: l.label === 'LinkedIn' ? ('linkedin' as const) : ('facebook' as const),
