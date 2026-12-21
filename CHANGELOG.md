@@ -5,6 +5,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 ## Unreleased
 
 - Mỗi lead báo giá mới lưu xong, info@ nhận email "[New lead] <mã WX-…> · <công ty hoặc tên khách>" (staging có "[STAGING]" ở đầu): mã, dịch vụ, tóm tắt yêu cầu (kho, vận tải, hàng hóa, ghi chú), ước tính giá nếu tính được, và nút "Mở dashboard duyệt báo giá" khi đã cấu hình `dashboard_url`. Bấm Trả lời là trả lời thẳng cho khách. Email lỗi không làm lead lỗi: lead vẫn lưu, khách vẫn thấy "đã gửi" (Nhi giao 21/12/2026).
+- Sửa lỗi form báo giá: máy chủ thiếu nạp class `LeadSource` (từ R12), nên mọi yêu cầu báo giá hợp lệ đều báo "WingX chưa nhận được yêu cầu của bạn". Thêm test kiểm tra `api/bootstrap.php` nạp đủ mọi class trong `api/src` khi không có composer.
 
 ## v1.14.3 (21/12/2026)
 
