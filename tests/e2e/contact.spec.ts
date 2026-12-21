@@ -72,7 +72,7 @@ for (const p of PAGES) {
     );
     await expect(main.getByRole('link', { name: p.zalo })).toHaveAttribute(
       'href',
-      'https://zalo.me/0389001004',
+      'https://zalo.me/2893928297919693138',
     );
     await expect(main.locator('address')).toContainText(p.office);
     await expect(main.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(

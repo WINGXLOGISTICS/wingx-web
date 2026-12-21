@@ -17,7 +17,7 @@ test('mở bằng chuột: 4 kênh, link đúng; Esc đóng và trả focus', as
   for (const [i, name] of ['Zalo', 'Email', 'LinkedIn', 'Facebook'].entries()) {
     await expect(links.nth(i)).toHaveAccessibleName(name);
   }
-  await expect(links.nth(0)).toHaveAttribute('href', 'https://zalo.me/0389001004');
+  await expect(links.nth(0)).toHaveAttribute('href', 'https://zalo.me/2893928297919693138');
   await expect(links.nth(1)).toHaveAttribute('href', 'mailto:info@wingx-logistics.vn');
   await expect(links.nth(2)).toHaveAttribute(
     'href',
