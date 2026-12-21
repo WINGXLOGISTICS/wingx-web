@@ -4,6 +4,9 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.14.4 (21/12/2026)
+
+- Form báo giá có ô kiểm tra Cloudflare Turnstile trên web thật (khóa site đặt trong GitHub 21/12/2026; máy chủ kiểm tra khi hosting có khóa bí mật).
 - Sửa lỗi form báo giá: máy chủ thiếu nạp class `LeadSource` (từ R12), nên mọi yêu cầu báo giá hợp lệ đều báo "WingX chưa nhận được yêu cầu của bạn". Thêm test kiểm tra `api/bootstrap.php` nạp đủ mọi class trong `api/src` khi không có composer.
 
 ## v1.14.3 (21/12/2026)
