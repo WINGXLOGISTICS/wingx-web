@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.15.0 (23/12/2026)
+
 - Tiêu đề và mô tả trên Google của trang Kho bãi, Vận tải, Trọn gói, 6 trang kho và trang báo giá bản Anh nêu rõ dịch vụ và địa danh, ví dụ "Dịch vụ cho thuê kho bãi TP.HCM, Đồng Nai", "Cho thuê kho Sóng Thần 1, Dĩ An, Bình Dương cũ". Tiêu đề lớn trên trang giữ nguyên. Câu dẫn trang Kho nói rõ WingX cho thuê kho tại TP.HCM và Đồng Nai (SPEC R20).
 - Trang Kho bãi, Vận tải, Trọn gói có mục hỏi đáp (5 đến 6 câu, tiếng Việt và tiếng Anh). Giá từ, khoảng cách, tuyến lấy từ Sanity (SPEC R20).
 - Thời gian thuê kho tối thiểu là 3 tháng ở mọi kho, thay cho "từ 1 tháng": Trang chủ, bảng gói, trang từng kho, hỏi đáp và mô tả trên Google (Nhi, 23/12/2026).
@@ -11,6 +13,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 - Blog: tiêu đề bài dài thì bỏ đuôi "| WingX Logistics" để Google không cắt chữ; hai trang Blog và trang tuyển dụng hai ngôn ngữ có tiêu đề khác nhau; link tới bài khác của WingX mở cùng tab và đi thẳng, không qua chuyển hướng (SPEC R20).
 - `/contact/` chuyển sang `/en/contact/` thay vì báo không tìm thấy. Trang một vị trí tuyển dụng có link tới các vị trí khác đang tuyển (SPEC R20).
 - Trang Vận tải bản Anh: sửa chữ lỗi mã "North–South" ở câu đầu trang.
+- Vá 10 cảnh báo bảo mật trong thư viện của công cụ dựng trang quản trị Sanity (#215).
 
 ## v1.14.6 (23/12/2026)
 
