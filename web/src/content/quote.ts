@@ -158,8 +158,10 @@ export const quote = {
     back: 'Back to the form',
   },
   meta: {
-    title: 'Get a quote',
-    description: 'Tell us what you need. We reply by email.',
+    // SPEC R20 mục 1.
+    title: 'Get a warehouse or transport quote',
+    description:
+      'Tell us what you need to store or move in Ho Chi Minh City and Dong Nai. We email you a quote for storage, transport or both, with every fee listed.',
     sentTitle: 'Request sent',
     errorTitle: 'Check your request',
   },

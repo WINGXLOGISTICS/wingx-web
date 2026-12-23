@@ -100,13 +100,13 @@ test('bản Việt: dòng thuật ngữ ngay dưới nhãn dịch vụ, thanh d�
   await common(page);
 });
 
-test('dữ liệu cũ: không có ô thuê tối thiểu riêng thì dùng bảng giá, không có thẻ khoảng cách', async ({
+test('dữ liệu cũ: không có ô thuê tối thiểu riêng thì dùng mức chung 3 tháng, không có thẻ khoảng cách', async ({
   page,
 }) => {
   await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
   await page.goto('/en/warehouse/song-than-3/');
   await expect(tiles(page).first()).toContainText('1,000 m²');
-  await expect(facts(page).locator('dl')).toContainText('Rent from');
+  await expect(facts(page).locator('dl')).toContainText('Minimum lease3 months');
   await expect(page.getByRole('region', { name: 'Distance to ports and airports' })).toHaveCount(0);
   await common(page);
 });

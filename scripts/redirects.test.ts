@@ -55,6 +55,10 @@ describe('chuyển địa chỉ cũ (hosting/common.htaccess)', () => {
     ['/quote/?service=warehouse&utm_source=zalo', '/en/quote/?service=warehouse&utm_source=zalo'],
     ['/quote/sent/', '/en/quote/sent/'],
     ['/tracking/', '/en/tracking/'],
+    // SPEC R20 mục 4.
+    ['/contact/', '/en/contact/'],
+    ['/contact', '/en/contact/'],
+    ['/contact/sent/', '/en/contact/sent/'],
     ['/privacy/', '/en/privacy/'],
     ['/careers/marketing-intern/', '/en/careers/marketing-intern/'],
     ['/blog/topic/market-news/', '/en/blog/topic/market-news/'],

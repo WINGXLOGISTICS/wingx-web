@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { postLastmod, sitemapUrls, withLanguages, withLastmod } from './sitemap';
+import { contentLastmod, postLastmod, sitemapUrls, withLanguages, withLastmod } from './sitemap';
 
 describe('sitemapUrls', () => {
   it('8 trang chính + trang kho, có dấu / cuối, không có Tracking', () => {
@@ -76,6 +76,27 @@ describe('withLastmod (SPEC R16 mục 7)', () => {
       [`${root}/en/blog/a/`]: '2026-12-22',
       [`${root}/en/blog/b/`]: '2026-12-19',
       [`${root}/blog/a-vi/`]: '2026-12-18',
+    });
+  });
+
+  // SPEC R20 mục 4.
+  it('trang kho, vị trí tuyển dụng, chính sách bảo mật: lần sửa cuối thật, cả hai ngôn ngữ', () => {
+    expect(
+      contentLastmod(`${root}/`, {
+        warehouses: [
+          { slug: 'an-suong', updatedAt: '2026-12-20T15:01:48Z' },
+          { slug: 'long-duc', updatedAt: null },
+        ],
+        jobs: [{ slug: 'marketing-intern', updatedAt: '2026-12-20T07:09:55Z' }],
+        privacyUpdatedAt: '2026-12-18',
+      }),
+    ).toEqual({
+      [`${root}/en/warehouse/an-suong/`]: '2026-12-20',
+      [`${root}/kho-bai/an-suong/`]: '2026-12-20',
+      [`${root}/en/careers/marketing-intern/`]: '2026-12-20',
+      [`${root}/tuyen-dung/marketing-intern/`]: '2026-12-20',
+      [`${root}/en/privacy/`]: '2026-12-18',
+      [`${root}/chinh-sach-bao-mat/`]: '2026-12-18',
     });
   });
 

@@ -106,7 +106,9 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
       {/* SPEC R11: Article trỏ về Organization này qua @id. */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd(settings, site.url)) }}
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(organizationJsonLd(settings, site.url, locale, site.officeHours)),
+        }}
       />
       <section className={`${list.hero} ${styles.hero}`}>
         <div

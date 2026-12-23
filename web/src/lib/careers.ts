@@ -23,6 +23,8 @@ export interface JobOpening {
   benefits: string[];
   /** Dạng 2026-12-20. */
   postedAt: string;
+  /** Lần sửa cuối trong Sanity, cho lastmod ở sitemap (SPEC R20 mục 4). */
+  updatedAt?: string | null;
 }
 
 /** Thẻ ở trang danh sách lấy 3 dòng đầu của duties và requirements. */

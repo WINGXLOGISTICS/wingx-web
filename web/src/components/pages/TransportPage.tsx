@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { homeText } from '@/content/home';
+import { faqText } from '@/content/faq';
 import { transportText } from '@/content/transport';
 import type { Locale } from '@/lib/i18n/locales';
 import { pagePath } from '@/lib/i18n/routes';
 import { quoteHref } from '@/lib/quote-link';
 import { CtaBand } from '@/components/shared/CtaBand';
+import { FaqSection } from '@/components/shared/Faq';
 import { ServicePicker } from '@/components/shared/ServicePicker';
 import { Stats } from '@/components/shared/Stats';
 import styles from '@/components/transport/transport.module.css';
 import { getSiteData } from '@/lib/sanity';
+import { transportFaqData } from '@/lib/faq-data';
 import { statsFor } from '@/lib/transport-view';
 import { BreadcrumbLd, JsonLd } from '@/components/shared/JsonLd';
 import { serviceJsonLd } from '@/lib/seo';
@@ -18,7 +21,7 @@ import { site } from '@/lib/site';
 // Thân trang vận tải, dùng chung cho /transport/ và /vi/van-tai/ (SPEC R14).
 export const transportMeta = (locale: Locale): Metadata =>
   pageMeta({
-    title: transportText[locale].page.title,
+    title: transportText[locale].meta.title,
     description: transportText[locale].meta.description,
     path: pagePath('transport', locale),
   });
@@ -26,6 +29,7 @@ export const transportMeta = (locale: Locale): Metadata =>
 export async function TransportPage({ locale }: { locale: Locale }) {
   const { transportServices, stats } = await getSiteData(locale);
   const transport = transportText[locale];
+  const faq = faqText[locale];
   const path = pagePath('transport', locale);
   const pageStats = statsFor(stats, 'transport');
   // 4 kiểu đang chạy, theo thứ tự cố định; dịch vụ chưa có câu mô tả thì bỏ.
@@ -167,6 +171,13 @@ export async function TransportPage({ locale }: { locale: Locale }) {
             </ul>
           </div>
         </section>
+
+        {/* SPEC R20 mục 2: hỏi đáp, số liệu lấy từ danh sách dịch vụ trong Sanity. */}
+        <FaqSection
+          eyebrow={faq.eyebrow}
+          title={faq.transport.title}
+          items={faq.transport.items(transportFaqData(transportServices))}
+        />
 
         <CtaBand
           {...transport.band}

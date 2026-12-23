@@ -8,6 +8,7 @@ import { pagePath } from '@/lib/i18n/routes';
 import { getSiteData } from '@/lib/sanity';
 import { site } from '@/lib/site';
 import { BreadcrumbLd } from '@/components/shared/JsonLd';
+import { FaqList } from '@/components/shared/Faq';
 import { homeText } from '@/content/home';
 
 // Thân trang tra cứu, dùng chung cho /tracking/ và /vi/tra-cuu/ (SPEC R14).
@@ -36,17 +37,7 @@ export async function TrackingPage({ locale }: { locale: Locale }) {
         <p className={styles.lead}>{tracking.lead}</p>
         <TrackingForm email={email} hotline={hotline} locale={locale} />
         <div className={styles.faqs}>
-          {tracking.faqs(email, hotline).map((f) => (
-            <details key={f.q} className={styles.faq}>
-              <summary>
-                {f.q}
-                <span aria-hidden="true" className={styles.chev}>
-                  ⌄
-                </span>
-              </summary>
-              <p className="muted">{f.a}</p>
-            </details>
-          ))}
+          <FaqList items={tracking.faqs(email, hotline)} />
         </div>
         <div className={styles.cards}>
           {tracking.cards.map((c) => (

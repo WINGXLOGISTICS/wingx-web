@@ -99,6 +99,8 @@ const en = {
     ],
   },
   job: {
+    // Tiêu đề trang trên Google (SPEC R20 mục 4): chức danh giống nhau ở hai ngôn ngữ vẫn phân biệt được.
+    metaTitle: (title: string) => title,
     applyCta: 'Apply for this role',
     posted: (date: string) => `Posted ${date} · Open until filled`,
     about: 'About the role',
@@ -112,6 +114,8 @@ const en = {
     },
     apply: 'Apply',
     others: 'See other roles',
+    // Các vị trí khác đang tuyển, ở cột bên (SPEC R20 mục 4).
+    alsoOpen: 'Also hiring',
     band: {
       title: 'Sound like you?',
       text: 'Applying takes about 3 minutes. You get a confirmation email straight away.',
@@ -283,6 +287,7 @@ const vi: CareersText = {
     ],
   },
   job: {
+    metaTitle: (title: string) => `Tuyển dụng ${title}`,
     applyCta: 'Ứng tuyển vị trí này',
     posted: (date: string) => `Đăng ngày ${date} · Tuyển đến khi đủ người`,
     about: 'Về vị trí',
@@ -296,6 +301,7 @@ const vi: CareersText = {
     },
     apply: 'Ứng tuyển',
     others: 'Xem vị trí khác',
+    alsoOpen: 'Vị trí khác đang tuyển',
     band: {
       title: 'Thấy hợp với mình?',
       text: 'Nộp hồ sơ mất khoảng 3 phút. Bạn nhận email xác nhận ngay sau đó.',

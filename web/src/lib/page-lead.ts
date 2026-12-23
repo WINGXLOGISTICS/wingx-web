@@ -8,18 +8,18 @@ const T = {
   en: {
     price: (v: string) => `From ${v} VND/m² a month`,
     free: (a: string, d: string) => `${a} m² free as of ${d}`,
-    area: 'Ho Chi Minh City and Dong Nai',
-    noPrice: (c: number, area: string) =>
-      `${c} warehouses in ${area}, sized to what you store. Tell us your cargo and see which can take it.`,
-    withPrice: (c: number, area: string, price: string) => `${c} warehouses in ${area}. ${price}.`,
+    noPrice: (c: number) =>
+      `${c} warehouses for rent in Ho Chi Minh City and Dong Nai, sized to what you store. Tell us your cargo and see which can take it.`,
+    withPrice: (c: number, price: string) =>
+      `${c} warehouses for rent in Ho Chi Minh City and Dong Nai. From ${price} VND/m² a month, by the m² or by the pallet, sized to your needs.`,
   },
   vi: {
     price: (v: string) => `Giá thuê từ ${v} đồng/m²/tháng`,
     free: (a: string, d: string) => `Còn trống ${a} m², cập nhật ${d}`,
-    area: 'TP.HCM và Đồng Nai',
-    noPrice: (c: number, area: string) =>
-      `${c} kho tại ${area}, chọn diện tích theo lượng hàng của bạn. Cho WingX biết bạn cần lưu hàng gì để xem kho nào phù hợp.`,
-    withPrice: (c: number, area: string, price: string) => `${c} kho tại ${area}. ${price}.`,
+    noPrice: (c: number) =>
+      `WingX cho thuê ${c} kho tại TP.HCM và Đồng Nai, chọn diện tích theo lượng hàng của bạn. Cho WingX biết bạn cần lưu hàng gì để xem kho nào phù hợp.`,
+    withPrice: (c: number, price: string) =>
+      `WingX cho thuê ${c} kho tại TP.HCM và Đồng Nai. Giá từ ${price} đồng/m²/tháng, thuê theo m² hoặc theo pallet, diện tích chia theo nhu cầu.`,
   },
 } as const;
 
@@ -60,6 +60,5 @@ export function warehousesDescription(
   l: Locale = 'en',
 ): string {
   const t = T[l];
-  if (!priceFrom) return t.noPrice(count, t.area);
-  return t.withPrice(count, t.area, t.price(formatNumber(priceFrom, l)));
+  return priceFrom ? t.withPrice(count, formatNumber(priceFrom, l)) : t.noPrice(count);
 }

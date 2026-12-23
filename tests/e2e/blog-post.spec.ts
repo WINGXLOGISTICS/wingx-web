@@ -87,9 +87,8 @@ test('khung báo giá dẫn tới /quote/; Related posts tối đa 3 bài cùng 
 });
 
 test('SEO: tiêu đề, mô tả, canonical', async ({ page }) => {
-  await expect(page).toHaveTitle(
-    'Sample post for tests: preparing warehouse space before Tet | WingX Logistics',
-  );
+  // Ghép đuôi thì quá 65 ký tự nên tiêu đề không có "| WingX Logistics" (SPEC R20 mục 4).
+  await expect(page).toHaveTitle('Sample post for tests: preparing warehouse space before Tet');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
     /^Fixture post used only/,
