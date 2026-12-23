@@ -5,6 +5,8 @@ export const blog = {
   eyebrow: 'WingX blog',
   // Nhi duyệt 18/12/2026.
   title: 'Real numbers and hands-on tips on warehousing and transport.',
+  // Tiêu đề trang trên Google, mỗi ngôn ngữ một tên (SPEC R20 mục 4).
+  metaTitle: 'Logistics blog: warehousing and transport',
   description:
     'Real numbers and hands-on tips on warehousing and transport in Ho Chi Minh City and Dong Nai, from the WingX Logistics team.',
   search: {
@@ -59,6 +61,7 @@ export const blog = {
 const vi: typeof blog = {
   eyebrow: 'Blog WingX',
   title: 'Số liệu thật và kinh nghiệm thực tế về kho bãi, vận tải.',
+  metaTitle: 'Blog logistics: kho bãi, vận tải, hải quan',
   description:
     'Số liệu thật và kinh nghiệm thực tế về kho bãi, vận tải tại TP.HCM và Đồng Nai, do đội WingX Logistics chia sẻ.',
   search: {

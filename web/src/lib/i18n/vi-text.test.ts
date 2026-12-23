@@ -29,9 +29,11 @@ describe('câu đầu trang và mô tả trang', () => {
 
   it('/kho-bai/', () => {
     expect(warehousesDescription(6, 150000, 'vi')).toBe(
-      '6 kho tại TP.HCM và Đồng Nai. Giá thuê từ 150.000 đồng/m²/tháng.',
+      'WingX cho thuê 6 kho tại TP.HCM và Đồng Nai. Giá từ 150.000 đồng/m²/tháng, thuê theo m² hoặc theo pallet, diện tích chia theo nhu cầu.',
     );
-    expect(warehousesDescription(6, null, 'vi')).toMatch(/^6 kho tại TP.HCM và Đồng Nai/);
+    expect(warehousesDescription(6, null, 'vi')).toMatch(
+      /^WingX cho thuê 6 kho tại TP.HCM và Đồng Nai/,
+    );
   });
 
   it('ngày kiểm tra ở ô Key facts', () => {

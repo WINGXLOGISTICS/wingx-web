@@ -17,7 +17,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const blogMeta = (locale: Locale): Metadata =>
   pageMeta({
-    title: 'Blog',
+    title: blogText[locale].metaTitle,
     description: blogText[locale].description,
     path: pagePath('blog', locale),
   });

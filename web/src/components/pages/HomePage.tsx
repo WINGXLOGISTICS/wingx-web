@@ -30,7 +30,9 @@ export async function HomePage({ locale }: { locale: Locale }) {
       {/* SPEC R11: WingX là ai, cho Google và công cụ AI. */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd(settings, site.url)) }}
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(organizationJsonLd(settings, site.url, locale, site.officeHours)),
+        }}
       />
       <Hero locale={locale} />
       <WhyOnePartner locale={locale} />

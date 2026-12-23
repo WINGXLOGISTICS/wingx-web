@@ -88,6 +88,29 @@ export function postLastmod(
   return out;
 }
 
+/**
+ * lastmod cho trang từng kho, từng vị trí tuyển dụng và Chính sách bảo mật (SPEC R20 mục 4): lần sửa
+ * cuối thật trong Sanity, dùng chung cho hai ngôn ngữ. Trang khác không có ngày thật thì không ghi.
+ */
+export function contentLastmod(
+  base: string,
+  data: {
+    warehouses: { slug: string; updatedAt?: string | null }[];
+    jobs: { slug: string; updatedAt?: string | null }[];
+    privacyUpdatedAt?: string | null | undefined;
+  },
+): Record<string, string> {
+  const root = base.replace(/\/+$/, '');
+  const out: Record<string, string> = {};
+  const add = (path: (l: Locale) => string, date: string | null | undefined) => {
+    if (date) for (const l of ['en', 'vi'] as const) out[root + path(l)] = date.slice(0, 10);
+  };
+  for (const w of data.warehouses) add((l) => warehousePath(w.slug, l), w.updatedAt);
+  for (const j of data.jobs) add((l) => jobPath(j.slug, l), j.updatedAt);
+  add((l) => pagePath('privacy', l), data.privacyUpdatedAt);
+  return out;
+}
+
 /** Gắn lastModified (Next xuất thành lastmod) cho URL có ngày; URL khác giữ nguyên. */
 export function withLastmod<T extends { url: string }>(
   entries: T[],

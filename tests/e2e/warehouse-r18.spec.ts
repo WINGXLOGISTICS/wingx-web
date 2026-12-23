@@ -159,7 +159,7 @@ test.describe('trang từng kho', () => {
     await noSeriousAxe(page);
   });
 
-  test('dữ liệu cũ (chưa có ô R18): ẩn khoảng cách và thuê tối thiểu, giữ số diện tích', async ({
+  test('dữ liệu cũ (chưa có ô R18): ẩn khoảng cách, thuê tối thiểu theo mức chung, giữ số diện tích', async ({
     page,
   }) => {
     await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
@@ -167,7 +167,7 @@ test.describe('trang từng kho', () => {
     await expect(page.getByRole('heading', { name: 'Distance to ports and airports' })).toHaveCount(
       0,
     );
-    await expect(page.locator('dl')).not.toContainText('Minimum lease');
+    await expect(page.locator('dl')).toContainText('Minimum lease3 months');
     await expect(page.locator('dl')).toContainText('1,000 m²');
   });
 

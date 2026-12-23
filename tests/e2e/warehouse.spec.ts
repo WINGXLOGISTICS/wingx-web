@@ -16,7 +16,9 @@ test('đủ khối, số liệu lấy từ dữ liệu kho, không có chữ gi�
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Space for your goods, sized to what you store.',
   );
-  await expect(page.getByText('6 warehouses, sized to your needs.')).toBeVisible();
+  await expect(
+    page.getByText('6 warehouses for rent in Ho Chi Minh City and Dong Nai, sized to your needs.'),
+  ).toBeVisible();
   await expect(page.getByText('Storage in 1 of 6 warehouses')).toBeVisible();
   await expect(page.getByRole('region', { name: 'All warehouses' }).locator('article')).toHaveCount(
     6,

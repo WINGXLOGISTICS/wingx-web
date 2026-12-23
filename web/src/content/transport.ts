@@ -3,16 +3,17 @@ import type { Locale } from '../lib/i18n/locales';
 import { shortForm } from '../lib/i18n/glossary';
 
 export const transport = {
-  // Mô tả trang (meta description), Nhi duyệt 19/12/2026 (SPEC R13 mục 6).
+  // Tiêu đề và mô tả trang trên Google (SPEC R20 mục 1).
   meta: {
+    title: 'Truck & container transport in Ho Chi Minh City',
     description:
-      'FCL, LCL, FTL and LTL transport on NorthâSouth routes and across southern Vietnam. Send your route and get a price by email.',
+      'FCL, LCL, FTL and LTL transport from Ho Chi Minh City, on North–South routes and across southern Vietnam. Send your route and get a price by email.',
   },
   hero: {
     eyebrow: 'Transport',
     title: 'Full or shared containers, full or shared trucks. Priced before you book.',
     // Câu ngắn, danh sách dịch vụ, câu mời báo giá (SPEC R18 mục 26, Nhi góp ý 20/12/2026).
-    lead: 'One transport team for NorthâSouth routes and across southern Vietnam:',
+    lead: 'One transport team for North–South routes and across southern Vietnam:',
     points: [
       'FCL – full container',
       'LCL – shared container',
@@ -76,15 +77,16 @@ export const transport = {
     lead: 'Send your route today. A named coordinator replies with a price as soon as possible.',
     cta: 'Get a quote',
   },
-  page: { title: 'Transport & Express', service: 'Transport', step: 'STEP', yes: 'YES', no: 'NO' },
+  page: { service: 'Transport', step: 'STEP', yes: 'YES', no: 'NO' },
 };
 
 export type TransportText = typeof transport;
 
 const vi: TransportText = {
   meta: {
+    title: 'Dịch vụ vận tải hàng hóa TP.HCM, tuyến Bắc Nam',
     description:
-      'Vận chuyển hàng nguyên container, hàng lẻ, thuê nguyên xe và ghép xe khắp phía Nam và tuyến Bắc Nam. Gửi tuyến đường, nhận báo giá qua email.',
+      'Vận chuyển hàng nguyên container, hàng lẻ, thuê nguyên xe và ghép xe từ TP.HCM, tuyến Bắc Nam và khắp phía Nam. Gửi tuyến đường, nhận báo giá qua email.',
   },
   hero: {
     eyebrow: 'Vận tải',
@@ -153,7 +155,7 @@ const vi: TransportText = {
     lead: 'Gửi tuyến đường ngay hôm nay. Điều phối viên của WingX sẽ báo giá sớm nhất có thể.',
     cta: 'Nhận báo giá',
   },
-  page: { title: 'Vận tải', service: 'Vận tải hàng hóa', step: 'BƯỚC', yes: 'CÓ', no: 'KHÔNG' },
+  page: { service: 'Vận tải hàng hóa', step: 'BƯỚC', yes: 'CÓ', no: 'KHÔNG' },
 };
 
 export const transportText: Record<Locale, TransportText> = { en: transport, vi };

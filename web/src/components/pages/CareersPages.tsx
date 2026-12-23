@@ -201,17 +201,26 @@ export async function jobParams() {
 async function findJob(params: JobProps['params'], locale: Locale) {
   const { slug } = await params;
   const { jobs, settings, privacy } = await getSiteData(locale);
-  return { job: jobs.find((j) => j.slug === slug) ?? null, settings, privacy };
+  return {
+    job: jobs.find((j) => j.slug === slug) ?? null,
+    otherJobs: sortJobs(jobs).filter((j) => j.slug !== slug),
+    settings,
+    privacy,
+  };
 }
 
 export async function jobMeta({ params }: JobProps, locale: Locale): Promise<Metadata> {
   const { job } = await findJob(params, locale);
   if (!job) return {};
-  return pageMeta({ title: job.title, description: job.summary, path: jobPath(job.slug, locale) });
+  return pageMeta({
+    title: careersText[locale].job.metaTitle(job.title),
+    description: job.summary,
+    path: jobPath(job.slug, locale),
+  });
 }
 
 export async function JobPage({ params, locale }: JobProps & { locale: Locale }) {
-  const { job, settings, privacy } = await findJob(params, locale);
+  const { job, otherJobs, settings, privacy } = await findJob(params, locale);
   if (!job) notFound();
   const all = careersText[locale];
   const t = all.job;
@@ -307,6 +316,18 @@ export async function JobPage({ params, locale }: JobProps & { locale: Locale })
               {t.apply}
             </a>
           </div>
+          {otherJobs.length > 0 && (
+            <nav aria-labelledby="also-open" className={styles.also}>
+              <p id="also-open" className="muted">
+                {t.alsoOpen}
+              </p>
+              {otherJobs.map((j) => (
+                <a key={j.slug} className={styles.textLink} href={jobPath(j.slug, locale)}>
+                  {j.title}
+                </a>
+              ))}
+            </nav>
+          )}
           <a className={styles.textLink} href={home}>
             {t.others}
           </a>

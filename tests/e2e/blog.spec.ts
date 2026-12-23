@@ -73,7 +73,7 @@ test.describe('/en/blog/', () => {
   });
 
   test('SEO: tiêu đề, canonical', async ({ page }) => {
-    await expect(page).toHaveTitle('Blog | WingX Logistics');
+    await expect(page).toHaveTitle('Logistics blog: warehousing and transport | WingX Logistics');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/en\/blog\/$/);
   });
 });

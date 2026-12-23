@@ -31,7 +31,6 @@ export const detail = {
     security: 'Security',
     loading: 'Loading',
     cargo: 'Cargo',
-    rentFrom: 'Rent from',
     systems: 'Systems',
     area: 'Area',
     minLease: 'Minimum lease',
@@ -47,8 +46,6 @@ export const detail = {
   view: 'View warehouse',
 };
 
-export const month = (n: number) => `${n} month${n === 1 ? '' : 's'}`;
-
 export const landing = {
   hero: {
     eyebrow: 'Warehouse network',
@@ -57,8 +54,8 @@ export const landing = {
     // Không ghi ngày kiểm tra trong câu này (Nhi, 19/12/2026); số quá 60 ngày vẫn tự ẩn.
     lead: (count: number, priceFrom?: number | null, area?: number) =>
       (area
-        ? `${count} warehouses, each with about ${formatNumber(area, 'en')} m² free, or sized to your needs.`
-        : `${count} warehouses, sized to your needs.`) +
+        ? `${count} warehouses for rent in Ho Chi Minh City and Dong Nai, each with about ${formatNumber(area, 'en')} m² free, or sized to your needs.`
+        : `${count} warehouses for rent in Ho Chi Minh City and Dong Nai, sized to your needs.`) +
       // SPEC R13 mục 4: giá từ, lấy từ bảng giá.
       (priceFrom ? ` From ${formatNumber(priceFrom, 'en')} VND/m² a month.` : '') +
       ' Pick the services you need and we show the warehouses that offer them.',
@@ -85,10 +82,14 @@ export const landing = {
     lead: 'Every plan has the same named coordinator. You only pay for what you use.',
     cta: 'Get a quote',
   },
-  meta: { title: 'Warehouses', service: 'Warehouse rental' },
+  // Tiêu đề trang nêu dịch vụ và địa danh (SPEC R20 mục 1).
+  meta: {
+    title: 'Warehouse rental in Ho Chi Minh City & Dong Nai',
+    service: 'Warehouse rental',
+  },
 };
 
-const en = { detail, month, landing };
+const en = { detail, landing };
 export type WarehouseText = typeof en;
 
 const vi: WarehouseText = {
@@ -118,7 +119,6 @@ const vi: WarehouseText = {
       security: 'An ninh',
       loading: 'Bốc xếp',
       cargo: 'Loại hàng',
-      rentFrom: 'Thuê tối thiểu',
       systems: 'Hệ thống',
       area: 'Diện tích',
       minLease: 'Thời gian thuê tối thiểu',
@@ -131,16 +131,15 @@ const vi: WarehouseText = {
     others: 'Các kho khác trong mạng lưới',
     view: 'Xem kho',
   },
-  month: (n: number) => `${n} tháng`,
   landing: {
     hero: {
       eyebrow: 'Mạng lưới kho',
       title: 'Kho cho hàng của bạn, diện tích vừa đúng nhu cầu.',
       lead: (count: number, priceFrom?: number | null, area?: number) =>
         (area
-          ? `${count} kho, mỗi kho còn trống khoảng ${formatNumber(area, 'vi')} m², hoặc chia theo nhu cầu.`
-          : `${count} kho, diện tích chia theo nhu cầu.`) +
-        (priceFrom ? ` Giá thuê từ ${formatNumber(priceFrom, 'vi')} đồng/m²/tháng.` : '') +
+          ? `WingX cho thuê ${count} kho tại TP.HCM và Đồng Nai, mỗi kho còn trống khoảng ${formatNumber(area, 'vi')} m², hoặc chia theo nhu cầu.`
+          : `WingX cho thuê ${count} kho tại TP.HCM và Đồng Nai, diện tích chia theo nhu cầu.`) +
+        (priceFrom ? ` Giá từ ${formatNumber(priceFrom, 'vi')} đồng/m²/tháng.` : '') +
         ' Chọn dịch vụ bạn cần, WingX sẽ chỉ ra những kho đáp ứng.',
     },
     filter: {
@@ -162,7 +161,7 @@ const vi: WarehouseText = {
       lead: 'Gói nào cũng có một điều phối viên riêng. Bạn chỉ trả tiền cho phần mình dùng.',
       cta: 'Nhận báo giá',
     },
-    meta: { title: 'Kho bãi', service: 'Cho thuê kho' },
+    meta: { title: 'Dịch vụ cho thuê kho bãi TP.HCM, Đồng Nai', service: 'Cho thuê kho' },
   },
 };
 

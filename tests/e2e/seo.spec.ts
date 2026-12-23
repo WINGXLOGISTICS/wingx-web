@@ -62,6 +62,25 @@ test('trang 404, đã gửi, lỗi có đủ thẻ chia sẻ, bản Việt có c
   }
 });
 
+// SPEC R20 mục 1 và 4.
+test('mọi trang trong sitemap có tiêu đề riêng, trang dịch vụ tối đa 65 ký tự', async ({
+  request,
+}) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const paths = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  const seen = new Map<string, string>();
+  for (const p of paths) {
+    const html = await (await request.get(p)).text();
+    const title = html.match(/<title>([^<]*)<\/title>/)![1]!.replace(/&amp;/g, '&');
+    expect(seen.get(title), `${p}: "${title}" trùng tiêu đề`).toBeUndefined();
+    seen.set(title, p);
+    if (/^\/(en\/)?(warehouse|transport|all-in-one|quote|kho-bai|van-tai|tron-goi)\//.test(p)) {
+      expect(title.length, `${p}: ${title}`).toBeLessThanOrEqual(65);
+      expect(meta(html, 'name', 'description')!.length, p).toBeLessThanOrEqual(160);
+    }
+  }
+});
+
 test('trang chủ có tiêu đề mới', async ({ request }) => {
   const html = await (await request.get('/en/')).text();
   expect(html).toContain(
