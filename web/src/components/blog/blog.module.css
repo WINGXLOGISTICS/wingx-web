@@ -325,7 +325,7 @@
   flex-direction: column;
 }
 
-/* SPEC R16 mục 2: nút "Load more posts" */
+/* SPEC R16 mục 2: nút "Load more" */
 .more {
   align-self: center;
   margin-top: var(--wx-space-32);

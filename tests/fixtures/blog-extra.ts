@@ -1,5 +1,5 @@
 // 11 bài mẫu thêm cho test danh sách blog (bài 02 có thêm khối số liệu của SPEC R17) (SPEC R16 mục 1, 2): đủ 12 bài tiếng Anh để thử
-// "Load more posts", tìm kiếm ra bài thứ 12 và nút "Most read". Chỉ dùng khi WINGX_FIXTURE=home.
+// "Load more", tìm kiếm ra bài thứ 12 và nút "Most read". Chỉ dùng khi WINGX_FIXTURE=home.
 // Ngày đăng đều trước bài mẫu chính (18/12/2026), nên bài mẫu chính vẫn mới nhất.
 
 const TITLES = [

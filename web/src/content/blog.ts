@@ -19,7 +19,7 @@ export const blog = {
   recommended: 'Recommended',
   // SPEC R16 mục 1, 2, 8.
   sort: { label: 'Sort posts', newest: 'Newest', mostRead: 'Most read' },
-  more: (left: number) => `Load more posts (${left} left)`,
+  more: 'Load more',
   follow: {
     title: 'Follow WingX Logistics',
     body: 'Get new posts and market updates on LinkedIn and Facebook.',
@@ -72,7 +72,7 @@ const vi: typeof blog = {
   allPosts: 'Tất cả bài',
   recommended: 'Nên đọc',
   sort: { label: 'Sắp xếp bài', newest: 'Mới nhất', mostRead: 'Đọc nhiều' },
-  more: (left: number) => `Xem thêm bài (còn ${left} bài)`,
+  more: 'Xem thêm',
   follow: {
     title: 'Theo dõi WingX Logistics',
     body: 'Nhận bài mới và tin thị trường trên LinkedIn và Facebook.',
