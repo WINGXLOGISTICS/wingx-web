@@ -23,7 +23,9 @@ export function footerLines(s: SiteSettings | null, l: Locale = 'en'): string[] 
   if (!s) return [];
   const t = LABELS[l];
   const one = (v: string | null | undefined) => v?.replace(/\s*,?\s*\n\s*/g, ', ').trim() || null;
-  const company = [one(s.legalName), s.taxCode ? `${t.tax} ${s.taxCode.trim()}` : null]
+  // Bản Việt ghi tên pháp nhân tiếng Việt (SPEC R21 mục 5); chưa có thì dùng tên đăng ký tiếng Anh.
+  const name = (l === 'vi' ? one(s.legalNameVi) : null) ?? one(s.legalName);
+  const company = [name, s.taxCode ? `${t.tax} ${s.taxCode.trim()}` : null]
     .filter(Boolean)
     .join(', ');
   return [

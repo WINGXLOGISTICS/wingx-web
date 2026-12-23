@@ -2065,3 +2065,33 @@ Xong khi:
 - [ ] Nhi duyệt tiêu đề, mô tả và chữ hỏi đáp.
 - [ ] Mọi trang trong sitemap có tiêu đề riêng; trang dịch vụ tối đa 65 ký tự (có test).
 - [ ] validator.schema.org không báo lỗi ở trang chủ, `/kho-bai/` và một trang kho sau khi lên web thật.
+
+## R21: Trang pháp lý, giấy phép, sửa trang bảo mật (Nhi duyệt nội dung 23/12/2026)
+
+Luật Thương mại điện tử 122/2025 (Điều 11, 16) và Nghị định 248/2026 (Điều 4, 5, 6, 7, 17) yêu cầu web công khai thông tin công ty, điều khoản sử dụng, cách tiếp nhận khiếu nại kèm thời hạn, giấy phép của ngành nghề có điều kiện, và khách tìm thấy các nội dung này từ trang chủ. Nhi duyệt chữ và số ngày trên bản demo 23/12/2026; đổi chữ hay số phải có Nhi duyệt lại.
+
+Nhi chốt 23/12/2026: "Quản lý vận hành" xem lại khi khách chưa đồng ý; dịch vụ xác nhận qua email được; WingX luôn là bên ký hợp đồng; người đại diện đồng ý để tên và bản chụp giấy phép trên web.
+
+1. **Điều khoản sử dụng:** `/dieu-khoan-su-dung/` và `/en/terms/`. Cuối trang là "Thông tin công ty", neo `#company`.
+2. **Phản ánh và khiếu nại:** `/khieu-nai/` và `/en/complaints/`. Bảng thời hạn trên điện thoại xếp mỗi vấn đề thành một khối, không cuộn ngang. Tên form và chủ đề lấy đúng chữ của trang Liên hệ.
+   - Chữ hai trang nằm trong code (`web/src/content/legal.ts`) vì ít đổi. Tên công ty, mã số thuế, địa chỉ, số giấy phép, hotline, email lấy từ Sanity "Thông tin chung"; ô nào trống thì bỏ dòng đó.
+   - **Ngày đăng:** `LEGAL_UPDATED` trong `content/legal.ts`. Trống thì web thật chưa có hai trang và chân trang chưa trỏ tới; staging và máy hiện bản xem trước, không index, không vào sitemap. Sửa chữ lần nào thì đổi ngày lần đó.
+   - Đây là hai chỗ duy nhất, cùng yêu cầu về dữ liệu cá nhân ở mục 5, được ghi thời hạn trả lời. Nơi khác vẫn không hứa.
+   - "Giá ghi trên website là giá tham khảo." là câu pháp lý, ngoại lệ của phép kiểm chữ R18 mục 7.
+3. **Chân trang:** hàng dưới có 4 đường dẫn theo thứ tự: Thông tin công ty, Điều khoản sử dụng, Phản ánh và khiếu nại, Chính sách bảo mật (Company details, Terms of use, Feedback and complaints, Privacy policy). Đường dẫn bảo mật cũ chuyển vào đây, không lặp. Điện thoại xếp 2 cột.
+4. **Giấy phép vận tải** trên `/van-tai/` và `/en/transport/`, ngay trên Hỏi đáp, neo `#licences`. Ảnh nhỏ tải khi cuộn tới, ảnh lớn chỉ tải khi bấm; đóng bằng Esc, nút Đóng hoặc bấm ra ngoài. Chỉ dùng bản đã in chìm "Bản công khai trên wingx-logistics.vn", không đưa bản gốc vào repo. Danh sách trong `content/transport.ts` để sau này thêm giấy tờ hóa chất và hàng nguy hiểm; chưa có file thì web không nhắc tới.
+5. **Chính sách bảo mật:**
+   - Bản Việt ghi tên công ty bằng tiếng Việt (code).
+   - Chữ trong Sanity sửa bằng `scripts/r21-privacy.mjs`, mặc định chạy thử: nói rõ web dùng Umami; bỏ dòng "Tin nhắn liên hệ: 12 tháng" nằm nhầm ở mục nơi lưu dữ liệu; thay "sớm nhất có thể" bằng 2 ngày làm việc để trả lời, 10 ngày để xem hoặc sửa, 15 ngày để rút lại đồng ý, 20 ngày để xóa (Nghị định 356/2025, Điều 5), áp dụng cả mục ứng viên và form liên hệ; địa chỉ trụ sở bản Anh.
+   - Câu về Umami ghi "không lưu địa chỉ IP **trong dữ liệu thống kê**", khác bản demo ("không lưu địa chỉ IP"). Tài liệu của Umami (umami.is/privacy, đọc 23/12/2026) nói dữ liệu thống kê không có địa chỉ IP, nhưng nhật ký vận hành và bảo mật của họ có thể có.
+6. **Không công khai:** số căn cước, ngày sinh, địa chỉ nhà, email riêng của người đại diện; tên chủ kho.
+
+Phát hành (khi Nhi nói rõ), theo thứ tự ở docs/RUNBOOK.md, mục "Trang pháp lý".
+
+Còn chờ, không chặn: file giấy tờ hóa chất và hàng nguy hiểm; người tư vấn luật đọc lại; ngày đăng.
+
+Xong khi:
+
+- [ ] Nhi duyệt nội dung trên bản xem trước.
+- [ ] Web thật có 4 trang mới, chân trang đủ 4 đường dẫn ở mọi trang, sitemap có 4 trang mới.
+- [ ] Trang bảo mật hai ngôn ngữ không còn "sớm nhất có thể", không còn câu "không dùng công cụ phân tích".

@@ -149,6 +149,10 @@ test('chính sách bảo mật tiếng Việt (bản nháp ở máy)', async ({ 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chính sách bảo mật');
   await expect(page.getByRole('heading', { name: 'Phạm vi của chính sách' })).toBeVisible();
   await expect(page.getByText('Cập nhật ngày 18/12/2026')).toBeVisible();
+  // SPEC R21 mục 5: bản Việt dùng tên pháp nhân tiếng Việt.
+  await expect(page.locator('main')).toContainText(
+    'Công ty Cổ phần Đầu tư WingX, mã số thuế 0319776319',
+  );
 });
 
 // SPEC R14 mục 7: /vi/blog/ chỉ có bài tiếng Việt; bài nối hai chiều với bản tiếng Anh.

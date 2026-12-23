@@ -153,6 +153,29 @@ Không có file seed. Số trên trang (dải số ở Transport, About us) nh�
 - Duyệt: điền "Người duyệt" và "Ngày duyệt", bấm Publish, rồi dựng lại web thật (tag mới hoặc chạy workflow `deploy` với target production). Trang, link ở chân trang, link ở form báo giá và dòng trong sitemap cùng hiện.
 - Sửa nội dung sau này: sửa trong Studio, đổi "Ngày cập nhật", dựng lại web.
 
+## Trang pháp lý: phát hành và sửa (SPEC R21)
+
+Phát hành lần đầu, khi Nhi nói rõ:
+
+1. Điền ngày đăng vào `LEGAL_UPDATED` (`web/src/content/legal.ts`), ví dụ `'2026-12-31'`, gộp cùng bản phát hành rồi gắn tag.
+2. Web thật có trang mới rồi mới sửa chữ trong Sanity. Chạy thử, đọc phần TRƯỚC và SAU:
+
+   ```bash
+   node scripts/r21-privacy.mjs --date 2026-12-31
+   ```
+
+3. Nhi tạo token Editor trong sanity.io/manage, tự dán vào terminal rồi ghi thật. Script lưu bản sao vào `backups/` trước khi ghi. Web thật tự dựng lại sau 3–4 phút.
+
+   ```bash
+   SANITY_WRITE_TOKEN=... node scripts/r21-privacy.mjs --date 2026-12-31 --write
+   ```
+
+4. Xóa token trong sanity.io/manage. Mở `/chinh-sach-bao-mat/` và `/en/privacy/` kiểm tra ngày và chữ mới.
+
+Script báo "chữ trong Sanity khác lúc viết script": có người đã sửa trong Studio, xem lại rồi sửa `EDITS` hoặc sửa tay trong Studio.
+
+Sửa chữ sau này: Nhi duyệt chữ mới, sửa `content/legal.ts`, đổi `LEGAL_UPDATED` theo ngày phát hành. Thay ảnh giấy phép: đổi tên file trong `web/public/licences/`, vì trình duyệt giữ ảnh cũ 1 năm.
+
 ## Chữ hai ngôn ngữ trong Sanity (SPEC R14 mục 4)
 
 Từ R14, ô chữ của kho, dịch vụ vận tải, số liệu, địa chỉ công ty và Privacy là ô `{ en, vi }`, hiện cạnh nhau trong Studio. Ô tiếng Việt trống thì Studio cảnh báo (vẫn Publish được), web tiếng Việt dùng tạm bản tiếng Anh, và log dựng web có dòng `i18n: N ô Sanity chưa có bản tiếng Việt: ...` để bổ sung.

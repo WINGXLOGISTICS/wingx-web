@@ -42,6 +42,8 @@ export const pageNames = {
   blog: 'Blog',
   careers: 'Careers',
   contact: 'Contact',
+  terms: 'Terms of use',
+  complaints: 'Feedback and complaints',
 };
 
 type NavLink = { label: string; href: string };
@@ -264,6 +266,9 @@ const chrome = {
   // Chân trang mẫu 1 (SPEC R18 mục 5): tiêu đề cột.
   footerServices: 'Services',
   footerCompany: 'Company',
+  // Hàng dưới chân trang (SPEC R21).
+  footerLegal: 'Legal',
+  companyDetails: 'Company details',
   // Nút liên hệ nổi (SPEC R18 mục 4).
   float: 'Contact WingX',
   servicesFrom: (price: string) => `From ${price} VND/m²/month`,
@@ -299,6 +304,8 @@ const vi: HomeText = {
     blog: 'Blog',
     careers: 'Tuyển dụng',
     contact: 'Liên hệ',
+    terms: 'Điều khoản sử dụng',
+    complaints: 'Phản ánh và khiếu nại',
   },
   nav: {
     services: 'Dịch vụ',
@@ -517,6 +524,8 @@ const vi: HomeText = {
     social: 'WingX trên mạng xã hội',
     footerServices: 'Dịch vụ',
     footerCompany: 'Công ty',
+    footerLegal: 'Thông tin pháp lý',
+    companyDetails: 'Thông tin công ty',
     float: 'Liên hệ WingX',
     servicesFrom: (price: string) => `Từ ${price} đồng/m²/tháng`,
   },

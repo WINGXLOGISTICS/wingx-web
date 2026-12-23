@@ -27,6 +27,14 @@ describe('sitemapUrls', () => {
     );
   });
 
+  it('Điều khoản và Khiếu nại chỉ có trong sitemap khi đã có ngày đăng (SPEC R21)', () => {
+    const root = 'https://wingx-logistics.vn';
+    const urls = sitemapUrls(root, [], false, undefined, [], true);
+    expect(urls).toContain(`${root}/en/terms/`);
+    expect(urls).toContain(`${root}/en/complaints/`);
+    expect(sitemapUrls(root, []).join()).not.toMatch(/terms|complaints/);
+  });
+
   it('vị trí đang Open có trang riêng; trang sent, error không có (SPEC R15)', () => {
     const urls = sitemapUrls('https://wingx-logistics.vn', [], false, undefined, [
       'marketing-intern',
@@ -89,6 +97,7 @@ describe('withLastmod (SPEC R16 mục 7)', () => {
         ],
         jobs: [{ slug: 'marketing-intern', updatedAt: '2026-12-20T07:09:55Z' }],
         privacyUpdatedAt: '2026-12-18',
+        legalUpdatedAt: '2026-12-24',
       }),
     ).toEqual({
       [`${root}/en/warehouse/an-suong/`]: '2026-12-20',
@@ -97,6 +106,10 @@ describe('withLastmod (SPEC R16 mục 7)', () => {
       [`${root}/tuyen-dung/marketing-intern/`]: '2026-12-20',
       [`${root}/en/privacy/`]: '2026-12-18',
       [`${root}/chinh-sach-bao-mat/`]: '2026-12-18',
+      [`${root}/en/terms/`]: '2026-12-24',
+      [`${root}/dieu-khoan-su-dung/`]: '2026-12-24',
+      [`${root}/en/complaints/`]: '2026-12-24',
+      [`${root}/khieu-nai/`]: '2026-12-24',
     });
   });
 

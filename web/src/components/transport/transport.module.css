@@ -189,6 +189,67 @@
   color: var(--wx-error);
 }
 
+/* Giấy phép công khai (SPEC R21 mục 4): chữ bên trái, ảnh nhỏ bên phải. */
+.licence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--wx-space-32) var(--wx-space-64);
+  align-items: start;
+}
+
+.licenceText {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.licenceFacts {
+  margin: 0;
+}
+
+.licenceFacts > div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: var(--wx-space-4) var(--wx-space-24);
+  padding: var(--wx-space-12) 0;
+  border-top: 1px solid var(--wx-midnight-20);
+  line-height: 1.5;
+}
+
+.licenceFacts dt {
+  color: var(--wx-text-secondary);
+}
+
+.licenceFacts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.licenceBtn {
+  align-self: flex-start;
+}
+
+.licenceThumb {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--wx-line);
+  border-radius: var(--wx-radius-small);
+  background: var(--wx-surface-raised);
+  cursor: zoom-in;
+}
+
+.licenceThumb img,
+.licenceFull img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Chừa hàng trên cho nút Đóng, ảnh không bị nút che. */
+.licenceFull {
+  padding-top: 76px;
+}
+
 @media (max-width: 900px) {
   .hero,
   .heroSolo {
@@ -198,5 +259,20 @@
 
   .h1 {
     font-size: 31px;
+  }
+
+  .licence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .licenceThumb {
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .licenceFacts > div {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--wx-space-16);
   }
 }

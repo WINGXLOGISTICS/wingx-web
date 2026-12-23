@@ -1,6 +1,18 @@
 // Chữ trang Transport & Express (TrLanding1.dc.html). Danh sách dịch vụ nằm trong Sanity.
+import type { LicenceImage, LicenceItem } from '../components/transport/Licences';
 import type { Locale } from '../lib/i18n/locales';
 import { shortForm } from '../lib/i18n/glossary';
+
+/**
+ * Bản chụp đã in chìm "Bản công khai trên wingx-logistics.vn". Hosting cho trình duyệt giữ ảnh 1 năm:
+ * thay ảnh thì đổi tên file.
+ */
+const ROAD_LICENCE: LicenceImage = {
+  thumb: '/licences/road-transport-792665629-520.webp',
+  full: '/licences/road-transport-792665629-1100.webp',
+  width: 1100,
+  height: 1555,
+};
 
 export const transport = {
   // Tiêu đề và mô tả trang trên Google (SPEC R20 mục 1).
@@ -69,6 +81,25 @@ export const transport = {
         title: 'Chilled, frozen or pharma',
         yes: false,
         text: 'Outside our service. We specialise in dry cargo at normal temperature.',
+      },
+    ],
+  },
+  // Giấy phép công khai (SPEC R21 mục 4). Số giấy phép và tên công ty lấy từ Sanity "Thông tin chung".
+  // Giấy tờ khác (khi có bản chụp) thêm thành mục mới trong danh sách.
+  licences: {
+    close: 'Close',
+    items: (company: string, number: string): LicenceItem[] => [
+      {
+        title: 'Licensed to carry freight by road',
+        text: `${company} holds a Vietnamese licence for road freight transport.`,
+        rows: [
+          ['Licence number', number],
+          ['Issued', '12 November 2026'],
+          ['Issued by', 'Ho Chi Minh City Department of Construction'],
+        ],
+        view: 'View the licence (in Vietnamese)',
+        alt: `Copy of road freight transport licence ${number}`,
+        image: ROAD_LICENCE,
       },
     ],
   },
@@ -147,6 +178,23 @@ const vi: TransportText = {
         title: 'Hàng mát, hàng đông lạnh hoặc dược phẩm',
         yes: false,
         text: 'Ngoài phạm vi dịch vụ. WingX chuyên hàng khô ở nhiệt độ thường.',
+      },
+    ],
+  },
+  licences: {
+    close: 'Đóng',
+    items: (company, number) => [
+      {
+        title: 'Giấy phép kinh doanh vận tải',
+        text: `${company} được cấp phép kinh doanh vận tải hàng hóa bằng xe ô tô.`,
+        rows: [
+          ['Số giấy phép', number],
+          ['Ngày cấp', '12/11/2026'],
+          ['Nơi cấp', 'Sở Xây dựng Thành phố Hồ Chí Minh'],
+        ],
+        view: 'Xem bản chụp giấy phép',
+        alt: `Bản chụp giấy phép kinh doanh vận tải bằng xe ô tô số ${number}`,
+        image: ROAD_LICENCE,
       },
     ],
   },

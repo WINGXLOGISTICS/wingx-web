@@ -34,6 +34,12 @@ describe('footerLines', () => {
     ]);
   });
 
+  it('bản Việt dùng tên pháp nhân tiếng Việt (SPEC R21 mục 5)', () => {
+    const s = { ...base, legalName: 'SAMPLE JSC', legalNameVi: 'Công ty Mẫu', taxCode: '01' };
+    expect(footerLines(s, 'vi')).toEqual(['Công ty Mẫu, mã số thuế 01']);
+    expect(footerLines(s, 'en')).toEqual(['SAMPLE JSC, Tax code 01']);
+  });
+
   it('ô trống thì không hiện, không có chữ giữ chỗ', () => {
     expect(footerLines({ ...base, address: 'Số 2 Đường C' })).toEqual(['Office: Số 2 Đường C']);
     expect(footerLines({ ...base, headOffice: '  ' })).toEqual([]);
