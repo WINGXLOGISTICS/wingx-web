@@ -77,6 +77,9 @@ export function ApplyForm({
     const started = el.querySelector<HTMLInputElement>('input[name="started_at"]');
     if (started) started.value = String(Date.now());
     el.noValidate = true;
+    // CV chọn trước khi JavaScript chạy thì không có sự kiện change: đọc ngay từ ô file.
+    const chosen = el.querySelector<HTMLInputElement>('input[name="cv"]')?.files?.[0];
+    if (chosen) void takeCv(chosen);
   }, []);
 
   useEffect(() => {
@@ -86,11 +89,15 @@ export function ApplyForm({
   const check = (info: CvInfo) =>
     form.current ? validateApplication(toInput(form.current), info) : [];
 
-  async function onFile(e: ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
+  async function takeCv(file: File | undefined) {
     setFileName(file?.name ?? '');
     const info = await readCv(file);
     setCv(info);
+    return info;
+  }
+
+  async function onFile(e: ChangeEvent<HTMLInputElement>) {
+    const info = await takeCv(e.target.files?.[0]);
     if (tried) setErrors(check(info));
   }
 
