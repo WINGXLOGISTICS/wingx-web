@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { homeText } from '@/content/home';
 import { allInOneText } from '@/content/all-in-one';
+import { faqText } from '@/content/faq';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedPath, pagePath } from '@/lib/i18n/routes';
 import { quoteHref } from '@/lib/quote-link';
 import { WarehouseCards } from '@/components/aio/WarehouseCards';
 import styles from '@/components/aio/aio.module.css';
 import { InvoiceStage } from '@/components/shared/InvoiceStage';
+import { FaqSection } from '@/components/shared/Faq';
 import { Plans } from '@/components/shared/Plans';
 import { planItems } from '@/content/plans';
 import { ServicePicker } from '@/components/shared/ServicePicker';
@@ -21,7 +23,7 @@ import { serviceTitle } from '@/lib/transport-view';
 // Thân trang trọn gói, dùng chung cho /all-in-one/ và /vi/tron-goi/ (SPEC R14).
 export const allInOneMeta = (locale: Locale): Metadata =>
   pageMeta({
-    title: allInOneText[locale].page.title,
+    title: allInOneText[locale].meta.title,
     description: allInOneText[locale].meta.description,
     path: pagePath('allInOne', locale),
   });
@@ -29,6 +31,7 @@ export const allInOneMeta = (locale: Locale): Metadata =>
 export async function AllInOnePage({ locale }: { locale: Locale }) {
   const { warehouses, transportServices } = await getSiteData(locale);
   const allInOne = allInOneText[locale];
+  const faq = faqText[locale];
   const { hero, invoice, warehouse, transport, port, plans } = allInOne;
   const path = pagePath('allInOne', locale);
   // Tên dịch vụ vận tải lấy từ Sanity (FCL, LCL...): viết đủ ngay dưới tiêu đề khối Vận tải
@@ -136,6 +139,8 @@ export async function AllInOnePage({ locale }: { locale: Locale }) {
           items={planItems(warehouses.length, locale)}
           locale={locale}
         />
+        {/* SPEC R20 mục 2. */}
+        <FaqSection eyebrow={faq.eyebrow} title={faq.allInOne.title} items={faq.allInOne.items} />
       </>
     </>
   );

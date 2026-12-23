@@ -1059,7 +1059,7 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
    - **Trang kho:** câu ở mục 4.
    - **`/about/`, `/transport/`, `/all-in-one/`:** câu viết tay, Nhi duyệt:
      - about: "WingX Logistics gives SMEs in Ho Chi Minh City and Dong Nai one contact for warehousing, transport and customs, with prices shown before you book."
-     - transport: "FCL, LCL, FTL and LTL transport on NorthâSouth routes and across southern Vietnam. Send your route and get a price by email."
+     - transport: "FCL, LCL, FTL and LTL transport on North–South routes and across southern Vietnam. Send your route and get a price by email."
      - all-in-one: "Storage, transport and customs clearance from one team, on one monthly invoice, for SMEs in southern Vietnam."
    - Mô tả dài 70 đến 160 ký tự (có test).
 7. **Chưa làm trong R13: mục hỏi đáp (FAQ).** Làm khi sheet Leads có ít nhất 10 lead thật có ghi chú, để lấy câu hỏi thật. Không bịa câu hỏi.
@@ -1967,7 +1967,7 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
     - Trên 900 px giữ tab như cũ. Một component (`ServicePicker`), một nguồn dữ liệu, mỗi lúc chỉ một cây DOM. Không có JavaScript: hiện đủ các khung như cũ. Khối này chưa có link sâu chọn sẵn dịch vụ (hash hay tham số), nên không có gì phải giữ.
 26. **Trang Vận tải, đầu trang** (Nhi góp ý 20/12/2026: "Page vận tải phần giới thiệu trên cùng nên có bullet point các dịch vụ"). Câu giới thiệu dài một dòng với 4 thuật ngữ viết đủ đổi thành một câu ngắn, danh sách gạch đầu dòng (`<ul>`) rồi câu mời báo giá. Nút báo giá và link "Xem tất cả dịch vụ" giữ nguyên.
     - Bản Việt: "Một đội vận tải lo cả tuyến Bắc – Nam lẫn khu vực phía Nam:" / FCL – hàng nguyên container / LCL – hàng lẻ ghép container / FTL – thuê nguyên xe / LTL – hàng lẻ ghép xe / "Gửi tuyến đường, WingX báo giá qua email." Dùng ngoại lệ danh sách ngắn ở R14 mục 8.
-    - Bản Anh: "One transport team for NorthâSouth routes and across southern Vietnam:" / FCL – full container / LCL – shared container / FTL – full truck / LTL – shared truck / "Send your route and get a price by email."
+    - Bản Anh: "One transport team for North–South routes and across southern Vietnam:" / FCL – full container / LCL – shared container / FTL – full truck / LTL – shared truck / "Send your route and get a price by email."
 
 ### Nhi đã chốt (20/12/2026, "Duyệt, theo mặc định")
 
@@ -2037,3 +2037,29 @@ Tiêu chí xong:
 - [ ] Gõ bản nháp không gọi dựng lại.
 - [ ] Publish liền nhiều lần trong 1 phút chỉ dựng 1 lần.
 - [ ] Web thật luôn dựng từ tag `v*` mới nhất.
+
+## R20: SEO trên trang dịch vụ (Nhi đồng ý 23/12/2026)
+
+Audit 23/12/2026: kỹ thuật và tốc độ tốt, nhưng tiêu đề trang dịch vụ quá chung ("Kho bãi | WingX Logistics"), trang dịch vụ mỏng và chưa có hỏi đáp, schema thiếu trường. R20 thay R13 mục 6 (mô tả trang Vận tải, Trọn gói, trang Kho và từng kho) và R13 mục 7 (hỏi đáp chờ 10 lead).
+
+1. **Tiêu đề và mô tả trang** (chỉ thẻ trên Google, không đổi H1, menu, breadcrumb):
+   - Tiêu đề nêu dịch vụ và địa danh. Đuôi "| WingX Logistics" chỉ ghép khi cả câu tối đa 65 ký tự (`brandedTitle`).
+   - Trang từng kho dựng từ Sanity (`lib/warehouse-seo.ts`): dịch vụ, tên kho, khu vực, tỉnh thành; bản Việt ghi "Bình Dương cũ". Mô tả: khu vực, giá từ, diện tích, thời gian thuê, điểm gần nhất, tối đa 160 ký tự.
+   - Câu dẫn `/kho-bai/` nói rõ "cho thuê kho tại TP.HCM và Đồng Nai".
+2. **Hỏi đáp** trên Kho bãi, Vận tải, Trọn gói, hai ngôn ngữ, 4 đến 6 câu mỗi trang (`content/faq.ts`), kiểu gập mở như trang Tra cứu, chữ nằm trong HTML dựng sẵn.
+   - Chỉ trả lời điều đã có trên web, SPEC hoặc Sanity. Số kho, giá từ, thời gian thuê, khoảng cách, tuyến, cách tính giá lấy từ Sanity; thiếu thì bỏ câu đó.
+   - Không nói WingX có fulfillment, không hứa thời gian phản hồi, không nêu tên chủ kho.
+3. **Schema:**
+   - Organization: điện thoại +84, `addressLocality`, `areaServed`, bản Việt dùng `legalNameVi`. `openingHoursSpecification` chờ Nhi chốt giờ (`site.officeHours`; hồ sơ Google ghi 8:00–17:00, trang Tuyển dụng ghi 9:00–18:00). Không có `geo` vì chưa kiểm được tọa độ đúng số 22C.
+   - Trang từng kho: thêm `Service` có khu vực (dòng đang hiện trên trang) và giá từ. Kho là của chủ kho đối tác nên không khai LocalBusiness hay chi nhánh.
+4. **Blog, link, sitemap:**
+   - Hai trang Blog và trang tuyển dụng hai ngôn ngữ có tiêu đề khác nhau. Không sửa tiêu đề bài trong Sanity, không đổi schema `post`.
+   - Link trong bài viết đủ tên miền của web thành link nội bộ, có `/` cuối, mở cùng tab (`contentHref`).
+   - `/contact/` chuyển 301 sang `/en/contact/`.
+   - Trang một vị trí tuyển dụng có link tới các vị trí khác đang tuyển. Sitemap có `lastmod` cho từng kho, từng vị trí, chính sách bảo mật theo lần sửa cuối trong Sanity.
+
+Xong khi:
+
+- [ ] Nhi duyệt tiêu đề, mô tả và chữ hỏi đáp.
+- [ ] Mọi trang trong sitemap có tiêu đề riêng; trang dịch vụ tối đa 65 ký tự (có test).
+- [ ] validator.schema.org không báo lỗi ở trang chủ, `/kho-bai/` và một trang kho sau khi lên web thật.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   articleJsonLd,
+  brandedTitle,
   breadcrumbJsonLd,
   lowestRate,
   serviceJsonLd,
@@ -8,6 +9,8 @@ import {
   OG_IMAGE,
   organizationJsonLd,
   pageMeta,
+  phoneE164,
+  postalAddress,
   postOgImage,
   siteDescription,
   warehouseOgImage,
@@ -109,6 +112,19 @@ describe('pageMeta', () => {
     expect(
       'Warehouse & transport in Ho Chi Minh City | WingX Logistics'.length,
     ).toBeLessThanOrEqual(60);
+  });
+
+  // SPEC R20 mục 4: tiêu đề bài dài thì bỏ đuôi tên web để Google không cắt chữ.
+  it('ghép đuôi mà quá 65 ký tự thì bỏ đuôi, og và twitter theo cùng tiêu đề', () => {
+    const at65 = 'a'.repeat(65 - ' | WingX Logistics'.length);
+    expect(brandedTitle(at65)).toBe(`${at65} | WingX Logistics`);
+    expect(brandedTitle(`${at65}a`)).toBe(`${at65}a`);
+
+    const long = 'How to choose a warehouse by product type in Vietnam';
+    const m = pageMeta({ title: long, description: 'd', path: '/en/blog/x/' });
+    expect(m.title).toEqual({ absolute: long });
+    expect(m.openGraph?.title).toBe(long);
+    expect(m.twitter?.title).toBe(long);
   });
 
   it('dùng ảnh riêng khi có', () => {
@@ -258,14 +274,19 @@ describe('organizationJsonLd', () => {
       logo: 'https://wingx-logistics.vn/logo.svg',
       image: 'https://wingx-logistics.vn/og.png',
       email: 'info@wingx-logistics.vn',
-      telephone: '0389001004',
+      telephone: '+84389001004',
       legalName: 'WINGX INVESTMENT JOINT STOCK COMPANY',
       taxID: '0319776319',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '22C Dong Xoai, Tan Binh Ward, Ho Chi Minh City, Vietnam',
+        streetAddress: '22C Dong Xoai, Tan Binh Ward',
+        addressLocality: 'Ho Chi Minh City',
         addressCountry: 'VN',
       },
+      areaServed: [
+        { '@type': 'City', name: 'Ho Chi Minh City' },
+        { '@type': 'AdministrativeArea', name: 'Dong Nai' },
+      ],
       sameAs: [
         'https://www.linkedin.com/company/wingx-logistics/',
         'https://www.facebook.com/wingxlogistics/',
@@ -303,7 +324,60 @@ describe('organizationJsonLd', () => {
       url: 'https://wingx-logistics.vn/',
       logo: 'https://wingx-logistics.vn/logo.svg',
       image: 'https://wingx-logistics.vn/og.png',
+      areaServed: [
+        { '@type': 'City', name: 'Ho Chi Minh City' },
+        { '@type': 'AdministrativeArea', name: 'Dong Nai' },
+      ],
     });
+  });
+
+  // SPEC R20 mục 3.
+  it('bản Việt: tên pháp nhân, thành phố và khu vực tiếng Việt; chưa có tên Việt thì dùng tên Anh', () => {
+    const root = 'https://wingx-logistics.vn';
+    const viSettings = {
+      ...full,
+      legalNameVi: 'Công ty Cổ phần Đầu tư WingX',
+      address: '22C Đồng Xoài, Phường Tân Bình, Thành phố Hồ Chí Minh, Việt Nam',
+    };
+    expect(organizationJsonLd(viSettings, root, 'vi')).toMatchObject({
+      legalName: 'Công ty Cổ phần Đầu tư WingX',
+      address: {
+        streetAddress: '22C Đồng Xoài, Phường Tân Bình',
+        addressLocality: 'Thành phố Hồ Chí Minh',
+      },
+      areaServed: [{ name: 'TP. Hồ Chí Minh' }, { name: 'Đồng Nai' }],
+    });
+    expect(organizationJsonLd(viSettings, root, 'en').legalName).toBe(full.legalName);
+    expect(organizationJsonLd(full, root, 'vi').legalName).toBe(full.legalName);
+  });
+
+  it('giờ mở cửa chỉ có khi đã cấp; không bao giờ có geo khi chưa kiểm được', () => {
+    const root = 'https://wingx-logistics.vn';
+    expect(organizationJsonLd(full, root)).not.toHaveProperty('openingHoursSpecification');
+    expect(organizationJsonLd(full, root)).not.toHaveProperty('geo');
+    const hours = { days: ['Monday', 'Saturday'], opens: '08:00', closes: '17:00' };
+    expect(organizationJsonLd(full, root, 'en', hours).openingHoursSpecification).toEqual({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Saturday'],
+      opens: '08:00',
+      closes: '17:00',
+    });
+  });
+
+  it('phoneE164: số trong nước đổi sang +84, số đã có mã nước giữ nguyên', () => {
+    expect(phoneE164('0389 001 004')).toBe('+84389001004');
+    expect(phoneE164('+84 389 001 004')).toBe('+84389001004');
+    expect(phoneE164('')).toBeUndefined();
+    expect(phoneE164(null)).toBeUndefined();
+  });
+
+  it('postalAddress: địa chỉ một phần thì không đoán thành phố', () => {
+    expect(postalAddress('22C Dong Xoai')).toEqual({
+      '@type': 'PostalAddress',
+      streetAddress: '22C Dong Xoai',
+      addressCountry: 'VN',
+    });
+    expect(postalAddress(' ')).toBeUndefined();
   });
 
   it('không có alternateName (Nhi bỏ tên cũ, 19/12/2026)', () => {
@@ -408,6 +482,17 @@ describe('serviceJsonLd (SPEC R13)', () => {
         },
       },
     });
+  });
+
+  // SPEC R20 mục 3: kho của chủ kho đối tác chỉ là nơi có dịch vụ.
+  it('trang từng kho: khu vực là địa điểm đang hiện trên trang, không phải LocalBusiness', () => {
+    const ld = serviceJsonLd(
+      { ...base, place: 'Song Than 1 Industrial Park, Di An' },
+      'https://wingx-logistics.vn',
+    );
+    expect(ld['@type']).toBe('Service');
+    expect(ld.areaServed).toEqual({ '@type': 'Place', name: 'Song Than 1 Industrial Park, Di An' });
+    expect(JSON.stringify(ld)).not.toContain('LocalBusiness');
   });
 
   it('không có giá thì bỏ offers', () => {

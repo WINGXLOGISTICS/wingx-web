@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import { quoteHref } from '@/lib/quote-link';
 import type { WarehousePriceTable } from '@wingx/pricing';
-import { warehouseLead, type LeadInput } from '@/lib/page-lead';
-import { lowestRate, pageMeta, warehouseOgImage } from '@/lib/seo';
+import type { LeadInput } from '@/lib/page-lead';
+import { lowestRate, pageMeta, serviceJsonLd, warehouseOgImage } from '@/lib/seo';
+import { warehouseDescription, warehouseRentName, warehouseTitle } from '@/lib/warehouse-seo';
+import { isChemical } from '@/lib/faq-data';
 import { notFound } from 'next/navigation';
 import { homeText } from '@/content/home';
 import { warehouseText } from '@/content/warehouse';
@@ -19,7 +21,8 @@ import { warehouseName } from '@/lib/warehouse-label';
 import { serviceLabel } from '@/lib/warehouse-services';
 import { distanceView } from '@/lib/distance-view';
 import { glossaryNote } from '@/lib/i18n/glossary';
-import { BreadcrumbLd } from '@/components/shared/JsonLd';
+import { BreadcrumbLd, JsonLd } from '@/components/shared/JsonLd';
+import { site } from '@/lib/site';
 
 // Thân trang một kho, dùng chung cho /warehouse/<slug>/ và /vi/kho-bai/<slug>/ (SPEC R14).
 type Props = { params: Promise<{ slug: string }> };
@@ -46,14 +49,25 @@ const leadInput = (w: Warehouse, table: WarehousePriceTable | null): LeadInput =
   distances: w.hubDistances.length ? null : w.distances,
 });
 
+/** Dữ liệu cho tiêu đề, mô tả và schema dịch vụ (SPEC R20 mục 1, 3): đúng số đang hiện trên trang. */
+const seoInput = (w: Warehouse, table: WarehousePriceTable | null) => ({
+  name: w.name,
+  locality: w.locality,
+  region: w.region,
+  area: w.area,
+  chemical: isChemical(w),
+  priceFrom: lowestRate(table),
+  flexible: Boolean(w.areaNote),
+  leaseMonths: w.minLeaseMonths ?? table?.durationBands[0] ?? null,
+  hubs: w.hubDistances,
+});
+
 export async function warehouseMeta({ params }: Props, locale: Locale): Promise<Metadata> {
   const { warehouse: w, priceTable } = await find(params, locale);
-  const { detail } = warehouseText[locale];
-  // SPEC R13 mục 6: câu có số; chưa có số nào thì giữ mô tả cũ.
-  const lead = warehouseLead(leadInput(w, priceTable), new Date(), locale);
+  const seo = seoInput(w, priceTable);
   return pageMeta({
-    title: detail.title(w.name),
-    description: lead || [w.short, w.area].filter(Boolean).join('. ') + '.',
+    title: warehouseTitle(seo, locale),
+    description: warehouseDescription(seo, locale),
     path: warehousePath(w.slug, locale),
     image: warehouseOgImage(w.photos, w.name),
   });
@@ -67,6 +81,7 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
   const rentFrom = priceTable?.durationBands[0];
   const name = detail.title(w.name);
   const dist = distanceView(w, locale);
+  const seo = seoInput(w, priceTable);
   // Dịch vụ: ô mới serviceTags; dữ liệu cũ chưa có thì dùng danh sách cũ.
   const services = w.serviceTags.length
     ? w.serviceTags.map((c) => ({ name: serviceLabel(c, locale), code: null }))
@@ -97,6 +112,21 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
           { name, path: here(w.slug) },
         ]}
         locale={locale}
+      />
+      {/* SPEC R20 mục 3: dịch vụ cho thuê kho của WingX tại kho này, không phải chi nhánh. */}
+      <JsonLd
+        data={serviceJsonLd(
+          {
+            name: warehouseRentName(w.name, seo.chemical, locale),
+            serviceType: 'Warehousing',
+            path: here(w.slug),
+            description: warehouseDescription(seo, locale),
+            priceFrom: seo.priceFrom,
+            place: w.area ?? w.region,
+          },
+          site.url,
+          locale,
+        )}
       />
       <>
         <div className={`wrap ${styles.head}`}>

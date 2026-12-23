@@ -1,4 +1,6 @@
 // Cấu hình theo môi trường. Danh sách biến: .env.example.
+import type { OfficeHours } from './seo';
+
 const env = process.env.SITE_ENV ?? 'local';
 
 export const site = {
@@ -9,4 +11,9 @@ export const site = {
   email: 'info@wingx-logistics.vn',
   /** Zalo Official Account WingX Logistics (đã xác thực 21/12/2026). Mọi nút "Nhắn Zalo" mở OA này. */
   zaloOa: 'https://zalo.me/2893928297919693138',
+  /**
+   * Giờ mở cửa văn phòng cho dữ liệu có cấu trúc (SPEC R20 mục 3). null = chưa khai: hồ sơ Google ghi
+   * 8:00–17:00 còn trang Tuyển dụng ghi 9:00–18:00, chờ Nhi chốt rồi mới điền.
+   */
+  officeHours: null as OfficeHours | null,
 } as const;

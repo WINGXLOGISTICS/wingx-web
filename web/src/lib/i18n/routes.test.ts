@@ -162,6 +162,25 @@ describe('contentHref', () => {
     expect(contentHref('/blog/topic/customs/', 'vi')).toBe('/en/blog/topic/customs/');
   });
 
+  // SPEC R20 mục 4: link viết đủ tên miền, hoặc thiếu / cuối, về thẳng địa chỉ cuối cùng.
+  it('link đủ tên miền của web thành link nội bộ, thêm / cuối, giữ query và neo', () => {
+    const site = 'https://wingx-logistics.vn';
+    expect(contentHref(`${site}/en/blog/some-post`, 'en')).toBe('/en/blog/some-post/');
+    expect(contentHref(`${site}/blog/some-post/`, 'en')).toBe('/en/blog/some-post/');
+    expect(contentHref(`${site}/blog/bai-x`, 'vi')).toBe('/blog/bai-x/');
+    expect(contentHref(`http://www.wingx-logistics.vn/kho-bai?a=1#b`, 'vi')).toBe(
+      '/kho-bai/?a=1#b',
+    );
+    expect(contentHref(site, 'vi')).toBe('/');
+    expect(contentHref(`${site}?utm_source=x`, 'vi')).toBe('/?utm_source=x');
+    expect(contentHref('/blog/bai-x#muc-2', 'vi')).toBe('/blog/bai-x/#muc-2');
+    expect(contentHref('/contact', 'en')).toBe('/en/contact/');
+    expect(contentHref(`${site}/og.png`, 'en')).toBe('/og.png');
+    expect(contentHref('https://wingx-logistics.vn.example.com/x', 'en')).toBe(
+      'https://wingx-logistics.vn.example.com/x',
+    );
+  });
+
   it('trang tiếng Anh: /vi/... về địa chỉ tiếng Việt ở gốc', () => {
     expect(contentHref('/vi/kho-bai/', 'en')).toBe('/kho-bai/');
   });

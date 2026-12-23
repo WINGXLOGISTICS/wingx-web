@@ -1,0 +1,55 @@
+/* Hỏi đáp gập mở: trang Tra cứu và các trang dịch vụ (SPEC R20 mục 2). Chỉ dùng token --wx-*. */
+
+.section {
+  align-items: start;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-12);
+}
+
+.item {
+  border-bottom: 1px solid var(--wx-midnight-20);
+}
+
+.item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--wx-space-16);
+  min-height: 44px;
+  padding: 20px 0;
+  font-size: 18px;
+  font-weight: 500;
+  /* Câu hỏi hai dòng: không để một chữ đứng riêng ở dòng cuối. */
+  text-wrap: balance;
+  cursor: pointer;
+  list-style: none;
+}
+
+.item summary::-webkit-details-marker {
+  display: none;
+}
+
+.chev {
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.item[open] .chev {
+  transform: rotate(180deg);
+}
+
+.item p {
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chev {
+    transition: none;
+  }
+}

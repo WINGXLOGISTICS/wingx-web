@@ -23,8 +23,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^vi/?$ / [R=301,L]
   RewriteRule ^vi/(.*)$ /$1 [R=301,L]
   # Không có / cuối thì thêm luôn, để chỉ chuyển một lần (rà sau phát hành 20/12/2026).
-  RewriteRule ^(warehouse|transport|all-in-one|about|quote|tracking|privacy|careers)/?$ /en/$1/ [R=301,L]
-  RewriteRule ^(warehouse|transport|all-in-one|about|quote|tracking|privacy|careers)(/.*)$ /en/$1$2 [R=301,L]
+  RewriteRule ^(warehouse|transport|all-in-one|about|quote|tracking|privacy|careers|contact)/?$ /en/$1/ [R=301,L]
+  RewriteRule ^(warehouse|transport|all-in-one|about|quote|tracking|privacy|careers|contact)(/.*)$ /en/$1$2 [R=301,L]
   RewriteRule ^blog/topic/(.*)$ /en/blog/topic/$1 [R=301,L]
   # END chuyển địa chỉ cũ
 

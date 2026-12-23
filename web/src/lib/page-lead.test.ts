@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { about } from '../content/about';
-import { allInOne } from '../content/all-in-one';
-import { transport } from '../content/transport';
+import { allInOneText } from '../content/all-in-one';
+import { quoteText } from '../content/quote';
+import { transportText } from '../content/transport';
+import { warehouseText } from '../content/warehouse';
 import { warehouseLead, warehousesDescription } from './page-lead';
+import { brandedTitle } from './seo';
 
 // SPEC R13 mục 4–6: câu đầu trang và mô tả trang có số, dựng từ dữ liệu Sanity.
 const now = new Date('2026-12-19T10:00:00+07:00');
@@ -58,31 +61,41 @@ describe('warehousesDescription', () => {
   // SPEC R18 mục 17: không còn nói diện tích trống (rà sau phát hành 20/12/2026).
   it('số kho, khu vực, giá từ; không nhắc diện tích trống', () => {
     expect(warehousesDescription(6, 150000)).toBe(
-      '6 warehouses in Ho Chi Minh City and Dong Nai. From 150,000 VND/m² a month.',
+      '6 warehouses for rent in Ho Chi Minh City and Dong Nai. From 150,000 VND/m² a month, by the m² or by the pallet, sized to your needs.',
     );
   });
 
   it('thiếu giá thì bỏ phần đó', () => {
     expect(warehousesDescription(6, null)).toBe(
-      '6 warehouses in Ho Chi Minh City and Dong Nai, sized to what you store. Tell us your cargo and see which can take it.',
+      '6 warehouses for rent in Ho Chi Minh City and Dong Nai, sized to what you store. Tell us your cargo and see which can take it.',
     );
   });
 });
 
-describe('mô tả trang viết tay (Nhi duyệt 19/12/2026)', () => {
-  it('đúng chữ đã duyệt, dài 70 đến 160 ký tự', () => {
+describe('mô tả trang viết tay', () => {
+  it('About đúng chữ Nhi duyệt 19/12/2026', () => {
     expect(about.meta.description).toBe(
       'WingX Logistics gives SMEs in Ho Chi Minh City and Dong Nai one contact for warehousing, transport and customs, with prices shown before you book.',
     );
-    expect(transport.meta.description).toBe(
-      'FCL, LCL, FTL and LTL transport on NorthâSouth routes and across southern Vietnam. Send your route and get a price by email.',
-    );
-    expect(allInOne.meta.description).toBe(
-      'Storage, transport and customs clearance from one team, on one monthly invoice, for SMEs in southern Vietnam.',
-    );
-    for (const d of [about, transport, allInOne].map((c) => c.meta.description)) {
-      expect(d.length).toBeGreaterThanOrEqual(70);
-      expect(d.length).toBeLessThanOrEqual(160);
+  });
+
+  // SPEC R20 mục 1.
+  it('trang dịch vụ, cả hai ngôn ngữ: tiêu đề kèm đuôi tối đa 65 ký tự, mô tả 110 đến 160', () => {
+    for (const l of ['en', 'vi'] as const) {
+      const metas = [
+        { ...warehouseText[l].landing.meta, description: warehousesDescription(6, 150000, l) },
+        transportText[l].meta,
+        allInOneText[l].meta,
+        ...(l === 'en' ? [quoteText.en.quote.meta] : []),
+      ];
+      for (const m of metas) {
+        const title = brandedTitle(m.title);
+        expect(title, m.title).toMatch(/ \| WingX Logistics$/);
+        expect(title.length, title).toBeLessThanOrEqual(65);
+        expect(m.title, m.title).toMatch(/TP\.HCM|Ho Chi Minh City|quote/);
+        expect(m.description.length, m.description).toBeGreaterThanOrEqual(110);
+        expect(m.description.length, m.description).toBeLessThanOrEqual(160);
+      }
     }
   });
 });

@@ -142,7 +142,17 @@ const EN_ONLY_SEGMENTS = new Set([
   'tracking',
   'privacy',
   'careers',
+  'contact',
 ]);
+
+/** Link viết đủ tên miền của web thật. Biên tập viên hay chép nguyên địa chỉ từ thanh trình duyệt. */
+const OWN_ORIGIN = /^https?:\/\/(?:www\.)?wingx-logistics\.vn(?=[/?#]|$)/i;
+
+/** Địa chỉ trang (không phải file, API, Studio) thiếu / cuối thì thêm, để khỏi qua một lần chuyển 301. */
+const withSlash = (path: string) =>
+  path.endsWith('/') || /\.[a-z0-9]+$/i.test(path) || /^\/(?:api|studio)\//.test(path)
+    ? path
+    : `${path}/`;
 
 /**
  * Link nội bộ trong nội dung Sanity (bài blog) theo địa chỉ R18 (SPEC R18 mục 2). Nội dung cũ viết
@@ -150,17 +160,20 @@ const EN_ONLY_SEGMENTS = new Set([
  * - "/vi/..." → "/..." (bản Việt ở gốc).
  * - Trang chỉ có bản Anh trước R18 ("/quote/", "/blog/topic/...") → "/en/...".
  * - Trang tiếng Anh: "/" và "/blog/..." → "/en/..." (nay hai địa chỉ này là bản Việt).
+ * - Link đủ tên miền của web ("https://wingx-logistics.vn/blog/x") → link nội bộ, có / cuối (SPEC R20).
  * Link ngoài, mailto, tel, neo, file tĩnh và địa chỉ đã đúng giữ nguyên.
  */
-export function contentHref(href: string, l: Locale): string {
+export function contentHref(raw: string, l: Locale): string {
+  const own = raw.replace(OWN_ORIGIN, '');
+  const href = own !== raw && !own.startsWith('/') ? `/${own}` : own;
   if (!href.startsWith('/') || href.startsWith('//')) return href;
   const cut = href.search(/[?#]/);
-  const path = cut === -1 ? href : href.slice(0, cut);
+  const path = withSlash(cut === -1 ? href : href.slice(0, cut));
   const rest = cut === -1 ? '' : href.slice(cut);
-  if (path === '/en' || path.startsWith('/en/')) return href;
-  if (path === '/vi' || path.startsWith('/vi/')) return `${path.slice(3) || '/'}${rest}`;
+  if (path.startsWith('/en/')) return `${path}${rest}`;
+  if (path.startsWith('/vi/')) return `${path.slice(3)}${rest}`;
   const first = path.split('/')[1] ?? '';
   const enOnly = EN_ONLY_SEGMENTS.has(first) || path.startsWith('/blog/topic/');
   const enHome = l === 'en' && (path === '/' || first === 'blog');
-  return enOnly || enHome ? `/en${path}${rest}` : href;
+  return `${enOnly || enHome ? '/en' : ''}${path}${rest}`;
 }

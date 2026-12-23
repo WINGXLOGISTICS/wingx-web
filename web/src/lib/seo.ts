@@ -38,8 +38,17 @@ export const OG_IMAGE: OgImage = {
   alt: 'WingX Logistics: warehousing and transport in Ho Chi Minh City and Dong Nai',
 };
 
+/** Google cắt tiêu đề ở khoảng 60 đến 65 ký tự (SPEC R20 mục 1). */
+export const MAX_TITLE = 65;
+
+/** "<title> | WingX Logistics". Ghép xong dài quá MAX_TITLE thì bỏ đuôi, giữ nguyên tên trang (SPEC R20). */
+export function brandedTitle(title: string): string {
+  const full = `${title} | ${SITE_NAME}`;
+  return full.length <= MAX_TITLE ? full : title;
+}
+
 interface PageMetaInput {
-  /** Tên trang; ghép thành "<title> | WingX Logistics" trừ khi absoluteTitle. */
+  /** Tên trang; ghép đuôi bằng brandedTitle trừ khi absoluteTitle. */
   title: string;
   absoluteTitle?: boolean;
   description: string;
@@ -69,9 +78,10 @@ export function pageMeta({
   image = OG_IMAGE,
   counterpart,
 }: PageMetaInput): Metadata {
-  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+  const fullTitle = absoluteTitle ? title : brandedTitle(title);
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    // Tiêu đề không có đuôi phải khai absolute, nếu không khung ở app/layout.tsx tự ghép lại.
+    title: fullTitle === title ? { absolute: title } : title,
     description,
     alternates: alternatesFor(
       path,
@@ -148,6 +158,8 @@ export interface OrgSettings {
   email: string;
   hotline: string | null;
   legalName: string | null;
+  /** Tên pháp nhân tiếng Việt, dùng cho bản Việt (SPEC R20 mục 3). */
+  legalNameVi?: string | null;
   taxCode: string | null;
   address: string | null;
   linkedinUrl: string | null;
@@ -160,13 +172,59 @@ export const orgId = (root: string) => `${root}/#organization`;
 /** Chữ một dòng, bỏ khoảng trắng thừa; rỗng thì undefined để JSON bỏ ô đó. */
 const clean = (v: string | null | undefined) => v?.replace(/\s+/g, ' ').trim() || undefined;
 
+/** Số điện thoại dạng quốc tế: "0389001004" → "+84389001004". Số đã có mã nước thì chỉ bỏ khoảng trắng. */
+export function phoneE164(v: string | null | undefined): string | undefined {
+  const digits = v?.replace(/[^\d+]/g, '');
+  if (!digits) return undefined;
+  return digits.startsWith('0') ? `+84${digits.slice(1)}` : digits;
+}
+
+/**
+ * PostalAddress từ dòng địa chỉ trong Sanity ("số nhà đường, phường, thành phố, Việt Nam"):
+ * phần cuối trước tên nước là thành phố (SPEC R20 mục 3).
+ */
+export function postalAddress(line: string | null | undefined) {
+  const text = clean(line);
+  if (!text) return undefined;
+  const parts = text.split(/\s*,\s*/).filter((p) => !/^vi[eệ]t\s?nam$/i.test(p));
+  const city = parts.length > 1 ? parts.pop() : undefined;
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: parts.join(', '),
+    ...(city ? { addressLocality: city } : {}),
+    addressCountry: 'VN',
+  };
+}
+
+/** Khu vực WingX phục vụ, dùng chung cho Organization và Service. */
+const servedAreas = (l: Locale) => {
+  const [city, province] =
+    l === 'vi' ? ['TP. Hồ Chí Minh', 'Đồng Nai'] : ['Ho Chi Minh City', 'Dong Nai'];
+  return [
+    { '@type': 'City', name: city },
+    { '@type': 'AdministrativeArea', name: province },
+  ];
+};
+
+/** Giờ mở cửa văn phòng cho schema: các ngày trong tuần (tên schema.org) và giờ dạng 24h. */
+export interface OfficeHours {
+  days: readonly string[];
+  opens: string;
+  closes: string;
+}
+
 /**
  * Schema Organization ở trang chủ (SPEC R11): WingX là ai, lấy từ siteSettings.
  * Ô trống thì bỏ. Không có alternateName (Nhi bỏ tên cũ, 19/12/2026).
+ * Không có geo: chưa kiểm được tọa độ đúng số nhà 22C (SPEC R20 mục 3).
  */
-export function organizationJsonLd(s: OrgSettings | null, siteUrl: string) {
+export function organizationJsonLd(
+  s: OrgSettings | null,
+  siteUrl: string,
+  l: Locale = 'en',
+  hours: OfficeHours | null = null,
+) {
   const root = siteUrl.replace(/\/+$/, '');
-  const address = clean(s?.address);
   const sameAs = [s?.linkedinUrl, s?.facebookUrl, s?.gbpUrl].filter(
     (u): u is string => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u.trim()),
   );
@@ -180,10 +238,19 @@ export function organizationJsonLd(s: OrgSettings | null, siteUrl: string) {
     logo: `${root}/logo.svg`,
     image: `${root}${OG_IMAGE.url}`,
     email: clean(s?.email),
-    telephone: clean(s?.hotline),
-    legalName: clean(s?.legalName),
+    telephone: phoneE164(s?.hotline),
+    legalName: (l === 'vi' ? clean(s?.legalNameVi) : undefined) ?? clean(s?.legalName),
     taxID: clean(s?.taxCode),
-    address: address && { '@type': 'PostalAddress', streetAddress: address, addressCountry: 'VN' },
+    address: postalAddress(s?.address),
+    areaServed: servedAreas(l),
+    openingHoursSpecification: hours
+      ? {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: hours.days,
+          opens: hours.opens,
+          closes: hours.closes,
+        }
+      : undefined,
     sameAs: sameAs.length ? sameAs.map((u) => u.trim()) : undefined,
   };
   // Bỏ hẳn ô rỗng khỏi object, không để key mang giá trị undefined.
@@ -230,12 +297,17 @@ interface ServiceInput {
   description: string;
   /** Giá từ, VND/m²/tháng chưa VAT (chỉ dịch vụ kho). */
   priceFrom?: number | null;
+  /**
+   * Trang từng kho (SPEC R20 mục 3): dòng khu vực đang hiện trên trang. Kho là của chủ kho đối tác
+   * nên chỉ là nơi có dịch vụ, không khai chi nhánh hay LocalBusiness của WingX.
+   */
+  place?: string | null;
 }
 
 /** Schema Service cho trang dịch vụ (SPEC R13), trỏ về Organization qua @id. */
 export function serviceJsonLd(s: ServiceInput, siteUrl: string, l: Locale = 'en') {
   const root = siteUrl.replace(/\/+$/, '');
-  const areas = l === 'vi' ? ['TP. Hồ Chí Minh', 'Đồng Nai'] : ['Ho Chi Minh City', 'Dong Nai'];
+  const place = clean(s.place);
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -245,10 +317,7 @@ export function serviceJsonLd(s: ServiceInput, siteUrl: string, l: Locale = 'en'
     description: s.description,
     inLanguage: l,
     provider: { '@id': orgId(root) },
-    areaServed: [
-      { '@type': 'City', name: areas[0] },
-      { '@type': 'AdministrativeArea', name: areas[1] },
-    ],
+    areaServed: place ? { '@type': 'Place', name: place } : servedAreas(l),
     ...(s.priceFrom
       ? {
           offers: {

@@ -2,7 +2,13 @@ import type { MetadataRoute } from 'next';
 import { getPostTranslations, getSiteData } from '@/lib/sanity';
 import { site } from '@/lib/site';
 import { privacyState } from '@/lib/privacy';
-import { postLastmod, sitemapUrls, withLanguages, withLastmod } from '@/lib/sitemap';
+import {
+  contentLastmod,
+  postLastmod,
+  sitemapUrls,
+  withLanguages,
+  withLastmod,
+} from '@/lib/sitemap';
 import { topicCounts } from '@/lib/blog';
 
 // Xuất tĩnh thành /sitemap.xml lúc build (SPEC R7).
@@ -21,5 +27,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries = withLanguages(urls, site.url, { posts: await getPostTranslations() });
   // SPEC R16 mục 7: trang bài có lastmod theo ngày cập nhật của từng bản.
   const { posts: viPosts } = await getSiteData('vi');
-  return withLastmod(entries, postLastmod(site.url, { en: posts, vi: viPosts }));
+  return withLastmod(entries, {
+    ...postLastmod(site.url, { en: posts, vi: viPosts }),
+    // SPEC R20 mục 4: kho, vị trí tuyển dụng, chính sách bảo mật theo lần sửa cuối trong Sanity.
+    ...contentLastmod(site.url, { warehouses, jobs, privacyUpdatedAt: privacy?.updatedAt }),
+  });
 }

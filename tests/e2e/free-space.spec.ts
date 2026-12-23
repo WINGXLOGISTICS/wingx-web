@@ -15,7 +15,9 @@ test('trang kho: diện tích có ngày kiểm tra', async ({ page }) => {
 test('/en/warehouse/: có kho ghi diện tích bằng chữ thì đoạn đầu không có số', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-20T09:00:00+07:00'));
   await page.goto('/en/warehouse/');
-  await expect(page.locator('.lead').first()).toContainText('6 warehouses, sized to your needs.');
+  await expect(page.locator('.lead').first()).toContainText(
+    '6 warehouses for rent in Ho Chi Minh City and Dong Nai, sized to your needs.',
+  );
   await expect(page.locator('.lead').first()).not.toContainText('m² free');
 });
 

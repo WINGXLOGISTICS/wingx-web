@@ -4,6 +4,13 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Tiêu đề và mô tả trên Google của trang Kho bãi, Vận tải, Trọn gói, 6 trang kho và trang báo giá bản Anh nêu rõ dịch vụ và địa danh, ví dụ "Dịch vụ cho thuê kho bãi TP.HCM, Đồng Nai", "Cho thuê kho Sóng Thần 1, Dĩ An, Bình Dương cũ". Tiêu đề lớn trên trang giữ nguyên. Câu dẫn trang Kho nói rõ WingX cho thuê kho tại TP.HCM và Đồng Nai (SPEC R20).
+- Trang Kho bãi, Vận tải, Trọn gói có mục hỏi đáp (5 đến 6 câu, tiếng Việt và tiếng Anh). Giá từ, thời gian thuê, khoảng cách, tuyến lấy từ Sanity (SPEC R20).
+- Dữ liệu cho Google: thông tin công ty có điện thoại +84, thành phố, khu vực phục vụ, bản Việt dùng tên pháp nhân tiếng Việt; mỗi trang kho có dịch vụ cho thuê kho kèm khu vực và giá từ. Sitemap có ngày cập nhật cho trang kho, vị trí tuyển dụng, chính sách bảo mật (SPEC R20).
+- Blog: tiêu đề bài dài thì bỏ đuôi "| WingX Logistics" để Google không cắt chữ; hai trang Blog và trang tuyển dụng hai ngôn ngữ có tiêu đề khác nhau; link tới bài khác của WingX mở cùng tab và đi thẳng, không qua chuyển hướng (SPEC R20).
+- `/contact/` chuyển sang `/en/contact/` thay vì báo không tìm thấy. Trang một vị trí tuyển dụng có link tới các vị trí khác đang tuyển (SPEC R20).
+- Trang Vận tải bản Anh: sửa chữ lỗi mã "North–South" ở câu đầu trang.
+
 ## v1.14.6 (23/12/2026)
 
 - Nút xem thêm ở trang blog chỉ còn chữ "Load more" (bản Việt: "Xem thêm"), không hiện số bài còn lại (Nhi, 23/12/2026).

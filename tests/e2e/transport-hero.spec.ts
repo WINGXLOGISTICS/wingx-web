@@ -20,7 +20,7 @@ const cases = [
   },
   {
     path: '/en/transport/',
-    intro: 'One transport team for NorthâSouth routes and across southern Vietnam:',
+    intro: 'One transport team for North–South routes and across southern Vietnam:',
     items: [
       'FCL – full container',
       'LCL – shared container',

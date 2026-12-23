@@ -2,10 +2,11 @@
 import type { Locale } from '../lib/i18n/locales';
 
 export const allInOne = {
-  // Mô tả trang (meta description), Nhi duyệt 19/12/2026 (SPEC R13 mục 6).
+  // Tiêu đề và mô tả trang trên Google (SPEC R20 mục 1).
   meta: {
+    title: 'All-in-one logistics in Ho Chi Minh City',
     description:
-      'Storage, transport and customs clearance from one team, on one monthly invoice, for SMEs in southern Vietnam.',
+      'Storage, transport, customs clearance and container haulage from one team, on one monthly invoice, for SMEs in Ho Chi Minh City and Dong Nai.',
   },
   hero: {
     eyebrow: 'All in one',
@@ -62,15 +63,16 @@ export const allInOne = {
     lead: 'Every plan has the same named coordinator. You only pay for what you use.',
     cta: 'Get a quote',
   },
-  page: { title: 'All in one', service: 'All in one logistics' },
+  page: { service: 'All in one logistics' },
 };
 
 export type AllInOneText = typeof allInOne;
 
 const vi: AllInOneText = {
   meta: {
+    title: 'Dịch vụ logistics trọn gói TP.HCM, Đồng Nai',
     description:
-      'Lưu kho, vận tải và thông quan do một đội lo, gộp trong một hóa đơn mỗi tháng, dành cho doanh nghiệp vừa và nhỏ ở phía Nam.',
+      'Lưu kho, vận tải, thông quan và kéo container do một đội lo, gộp trong một hóa đơn mỗi tháng, cho doanh nghiệp vừa và nhỏ ở TP.HCM và Đồng Nai.',
   },
   hero: {
     eyebrow: 'Trọn gói',
@@ -124,7 +126,7 @@ const vi: AllInOneText = {
     lead: 'Gói nào cũng có một điều phối viên riêng. Bạn chỉ trả tiền cho phần mình dùng.',
     cta: 'Nhận báo giá',
   },
-  page: { title: 'Trọn gói', service: 'Logistics trọn gói' },
+  page: { service: 'Logistics trọn gói' },
 };
 
 export const allInOneText: Record<Locale, AllInOneText> = { en: allInOne, vi };

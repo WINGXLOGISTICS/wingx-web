@@ -430,6 +430,19 @@
   box-shadow: var(--wx-shadow-e1);
 }
 
+/* Vị trí khác đang tuyển (SPEC R20 mục 4). */
+.also {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-8);
+  margin-top: var(--wx-space-12);
+}
+
+.also p {
+  margin: 0;
+  font-size: 13px;
+}
+
 .sideFacts {
   display: grid;
   gap: var(--wx-space-16);

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { homeText } from '@/content/home';
+import { faqText } from '@/content/faq';
 import { warehouseText } from '@/content/warehouse';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedWarehousePath, pagePath } from '@/lib/i18n/routes';
+import { FaqSection } from '@/components/shared/Faq';
 import { Plans } from '@/components/shared/Plans';
 import { planItems } from '@/content/plans';
 import {
@@ -18,6 +20,7 @@ import { photoSrc, photoSrcSet } from '@/lib/warehouse-view';
 import { warehouseName } from '@/lib/warehouse-label';
 import { serviceLabel } from '@/lib/warehouse-services';
 import { BreadcrumbLd, JsonLd } from '@/components/shared/JsonLd';
+import { warehouseFaqData } from '@/lib/faq-data';
 import { warehousesDescription } from '@/lib/page-lead';
 import { lowestRate, serviceJsonLd } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -55,6 +58,7 @@ export async function WarehousesPage({ locale }: { locale: Locale }) {
   const { landing, detail } = warehouseText[locale];
   const path = pagePath('warehouse', locale);
   const count = warehouses.length;
+  const faq = faqText[locale];
 
   return (
     <>
@@ -118,6 +122,20 @@ export async function WarehousesPage({ locale }: { locale: Locale }) {
           items={planItems(count, locale)}
           locale={locale}
         />
+        {count > 0 && (
+          <FaqSection
+            eyebrow={faq.eyebrow}
+            title={faq.warehouse.title}
+            items={faq.warehouse.items(
+              warehouseFaqData(
+                warehouses,
+                lowestRate(priceTable),
+                priceTable?.durationBands[0] ?? null,
+                locale,
+              ),
+            )}
+          />
+        )}
       </ServiceFilterProvider>
     </>
   );
