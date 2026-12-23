@@ -1,9 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test as base, type Page } from '@playwright/test';
 
 // SPEC R15 mục 4, 5: form ứng tuyển trong popup trên trang vị trí (địa chỉ có #apply mở sẵn popup). /api/apply.php được giả lập (máy chủ e2e chỉ có file tĩnh).
 
 const JOB = '/en/careers/marketing-intern/#apply';
+
+/** openForm: mở trang và chờ popup trước mỗi test; tắt ở test mạng chậm và test không có JavaScript. */
+const test = base.extend<{ openForm: boolean }>({ openForm: [true, { option: true }] });
 const pdf = (size = 2048) => {
   const b = Buffer.alloc(size, 0x20);
   b.write('%PDF-1.7\n');
@@ -32,15 +35,22 @@ async function fill(page: Page, file = pdf()) {
   await page.getByLabel(/I agree that WingX Logistics may keep/).check();
 }
 
+const dialog = (page: Page) => page.getByRole('dialog', { name: 'Apply for Marketing Intern' });
+/** Popup đã mở (JavaScript đã chạy). Không có JavaScript thì form cũng là <dialog> nhưng không phải :modal. */
+const popup = (page: Page) => page.locator('dialog#apply:modal');
+
 const axe = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page }).analyze();
   const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
 };
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, openForm }) => {
+  if (!openForm) return;
   // Form chặn gửi quá nhanh (dưới 3 giây) ở máy chủ; ở đây máy chủ là giả nên không cần chờ.
   await page.goto(JOB);
+  // Chờ popup mở rồi mới điền; điền trước khi JavaScript chạy có test riêng ở cuối file.
+  await expect(popup(page)).toBeVisible();
 });
 
 test('gửi hồ sơ: hiện mã, nhắc xem spam, gửi kèm vị trí và CV', async ({ page }) => {
@@ -114,11 +124,10 @@ test('trang /careers/error/ mời thử lại hoặc gửi CV qua info@', async 
 });
 
 test.describe('popup', () => {
-  const dialog = (page: Page) => page.getByRole('dialog', { name: 'Apply for Marketing Intern' });
-
   test('địa chỉ có #apply mở sẵn popup', async ({ page }) => {
     await expect(dialog(page)).toBeVisible();
     await expect(dialog(page).getByLabel('Full name')).toBeVisible();
+    await expect(dialog(page).getByRole('button', { name: 'Close' })).toBeFocused();
   });
 
   test('form ẩn tới khi bấm Apply; Close, Esc và bấm ra ngoài đều đóng', async ({
@@ -142,5 +151,79 @@ test.describe('popup', () => {
     await open.click();
     await page.mouse.click(3, 3);
     await expect(dialog(page)).toBeHidden();
+  });
+});
+
+// Mạng chậm: ứng viên điền ngay trên form trong HTML, trước khi JavaScript chạy.
+test.describe('mã trang tải chậm', () => {
+  test.use({ openForm: false });
+
+  /** Giữ mọi file JavaScript lại cho tới khi gọi hàm trả về. */
+  async function holdScripts(page: Page) {
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/*.js', async (route) => {
+      await gate;
+      await route.continue();
+    });
+    return release;
+  }
+
+  test('chữ, lựa chọn và CV đã điền còn nguyên khi popup mở, gửi được', async ({ page }) => {
+    const posted = await mockApi(page);
+    const release = await holdScripts(page);
+    await page.goto(JOB, { waitUntil: 'commit' });
+    await fill(page);
+    await page.getByLabel(/Why are you a good fit/).fill('I like logistics');
+    await expect(popup(page)).toHaveCount(0);
+    release();
+
+    await expect(popup(page)).toBeVisible();
+    const form = popup(page);
+    await expect(form.getByLabel('Full name')).toHaveValue('Nguyen Minh Anh');
+    await expect(form.getByLabel('Phone', { exact: true })).toHaveValue('0901 234 567');
+    await expect(form.getByLabel('Email', { exact: true })).toHaveValue('minhanh@example.com');
+    await expect(form.getByLabel(/Why are you a good fit/)).toHaveValue('I like logistics');
+    await expect(form.getByLabel('Where did you hear about this role?')).toHaveValue('LinkedIn');
+    await expect(form.getByLabel(/I agree that WingX Logistics may keep/)).toBeChecked();
+    await expect(form.locator('label[for="apply-cv"]')).toContainText('cv.pdf');
+
+    await form.getByRole('button', { name: 'Send application' }).click();
+    await expect(page.getByRole('heading', { name: 'We have your application' })).toBeFocused();
+    expect(posted[0]).toContain('Nguyen Minh Anh');
+    expect(posted[0]).toContain('filename="cv.pdf"');
+    expect(posted[0]).toContain('%PDF-1.7');
+  });
+
+  test('đang gõ dở: popup mở ra, con trỏ vẫn ở ô đó, gõ tiếp được', async ({ page }) => {
+    const release = await holdScripts(page);
+    // Không có #apply: ứng viên tự cuộn xuống form cuối trang.
+    await page.goto('/en/careers/marketing-intern/', { waitUntil: 'commit' });
+    const name = page.getByLabel('Full name');
+    await name.click();
+    await page.keyboard.type('Nguyen ');
+    release();
+    await expect(popup(page)).toBeVisible();
+    await expect(name).toBeFocused();
+    await page.keyboard.type('Minh Anh');
+    await expect(name).toHaveValue('Nguyen Minh Anh');
+  });
+});
+
+test.describe('không có JavaScript', () => {
+  test.use({ openForm: false, javaScriptEnabled: false });
+
+  test('form nằm cuối trang, gửi thẳng tới /api/apply.php', async ({ page }) => {
+    await page.goto('/en/careers/marketing-intern/');
+    const form = page.locator('#apply form');
+    await expect(form).toBeVisible();
+    await expect(form).toHaveAttribute('action', '/api/apply.php');
+    await expect(form).toHaveAttribute('method', 'post');
+    await expect(form).toHaveAttribute('enctype', 'multipart/form-data');
+    await expect(page.locator('#apply').getByRole('button', { name: 'Close' })).toHaveCount(0);
+    // Nằm trong luồng trang, dưới phần mô tả vị trí, không đè lên nội dung.
+    const top = (await page.locator('#apply').boundingBox())!.y;
+    const facts = (await page.getByRole('complementary', { name: 'Role details' }).boundingBox())!;
+    expect(top).toBeGreaterThanOrEqual(facts.y + facts.height);
   });
 });

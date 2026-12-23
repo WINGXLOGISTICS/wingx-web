@@ -11,6 +11,21 @@
   box-shadow: var(--wx-shadow-e3);
 }
 
+/* Không có JavaScript: <dialog open> nằm trong trang như một khối thường, bỏ kiểu popup mặc định của
+   trình duyệt. Lề và khoảng đệm do class của trang đặt. */
+.inPage {
+  position: static;
+  width: auto;
+  height: auto;
+  max-height: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  /* Địa chỉ có #apply làm trình duyệt focus vào cả khối; không vẽ viền quanh khối. */
+  outline: none;
+}
+
 .dialog::backdrop {
   background: color-mix(in srgb, var(--wx-midnight-100) 56%, transparent);
 }

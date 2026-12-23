@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Sửa lỗi form ứng tuyển mất chữ khi mạng chậm: ứng viên điền trong lúc trang còn đang tải thì chữ, lựa chọn và file CV vẫn còn khi popup mở ra. Nếu đang gõ dở, popup mở ngay và con trỏ ở đúng ô đang gõ (SPEC R15 mục 4).
+
 ## v1.14.6 (23/12/2026)
 
 - Nút xem thêm ở trang blog chỉ còn chữ "Load more" (bản Việt: "Xem thêm"), không hiện số bài còn lại (Nhi, 23/12/2026).
