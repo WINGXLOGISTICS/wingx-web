@@ -1,5 +1,6 @@
 import type { Plan } from '@/components/shared/Plans';
 import type { Locale } from '../lib/i18n/locales';
+import { leaseText, MIN_LEASE_MONTHS } from '../lib/lease';
 
 // 3 gói dùng chung cho /warehouse/ và /all-in-one/ (SPEC R8 Đợt 3, mục 5).
 // Tên trùng 3 lựa chọn của form báo giá: Chỉ thuê kho, Chỉ vận tải, Trọn gói; mỗi gói mở đúng form của nó
@@ -9,7 +10,7 @@ const enPlans = (count: number): Plan[] => [
     tag: 'PLAN',
     name: 'Warehouse only',
     service: 'warehouse',
-    text: 'Space by m² or pallet, from 1 month.',
+    text: `Space by m² or pallet, from ${leaseText(MIN_LEASE_MONTHS, 'en')}.`,
     points: [
       `Storage in 1 of ${count} warehouses`,
       'Inbound and outbound handling',
@@ -47,7 +48,7 @@ const viPlans = (count: number): Plan[] => [
     tag: 'GÓI',
     name: 'Chỉ thuê kho',
     service: 'warehouse',
-    text: 'Thuê theo m² hoặc theo pallet, từ 1 tháng.',
+    text: `Thuê theo m² hoặc theo pallet, từ ${leaseText(MIN_LEASE_MONTHS, 'vi')}.`,
     points: [`Lưu hàng tại 1 trong ${count} kho`, 'Nhập kho và xuất kho', 'Báo cáo tồn kho'],
   },
   {

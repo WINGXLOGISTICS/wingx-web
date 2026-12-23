@@ -2,6 +2,7 @@
 // trong SPEC hoặc Sanity; số liệu truyền từ Sanity, không viết cứng. Thiếu số thì bỏ câu đó.
 import { formatNumber } from '../lib/i18n/format';
 import type { Locale } from '../lib/i18n/locales';
+import { leaseText, MIN_LEASE_MONTHS } from '../lib/lease';
 
 export interface FaqItem {
   q: string;
@@ -14,9 +15,7 @@ export interface WarehouseFaqData {
   names: string[];
   /** Giá thấp nhất trong bảng giá, VND/m²/tháng chưa VAT. */
   priceFrom: number | null;
-  /** Thời gian thuê tối thiểu chung, tháng. */
-  leaseMonths: number | null;
-  /** Kho hóa chất: tên và thời gian thuê tối thiểu riêng (nếu dài hơn mức chung). */
+  /** Kho hóa chất: tên và thời gian thuê tối thiểu riêng, nếu dài hơn mức chung (lib/lease.ts). */
   chemical: { name: string; leaseMonths: number | null } | null;
   /** Kho nào gần nhất với cảng, sân bay nào, gộp theo kho. */
   nearest: { warehouse: string; hubs: { name: string; km: string }[] }[];
@@ -70,11 +69,11 @@ const en: FaqText = {
         ),
       },
       {
-        q: 'Can I rent a small space, or just for a short time?',
+        q: 'What is the minimum lease?',
         a: say(
-          `Yes. You can rent by the m² or by the pallet${d.leaseMonths ? `, from ${months(d.leaseMonths, 'en')}` : ''}, and we size the space to your needs.`,
+          `${leaseText(MIN_LEASE_MONTHS, 'en')}, at every warehouse. You can rent by the m² or by the pallet, and we size the space to your needs.`,
           d.chemical?.leaseMonths &&
-            `The ${d.chemical.name} chemical warehouse has a ${d.chemical.leaseMonths}-month minimum.`,
+            `The ${d.chemical.name} chemical warehouse has a longer minimum: ${leaseText(d.chemical.leaseMonths, 'en')}.`,
         ),
       },
       {
@@ -161,7 +160,7 @@ const en: FaqText = {
       },
       {
         q: 'We are a small business. Is this for us?',
-        a: 'Yes, we work with small and medium businesses. You can rent by the m² or by the pallet, from 1 month. If your goods do not fill a container or a truck, you can share one.',
+        a: `Yes, we work with small and medium businesses. You can rent by the m² or by the pallet, from ${leaseText(MIN_LEASE_MONTHS, 'en')}. If your goods do not fill a container or a truck, you can share one.`,
       },
     ],
   },
@@ -185,11 +184,11 @@ const vi: FaqText = {
         ),
       },
       {
-        q: 'Cần ít diện tích hoặc thuê ngắn hạn có được không?',
+        q: 'Thời gian thuê kho tối thiểu là bao lâu?',
         a: say(
-          `Được. Bạn có thể thuê theo m² hoặc theo pallet${d.leaseMonths ? `, từ ${months(d.leaseMonths, 'vi')}` : ''}, diện tích chia theo nhu cầu.`,
+          `Kho nào cũng thuê từ ${leaseText(MIN_LEASE_MONTHS, 'vi')}. Bạn có thể thuê theo m² hoặc theo pallet, diện tích chia theo nhu cầu.`,
           d.chemical?.leaseMonths &&
-            `Riêng kho hóa chất ${d.chemical.name} thuê tối thiểu ${months(d.chemical.leaseMonths, 'vi')}.`,
+            `Riêng kho hóa chất ${d.chemical.name} thuê tối thiểu ${leaseText(d.chemical.leaseMonths, 'vi')}.`,
         ),
       },
       {
@@ -276,14 +275,10 @@ const vi: FaqText = {
       },
       {
         q: 'Doanh nghiệp nhỏ, hàng chưa nhiều có dùng được không?',
-        a: 'Được. WingX phục vụ doanh nghiệp vừa và nhỏ. Bạn thuê kho theo m² hoặc theo pallet, từ 1 tháng; hàng chưa đủ một container hay một xe thì đi ghép.',
+        a: `Được. WingX phục vụ doanh nghiệp vừa và nhỏ. Bạn thuê kho theo m² hoặc theo pallet, từ ${leaseText(MIN_LEASE_MONTHS, 'vi')}; hàng chưa đủ một container hay một xe thì đi ghép.`,
       },
     ],
   },
 };
-
-function months(n: number, l: Locale) {
-  return l === 'vi' ? `${n} tháng` : `${n} month${n === 1 ? '' : 's'}`;
-}
 
 export const faqText: Record<Locale, FaqText> = { en, vi };

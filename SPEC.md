@@ -2047,16 +2047,18 @@ Audit 23/12/2026: kỹ thuật và tốc độ tốt, nhưng tiêu đề trang d
    - Trang từng kho dựng từ Sanity (`lib/warehouse-seo.ts`): dịch vụ, tên kho, khu vực, tỉnh thành; bản Việt ghi "Bình Dương cũ". Mô tả: khu vực, giá từ, diện tích, thời gian thuê, điểm gần nhất, tối đa 160 ký tự.
    - Câu dẫn `/kho-bai/` nói rõ "cho thuê kho tại TP.HCM và Đồng Nai".
 2. **Hỏi đáp** trên Kho bãi, Vận tải, Trọn gói, hai ngôn ngữ, 4 đến 6 câu mỗi trang (`content/faq.ts`), kiểu gập mở như trang Tra cứu, chữ nằm trong HTML dựng sẵn.
-   - Chỉ trả lời điều đã có trên web, SPEC hoặc Sanity. Số kho, giá từ, thời gian thuê, khoảng cách, tuyến, cách tính giá lấy từ Sanity; thiếu thì bỏ câu đó.
+   - Chỉ trả lời điều đã có trên web, SPEC hoặc Sanity. Số kho, giá từ, khoảng cách, tuyến, cách tính giá lấy từ Sanity; thiếu thì bỏ câu đó.
    - Không nói WingX có fulfillment, không hứa thời gian phản hồi, không nêu tên chủ kho.
 3. **Schema:**
-   - Organization: điện thoại +84, `addressLocality`, `areaServed`, bản Việt dùng `legalNameVi`. `openingHoursSpecification` chờ Nhi chốt giờ (`site.officeHours`; hồ sơ Google ghi 8:00–17:00, trang Tuyển dụng ghi 9:00–18:00). Không có `geo` vì chưa kiểm được tọa độ đúng số 22C.
+   - Organization: điện thoại +84, `addressLocality`, `areaServed`, bản Việt dùng `legalNameVi`. Không khai `openingHoursSpecification`: Nhi để nguyên giờ hiện có (hồ sơ Google 8:00–17:00, trang Tuyển dụng 9:00–18:00). Khi cần thì điền `site.officeHours`. Không có `geo` vì chưa kiểm được tọa độ đúng số 22C.
    - Trang từng kho: thêm `Service` có khu vực (dòng đang hiện trên trang) và giá từ. Kho là của chủ kho đối tác nên không khai LocalBusiness hay chi nhánh.
 4. **Blog, link, sitemap:**
    - Hai trang Blog và trang tuyển dụng hai ngôn ngữ có tiêu đề khác nhau. Không sửa tiêu đề bài trong Sanity, không đổi schema `post`.
    - Link trong bài viết đủ tên miền của web thành link nội bộ, có `/` cuối, mở cùng tab (`contentHref`).
    - `/contact/` chuyển 301 sang `/en/contact/`.
    - Trang một vị trí tuyển dụng có link tới các vị trí khác đang tuyển. Sitemap có `lastmod` cho từng kho, từng vị trí, chính sách bảo mật theo lần sửa cuối trong Sanity.
+5. **Thời gian thuê kho tối thiểu: 3 tháng, cho mọi kho** (Nhi chốt 23/12/2026; trước đó web ghi "từ 1 tháng", chỉ Bình Chánh 3 tháng). Số nằm ở một chỗ, `lib/lease.ts`, dùng cho Trang chủ, bảng gói, trang từng kho, mô tả trang và hỏi đáp. Kho có ô `minLeaseMonths` dài hơn thì theo kho. Cột 1 tháng trong bảng giá Sanity chỉ còn dùng để tính giá. Form báo giá vẫn nhận mọi số tháng để không mất lead.
+6. **Nhi trả lời 23/12/2026:** giờ mở cửa và tọa độ để trống, tiêu đề bài blog dài để nguyên, không thêm ô tiêu đề SEO. WingX chưa nhận fulfillment.
 
 Xong khi:
 

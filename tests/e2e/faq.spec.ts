@@ -50,6 +50,16 @@ for (const locale of ['vi', 'en'] as const) {
   }
 }
 
+// SPEC R20 mục 5: kho nào cũng thuê từ 3 tháng.
+test('không trang nào còn ghi thuê từ 1 tháng', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const paths = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  for (const p of paths.filter((x) => !x.includes('/blog/'))) {
+    const html = (await (await request.get(p)).text()).replace(/<!-- -->/g, '');
+    expect(html, p).not.toMatch(/(from|từ) 1 (month|tháng)|1-month minimum/i);
+  }
+});
+
 test('Vận tải bản Việt: từ viết tắt trong hỏi đáp đã được viết đủ ở phần trên', async ({
   page,
 }) => {

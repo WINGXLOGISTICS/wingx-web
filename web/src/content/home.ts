@@ -3,6 +3,7 @@ import { SHORT_FIRST_USE } from '../lib/i18n/glossary';
 import { PIN_XY } from '../lib/map-view';
 import type { Point } from '../lib/map-routes';
 import { khoName } from '../lib/warehouse-label';
+import { leaseText, MIN_LEASE_MONTHS } from '../lib/lease';
 
 type PinCode = keyof typeof PIN_XY;
 /** Ghim theo mã kho: toạ độ chung (PIN_XY) và khu vực theo ngôn ngữ. */
@@ -103,7 +104,7 @@ export const services = {
     {
       key: 'warehouse',
       title: 'Warehouse',
-      text: 'Rent by m² or by pallet, from 1 month. General cargo. Quote by email, every fee written out.',
+      text: `Rent by m² or by pallet, from ${leaseText(MIN_LEASE_MONTHS, 'en')}. General cargo. Quote by email, every fee written out.`,
       note: null, // Dòng giá "From … VND/m²/month" lấy từ bảng giá trong Sanity.
       link: 'View warehouses',
       href: routes.warehouse as string,
@@ -350,7 +351,7 @@ const vi: HomeText = {
       {
         key: 'warehouse',
         title: 'Kho bãi',
-        text: 'Thuê theo m² hoặc theo pallet, từ 1 tháng. Hàng thông thường. Báo giá qua email, ghi rõ từng khoản phí.',
+        text: `Thuê theo m² hoặc theo pallet, từ ${leaseText(MIN_LEASE_MONTHS, 'vi')}. Hàng thông thường. Báo giá qua email, ghi rõ từng khoản phí.`,
         note: null,
         link: 'Xem các kho',
         href: vp('warehouse'),

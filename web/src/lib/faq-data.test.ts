@@ -46,18 +46,29 @@ const services = [
 ];
 
 describe('số liệu hỏi đáp trang Kho', () => {
-  const d = warehouseFaqData(list, 150000, 1, 'vi');
+  const d = warehouseFaqData(list, 150000, 'vi');
 
   it('kho gần nhất theo từng điểm, kho hóa chất và thời hạn riêng', () => {
     expect(d.nearest).toEqual([
       { warehouse: 'Sóng Thần 1', hubs: [{ name: 'cảng Cát Lái', km: 'khoảng 20 km' }] },
       { warehouse: 'An Sương', hubs: [{ name: 'sân bay Tân Sơn Nhất', km: 'khoảng 5 km' }] },
     ]);
-    expect(d.chemical).toEqual({ name: 'Bình Chánh', leaseMonths: 3 });
+    // Kho nào cũng từ 3 tháng (Nhi chốt 23/12/2026) nên kho hóa chất không cần câu riêng.
+    expect(d.chemical).toEqual({ name: 'Bình Chánh', leaseMonths: null });
+  });
+
+  it('kho hóa chất thuê lâu hơn mức chung thì có câu riêng', () => {
+    const six = [wh('Bình Chánh', [40, 20], { serviceTags: ['dg-chemical'], minLeaseMonths: 6 })];
+    expect(faqText.vi.warehouse.items(warehouseFaqData(six, null, 'vi'))[2]!.a).toContain(
+      'Riêng kho hóa chất Bình Chánh thuê tối thiểu 6 tháng.',
+    );
+    expect(faqText.en.warehouse.items(warehouseFaqData(six, null, 'en'))[2]!.a).toContain(
+      'The Bình Chánh chemical warehouse has a longer minimum: 6 months.',
+    );
   });
 
   it('một kho gần nhất với nhiều điểm thì gộp lại', () => {
-    const { nearest } = warehouseFaqData([wh('Long Duc', [35, 45])], null, null, 'en');
+    const { nearest } = warehouseFaqData([wh('Long Duc', [35, 45])], null, 'en');
     expect(nearest).toHaveLength(1);
     const items = faqText.en.warehouse.items({ ...d, nearest });
     expect(items.at(-1)!.a).toContain(
@@ -71,12 +82,14 @@ describe('số liệu hỏi đáp trang Kho', () => {
     expect(items[1]!.a).toMatch(
       /^Giá từ 150\.000 đồng\/m²\/tháng, chưa gồm thuế giá trị gia tăng\./,
     );
-    expect(items[2]!.a).toContain('kho hóa chất Bình Chánh thuê tối thiểu 3 tháng');
+    expect(items[2]).toEqual({
+      q: 'Thời gian thuê kho tối thiểu là bao lâu?',
+      a: 'Kho nào cũng thuê từ 3 tháng. Bạn có thể thuê theo m² hoặc theo pallet, diện tích chia theo nhu cầu.',
+    });
 
     const bare = faqText.vi.warehouse.items({
       names: ['An Sương'],
       priceFrom: null,
-      leaseMonths: null,
       chemical: null,
       nearest: [],
     });
@@ -98,7 +111,7 @@ describe('chữ hỏi đáp', () => {
   const all = (l: 'en' | 'vi') => {
     const f = faqText[l];
     return {
-      warehouse: f.warehouse.items(warehouseFaqData(list, 150000, 1, l)),
+      warehouse: f.warehouse.items(warehouseFaqData(list, 150000, l)),
       transport: f.transport.items(transportFaqData(services)),
       allInOne: f.allInOne.items,
     };

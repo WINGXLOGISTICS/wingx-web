@@ -5,6 +5,7 @@ import type { WarehousePriceTable } from '@wingx/pricing';
 import type { LeadInput } from '@/lib/page-lead';
 import { lowestRate, pageMeta, serviceJsonLd, warehouseOgImage } from '@/lib/seo';
 import { warehouseDescription, warehouseRentName, warehouseTitle } from '@/lib/warehouse-seo';
+import { leaseText, minLeaseMonths } from '@/lib/lease';
 import { isChemical } from '@/lib/faq-data';
 import { notFound } from 'next/navigation';
 import { homeText } from '@/content/home';
@@ -58,7 +59,7 @@ const seoInput = (w: Warehouse, table: WarehousePriceTable | null) => ({
   chemical: isChemical(w),
   priceFrom: lowestRate(table),
   flexible: Boolean(w.areaNote),
-  leaseMonths: w.minLeaseMonths ?? table?.durationBands[0] ?? null,
+  leaseMonths: minLeaseMonths(w),
   hubs: w.hubDistances,
 });
 
@@ -75,10 +76,9 @@ export async function warehouseMeta({ params }: Props, locale: Locale): Promise<
 
 export async function WarehouseDetailPage({ params, locale }: Props & { locale: Locale }) {
   const { warehouse: w, warehouses, priceTable } = await find(params, locale);
-  const { detail, month } = warehouseText[locale];
+  const { detail } = warehouseText[locale];
   const home = pagePath('warehouse', locale);
   const here = (slug: string) => warehousePath(slug, locale);
-  const rentFrom = priceTable?.durationBands[0];
   const name = detail.title(w.name);
   const dist = distanceView(w, locale);
   const seo = seoInput(w, priceTable);
@@ -198,17 +198,9 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
                   }}
                 />
               )}
-              {w.minLeaseMonths != null ? (
-                <Fact label={detail.facts.minLease} icon="schedule">
-                  {month(w.minLeaseMonths)}
-                </Fact>
-              ) : (
-                rentFrom != null && (
-                  <Fact label={detail.facts.rentFrom} icon="schedule">
-                    {month(rentFrom)}
-                  </Fact>
-                )
-              )}
+              <Fact label={detail.facts.minLease} icon="schedule">
+                {leaseText(minLeaseMonths(w), locale)}
+              </Fact>
               <Fact label={detail.facts.cargo} icon="pallet">
                 {w.cargo}
               </Fact>

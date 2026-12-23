@@ -31,7 +31,6 @@ export const detail = {
     security: 'Security',
     loading: 'Loading',
     cargo: 'Cargo',
-    rentFrom: 'Rent from',
     systems: 'Systems',
     area: 'Area',
     minLease: 'Minimum lease',
@@ -46,8 +45,6 @@ export const detail = {
   others: 'Other warehouses in our network',
   view: 'View warehouse',
 };
-
-export const month = (n: number) => `${n} month${n === 1 ? '' : 's'}`;
 
 export const landing = {
   hero: {
@@ -92,7 +89,7 @@ export const landing = {
   },
 };
 
-const en = { detail, month, landing };
+const en = { detail, landing };
 export type WarehouseText = typeof en;
 
 const vi: WarehouseText = {
@@ -122,7 +119,6 @@ const vi: WarehouseText = {
       security: 'An ninh',
       loading: 'Bốc xếp',
       cargo: 'Loại hàng',
-      rentFrom: 'Thuê tối thiểu',
       systems: 'Hệ thống',
       area: 'Diện tích',
       minLease: 'Thời gian thuê tối thiểu',
@@ -135,7 +131,6 @@ const vi: WarehouseText = {
     others: 'Các kho khác trong mạng lưới',
     view: 'Xem kho',
   },
-  month: (n: number) => `${n} tháng`,
   landing: {
     hero: {
       eyebrow: 'Mạng lưới kho',

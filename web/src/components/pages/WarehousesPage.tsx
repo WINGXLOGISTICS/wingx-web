@@ -127,12 +127,7 @@ export async function WarehousesPage({ locale }: { locale: Locale }) {
             eyebrow={faq.eyebrow}
             title={faq.warehouse.title}
             items={faq.warehouse.items(
-              warehouseFaqData(
-                warehouses,
-                lowestRate(priceTable),
-                priceTable?.durationBands[0] ?? null,
-                locale,
-              ),
+              warehouseFaqData(warehouses, lowestRate(priceTable), locale),
             )}
           />
         )}

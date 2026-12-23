@@ -2,6 +2,7 @@
 import type { TransportFaqData, WarehouseFaqData } from '../content/faq';
 import { approxKm } from './i18n/format';
 import type { Locale } from './i18n/locales';
+import { MIN_LEASE_MONTHS, minLeaseMonths } from './lease';
 import type { TransportService, Warehouse } from './sanity';
 import { HUB_TARGETS, hubLabel } from './warehouse-services';
 
@@ -17,7 +18,6 @@ export const isChemical = (w: Pick<Warehouse, 'serviceTags' | 'dangerousGoods'>)
 export function warehouseFaqData(
   list: FaqWarehouse[],
   priceFrom: number | null,
-  leaseMonths: number | null,
   l: Locale,
 ): WarehouseFaqData {
   const dg = list.find(isChemical);
@@ -37,12 +37,10 @@ export function warehouseFaqData(
   return {
     names: list.map((w) => w.name),
     priceFrom,
-    leaseMonths,
     chemical: dg
       ? {
           name: dg.name,
-          leaseMonths:
-            dg.minLeaseMonths && dg.minLeaseMonths > (leaseMonths ?? 0) ? dg.minLeaseMonths : null,
+          leaseMonths: minLeaseMonths(dg) > MIN_LEASE_MONTHS ? minLeaseMonths(dg) : null,
         }
       : null,
     nearest,
