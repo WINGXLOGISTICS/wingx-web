@@ -87,6 +87,11 @@ Cách 2, không cần SSH: GitHub → Actions → workflow `deploy` → Run work
 | Email vào Spam | SPF, DKIM, DMARC bằng `dig TXT`; "Hiện bản gốc" trong Gmail |
 | SSL hết hạn | cPanel → SSL/TLS Status; DNS còn trỏ đúng IP không |
 
+## Cảnh báo bảo mật thư viện (Dependabot)
+
+- `overrides` trong `package.json` ép bản đã vá của `minimatch`, `js-yaml`, `smol-toml`. Cả ba chỉ nằm trong công cụ dòng lệnh của Sanity (`sanity dev`, `sanity build`), không có trong web khách xem. Khi `@sanity/cli` tự dùng bản mới thì bỏ `overrides`.
+- Sau khi sửa: `npm ci`, `npm ls js-yaml smol-toml minimatch` (không được báo `invalid` hay thiếu gói), `npm audit`, `npm run build -w studio`. Chỉ xem `npm audit` là chưa đủ: thiếu hẳn gói thì audit vẫn báo 0 lỗ hổng.
+
 ## Liên hệ
 
 - Hosting: hỗ trợ AZDIGI (ticket trong trang khách hàng AZDIGI).
