@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.14.6 (23/12/2026)
+
 - Nút xem thêm ở trang blog chỉ còn chữ "Load more" (bản Việt: "Xem thêm"), không hiện số bài còn lại (Nhi, 23/12/2026).
 
 ## v1.14.5 (21/12/2026)
