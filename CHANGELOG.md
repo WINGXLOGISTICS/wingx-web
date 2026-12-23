@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Nút xem thêm ở trang blog chỉ còn chữ "Load more" (bản Việt: "Xem thêm"), không hiện số bài còn lại (Nhi, 23/12/2026).
+
 ## v1.14.5 (21/12/2026)
 
 - Mỗi lead báo giá mới lưu xong, info@ nhận email "[New lead] <mã WX-…> · <công ty hoặc tên khách>" (staging có "[STAGING]" ở đầu): mã, dịch vụ, tóm tắt yêu cầu (kho, vận tải, hàng hóa, ghi chú), ước tính giá nếu tính được, và nút "Mở dashboard duyệt báo giá" khi đã cấu hình `dashboard_url`. Bấm Trả lời là trả lời thẳng cho khách. Email lỗi không làm lead lỗi: lead vẫn lưu, khách vẫn thấy "đã gửi" (Nhi giao 21/12/2026).

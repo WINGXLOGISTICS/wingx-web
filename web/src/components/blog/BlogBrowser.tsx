@@ -173,7 +173,7 @@ export function BlogBrowser({
                 setCount(count + PAGE_SIZE);
               }}
             >
-              {blog.more(left)}
+              {blog.more}
             </button>
           )}
         </div>

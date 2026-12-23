@@ -1445,11 +1445,11 @@ Yêu cầu do phiên nội dung blog gửi, Nhi đồng ý chuyển cả hai nh�
 
 ### 2. Hiện 5 bài, nút "Xem thêm"
 
-- Danh sách hiện **5 bài đầu**, kể cả thẻ lớn. Dưới cùng có nút **"Load more posts"** (bản Việt: **"Xem thêm bài"**), mỗi lần bấm hiện thêm 5. Hết bài thì ẩn nút. Không có trang 1, 2, 3.
+- Danh sách hiện **5 bài đầu**, kể cả thẻ lớn. Dưới cùng có nút **"Load more"** (bản Việt: **"Xem thêm"**), mỗi lần bấm hiện thêm 5. Hết bài thì ẩn nút. Không có trang 1, 2, 3.
 - **Mọi bài vẫn nằm trong HTML.** Trang dựng đủ bài, JavaScript chạy xong mới ẩn bài thứ 6 trở đi. Google và khách tắt JavaScript thấy đủ danh sách, không có nút.
 - Ô tìm kiếm và trang chủ đề tìm trong **toàn bộ bài**, không chỉ 5 bài đang hiện. Kết quả tìm kiếm cũng hiện 5 đầu và có nút "Xem thêm".
 - Đổi ô tìm kiếm hoặc đổi cách xếp thì quay về 5 bài đầu.
-- Trợ năng: bấm "Xem thêm" thì con trỏ bàn phím nhảy tới bài đầu tiên vừa hiện. Nút ghi rõ còn bao nhiêu bài cho trình đọc màn hình, ví dụ "Load more posts (7 left)".
+- Trợ năng: bấm "Xem thêm" thì con trỏ bàn phím nhảy tới bài đầu tiên vừa hiện. Nút không ghi số bài còn lại (Nhi, 23/12/2026).
 - Đếm "5 bài" để một chỗ (hằng số `PAGE_SIZE` trong `lib/blog.ts`), có unit test cho hàm cắt danh sách.
 
 ### 3. Thêm 3 chủ đề
@@ -1564,7 +1564,7 @@ Mọi chữ mới nằm trong `web/src/content/blog.ts` dạng `{ en, vi }` theo
 |---|---|---|
 | Nút xếp | Newest / Most read | Mới nhất / Đọc nhiều |
 | Nhãn nhóm nút xếp (trình đọc màn hình) | Sort posts | Sắp xếp bài |
-| Xem thêm | Load more posts (n left) | Xem thêm bài (còn n bài) |
+| Xem thêm | Load more | Xem thêm |
 | Chủ đề, nút đầu | All posts | Tất cả bài |
 | Chia sẻ | Share this post | Chia sẻ bài này |
 | Sao chép | Copy link / Link copied | Sao chép link / Đã sao chép link |

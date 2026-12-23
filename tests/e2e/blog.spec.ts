@@ -85,7 +85,7 @@ test.describe('tắt JavaScript', () => {
     await page.goto('/en/blog/');
     await expect(page.getByRole('link', { name: TITLE })).toBeVisible();
     await expect(page.locator('main article')).toHaveCount(12);
-    await expect(page.getByRole('button', { name: /Load more posts/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Load more', exact: true })).toHaveCount(0);
     await expect(page.getByRole('group', { name: 'Sort posts' })).toHaveCount(0);
   });
 });
@@ -168,13 +168,13 @@ test.describe('/en/blog/: xếp bài, xem thêm, nút chủ đề, khung Follow 
     page,
   }) => {
     await expect(page.locator('main article')).toHaveCount(5);
-    const more = page.getByRole('button', { name: 'Load more posts (7 left)' });
+    const more = page.getByRole('button', { name: 'Load more', exact: true });
     await more.click();
     await expect(page.locator('main article')).toHaveCount(10);
     await expect(page.locator('main article').nth(5).locator('h2 a')).toBeFocused();
-    await page.getByRole('button', { name: 'Load more posts (2 left)' }).click();
+    await page.getByRole('button', { name: 'Load more', exact: true }).click();
     await expect(page.locator('main article')).toHaveCount(12);
-    await expect(page.getByRole('button', { name: /Load more posts/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Load more', exact: true })).toHaveCount(0);
   });
 
   test('tìm kiếm trong mọi bài: ra bài thứ 12; xóa từ khóa thì về 5 bài', async ({ page }) => {
@@ -227,7 +227,7 @@ test.describe('/en/blog/: xếp bài, xem thêm, nút chủ đề, khung Follow 
   });
 
   test('axe không có lỗi serious, critical sau khi bấm Load more', async ({ page }) => {
-    await page.getByRole('button', { name: /Load more posts/ }).click();
+    await page.getByRole('button', { name: 'Load more', exact: true }).click();
     const { violations } = await new AxeBuilder({ page }).analyze();
     const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(bad.map((v) => v.id)).toEqual([]);
