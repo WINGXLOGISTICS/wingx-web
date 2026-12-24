@@ -2096,3 +2096,29 @@ Xong khi:
 - [x] Nhi duyệt nội dung trên bản xem trước (24/12/2026).
 - [ ] Web thật có 4 trang mới, chân trang đủ 4 đường dẫn ở mọi trang, sitemap có 4 trang mới.
 - [ ] Trang bảo mật hai ngôn ngữ không còn "sớm nhất có thể", không còn câu "không dùng công cụ phân tích".
+
+## R22: Máy của WingX không bị đếm lượt xem (Nhi duyệt 24/12/2026)
+
+Ngày 24/12/2026, 5 thiết bị, nhiều khả năng của WingX, tạo ra 642 trên 817 lượt xem và 103 trên 113 lượt bấm. Số liệu Umami vì vậy chưa dùng để đánh giá SEO (Search Engine Optimization, tối ưu cho công cụ tìm kiếm) được.
+
+1. **Trang `/khong-dem/`**, chỉ tiếng Việt, dành cho người của WingX.
+   - Mở trang thấy ngay một trong hai câu: "Máy này đang được đếm" hoặc "Máy này không bị đếm".
+   - Một nút để đổi: "Không đếm máy này" hoặc "Đếm lại máy này". Chỉ mở trang thì không đổi gì.
+   - Trình duyệt không cho lưu, hoặc tắt JavaScript: trang nói rõ là chưa đổi được.
+2. **Cách làm:** lưu một dấu `umami.disabled` trong localStorage của trình duyệt đó. Đây là cách Umami hướng dẫn (docs.umami.is/docs/exclude-my-own-visits, đọc 24/12/2026). Có dấu thì Umami không gửi lượt xem lẫn sự kiện. Đếm lại thì xóa dấu.
+3. **Trang không tự làm sai số liệu:** không tải script Umami, không gửi sự kiện nào. Layout gốc tải Umami ở mọi trang, nên trang này là một file HTML dựng riêng lúc build (`web/src/lib/staff-opt-out.ts`), không đi qua layout đó.
+4. **Trang không công khai cho khách:** không có trong menu, chân trang, sitemap; có `noindex`. Không ghi vào `robots.txt`, vì ghi vào là lộ địa chỉ. Người ngoài mở được thì cũng chỉ tắt đếm trên máy của họ.
+5. **Chính sách bảo mật giữ nguyên:** Umami vẫn không đặt cookie. Dấu này chỉ có trên máy đã bấm nút, không gửi đi đâu.
+
+Giới hạn, ghi trong RUNBOOK:
+
+- Mỗi trình duyệt trên mỗi máy làm một lần. Cửa sổ ẩn danh và trình duyệt trong Zalo, Facebook tính riêng.
+- Safari trên iPhone và Mac tự xóa dấu sau 7 ngày dùng Safari mà không vào web WingX (webkit.org, "Full Third-Party Cookie Blocking and More"). Mở lại trang để kiểm tra.
+- Xóa dữ liệu trình duyệt là mất dấu. Số liệu cũ trong Umami không đổi.
+
+Xong khi:
+
+- [x] Test: mặc định là đang đếm, bấm tắt, bấm bật lại, trình duyệt chặn lưu.
+- [x] Test: trang có `noindex`, không tải Umami, không có trong sitemap, menu, chân trang.
+- [x] RUNBOOK có các bước cho nhân viên.
+- [ ] Sau phát hành: tắt đếm trên một máy, mở vài trang, Umami Realtime không có máy đó.
