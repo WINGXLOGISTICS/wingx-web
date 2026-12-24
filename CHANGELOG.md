@@ -4,6 +4,11 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.17.1 (24/12/2026)
+
+- Form báo giá mở từ link có sẵn lựa chọn: khi mạng chậm, ô khách đã tự chọn không còn bị lựa chọn trong link ghi đè (SPEC R8 Đợt 2 mục 1).
+- Form ứng tuyển: lớp chặn bot gửi trong 3 giây đầu nay có tác dụng (trước đây giờ mở trang bị xóa khi chọn CV). Nếu bị chặn nhầm, form nhắc "Bạn gửi hơi nhanh. Đợi vài giây rồi gửi lại nhé." (SPEC R15 mục 5).
+
 ## v1.17.0 (24/12/2026)
 
 - Trang mới `/khong-dem/` cho người của WingX: bấm một nút để Umami không đếm lượt xem và lượt bấm từ trình duyệt đang dùng, bấm lần nữa để đếm lại. Trang không có trong menu, chân trang, sitemap và không cho Google index (SPEC R22).

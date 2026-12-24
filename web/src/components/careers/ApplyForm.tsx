@@ -75,7 +75,8 @@ export function ApplyForm({
     const el = form.current;
     if (!el) return;
     const started = el.querySelector<HTMLInputElement>('input[name="started_at"]');
-    if (started) started.value = String(Date.now());
+    // Lúc mở trang, không phải lúc JavaScript chạy: mạng chậm thì ứng viên có thể đã điền xong.
+    if (started) started.value = String(Math.round(performance.timeOrigin));
     el.noValidate = true;
     // CV chọn trước khi JavaScript chạy thì không có sự kiện change: đọc ngay từ ô file.
     const chosen = el.querySelector<HTMLInputElement>('input[name="cv"]')?.files?.[0];
@@ -147,7 +148,8 @@ export function ApplyForm({
         setCv({ size: APPLY_RULES.cvMaxBytes + 1, head: '%PDF-' });
         setErrors(['cv']);
         focusFirst(['cv']);
-      } else if (body.error === 'rate') setFailure('rate');
+      } else if (body.error === 'too_fast') setMessage(t.tooFast);
+      else if (body.error === 'rate') setFailure('rate');
       else if (body.error === 'job') setFailure('closed');
       else setFailure('server');
     } catch {
@@ -198,7 +200,8 @@ export function ApplyForm({
             <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
           </label>
         </div>
-        <input type="hidden" name="started_at" defaultValue="" />
+        {/* Không đặt defaultValue (xem QuoteForm): giá trị JavaScript điền vào sẽ mất khi vẽ lại. */}
+        <input type="hidden" name="started_at" />
 
         <div className={styles.pair}>
           <div className={q.field}>

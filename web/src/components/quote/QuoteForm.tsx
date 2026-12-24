@@ -106,21 +106,33 @@ export function QuoteForm({
       warehouses.map((w) => w.slug),
     );
     const pick = (sel: string) => el.querySelector<HTMLInputElement>(sel);
+    const field = (name: string) =>
+      el.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`);
+    // Mạng chậm: khách có thể đã chọn trước khi JavaScript chạy. Ô đã chọn thì không lấy theo link.
+    const untouched = (name: string) => {
+      const f = field(name);
+      return f instanceof HTMLSelectElement ? f.selectedIndex <= 0 : !f?.value;
+    };
     const radio = pick(`input[name="service"][value="${CSS.escape(pre.service ?? '')}"]`);
-    if (radio) radio.checked = true;
+    if (radio && !pick('input[name="service"]:checked')) radio.checked = true;
     // Cả khi trình duyệt tự khôi phục lựa chọn cũ (không có sự kiện change).
     setPicked(Boolean(pick('input[name="service"]:checked')));
     const set = (name: string, value: string | undefined) => {
-      const f = el.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`);
+      const f = field(name);
       if (f && value !== undefined) f.value = value;
     };
-    set('wh_warehouse', pre.warehouse);
-    set('wh_unit', pre.unit);
-    set('wh_qty', pre.qty);
-    set('wh_months', pre.months);
-    for (const code of pre.tr) {
-      const box = pick(`input[name="tr"][value="${CSS.escape(code)}"]`);
-      if (box) box.checked = true;
+    if (untouched('wh_warehouse')) set('wh_warehouse', pre.warehouse);
+    // Đơn vị và số lượng đi cùng nhau: 50 m² trong link không được thành 50 pallet.
+    if (untouched('wh_unit') && untouched('wh_qty')) {
+      set('wh_unit', pre.unit);
+      set('wh_qty', pre.qty);
+    }
+    if (untouched('wh_months')) set('wh_months', pre.months);
+    if (!pick('input[name="tr"]:checked')) {
+      for (const code of pre.tr) {
+        const box = pick(`input[name="tr"][value="${CSS.escape(code)}"]`);
+        if (box) box.checked = true;
+      }
     }
     const started = el.querySelector<HTMLInputElement>('input[name="started_at"]');
     if (started) started.value = String(Date.now());
