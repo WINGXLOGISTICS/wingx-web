@@ -19,6 +19,32 @@ export const BACKUP_DIR = 'backups';
  * đúng một lần; không thấy cả chữ cũ lẫn chữ mới thì dừng, vì ai đó đã sửa trong Studio.
  */
 export const EDITS = [
+  // Hai câu trang còn thiếu, Nhi duyệt 24/12/2026: phạm vi gồm cả ba form; form báo giá lưu trang đầu
+  // tiên và nguồn (api/src/LeadSource.php).
+  {
+    key: 's1',
+    lang: 'vi',
+    from: 'Chính sách áp dụng cho form báo giá và email bạn gửi',
+    to: 'Chính sách áp dụng cho form báo giá, form liên hệ, form ứng tuyển và email bạn gửi',
+  },
+  {
+    key: 's1',
+    lang: 'en',
+    from: 'It applies to the quote form and to emails you send us',
+    to: 'It applies to the quote form, the contact form, the job application form and emails you send us',
+  },
+  {
+    key: 's2',
+    lang: 'vi',
+    from: 'từ một nơi.\n\nNếu bạn gửi email cho WingX',
+    to: 'từ một nơi.\n\nKhi bạn gửi form báo giá, WingX cũng lưu trang đầu tiên bạn xem và nguồn đưa bạn tới website.\n\nNếu bạn gửi email cho WingX',
+  },
+  {
+    key: 's2',
+    lang: 'en',
+    from: 'from one place.\n\nIf you email us',
+    to: 'from one place.\n\nWhen you send the quote form, we also keep the first page you viewed and what brought you to the website.\n\nIf you email us',
+  },
   // Dòng nằm sai chỗ ở "Dữ liệu được lưu ở đâu"; mục "Thời gian lưu dữ liệu" đã có.
   {
     key: 's4',

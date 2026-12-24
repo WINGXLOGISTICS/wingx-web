@@ -2083,15 +2083,16 @@ Nhi chốt 23/12/2026: "Quản lý vận hành" xem lại khi khách chưa đồ
 5. **Chính sách bảo mật:**
    - Bản Việt ghi tên công ty bằng tiếng Việt (code).
    - Chữ trong Sanity sửa bằng `scripts/r21-privacy.mjs`, mặc định chạy thử: nói rõ web dùng Umami; bỏ dòng "Tin nhắn liên hệ: 12 tháng" nằm nhầm ở mục nơi lưu dữ liệu; thay "sớm nhất có thể" bằng 2 ngày làm việc để trả lời, 10 ngày để xem hoặc sửa, 15 ngày để rút lại đồng ý, 20 ngày để xóa (Nghị định 356/2025, Điều 5), áp dụng cả mục ứng viên và form liên hệ; địa chỉ trụ sở bản Anh.
+   - Nhi duyệt thêm 24/12/2026: phạm vi chính sách gồm form báo giá, form liên hệ, form ứng tuyển và email; form báo giá lưu trang đầu tiên khách xem và nguồn khách đến.
    - Câu về Umami ghi "không lưu địa chỉ IP **trong dữ liệu thống kê**", khác bản demo ("không lưu địa chỉ IP"). Tài liệu của Umami (umami.is/privacy, đọc 23/12/2026) nói dữ liệu thống kê không có địa chỉ IP, nhưng nhật ký vận hành và bảo mật của họ có thể có.
 6. **Không công khai:** số căn cước, ngày sinh, địa chỉ nhà, email riêng của người đại diện; tên chủ kho.
 
 Phát hành (khi Nhi nói rõ), theo thứ tự ở docs/RUNBOOK.md, mục "Trang pháp lý".
 
-Còn chờ, không chặn: file giấy tờ hóa chất và hàng nguy hiểm; người tư vấn luật đọc lại; ngày đăng.
+Còn chờ, không chặn: file giấy tờ hóa chất và hàng nguy hiểm; người tư vấn luật đọc lại.
 
 Xong khi:
 
-- [ ] Nhi duyệt nội dung trên bản xem trước.
+- [x] Nhi duyệt nội dung trên bản xem trước (24/12/2026).
 - [ ] Web thật có 4 trang mới, chân trang đủ 4 đường dẫn ở mọi trang, sitemap có 4 trang mới.
 - [ ] Trang bảo mật hai ngôn ngữ không còn "sớm nhất có thể", không còn câu "không dùng công cụ phân tích".

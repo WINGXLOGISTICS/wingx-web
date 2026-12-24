@@ -10,7 +10,7 @@ import { contactText } from './contact';
  * Ngày đăng, dạng 2026-12-31, hiện ở đầu trang Điều khoản và ghi vào sitemap. null: chưa phát hành,
  * web thật chưa có hai trang và chưa có link ở chân trang. Điền trong bản phát hành, đổi mỗi lần sửa chữ.
  */
-export const LEGAL_UPDATED: string | null = null;
+export const LEGAL_UPDATED: string | null = '2026-12-24';
 
 /** Neo của phần Thông tin công ty ở cuối trang Điều khoản (chân trang trỏ tới). */
 export const COMPANY_ANCHOR = 'company';
