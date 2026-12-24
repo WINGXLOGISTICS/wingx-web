@@ -2099,7 +2099,7 @@ Xong khi:
 
 ## R22: Máy của WingX không bị đếm lượt xem (Nhi duyệt 24/12/2026)
 
-Ngày 24/12/2026, 5 thiết bị, nhiều khả năng của WingX, tạo ra 642 trên 817 lượt xem và 103 trên 113 lượt bấm. Số liệu Umami vì vậy chưa dùng để đánh giá SEO (Search Engine Optimization, tối ưu cho công cụ tìm kiếm) được.
+Tính đến 24/12/2026, phần lớn lượt xem và lượt bấm trong Umami nhiều khả năng đến từ máy của WingX. Số liệu Umami vì vậy chưa dùng để đánh giá SEO (Search Engine Optimization, tối ưu cho công cụ tìm kiếm) được.
 
 1. **Trang `/khong-dem/`**, chỉ tiếng Việt, dành cho người của WingX.
    - Mở trang thấy ngay một trong hai câu: "Máy này đang được đếm" hoặc "Máy này không bị đếm".

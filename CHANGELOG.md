@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.17.0 (24/12/2026)
+
 - Trang mới `/khong-dem/` cho người của WingX: bấm một nút để Umami không đếm lượt xem và lượt bấm từ trình duyệt đang dùng, bấm lần nữa để đếm lại. Trang không có trong menu, chân trang, sitemap và không cho Google index (SPEC R22).
 
 ## v1.16.0 (24/12/2026)
