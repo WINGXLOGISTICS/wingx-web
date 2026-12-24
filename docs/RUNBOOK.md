@@ -445,6 +445,34 @@ Trong Umami (làm sau khi có số liệu vài ngày):
 
 Gói Hobby giữ số liệu 6 tháng: báo cáo tháng (R12 Đợt 4) ghi số tổng vào sheet để giữ lịch sử.
 
+### Không đếm máy của WingX (SPEC R22)
+
+Người của WingX mở web nhiều nên số liệu bị lẫn với khách. Mỗi người tắt đếm trên máy mình bằng trang [wingx-logistics.vn/khong-dem/](https://wingx-logistics.vn/khong-dem/). Trang này không có trong menu hay trên Google, chỉ gửi địa chỉ cho người trong công ty.
+
+Trên máy tính:
+
+1. Mở trình duyệt hay dùng để xem web WingX, ví dụ Chrome.
+2. Bấm vào ô địa chỉ trên cùng, gõ `wingx-logistics.vn/khong-dem/`, bấm Enter.
+3. Trong khung trắng đang ghi "Máy này đang được đếm". Bấm nút **Không đếm máy này**.
+4. Khung đổi thành "Máy này không bị đếm" là xong. Đóng trang được.
+5. Máy có trình duyệt khác cũng dùng để xem web WingX (Safari, Edge, Cốc Cốc) thì mở trình duyệt đó và làm lại từ bước 1.
+
+Trên điện thoại:
+
+1. Mở Safari (iPhone) hoặc Chrome (Android). Đừng bấm link trong Zalo hay Facebook, vì hai app này mở bằng trình duyệt riêng.
+2. Gõ `wingx-logistics.vn/khong-dem/` vào ô địa chỉ rồi mở.
+3. Bấm **Không đếm máy này**, thấy "Máy này không bị đếm" là xong.
+
+Muốn máy được đếm lại: mở lại trang đó, bấm **Đếm lại máy này**.
+
+Cần biết:
+
+- Mỗi trình duyệt trên mỗi máy làm một lần. Cửa sổ ẩn danh và trình duyệt trong Zalo, Facebook tính riêng, vẫn bị đếm.
+- Safari trên iPhone và Mac tự xóa lựa chọn này sau 7 ngày dùng Safari mà không vào web WingX. Trên Mac nên dùng Chrome để xem web WingX. Trên iPhone, hơn một tuần chưa vào web WingX thì mở trang này kiểm tra trước.
+- Xóa dữ liệu duyệt web (cookie, dữ liệu trang) hoặc đổi máy là phải làm lại.
+- Trang ghi "Chưa đổi được trên trình duyệt này": trình duyệt đang chặn lưu hoặc tắt JavaScript. Dùng Chrome hoặc Safari ở cửa sổ thường.
+- Chỉ có tác dụng từ lúc bấm. Lượt xem cũ trong Umami giữ nguyên, nên khi so số liệu hãy lấy từ ngày cả nhóm đã tắt đếm.
+
 ### Khóa API cho "Đọc nhiều" trên blog (SPEC R16 mục 1)
 
 Lúc build, web đọc lượt xem từng bài trong 90 ngày để xếp "Đọc nhiều". Chỉ Nhi làm, không gửi khóa qua chat:
