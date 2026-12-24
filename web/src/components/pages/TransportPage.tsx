@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { homeText } from '@/content/home';
 import { faqText } from '@/content/faq';
+import { LICENCES_ANCHOR } from '@/content/legal';
 import { transportText } from '@/content/transport';
 import type { Locale } from '@/lib/i18n/locales';
 import { pagePath } from '@/lib/i18n/routes';
@@ -10,7 +11,9 @@ import { CtaBand } from '@/components/shared/CtaBand';
 import { FaqSection } from '@/components/shared/Faq';
 import { ServicePicker } from '@/components/shared/ServicePicker';
 import { Stats } from '@/components/shared/Stats';
+import { Licences } from '@/components/transport/Licences';
 import styles from '@/components/transport/transport.module.css';
+import { companyFacts } from '@/lib/legal';
 import { getSiteData } from '@/lib/sanity';
 import { transportFaqData } from '@/lib/faq-data';
 import { statsFor } from '@/lib/transport-view';
@@ -27,10 +30,11 @@ export const transportMeta = (locale: Locale): Metadata =>
   });
 
 export async function TransportPage({ locale }: { locale: Locale }) {
-  const { transportServices, stats } = await getSiteData(locale);
+  const { transportServices, stats, settings } = await getSiteData(locale);
   const transport = transportText[locale];
   const faq = faqText[locale];
   const path = pagePath('transport', locale);
+  const company = companyFacts(settings);
   const pageStats = statsFor(stats, 'transport');
   // 4 kiểu đang chạy, theo thứ tự cố định; dịch vụ chưa có câu mô tả thì bỏ.
   const glance = transport.hero.glanceCodes.flatMap((code) =>
@@ -171,6 +175,18 @@ export async function TransportPage({ locale }: { locale: Locale }) {
             </ul>
           </div>
         </section>
+
+        {/* SPEC R21 mục 4: giấy phép công khai, ngay trên Hỏi đáp. */}
+        {company.licence && (
+          <Licences
+            id={LICENCES_ANCHOR}
+            items={transport.licences.items(
+              locale === 'vi' ? company.nameVi : company.nameEn,
+              company.licence,
+            )}
+            close={transport.licences.close}
+          />
+        )}
 
         {/* SPEC R20 mục 2: hỏi đáp, số liệu lấy từ danh sách dịch vụ trong Sanity. */}
         <FaqSection

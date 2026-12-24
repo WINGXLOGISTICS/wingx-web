@@ -95,6 +95,10 @@ const BANNED = [
   /#estimate/,
 ];
 
+// Câu pháp lý ở trang Điều khoản, Nhi duyệt 23/12/2026 (SPEC R21): nói giá trên web chưa phải giá chốt,
+// không phải lời hứa giá tức thì. Chỉ bỏ qua đúng câu này.
+const ALLOWED = 'Giá ghi trên website là giá tham khảo.';
+
 const OUT = path.join(process.cwd(), 'web/out');
 function* files(dir: string): Generator<string> {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -108,7 +112,7 @@ test('bản build không còn câu hứa giá tức thì', () => {
   test.skip(test.info().project.name !== 'desktop', 'một lần là đủ');
   const hits: string[] = [];
   for (const f of files(OUT)) {
-    const text = readFileSync(f, 'utf8');
+    const text = readFileSync(f, 'utf8').replaceAll(ALLOWED, '');
     for (const re of BANNED) {
       if (re.test(text)) hits.push(`${path.relative(OUT, f)}: ${re}`);
     }

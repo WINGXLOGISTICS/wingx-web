@@ -21,6 +21,9 @@ export const PAGE_PATHS = {
   contact: { en: '/en/contact/', vi: '/lien-he/' },
   contactSent: { en: '/en/contact/sent/', vi: '/lien-he/da-gui/' },
   contactError: { en: '/en/contact/error/', vi: '/lien-he/loi/' },
+  // SPEC R21: Điều khoản sử dụng, Phản ánh và khiếu nại.
+  terms: { en: '/en/terms/', vi: '/dieu-khoan-su-dung/' },
+  complaints: { en: '/en/complaints/', vi: '/khieu-nai/' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type PageKey = keyof typeof PAGE_PATHS;
@@ -50,6 +53,8 @@ export const VI_PAGES: ReadonlySet<PageKey> = new Set<PageKey>([
   'contact',
   'contactSent',
   'contactError',
+  'terms',
+  'complaints',
 ]);
 
 export const pagePath = (key: PageKey, l: Locale): string => PAGE_PATHS[key][l];

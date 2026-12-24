@@ -19,10 +19,11 @@ Kế hoạch tổng: Claude Doc "Kế hoạch xây lại website WingX Logistics
 
 ## Quy tắc nội dung (từ brand, bắt buộc)
 
-- Không cam kết thời gian phản hồi. Dùng "as soon as possible".
+- Không cam kết thời gian phản hồi. Dùng "as soon as possible". Ngoại lệ duy nhất, vì luật yêu cầu: trang Phản ánh và khiếu nại, và yêu cầu về dữ liệu cá nhân (SPEC R21).
 - Không nhắc tên chủ kho ở bất kỳ đâu: text, alt ảnh, slug, tên file. Danh sách tên cần tránh nằm trong Bitwarden (mục "wingx-web: tên chủ kho"), không ghi vào repo.
 - Không hứa tracking trực tuyến. Trang Tracking không tra cứu, không gửi mã đi đâu: mã đúng định dạng thì báo chưa mở và mời email, mã sai thì nhắc kiểm tra (SPEC R8 Đợt 1, mục 4).
 - Email liên hệ duy nhất: info@wingx-logistics.vn.
+- Không đưa lên web hay vào repo số căn cước, ngày sinh, địa chỉ nhà, email riêng của người đại diện. Chỉ có tên và bản chụp giấy phép đã in chìm (SPEC R21).
 - Màu cam #F24405 chỉ làm điểm nhấn. Nút CTA dùng #C43A0E.
 - Mỗi màn hình tối đa 1 thẻ glass và 1 Ghost X.
 - Icon dùng đúng file trong `design/handoff-2026-12-17/01-brand/icons`, không vẽ lại. Ngoại lệ đã duyệt: icon email (vẽ theo kiểu utility) và logo LinkedIn, Facebook ở chân trang (SPEC R8, chân trang); icon cặp `wingx-job-light.svg` ở thẻ vị trí tuyển dụng (SPEC R15 mục 3); logo Facebook, LinkedIn, Zalo và icon sao chép link (vẽ theo kiểu utility) ở khung chia sẻ bài blog (SPEC R16 mục 5, đổi 20/12/2026); cờ Việt Nam và Vương quốc Anh ở nút đổi ngôn ngữ (SPEC R18 mục 2); icon chat (bóng thoại 3 chấm, vẽ theo kiểu utility) ở nút liên hệ nổi (SPEC R18 mục 4, Nhi đổi 20/12/2026).

@@ -23,11 +23,14 @@ export function sitemapUrls(
   blog: { topics: string[]; posts: string[] } = { topics: [], posts: [] },
   /** Slug các vị trí đang "Open" (SPEC R15): vị trí đã đóng không có trong sitemap. */
   jobs: string[] = [],
+  /** Điều khoản, Khiếu nại đã có ngày đăng (SPEC R21); bản xem trước không vào sitemap. */
+  withLegal = false,
 ): string[] {
   const root = base.replace(/\/+$/, '');
   return [
     ...PAGES,
     ...(withPrivacy ? [pagePath('privacy', 'en')] : []),
+    ...(withLegal ? [pagePath('terms', 'en'), pagePath('complaints', 'en')] : []),
     ...warehouseSlugs.map((s) => warehousePath(s, 'en')),
     ...jobs.map((s) => jobPath(s, 'en')),
     ...(blog.posts.length
@@ -98,6 +101,8 @@ export function contentLastmod(
     warehouses: { slug: string; updatedAt?: string | null }[];
     jobs: { slug: string; updatedAt?: string | null }[];
     privacyUpdatedAt?: string | null | undefined;
+    /** Ngày đăng của hai trang Điều khoản, Khiếu nại (SPEC R21). */
+    legalUpdatedAt?: string | null | undefined;
   },
 ): Record<string, string> {
   const root = base.replace(/\/+$/, '');
@@ -108,6 +113,8 @@ export function contentLastmod(
   for (const w of data.warehouses) add((l) => warehousePath(w.slug, l), w.updatedAt);
   for (const j of data.jobs) add((l) => jobPath(j.slug, l), j.updatedAt);
   add((l) => pagePath('privacy', l), data.privacyUpdatedAt);
+  add((l) => pagePath('terms', l), data.legalUpdatedAt);
+  add((l) => pagePath('complaints', l), data.legalUpdatedAt);
   return out;
 }
 

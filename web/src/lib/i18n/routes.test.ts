@@ -38,6 +38,8 @@ describe('bảng địa chỉ', () => {
       '/en/contact/',
       '/en/contact/sent/',
       '/en/contact/error/',
+      '/en/terms/',
+      '/en/complaints/',
     ]);
   });
 
@@ -48,6 +50,8 @@ describe('bảng địa chỉ', () => {
     }
     expect(pagePath('warehouse', 'vi')).toBe('/kho-bai/');
     expect(pagePath('privacy', 'vi')).toBe('/chinh-sach-bao-mat/');
+    expect(pagePath('terms', 'vi')).toBe('/dieu-khoan-su-dung/');
+    expect(pagePath('complaints', 'vi')).toBe('/khieu-nai/');
   });
 
   it('trang kho, chủ đề, bài blog', () => {

@@ -4,6 +4,15 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.16.0 (24/12/2026)
+
+- Trang mới "Điều khoản sử dụng" (`/dieu-khoan-su-dung/`, `/en/terms/`), cuối trang có Thông tin công ty: tên, người đại diện, giấy đăng ký doanh nghiệp, trụ sở, văn phòng, giấy phép vận tải (SPEC R21).
+- Trang mới "Phản ánh và khiếu nại" (`/khieu-nai/`, `/en/complaints/`): gửi ở đâu, cần gửi gì, các bước xử lý, thời hạn trả lời và giải quyết từng loại vấn đề (SPEC R21).
+- Hai trang trên ghi ngày đăng 24/12/2026.
+- Chân trang có 4 đường dẫn: Thông tin công ty, Điều khoản sử dụng, Phản ánh và khiếu nại, Chính sách bảo mật (SPEC R21).
+- Trang Vận tải có mục "Giấy phép kinh doanh vận tải" ngay trên Hỏi đáp, bấm vào ảnh để xem lớn (SPEC R21).
+- Chính sách bảo mật bản Việt ghi tên công ty bằng tiếng Việt. Các câu còn lại của trang nằm trong Sanity, sửa bằng `scripts/r21-privacy.mjs` lúc phát hành: nói rõ web dùng Umami, thời hạn trả lời yêu cầu về dữ liệu cá nhân, bỏ dòng nằm nhầm chỗ, nêu đủ ba form và việc form báo giá lưu trang đầu tiên, nguồn khách đến, địa chỉ trụ sở bản Anh viết không dấu (SPEC R21).
+
 ## v1.15.1 (23/12/2026)
 
 - Sửa lỗi form ứng tuyển mất chữ khi mạng chậm: ứng viên điền trong lúc trang còn đang tải thì chữ, lựa chọn và file CV vẫn còn khi popup mở ra. Nếu đang gõ dở, popup mở ngay và con trỏ ở đúng ô đang gõ (SPEC R15 mục 4).

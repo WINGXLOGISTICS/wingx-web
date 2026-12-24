@@ -1,6 +1,7 @@
 import type { SiteSettings } from '@/lib/sanity';
 import { footerDetails, footerParent, socialLinks, type FooterDetail } from '@/lib/footer';
 import { homeText } from '@/content/home';
+import { COMPANY_ANCHOR } from '@/content/legal';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedPath, type PageKey } from '@/lib/i18n/routes';
 import styles from './SiteFooter.module.css';
@@ -11,11 +12,12 @@ const CONTACT_ORDER: FooterDetail['key'][] = ['phone', 'email', 'office', 'tax']
 /**
  * Chân trang mẫu 1, 4 cột (SPEC R18 mục 5, Nhi chọn 20/12/2026): logo, dòng giới thiệu, mạng xã
  * hội; cột Dịch vụ, Công ty, Liên hệ; hàng dưới có dòng thuộc Công ty Cổ phần Đầu tư WingX kèm
- * logo WingX Holdings và link Privacy. Lượt bấm hotline, email, mạng xã hội ghi place=footer.
+ * logo WingX Holdings và các link pháp lý (SPEC R21). Lượt bấm hotline, email, mạng xã hội ghi place=footer.
  */
 export function SiteFooter({
   settings,
   showPrivacy = false,
+  showLegal = false,
   showBlog = false,
   locale = 'en',
 }: {
@@ -23,6 +25,8 @@ export function SiteFooter({
   settings: SiteSettings | null;
   /** Trang Privacy có trên bản dựng này (SPEC R8 Đợt 3, mục 3). */
   showPrivacy?: boolean;
+  /** Trang Điều khoản và Khiếu nại có trên bản dựng này (SPEC R21). */
+  showLegal?: boolean;
   /** Có bài blog ở ngôn ngữ này (SPEC R9). */
   showBlog?: boolean;
 }) {
@@ -37,6 +41,21 @@ export function SiteFooter({
     label,
     href: localizedPath(k, locale),
   });
+
+  // Thứ tự theo SPEC R21 mục 3.
+  const legal = [
+    ...(showLegal
+      ? [
+          {
+            label: chrome.companyDetails,
+            href: `${localizedPath('terms', locale)}#${COMPANY_ANCHOR}`,
+          },
+          link('terms'),
+          link('complaints'),
+        ]
+      : []),
+    ...(showPrivacy ? [link('privacy', chrome.privacy)] : []),
+  ];
 
   const columns = [
     {
@@ -131,7 +150,15 @@ export function SiteFooter({
             </picture>
             <span>{footerParent(settings, locale)}</span>
           </p>
-          {showPrivacy && <a href={localizedPath('privacy', locale)}>{chrome.privacy}</a>}
+          {legal.length > 0 && (
+            <ul className={styles.legal} aria-label={chrome.footerLegal}>
+              {legal.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </footer>

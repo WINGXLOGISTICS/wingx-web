@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-// SPEC R18 mục 5, mẫu 1 (Nhi chọn 20/12/2026): chân trang 4 cột, hàng dưới có công ty mẹ và Privacy.
+// SPEC R18 mục 5, mẫu 1 (Nhi chọn 20/12/2026): chân trang 4 cột, hàng dưới có công ty mẹ và 4 link
+// pháp lý (SPEC R21).
 
 const LOCALES = [
   {
@@ -28,7 +29,13 @@ const LOCALES = [
       'Mã số thuế: 0319776319',
     ],
     parent: 'WingX Logistics là thương hiệu thuộc Công ty Cổ phần Đầu tư WingX',
-    privacy: ['Chính sách bảo mật', '/chinh-sach-bao-mat/'],
+    legalName: 'Thông tin pháp lý',
+    legal: [
+      ['Thông tin công ty', '/dieu-khoan-su-dung/#company'],
+      ['Điều khoản sử dụng', '/dieu-khoan-su-dung/'],
+      ['Phản ánh và khiếu nại', '/khieu-nai/'],
+      ['Chính sách bảo mật', '/chinh-sach-bao-mat/'],
+    ],
     social: 'WingX trên mạng xã hội',
   },
   {
@@ -56,7 +63,13 @@ const LOCALES = [
       'Tax code: 0319776319',
     ],
     parent: 'WingX Logistics is part of WingX Investment Joint Stock Company',
-    privacy: ['Privacy policy', '/en/privacy/'],
+    legalName: 'Legal',
+    legal: [
+      ['Company details', '/en/terms/#company'],
+      ['Terms of use', '/en/terms/'],
+      ['Feedback and complaints', '/en/complaints/'],
+      ['Privacy policy', '/en/privacy/'],
+    ],
     social: 'WingX on social media',
   },
 ] as const;
@@ -114,7 +127,7 @@ for (const l of LOCALES) {
       );
     });
 
-    test('hàng dưới: công ty mẹ, logo WingX Holdings, Privacy', async ({ page }) => {
+    test('hàng dưới: công ty mẹ, logo WingX Holdings', async ({ page }) => {
       const bottom = page.locator('footer [data-footer-bottom]');
       await expect(bottom).toContainText(l.parent);
       const logo = bottom.getByRole('img', { name: 'WingX Holdings' });
@@ -125,11 +138,27 @@ for (const l of LOCALES) {
       const h = (await logo.boundingBox())!.height;
       expect(h).toBeGreaterThanOrEqual(32);
       expect(h).toBeLessThanOrEqual(40);
-      // Fixture có bản nháp Privacy, dựng ở máy nên có link (web thật: chỉ khi đã duyệt).
-      await expect(bottom.getByRole('link', { name: l.privacy[0] })).toHaveAttribute(
-        'href',
-        l.privacy[1],
+    });
+
+    // SPEC R21 mục 3. Dựng ở máy nên bản nháp cũng có link (web thật: chỉ khi đã có ngày đăng).
+    test('hàng dưới: 4 link pháp lý đúng thứ tự, không trùng, mở được', async ({
+      page,
+      request,
+    }) => {
+      const list = page.locator('footer').getByRole('list', { name: l.legalName });
+      const links = list.getByRole('link');
+      await expect(links).toHaveText(l.legal.map(([name]) => name));
+      for (const [i, [, href]] of l.legal.entries()) {
+        await expect(links.nth(i)).toHaveAttribute('href', href);
+        expect((await request.get(href.split('#')[0]!)).status(), href).toBe(200);
+        expect((await links.nth(i).boundingBox())!.height, href).toBeGreaterThanOrEqual(24);
+      }
+      await expect(page.locator('footer').getByRole('link', { name: l.legal[3][0] })).toHaveCount(
+        1,
       );
+      await links.first().click();
+      await expect(page).toHaveURL(new RegExp(`${l.legal[0][1]}$`));
+      await expect(page.locator('#company')).toBeInViewport();
     });
 
     test('mạng xã hội có icon', async ({ page }) => {
@@ -202,8 +231,16 @@ test('390 px: Dịch vụ và Công ty cùng hàng, hàng dưới xếp dọc', 
   const contact = (await footer.locator('[data-footer-contact]').boundingBox())!;
   expect(contact.y).toBeGreaterThan(svc.y + svc.height - 1);
   const parent = (await footer.locator('[data-footer-bottom] p').boundingBox())!;
-  const privacy = (await footer.getByRole('link', { name: 'Chính sách bảo mật' }).boundingBox())!;
-  expect(privacy.y).toBeGreaterThan(parent.y + parent.height - 1);
+  const legal = footer.getByRole('list', { name: 'Thông tin pháp lý' }).getByRole('link');
+  const boxes = await legal.evaluateAll((els) =>
+    els.map((e) => e.getBoundingClientRect()).map((r) => ({ x: r.x, y: r.y })),
+  );
+  const parentBottom = parent.y + parent.height;
+  expect(boxes[0]!.y).toBeGreaterThan(parentBottom - 1);
+  // 2 cột, thẳng hàng với Dịch vụ và Công ty ở trên.
+  expect(boxes[0]!.y).toBe(boxes[1]!.y);
+  expect(boxes[2]!.y).toBe(boxes[3]!.y);
+  expect(Math.abs(boxes[1]!.x - co.x)).toBeLessThan(2);
 });
 
 // Rà web (20/12/2026): ở 390 px vùng bấm Hotline chồng lên email; logo WingX Holdings bị bóp.

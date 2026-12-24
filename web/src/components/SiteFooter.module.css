@@ -72,6 +72,7 @@
 
 .col ul,
 .contact ul,
+.legal,
 .social {
   margin: 0;
   padding: 0;
@@ -84,7 +85,7 @@
 
 .col a,
 .contact a,
-.bottom > a {
+.legal a {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -116,14 +117,14 @@
 .col a:focus-visible,
 .contact a:hover,
 .contact a:focus-visible,
-.bottom > a:hover,
-.bottom > a:focus-visible {
+.legal a:hover,
+.legal a:focus-visible {
   text-decoration-line: underline;
 }
 
 .col a:focus-visible,
 .contact a:focus-visible,
-.bottom > a:focus-visible,
+.legal a:focus-visible,
 .iconLink:focus-visible {
   outline: 2px solid var(--wx-focus);
   outline-offset: 2px;
@@ -176,7 +177,13 @@
   line-height: 1.6;
 }
 
-.bottom > a {
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--wx-space-24);
+}
+
+.legal a {
   color: var(--wx-text-secondary);
 }
 
@@ -235,7 +242,14 @@
 
   .bottom {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+
+  /* 4 link pháp lý thành 2 cột, thẳng hàng với Dịch vụ và Công ty ở trên. */
+  .legal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--wx-space-16);
   }
 }
 

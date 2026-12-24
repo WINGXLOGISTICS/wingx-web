@@ -10,7 +10,9 @@ import { QuoteDialog } from '@/components/quote/QuoteDialog';
 import { SourceCapture } from '@/components/shared/SourceCapture';
 import type { Locale } from '@/lib/i18n/locales';
 import { homeText } from '@/content/home';
+import { LEGAL_UPDATED } from '@/content/legal';
 import { localizedPath } from '@/lib/i18n/routes';
+import { legalState } from '@/lib/legal';
 import { privacyState } from '@/lib/privacy';
 import { getPostTranslations, getSiteData } from '@/lib/sanity';
 import { site } from '@/lib/site';
@@ -46,6 +48,7 @@ export async function SiteChrome({ locale, children }: { locale: Locale; childre
       <SiteFooter
         settings={settings}
         showPrivacy={showPrivacy}
+        showLegal={legalState(LEGAL_UPDATED, site.env) !== 'hidden'}
         showBlog={showBlog}
         locale={locale}
       />

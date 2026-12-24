@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getPostTranslations, getSiteData } from '@/lib/sanity';
 import { site } from '@/lib/site';
 import { privacyState } from '@/lib/privacy';
+import { LEGAL_UPDATED } from '@/content/legal';
 import {
   contentLastmod,
   postLastmod,
@@ -22,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     privacyState(privacy, site.env) === 'live',
     { topics: topicCounts(posts).map((t) => t.slug), posts: posts.map((p) => p.slug) },
     jobs.map((j) => j.slug),
+    LEGAL_UPDATED !== null,
   );
   // SPEC R14: có bản tiếng Việt thì thêm URL bản Việt (ở gốc từ R18) và xhtml:link hai chiều.
   const entries = withLanguages(urls, site.url, { posts: await getPostTranslations() });
@@ -30,6 +32,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return withLastmod(entries, {
     ...postLastmod(site.url, { en: posts, vi: viPosts }),
     // SPEC R20 mục 4: kho, vị trí tuyển dụng, chính sách bảo mật theo lần sửa cuối trong Sanity.
-    ...contentLastmod(site.url, { warehouses, jobs, privacyUpdatedAt: privacy?.updatedAt }),
+    ...contentLastmod(site.url, {
+      warehouses,
+      jobs,
+      privacyUpdatedAt: privacy?.updatedAt,
+      legalUpdatedAt: LEGAL_UPDATED,
+    }),
   });
 }
