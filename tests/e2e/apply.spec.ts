@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test as base, type Page } from '@playwright/test';
+import { holdScripts } from './hold-scripts';
 
 // SPEC R15 mục 4, 5: form ứng tuyển trong popup trên trang vị trí (địa chỉ có #apply mở sẵn popup). /api/apply.php được giả lập (máy chủ e2e chỉ có file tĩnh).
 
@@ -35,6 +36,9 @@ async function fill(page: Page, file = pdf()) {
   await page.getByLabel(/I agree that WingX Logistics may keep/).check();
 }
 
+/** Giờ mở trang gửi kèm hồ sơ: máy chủ dựa vào đây để chặn bot gửi trong 3 giây đầu. */
+const startedAt = (body = '') => Number(/name="started_at"\r\n\r\n(\d{13})\r\n/.exec(body)?.[1]);
+
 const dialog = (page: Page) => page.getByRole('dialog', { name: 'Apply for Marketing Intern' });
 /** Popup đã mở (JavaScript đã chạy). Không có JavaScript thì form cũng là <dialog> nhưng không phải :modal. */
 const popup = (page: Page) => page.locator('dialog#apply:modal');
@@ -63,7 +67,20 @@ test('gửi hồ sơ: hiện mã, nhắc xem spam, gửi kèm vị trí và CV',
   expect(posted[0]).toContain('name="job"\r\n\r\nmarketing-intern');
   expect(posted[0]).toContain('filename="cv.pdf"');
   expect(posted[0]).toContain('%PDF-1.7');
+  // Chọn CV làm form vẽ lại; giờ mở trang không được mất theo.
+  expect(startedAt(posted[0])).toBeGreaterThan(0);
   await axe(page);
+});
+
+test('gửi quá nhanh: nhắc đợi vài giây, chữ đã điền còn nguyên', async ({ page }) => {
+  await mockApi(page, { ok: false, error: 'too_fast' });
+  await fill(page);
+  await page.getByRole('button', { name: 'Send application' }).click();
+  await expect(
+    page.getByText('That was quick. Wait a few seconds, then send again.'),
+  ).toBeVisible();
+  await expect(page.getByText('If something goes wrong')).toHaveCount(0);
+  await expect(page.getByLabel('Full name')).toHaveValue('Nguyen Minh Anh');
 });
 
 test('thiếu ô: báo lỗi từng ô, focus ô đầu, không gửi', async ({ page }) => {
@@ -158,17 +175,6 @@ test.describe('popup', () => {
 test.describe('mã trang tải chậm', () => {
   test.use({ openForm: false });
 
-  /** Giữ mọi file JavaScript lại cho tới khi gọi hàm trả về. */
-  async function holdScripts(page: Page) {
-    let release = () => {};
-    const gate = new Promise<void>((resolve) => (release = resolve));
-    await page.route('**/*.js', async (route) => {
-      await gate;
-      await route.continue();
-    });
-    return release;
-  }
-
   test('chữ, lựa chọn và CV đã điền còn nguyên khi popup mở, gửi được', async ({ page }) => {
     const posted = await mockApi(page);
     const release = await holdScripts(page);
@@ -176,6 +182,7 @@ test.describe('mã trang tải chậm', () => {
     await fill(page);
     await page.getByLabel(/Why are you a good fit/).fill('I like logistics');
     await expect(popup(page)).toHaveCount(0);
+    const released = Date.now();
     release();
 
     await expect(popup(page)).toBeVisible();
@@ -193,6 +200,9 @@ test.describe('mã trang tải chậm', () => {
     expect(posted[0]).toContain('Nguyen Minh Anh');
     expect(posted[0]).toContain('filename="cv.pdf"');
     expect(posted[0]).toContain('%PDF-1.7');
+    // Tính từ lúc mở trang, không phải lúc JavaScript chạy: điền xong rồi gửi ngay không bị coi là bot.
+    expect(startedAt(posted[0])).toBeGreaterThan(0);
+    expect(startedAt(posted[0])).toBeLessThan(released);
   });
 
   test('đang gõ dở: popup mở ra, con trỏ vẫn ở ô đó, gõ tiếp được', async ({ page }) => {

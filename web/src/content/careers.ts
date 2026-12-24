@@ -156,6 +156,7 @@ const en = {
     submit: 'Send application',
     sending: 'Sending…',
     hasErrors: 'Please check the highlighted fields.',
+    tooFast: 'That was quick. Wait a few seconds, then send again.',
     errors: {
       name: 'Enter your full name.',
       phone: 'Enter a phone number we can call, for example 0901 234 567.',
@@ -338,6 +339,7 @@ const vi: CareersText = {
     submit: 'Gửi hồ sơ',
     sending: 'Đang gửi…',
     hasErrors: 'Vui lòng kiểm tra các ô được đánh dấu.',
+    tooFast: 'Bạn gửi hơi nhanh. Đợi vài giây rồi gửi lại nhé.',
     errors: {
       name: 'Nhập họ và tên của bạn.',
       phone: 'Nhập số điện thoại gọi được, ví dụ 0901 234 567.',
