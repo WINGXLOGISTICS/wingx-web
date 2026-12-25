@@ -9,7 +9,7 @@
       "short": "Fulfillment and distribution",
       "dangerousGoods": false,
       "area": "An Suong area, northwest Ho Chi Minh City",
-      "mapUrl": "https://maps.app.goo.gl/ni8EL4K4sD2Z4bFQ8",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=10.8482967,106.6225213",
       "fire": "Automatic fire protection",
       "security": "CCTV and guards 24/7",
       "loading": "Forklifts, load-tested racking",
@@ -83,7 +83,90 @@
         "en": "Google Maps, shortest driving route, rounded to 5 km",
         "vi": "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km"
       },
-      "distancesAsOf": "2026-12-20"
+      "distancesAsOf": "2026-12-20",
+      "storyTitle": {
+        "_type": "localeString",
+        "en": "On National Route 1, handy for inner-city drops and the road to Tay Ninh",
+        "vi": "Kho trên Quốc lộ 1, giao vào nội thành hay đi Tây Ninh đều tiện"
+      },
+      "storyIntro": {
+        "_type": "localeText",
+        "en": "The warehouse sits on National Route 1, on the stretch now named Do Muoi Street, in Trung My Tay Ward (former District 12). An Suong bus station is about 2 km away. From the interchange there, trucks can turn onto National Route 22 for Cu Chi and Tay Ninh, or stay on Route 1 towards the Mekong Delta.",
+        "vi": "Kho nằm trên Quốc lộ 1, đoạn nay mang tên đường Đỗ Mười, thuộc phường Trung Mỹ Tây (Quận 12 cũ). Bến xe An Sương cách khoảng 2 km. Từ nút giao này, xe rẽ lên Quốc lộ 22 đi Củ Chi, Tây Ninh, hoặc chạy tiếp Quốc lộ 1 về miền Tây."
+      },
+      "storySections": [
+        {
+          "heading": {
+            "_type": "localeString",
+            "en": "When can trucks get in and out?",
+            "vi": "Xe tải ra vào giờ nào?"
+          },
+          "body": {
+            "_type": "localeText",
+            "en": "City truck-ban hours do not apply to the warehouse. National Route 1 is the boundary of the restricted inner-city area, so trucks can use it at any time. Our receiving hours are listed under Key facts below. The bans only matter on the next leg into town: trucks over 2.5 tonnes are kept out from 6:00 to 22:00, and smaller trucks need to avoid 6:00–9:00 and 16:00–20:00. You can bring large trucks to the warehouse during the day, then use small ones to split the load across the districts.",
+            "vi": "Kho không bị giới hạn bởi giờ cấm tải. Quốc lộ 1 là đường ranh của khu vực nội đô, nên xe tải chạy trên trục này lúc nào cũng được. Giờ nhận hàng của kho ghi ở phần Thông tin chính bên dưới. Giờ cấm chỉ áp dụng khi xe từ kho đi tiếp vào nội đô: xe trên 2,5 tấn không vào từ 6 giờ đến 22 giờ, xe nhỏ hơn tránh 6–9 giờ và 16–20 giờ. Bạn có thể cho xe lớn về kho ban ngày, rồi dùng xe nhỏ chia hàng vào các quận."
+          }
+        },
+        {
+          "heading": {
+            "_type": "localeString",
+            "en": "Inside the warehouse",
+            "vi": "Bên trong kho"
+          },
+          "body": {
+            "_type": "localeText",
+            "en": "Tall pallet racking runs the length of the aisles, with a separate shelving area for picking loose items. The racking is load-tested, and forklifts handle loading and unloading.",
+            "vi": "Kệ pallet cao chạy dọc các lối đi dài, có thêm khu kệ tầng để soạn hàng lẻ. Kệ đã kiểm định tải trọng, bốc xếp bằng xe nâng."
+          }
+        },
+        {
+          "heading": {
+            "_type": "localeString",
+            "en": "Good for",
+            "vi": "Hợp với"
+          },
+          "body": {
+            "_type": "localeText",
+            "en": "Boxed goods with many product lines that move in and out all the time, such as consumer goods, homeware and accessories.",
+            "vi": "Hàng đóng thùng, nhiều mã, xuất nhập liên tục, như hàng tiêu dùng, đồ gia dụng, phụ kiện."
+          }
+        },
+        {
+          "heading": {
+            "_type": "localeString",
+            "en": "Consider another warehouse if",
+            "vi": "Nên xem kho khác nếu"
+          },
+          "body": {
+            "_type": "localeText",
+            "en": "Your goods are too large for racking (see [Hiep Phuoc](/en/warehouse/hiep-phuoc/) or [Song Than 1](/en/warehouse/song-than-1/)), or most of them go to Cai Mep (see [Long Duc](/en/warehouse/long-duc/)).",
+            "vi": "Hàng quá khổ không lên kệ được (xem [kho Hiệp Phước](/kho-bai/hiep-phuoc/), [kho Sóng Thần 1](/kho-bai/song-than-1/)), hoặc hàng chủ yếu đi Cái Mép (xem [kho Long Đức](/kho-bai/long-duc/))."
+          }
+        }
+      ],
+      "readMore": [
+        {
+          "slug": "bai-mau-de-test",
+          "title": "Bài mẫu để chạy test: kho ngoại quan và kho CFS",
+          "language": "vi",
+          "translation": {
+            "slug": "sample-post-for-tests",
+            "title": "Sample post for tests: preparing warehouse space before Tet"
+          }
+        }
+      ],
+      "seoDescription": {
+        "_type": "localeText",
+        "en": "Warehouse on National Route 1, former District 12: no truck-ban hours, tall pallet racking, easy runs into the city and out to Tay Ninh. Rent from 3 months.",
+        "vi": "Kho trên Quốc lộ 1, Quận 12 cũ: không vướng giờ cấm tải, kệ pallet cao, tiện chia hàng vào nội thành và đi Tây Ninh. Thuê từ 3 tháng."
+      },
+      "specs": {
+        "stackHeight": 10,
+        "floorLoad": 3,
+        "racking": true,
+        "receivingHours": "8:00–12:00, 13:00–17:00",
+        "asOf": "2026-12-25"
+      }
     },
     {
       "code": "DG",
@@ -98,7 +181,7 @@
       "short": "Licensed chemical storage",
       "dangerousGoods": true,
       "area": "Licensed dangerous-goods warehouse, Ho Chi Minh City",
-      "mapUrl": "https://maps.app.goo.gl/uaLy5hfwn4FELbGE6",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=10.7580337,106.555664",
       "fire": "Water and foam, 2 layers, electric pumps with diesel backup",
       "security": "CCTV and guards 24/7",
       "loading": "Roller doors at ground level",
@@ -361,7 +444,7 @@
         "en": "Song Than 3 Industrial Park, Di An",
         "vi": "KCN Sóng Thần 3, Dĩ An"
       },
-      "mapUrl": "https://maps.app.goo.gl/CPbgSXYwhwsZuf9R6",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=11.0225181,106.7047576",
       "fire": {
         "en": "Automatic fire protection"
       },
@@ -418,7 +501,7 @@
       "short": "Bonded and cross-border",
       "dangerousGoods": false,
       "area": "Long Duc Industrial Park, Dong Nai",
-      "mapUrl": "https://maps.app.goo.gl/zEGbCfddwFgsn2cC9",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=10.842875,106.9866459",
       "fire": "Automatic fire protection",
       "security": "CCTV and guards 24/7",
       "loading": "Loading docks with dock levelers",

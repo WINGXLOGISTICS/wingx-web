@@ -41,6 +41,15 @@ export const detail = {
   distances: {
     title: 'Distance to ports and airports',
   },
+  // SPEC R23: thông số kho, dưới 4 ô của "Thông tin chính"; và link cuối phần giới thiệu.
+  specs: {
+    stackHeight: { label: 'Stacking height', value: (n: string) => `${n} m` },
+    floorLoad: { label: 'Floor load', value: (n: string) => `${n} tonnes/m²` },
+    dockDoors: { label: 'Loading doors', value: (n: string) => `${n} doors` },
+    racking: { label: 'Racking', value: 'Installed' },
+    receivingHours: 'Receiving hours',
+  },
+  readMore: 'Read more',
   services: 'What this warehouse does',
   others: 'Other warehouses in our network',
   view: 'View warehouse',
@@ -127,6 +136,14 @@ const vi: WarehouseText = {
     distances: {
       title: 'Khoảng cách tới cảng và sân bay',
     },
+    specs: {
+      stackHeight: { label: 'Chiều cao xếp hàng', value: (n: string) => `${n} m` },
+      floorLoad: { label: 'Tải trọng sàn', value: (n: string) => `${n} tấn/m²` },
+      dockDoors: { label: 'Cửa nhập hàng', value: (n: string) => `${n} cửa` },
+      racking: { label: 'Kệ hàng', value: 'Có sẵn' },
+      receivingHours: 'Giờ nhận hàng',
+    },
+    readMore: 'Đọc thêm',
     services: 'Dịch vụ tại kho',
     others: 'Các kho khác trong mạng lưới',
     view: 'Xem kho',

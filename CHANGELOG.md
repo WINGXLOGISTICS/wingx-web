@@ -4,6 +4,11 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Sáu trang kho có phần giới thiệu riêng dưới ảnh, tiếng Việt và tiếng Anh: vị trí, đường xe đi, bên trong kho, hợp với hàng gì, nên xem kho nào khác, bài blog liên quan (SPEC R23).
+- Trang kho có thêm thông số: chiều cao xếp hàng, tải trọng sàn, số cửa nhập hàng, kệ có sẵn, giờ nhận hàng. Số nào chưa xác nhận thì chưa hiện (SPEC R23).
+- Mỗi trang kho có mô tả riêng trên Google (SPEC R23).
+- Kho Sóng Thần 3 ghi đúng KCN Sóng Thần 3, Thủ Dầu Một; ghim trên bản đồ trang chủ dời theo. Bốn khoảng cách ở An Sương và Sóng Thần 3 sửa theo Google Maps (SPEC R23).
+
 ## v1.17.1 (24/12/2026)
 
 - Form báo giá mở từ link có sẵn lựa chọn: khi mạng chậm, ô khách đã tự chọn không còn bị lựa chọn trong link ghi đè (SPEC R8 Đợt 2 mục 1).

@@ -9,6 +9,9 @@ import { localeField } from './locale';
 
 // Trường bám theo design/handoff-2026-12-17/04-content/warehouses.json.
 // Dữ liệu ban đầu: studio/seed/warehouses.ndjson (npm run seed:warehouses), cách nhập trong docs/RUNBOOK.md.
+const STORY_HELP =
+  'Xuống dòng là đoạn mới. Dòng bắt đầu bằng "- " là gạch đầu dòng. Link: [chữ](/kho-bai/an-suong/), bản Anh dùng /en/warehouse/an-suong/.';
+
 export const warehouse = defineType({
   name: 'warehouse',
   title: 'Kho',
@@ -40,17 +43,23 @@ export const warehouse = defineType({
       name: 'area',
       title: 'Khu vực',
       description:
-        'Dòng dưới tên kho, ví dụ "Song Than 3 Industrial Park, Di An" / "KCN Sóng Thần 3, Dĩ An".',
+        'Dòng dưới tên kho, ví dụ "Song Than 1 Industrial Park, Di An" / "KCN Sóng Thần 1, Dĩ An".',
       kind: 'string',
     }),
     localeField({
       name: 'locality',
       title: 'Khu vực ngắn',
       description:
-        'Tên quận/thành phố cũ quen gọi, tối đa 20 ký tự, ví dụ "Di An" / "Dĩ An". Hiện trong ô chọn kho: "Song Than 3 (Di An)".',
+        'Tên quận/thành phố cũ quen gọi, tối đa 20 ký tự, ví dụ "Di An" / "Dĩ An". Hiện trong ô chọn kho: "Song Than 1 (Di An)".',
       kind: 'string',
     }),
-    defineField({ name: 'mapUrl', title: 'Link Google Maps', type: 'url' }),
+    defineField({
+      name: 'mapUrl',
+      title: 'Link Google Maps',
+      description:
+        'Dùng link tọa độ, dạng https://www.google.com/maps/search/?api=1&query=10.8482967,106.6225213. Không dùng link rút gọn.',
+      type: 'url',
+    }),
     localeField({
       name: 'distances',
       title: 'Khoảng cách',
@@ -202,6 +211,91 @@ export const warehouse = defineType({
             ? 'Cần ngày đo cho khoảng cách'
             : true,
         ),
+    }),
+    // SPEC R23: nội dung riêng từng kho và thông số. Không bắt buộc; trống thì web không hiện.
+    localeField({
+      name: 'storyTitle',
+      title: 'Giới thiệu: tiêu đề',
+      description: 'Dưới ảnh trang kho. Trống thì cả phần giới thiệu không hiện.',
+      kind: 'string',
+    }),
+    localeField({
+      name: 'storyIntro',
+      title: 'Giới thiệu: đoạn mở đầu',
+      description: STORY_HELP,
+      kind: 'text',
+    }),
+    defineField({
+      name: 'storySections',
+      title: 'Giới thiệu: các mục',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'storySection',
+          fields: [
+            localeField({ name: 'heading', title: 'Tiêu đề mục', kind: 'string', required: true }),
+            localeField({
+              name: 'body',
+              title: 'Nội dung',
+              description: STORY_HELP,
+              kind: 'text',
+              required: true,
+            }),
+          ],
+          preview: { select: { title: 'heading.vi', subtitle: 'heading.en' } },
+        }),
+      ],
+    }),
+    defineField({
+      name: 'readMore',
+      title: 'Giới thiệu: Đọc thêm',
+      description: 'Chọn một bản của bài blog. Web tự lấy bản đúng ngôn ngữ trang.',
+      type: 'array',
+      of: [defineArrayMember({ type: 'reference', to: [{ type: 'post' }] })],
+      validation: (r) => r.max(3).unique(),
+    }),
+    localeField({
+      name: 'seoDescription',
+      title: 'Mô tả trên Google',
+      description: 'Từ 70 đến 160 ký tự. Trống thì web tự dựng từ khu vực, giá, thời gian thuê.',
+      kind: 'text',
+    }),
+    defineField({
+      name: 'specs',
+      title: 'Thông số kho',
+      description: 'Cần nguồn và ngày, thiếu thì web không hiện. Ô nào chưa chắc thì để trống.',
+      type: 'object',
+      options: { columns: 2 },
+      fields: [
+        defineField({
+          name: 'stackHeight',
+          title: 'Chiều cao xếp hàng (m)',
+          type: 'number',
+          validation: (r) => r.positive(),
+        }),
+        defineField({
+          name: 'floorLoad',
+          title: 'Tải trọng sàn (tấn/m²)',
+          type: 'number',
+          validation: (r) => r.positive(),
+        }),
+        defineField({
+          name: 'dockDoors',
+          title: 'Số cửa nhập hàng',
+          type: 'number',
+          validation: (r) => r.integer().positive(),
+        }),
+        defineField({ name: 'racking', title: 'Có sẵn kệ', type: 'boolean' }),
+        defineField({
+          name: 'receivingHours',
+          title: 'Giờ nhận hàng',
+          description: 'Ví dụ "8:00–12:00, 13:00–17:00".',
+          type: 'string',
+        }),
+        defineField({ name: 'source', title: 'Nguồn (không hiện trên web)', type: 'string' }),
+        defineField({ name: 'asOf', title: 'Ngày lấy số', type: 'date' }),
+      ],
     }),
     defineField({
       name: 'dangerousGoods',

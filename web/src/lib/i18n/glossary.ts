@@ -29,6 +29,8 @@ export const GLOSSARY: Readonly<Record<string, string>> = {
   OMS: 'OMS (Order Management System, hệ thống quản lý đơn hàng)',
   WMS: 'WMS (Warehouse Management System, hệ thống quản lý kho)',
   TMS: 'TMS (Transportation Management System, hệ thống quản lý vận tải)',
+  IBC: 'IBC (Intermediate Bulk Container, bồn nhựa có khung thép)',
+  SPCT: 'SPCT (Saigon Premier Container Terminal, cảng container trung tâm Sài Gòn)',
 };
 
 /** Tên tiếng Anh đầy đủ của từ viết tắt (phần trước dấu phẩy trong ngoặc), null nếu không có. */

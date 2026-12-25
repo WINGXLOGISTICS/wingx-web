@@ -217,6 +217,76 @@
   text-align: center;
 }
 
+/* Phần giới thiệu riêng của kho (SPEC R23): trái là tiêu đề và "Đọc thêm", phải là chữ. */
+.story {
+  display: grid;
+  grid-template: 'head body' auto 'more body' 1fr / minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: var(--wx-gutter);
+  row-gap: var(--wx-space-24);
+  margin-top: var(--wx-space-64);
+}
+
+.storyHead {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+}
+
+.storyTitle {
+  margin: 0;
+  font-size: 31px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.storyHead .gloss {
+  order: 1;
+  margin: var(--wx-space-12) 0 0;
+}
+
+.storyBody {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-24);
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.storyBody p,
+.storyBody ul {
+  margin: 0;
+}
+
+.storyBody ul {
+  padding-left: 1.2em;
+}
+
+.storySub {
+  margin: 0 0 var(--wx-space-4);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.readMore {
+  grid-area: more;
+}
+
+.readMoreLabel {
+  margin: 0 0 var(--wx-space-4);
+  font-size: 13px;
+}
+
+.readMore ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wx-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* Key facts, mẫu A (SPEC R18 mục 19): 4 ô số liệu, dưới là 2 thẻ trắng. */
 .below {
   display: flex;
@@ -274,6 +344,26 @@
 
 .fact dd {
   margin: var(--wx-space-4) 0 0;
+}
+
+/* Thông số kho (SPEC R23): một thẻ, số ô tùy dữ liệu từng kho. */
+.specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--wx-space-16) var(--wx-space-24);
+  margin: var(--wx-space-16) 0 0;
+  padding: 20px;
+  border-radius: var(--wx-radius-block);
+  background: var(--wx-surface-raised);
+}
+
+.specs dt {
+  font-size: 13px;
+}
+
+.specs dd {
+  margin: var(--wx-space-4) 0 0;
+  font-weight: 600;
 }
 
 .value {
@@ -526,6 +616,15 @@
 @media (max-width: 900px) {
   .h1 {
     font-size: 31px;
+  }
+
+  .story {
+    grid-template: 'head' 'body' 'more' / minmax(0, 1fr);
+    margin-top: var(--wx-space-48);
+  }
+
+  .storyTitle {
+    font-size: 25px;
   }
 
   .top {
