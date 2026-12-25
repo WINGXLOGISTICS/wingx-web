@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.18.0 (25/12/2026)
+
 - Sáu trang kho có phần giới thiệu riêng dưới ảnh, tiếng Việt và tiếng Anh: vị trí, đường xe đi, bên trong kho, hợp với hàng gì, nên xem kho nào khác, bài blog liên quan (SPEC R23).
 - Trang kho có thêm thông số: chiều cao xếp hàng, tải trọng sàn, số cửa nhập hàng, kệ có sẵn, giờ nhận hàng. Số nào chưa xác nhận thì chưa hiện (SPEC R23).
 - Mỗi trang kho có mô tả riêng trên Google (SPEC R23).

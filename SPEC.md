@@ -2153,8 +2153,8 @@ Ngoài R23: đổi tiêu đề trang, ảnh kho mới, thêm câu "không vướ
 
 Xong khi:
 
-- [ ] Test: đọc chữ (đoạn, gạch đầu dòng, link), "Đọc thêm" đúng ngôn ngữ, thông số thiếu ngày thì ẩn.
-- [ ] Test nội dung 6 kho: đủ hai ngôn ngữ, viết đủ thuật ngữ, mô tả 70 đến 160 ký tự, link đúng kho; script chạy lại không đổi gì thêm.
-- [ ] Playwright: vị trí khối, link, thông số, mô tả trang, không tràn ngang ở 390 px, không lỗi axe.
-- [ ] Đã ghi Sanity và phát hành: 6 trang kho hai ngôn ngữ có nội dung mới.
-- [ ] Đội kho đọc lại phần "Bên trong kho" và bảng thông số.
+- [x] Test: đọc chữ (đoạn, gạch đầu dòng, link), "Đọc thêm" đúng ngôn ngữ, thông số thiếu ngày thì ẩn.
+- [x] Test nội dung 6 kho: đủ hai ngôn ngữ, viết đủ thuật ngữ, mô tả 70 đến 160 ký tự, link đúng kho; script chạy lại không đổi gì thêm.
+- [x] Playwright: vị trí khối, link, thông số, mô tả trang, không tràn ngang ở 390 px, không lỗi axe.
+- [x] Đã ghi Sanity và phát hành (v1.18.0): 6 trang kho hai ngôn ngữ có nội dung mới.
+- [ ] Đội kho đọc lại phần "Bên trong kho" và bảng thông số. Tải trọng sàn 3 tấn/m² ở cả 6 kho: Nhi xác nhận 25/12/2026.
