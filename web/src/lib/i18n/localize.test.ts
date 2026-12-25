@@ -252,3 +252,65 @@ describe('localizeSiteData: jobs', () => {
     expect(missing).toEqual([]);
   });
 });
+
+// SPEC R23: phần giới thiệu riêng, thông số và mô tả trang từng kho.
+describe('nội dung riêng của kho', () => {
+  const post = {
+    slug: 'a',
+    title: 'Bài A',
+    language: 'vi',
+    translation: { slug: 'b', title: 'B' },
+  };
+  const raw = (extra: object) =>
+    ({
+      warehouses: [
+        {
+          _id: 'warehouse-as',
+          name: 'AS',
+          slug: 'as',
+          region: 'X',
+          photos: [],
+          services: [],
+          ...extra,
+        },
+      ],
+      transportServices: [],
+      stats: [],
+      settings: null,
+      privacy: null,
+      jobs: [],
+    }) as unknown as RawSiteData;
+
+  it('lấy đúng ngôn ngữ, bỏ mục trống, "Đọc thêm" theo ngôn ngữ', () => {
+    const { data, missing } = localizeSiteData(
+      raw({
+        storyTitle: { en: 'T', vi: 'Đ' },
+        storyIntro: { en: 'Intro' },
+        storySections: [
+          { heading: { en: 'H', vi: 'M' }, body: { en: 'B', vi: 'N' } },
+          { heading: { en: 'Empty' }, body: null },
+        ],
+        readMore: [post],
+        seoDescription: { en: 'D', vi: 'Mô tả' },
+        specs: { stackHeight: 10, asOf: '2026-12-25' },
+      }),
+      'vi',
+    );
+    expect(data.warehouses[0]).toMatchObject({
+      story: {
+        title: 'Đ',
+        intro: 'Intro',
+        sections: [{ heading: 'M', body: 'N' }],
+        readMore: [{ title: 'Bài A', href: '/blog/a/' }],
+      },
+      seoDescription: 'Mô tả',
+      specs: { stackHeight: 10, asOf: '2026-12-25' },
+    });
+    expect(missing).toContain('warehouse-as.storyIntro');
+  });
+
+  it('kho chưa có nội dung thì không có khối', () => {
+    const w = localizeSiteData(raw({}), 'vi').data.warehouses[0]!;
+    expect(w).toMatchObject({ story: null, seoDescription: null, specs: null });
+  });
+});

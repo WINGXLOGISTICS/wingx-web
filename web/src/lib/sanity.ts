@@ -6,6 +6,7 @@ import type { PrivacyPolicy } from './privacy';
 import type { WarehousePriceTable } from '@wingx/pricing';
 import { site } from './site';
 import type { HubDistance, ServiceCode } from './warehouse-services';
+import type { WarehouseSpecs, WarehouseStory } from './warehouse-story';
 import type { Locale } from './i18n/locales';
 import { localizeSiteData, type RawSiteData } from './i18n/localize';
 
@@ -72,6 +73,12 @@ export interface Warehouse extends MapWarehouse {
   minLeaseMonths: number | null;
   /** SPEC R18 mục 17: diện tích viết bằng chữ, ví dụ "Flexible to your needs". */
   areaNote: string | null;
+  /** SPEC R23: phần giới thiệu riêng. Chưa có tiêu đề trong Sanity thì null. */
+  story: WarehouseStory | null;
+  /** SPEC R23: mô tả trên Google viết riêng, thay câu dựng tự động. */
+  seoDescription: string | null;
+  /** SPEC R23: thông số kho (lib/warehouse-story.ts, warehouseSpecs). */
+  specs: WarehouseSpecs | null;
   /** Lần sửa cuối trong Sanity, cho lastmod ở sitemap (SPEC R20 mục 4). */
   updatedAt?: string | null;
 }
@@ -149,6 +156,12 @@ const query = `{
     "availableAreaAsOf": select(defined(availableArea) => availableAreaAsOf, null),
     distances,
     serviceTags, hubDistances[]{ target, km }, distancesSource, distancesAsOf, minLeaseMonths, areaNote, "updatedAt": _updatedAt,
+    storyTitle, storyIntro, storySections[]{ heading, body }, seoDescription,
+    "readMore": readMore[defined(@->publishedAt)]->{
+      "slug": slug.current, title, language,
+      "translation": select(defined(translation->publishedAt) => translation->{ "slug": slug.current, title }, null)
+    },
+    specs{ stackHeight, floorLoad, dockDoors, racking, receivingHours, "asOf": select(defined(source) => asOf, null) },
     "services": coalesce(services[]{ name, code }, []),
     "photos": coalesce(photos[defined(asset)]{
       alt,

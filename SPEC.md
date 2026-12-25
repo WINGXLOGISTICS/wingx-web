@@ -1207,6 +1207,8 @@ Mục tiêu: Google và công cụ AI đọc được WingX làm gì, ở đâu,
 | OMS | OMS (Order Management System, hệ thống quản lý đơn hàng) |
 | WMS | WMS (Warehouse Management System, hệ thống quản lý kho) |
 | TMS | TMS (Transportation Management System, hệ thống quản lý vận tải) |
+| IBC | IBC (Intermediate Bulk Container, bồn nhựa có khung thép) |
+| SPCT | SPCT (Saigon Premier Container Terminal, cảng container trung tâm Sài Gòn) |
 
   - Từ viết tắt tiếng Việt cũng giải thích lần đầu: PCCC (phòng cháy chữa cháy), KCN (khu công nghiệp).
   - Gặp thuật ngữ mới chưa có trong bảng thì thêm vào bảng trước khi dùng.
@@ -1912,7 +1914,7 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
       - VI: "WingX có đội công nghệ riêng, tự phát triển phần mềm cho khách hàng:" • "OMS – quản lý đơn hàng" • "WMS – quản lý kho" • "TMS – quản lý vận tải".
       - EN: "WingX has its own tech team building software for customers:" • "OMS – order management" • "WMS – warehouse management" • "TMS – transport management".
       - Playwright: ở 1440 px, 3 thẻ cao chênh nhau không quá khoảng 15%.
-16. **Bản đồ mạng lưới kho:** sửa ghim theo vị trí mới (Bình Chánh ở KCN Lê Minh Xuân 3; Sóng Thần 3 ở KCN VSIP 2, Tân Phước Khánh, Tân Uyên). Thêm khoảng cách ước tính từ mỗi kho tới 4 điểm:
+16. **Bản đồ mạng lưới kho:** sửa ghim theo vị trí mới (Bình Chánh ở KCN Lê Minh Xuân 3; Sóng Thần 3 ở KCN VSIP 2, Tân Phước Khánh, Tân Uyên; **R23 đổi lại: KCN Sóng Thần 3, Thủ Dầu Một**). Thêm khoảng cách ước tính từ mỗi kho tới 4 điểm:
     - cảng Cát Lái;
     - sân bay Tân Sơn Nhất;
     - sân bay Long Thành;
@@ -1929,7 +1931,7 @@ Nguồn: Google Doc "WingX - Feedback website wingx-logistics.vn (18/12/2026)" v
     | DG → BC | Kho Bình Chánh | Binh Chanh Warehouse | KCN Lê Minh Xuân 3, Bình Chánh, TP.HCM | Hóa chất nguy hiểm (DG) |
     | HP | Kho Hiệp Phước | Hiep Phuoc Warehouse | KCN Hiệp Phước, Nhà Bè, TP.HCM | eCom FFM, Retail FFM, DC; có dock |
     | ST1 | Kho Sóng Thần 1 | Song Than 1 Warehouse | KCN Sóng Thần 1, Dĩ An (Bình Dương cũ) | eCom FFM, DC |
-    | ST3 | Kho Sóng Thần 3 | Song Than 3 Warehouse | KCN VSIP 2, Tân Phước Khánh, Tân Uyên (Bình Dương cũ) | eCom FFM, Retail FFM, DC; có dock |
+    | ST3 | Kho Sóng Thần 3 | Song Than 3 Warehouse | KCN VSIP 2, Tân Phước Khánh, Tân Uyên (Bình Dương cũ); R23 đổi thành KCN Sóng Thần 3, Thủ Dầu Một (Bình Dương cũ) | eCom FFM, Retail FFM, DC; có dock |
     | LD | Kho Long Đức | Long Duc Warehouse | KCN Long Đức, Long Thành, Đồng Nai | eCom FFM, Retail FFM, DC, Ngoại quan/CFS, TMĐT xuyên biên giới; có dock |
 
     - Diện tích: "Linh hoạt theo nhu cầu" / "Flexible to your needs" cho cả 6 kho; không hiện số diện tích trống nữa.
@@ -2122,3 +2124,37 @@ Xong khi:
 - [x] Test: trang có `noindex`, không tải Umami, không có trong sitemap, menu, chân trang.
 - [x] RUNBOOK có các bước cho nhân viên.
 - [ ] Sau phát hành: tắt đếm trên một máy, mở vài trang, Umami Realtime không có máy đó.
+
+## R23: Nội dung riêng cho 6 trang kho (Nhi giao 25/12/2026)
+
+Sáu trang kho hiện gần giống nhau, chỉ khác vài ô số liệu, nên Google khó phân biệt. Tài liệu "Nội dung riêng cho 6 trang kho" (Claude Docs, Nhi giữ link) đã được duyệt. R23 đưa nội dung đó lên trang, tiếng Việt và tiếng Anh.
+
+1. **Phần giới thiệu riêng**, ngay dưới ảnh, trên "Thông tin chính":
+   - tiêu đề lớn (h2), đoạn mở đầu, các mục nhỏ (h3), link sang kho khác khi kho này không hợp, cuối cùng là "Đọc thêm" dẫn tới bài blog;
+   - máy tính: hai cột, trái là tiêu đề và "Đọc thêm", phải là chữ. Điện thoại: xếp dọc, "Đọc thêm" ở cuối;
+   - kho chưa có nội dung thì không hiện khối này.
+2. **Nội dung nằm trong Sanity**, ô mới không bắt buộc ở document `warehouse`: `storyTitle`, `storyIntro`, `storySections`, `readMore`, `seoDescription`, `specs`.
+   - Trong ô chữ: xuống dòng là đoạn mới, dòng bắt đầu bằng "- " là gạch đầu dòng, `[chữ](/kho-bai/an-suong/)` là link. Địa chỉ không phải link nội bộ hoặc `https` thì giữ nguyên chữ.
+   - "Đọc thêm" chọn một bài, web tự lấy bản đúng ngôn ngữ. Chưa có bản đó thì không hiện.
+3. **Mô tả trên Google:** có `seoDescription` thì dùng, không có thì dùng câu dựng tự động như R20. Tối đa 160 ký tự. Tiêu đề trang giữ như R20.
+4. **Thông số kho** (chiều cao xếp hàng, tải trọng sàn, số cửa nhập hàng, kệ có sẵn, giờ nhận hàng): một thẻ dưới 4 ô của "Thông tin chính".
+   - Phải có nguồn và ngày trong Sanity, thiếu ngày thì ẩn cả thẻ. Ô trống thì bỏ dòng đó.
+   - Chưa đưa lên, chờ đội kho xác nhận: số cửa ở An Sương (bảng ghi "nhiều"); kệ có sẵn ở Hiệp Phước và Sóng Thần 3 (bảng ghi "có", phần giới thiệu tả pallet xếp sàn).
+5. **Sửa dữ liệu theo tài liệu:**
+   - Sóng Thần 3 ở KCN Sóng Thần 3, Thủ Dầu Một, không phải VSIP 2. Ghim trên bản đồ trang chủ dời theo.
+   - Bốn khoảng cách theo Google Maps ngày 24/12/2026: An Sương – Tân Sơn Nhất 8 km; Sóng Thần 3 – Cát Lái 40 km, Tân Sơn Nhất 32 km, Long Thành 68 km.
+   - Link bản đồ của An Sương, Bình Chánh, Sóng Thần 3, Long Đức đổi sang tọa độ.
+   - Gỡ 2 ảnh kho Long Đức không dùng nữa.
+6. **Chữ Việt theo tài liệu**, chỉ sửa chỗ vướng quy tắc: viết đủ từ viết tắt ở lần đầu (R14 mục 8); An Sương bỏ "cả ngày" vì kho nhận hàng 8:00–12:00 và 13:00–17:00. Bản Anh viết lại theo ý, không dịch từng câu.
+
+Cách đưa lên: `scripts/r23-warehouses.mjs` ghi vào Sanity, có chạy thử và sao lưu (RUNBOOK). Web cũ bỏ qua ô mới.
+
+Ngoài R23: đổi tiêu đề trang, ảnh kho mới, thêm câu "không vướng giờ cấm tải" cho 5 kho còn lại (chờ xác nhận).
+
+Xong khi:
+
+- [ ] Test: đọc chữ (đoạn, gạch đầu dòng, link), "Đọc thêm" đúng ngôn ngữ, thông số thiếu ngày thì ẩn.
+- [ ] Test nội dung 6 kho: đủ hai ngôn ngữ, viết đủ thuật ngữ, mô tả 70 đến 160 ký tự, link đúng kho; script chạy lại không đổi gì thêm.
+- [ ] Playwright: vị trí khối, link, thông số, mô tả trang, không tràn ngang ở 390 px, không lỗi axe.
+- [ ] Đã ghi Sanity và phát hành: 6 trang kho hai ngôn ngữ có nội dung mới.
+- [ ] Đội kho đọc lại phần "Bên trong kho" và bảng thông số.

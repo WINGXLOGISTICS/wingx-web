@@ -43,7 +43,7 @@ describe('tuyến từ cảng tới ghim', () => {
   });
 });
 
-// SPEC R18 mục 16: Bình Chánh ở KCN Lê Minh Xuân 3, Sóng Thần 3 ở KCN VSIP 2 (Tân Uyên).
+// SPEC R18 mục 16: Bình Chánh ở KCN Lê Minh Xuân 3. SPEC R23: Sóng Thần 3 ở KCN Sóng Thần 3 (Thủ Dầu Một).
 describe('vị trí ghim', () => {
   it('Bình Chánh (DG) ở phía tây nam, tây đường An Sương – Hiệp Phước', () => {
     const { AS, HP, DG } = PIN_XY;
@@ -54,12 +54,12 @@ describe('vị trí ghim', () => {
     expect(DG.x).toBeLessThan(lineX);
   });
 
-  it('Sóng Thần 3 ở phía bắc – đông bắc Sóng Thần 1, xa hơn vị trí cũ', () => {
+  it('Sóng Thần 3 ở phía bắc – tây bắc Sóng Thần 1', () => {
     const { ST1, ST3 } = PIN_XY;
     expect(ST3.y).toBeLessThan(178);
-    expect(ST3.x).toBeGreaterThan(ST1.x);
-    // Hướng bắc – đông bắc: lệch đông ít hơn lệch bắc.
-    expect(ST3.x - ST1.x).toBeLessThan(ST1.y - ST3.y);
+    expect(ST3.x).toBeLessThan(ST1.x);
+    // Lệch tây ít hơn lệch bắc.
+    expect(ST1.x - ST3.x).toBeLessThan(ST1.y - ST3.y);
   });
 
   it('các ghim không chồng lên nhau', () => {

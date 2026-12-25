@@ -11,6 +11,7 @@ import type { PrivacyPolicy } from '../privacy';
 import type { JobOpening } from '../careers';
 import type { Locale } from './locales';
 import { hubDistances, serviceTags } from '../warehouse-services';
+import { readMoreLinks, type RawReadMore, type WarehouseSpecs } from '../warehouse-story';
 
 // SPEC R14 mục 4: ô chữ trong Sanity dạng { en, vi }. Dữ liệu chưa chuyển (chữ thường) vẫn đọc được,
 // nên web và script chuyển dữ liệu không phải lên cùng lúc.
@@ -54,8 +55,11 @@ type R18Fields =
   | 'minLeaseMonths'
   | 'areaNote';
 
+/** Ô mới của R23 (nội dung riêng, thông số): không bắt buộc. */
+type R23Fields = 'story' | 'seoDescription' | 'specs';
+
 export type RawWarehouse = Raw<
-  Omit<Warehouse, 'photos' | 'services' | R18Fields>,
+  Omit<Warehouse, 'photos' | 'services' | R18Fields | R23Fields>,
   | 'name'
   | 'locality'
   | 'region'
@@ -78,6 +82,12 @@ export type RawWarehouse = Raw<
   distancesAsOf?: string | null;
   minLeaseMonths?: number | null;
   areaNote?: Localized<string>;
+  storyTitle?: Localized<string>;
+  storyIntro?: Localized<string>;
+  storySections?: { heading?: Localized<string>; body?: Localized<string> }[] | null;
+  readMore?: (RawReadMore | null)[] | null;
+  seoDescription?: Localized<string>;
+  specs?: WarehouseSpecs | null;
 };
 export type RawTransportService = Raw<
   TransportService,
@@ -127,8 +137,9 @@ export function localizeSiteData(
   const warehouses = raw.warehouses.map((w): Warehouse => {
     const id = w._id ?? w.slug;
     const f = (k: keyof RawWarehouse) => `${id}.${String(k)}`;
-    const { _id, ...rest } = w;
+    const { _id, storyTitle, storyIntro, storySections, readMore, ...rest } = w;
     void _id;
+    const title = t(storyTitle, f('storyTitle'));
     const distances = hubDistances(w.hubDistances, w.distancesAsOf);
     return {
       ...rest,
@@ -159,6 +170,20 @@ export function localizeSiteData(
       minLeaseMonths:
         typeof w.minLeaseMonths === 'number' && w.minLeaseMonths > 0 ? w.minLeaseMonths : null,
       areaNote: t(w.areaNote, f('areaNote')),
+      story: title
+        ? {
+            title,
+            intro: t(storyIntro, f('storyIntro')),
+            sections: (storySections ?? []).flatMap((s, i) => {
+              const heading = t(s.heading, `${id}.storySections[${i}].heading`);
+              const body = t(s.body, `${id}.storySections[${i}].body`);
+              return heading && body ? [{ heading, body }] : [];
+            }),
+            readMore: readMoreLinks(readMore, l),
+          }
+        : null,
+      seoDescription: t(w.seoDescription, f('seoDescription')),
+      specs: w.specs ?? null,
     };
   });
 

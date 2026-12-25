@@ -17,13 +17,13 @@ test('ghim Bình Chánh (DG) và Sóng Thần 3 ở vị trí mới, tuyến t�
   const dg = page.getByRole('button', { name: /^Zoom to Dangerous goods/ });
   await expect(dg).toHaveAttribute('style', /left: ?21%; ?top: ?72\.5%/);
   const st3 = page.getByRole('button', { name: /^Zoom to Song Than 3/ });
-  await expect(st3).toHaveAttribute('style', /left: ?52%; ?top: ?39%/);
+  await expect(st3).toHaveAttribute('style', /left: ?42\.4%; ?top: ?41%/);
 
   const ends = await page
     .locator('path.rt')
     .evaluateAll((ps) => ps.map((p) => p.getAttribute('d')?.split(' ').slice(-2).join(' ')));
   // Thứ tự AS, DG, HP, ST1, ST3, LD.
-  expect(ends).toEqual(['140 245', '105 290', '215 338', '243 200', '260 156', '402 262']);
+  expect(ends).toEqual(['140 245', '105 290', '215 338', '243 200', '212 164', '402 262']);
 });
 
 test('EN: chọn ghim thì hiện khoảng cách, nguồn và ngày đo', async ({ page }) => {

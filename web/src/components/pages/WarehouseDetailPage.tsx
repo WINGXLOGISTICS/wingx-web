@@ -15,12 +15,14 @@ import { pagePath, warehousePath } from '@/lib/i18n/routes';
 import { FreeSpaceFact, WarehouseLeadLine } from '@/components/warehouse/FreeSpace';
 import { Gallery } from '@/components/warehouse/Gallery';
 import { PickScroll, QuoteBar } from '@/components/warehouse/QuoteBar';
+import { Story } from '@/components/warehouse/Story';
 import styles from '@/components/warehouse/warehouse.module.css';
 import { getSiteData, type Warehouse } from '@/lib/sanity';
 import { eyebrow, otherWarehouses, photoSrc, photoSrcSet } from '@/lib/warehouse-view';
 import { warehouseName } from '@/lib/warehouse-label';
 import { serviceLabel } from '@/lib/warehouse-services';
 import { distanceView } from '@/lib/distance-view';
+import { warehouseSpecs } from '@/lib/warehouse-story';
 import { glossaryNote } from '@/lib/i18n/glossary';
 import { BreadcrumbLd, JsonLd } from '@/components/shared/JsonLd';
 import { site } from '@/lib/site';
@@ -63,12 +65,16 @@ const seoInput = (w: Warehouse, table: WarehousePriceTable | null) => ({
   hubs: w.hubDistances,
 });
 
+/** Mô tả viết riêng trong Sanity (SPEC R23); chưa có thì câu dựng tự động (SPEC R20). */
+const description = (w: Warehouse, table: WarehousePriceTable | null, locale: Locale) =>
+  w.seoDescription ?? warehouseDescription(seoInput(w, table), locale);
+
 export async function warehouseMeta({ params }: Props, locale: Locale): Promise<Metadata> {
   const { warehouse: w, priceTable } = await find(params, locale);
   const seo = seoInput(w, priceTable);
   return pageMeta({
     title: warehouseTitle(seo, locale),
-    description: warehouseDescription(seo, locale),
+    description: description(w, priceTable, locale),
     path: warehousePath(w.slug, locale),
     image: warehouseOgImage(w.photos, w.name),
   });
@@ -87,12 +93,23 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
     ? w.serviceTags.map((c) => ({ name: serviceLabel(c, locale), code: null }))
     : w.services;
   // Bản Việt: viết đủ từ viết tắt trong chữ lấy từ dữ liệu, ngay trước lần đầu (SPEC R14 mục 8).
+  // Phần giới thiệu (SPEC R23) đứng trước: từ viết tắt trong tiêu đề viết đủ ngay dưới tiêu đề.
   // Ô số liệu đứng trước thẻ dịch vụ: từ trong ô (nếu có) viết đủ dưới tiêu đề, phần còn lại dưới nhãn dịch vụ.
-  const tileGloss = locale === 'vi' ? glossaryNote([w.cargo, w.loading].filter(isText)) : null;
+  const { story } = w;
+  const specs = warehouseSpecs(w.specs, locale);
+  const storyText = story
+    ? [story.title, story.intro, ...story.sections.flatMap((s) => [s.heading, s.body])].filter(
+        isText,
+      )
+    : [];
+  const storyGloss = locale === 'vi' ? glossaryNote(storyText) : null;
+  const seen = [storyGloss, ...storyText].filter(isText);
+  const tileGloss =
+    locale === 'vi' ? glossaryNote([...seen, ...[w.cargo, w.loading].filter(isText)]) : null;
   const gloss =
     locale === 'vi'
       ? glossaryNote(
-          [tileGloss, detail.facts.fire, w.fire, w.security, w.systems]
+          [...seen, tileGloss, detail.facts.fire, w.fire, w.security, w.systems]
             .concat(services.flatMap((s) => [s.name, s.code]))
             .filter(isText),
         )
@@ -120,7 +137,7 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
             name: warehouseRentName(w.name, seo.chemical, locale),
             serviceType: 'Warehousing',
             path: here(w.slug),
-            description: warehouseDescription(seo, locale),
+            description: description(w, priceTable, locale),
             priceFrom: seo.priceFrom,
             place: w.area ?? w.region,
           },
@@ -171,6 +188,8 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
           locale={locale}
         />
 
+        {story && <Story story={story} gloss={storyGloss} locale={locale} />}
+
         <div className={`wrap ${styles.below}`}>
           {/* SPEC R18 mục 19, mẫu A: 4 ô số liệu, rồi 2 thẻ (dịch vụ và an toàn; khoảng cách). */}
           <section aria-labelledby="facts">
@@ -208,6 +227,16 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
                 {w.loading}
               </Fact>
             </dl>
+            {specs.length > 0 && (
+              <dl className={styles.specs}>
+                {specs.map((s) => (
+                  <div key={s.label}>
+                    <dt className="muted">{s.label}</dt>
+                    <dd>{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </section>
           <div className={styles.cards}>
             {(services.length > 0 || w.note || checks.length > 0) && (
