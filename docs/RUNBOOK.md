@@ -114,6 +114,27 @@ npx sanity dataset import seed/warehouses.ndjson --dataset production --replace
 - `sanity login` mở trình duyệt để đăng nhập tài khoản Sanity của chính người chạy lệnh. Không cần tạo token.
 - `--replace`: `_id` cố định theo mã kho (`warehouse-as`…), nên nhập lại sẽ ghi đè 6 kho này, không tạo bản trùng. Sửa trong Studio sau khi nhập sẽ bị ghi đè nếu nhập lại. Ảnh trùng nội dung không bị tải lên 2 lần.
 - Sau khi nhập, chạy lại workflow `deploy` (staging) để trang dựng lại với dữ liệu mới, vì web là trang tĩnh, đọc Sanity lúc build.
+- **Không nhập lại vào `production` nữa:** file này là dữ liệu tháng 12/2026 ban đầu. Nhập lại sẽ xóa tên, dịch vụ, khoảng cách (R18) và nội dung riêng (R23) của 6 kho.
+
+### Nội dung riêng và thông số 6 kho (SPEC R23)
+
+Làm một lần. Ghi trước hay sau khi phát hành đều được: web cũ bỏ qua ô mới, còn khoảng cách, địa chỉ Sóng Thần 3, link bản đồ và ảnh thì đổi ngay khi web dựng lại.
+
+1. Chạy thử, đọc phần thay đổi in ra:
+
+   ```bash
+   node scripts/r23-warehouses.mjs
+   ```
+
+2. Nhi tạo token Editor trong sanity.io/manage, tự dán vào terminal rồi ghi thật. Script lưu bản sao vào `backups/` trước khi ghi. Web thật tự dựng lại sau 3–4 phút.
+
+   ```bash
+   SANITY_WRITE_TOKEN=... node scripts/r23-warehouses.mjs --write
+   ```
+
+3. Xóa token trong sanity.io/manage. Mở `/kho-bai/song-than-3/` và `/en/warehouse/song-than-3/` kiểm tra địa chỉ, khoảng cách và phần giới thiệu dưới ảnh.
+
+Từ đó về sau sửa chữ và thông số trong Studio (document Kho, các ô "Giới thiệu", "Mô tả trên Google", "Thông số kho"). Không chạy lại script, vì nó ghi đè chữ đã sửa.
 
 ### Dịch vụ vận tải
 
