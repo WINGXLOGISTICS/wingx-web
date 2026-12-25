@@ -5,6 +5,7 @@
 //   slug kho DG đổi thành binh-chanh (mã kho giữ DG).
 // Mặc định chạy thử: in thay đổi, không ghi. Ghi thật cần --write và SANITY_WRITE_TOKEN (token Editor,
 // Nhi dán vào terminal, không lưu vào repo). Trước khi ghi, lưu bản sao các document vào backups/.
+// SPEC R23 (25/12/2026) đổi địa chỉ, khoảng cách và link bản đồ: không chạy lại script này nữa.
 // Mỗi document ghi kèm kiểm tra _rev; chạy lại lần hai không đổi gì thêm. Sửa cả bản nháp (drafts.).
 //
 //   node scripts/r18-warehouses.mjs --step A                       (chạy thử trên production)
@@ -159,7 +160,10 @@ function canon(v) {
 function targetFor(doc, step) {
   const base = doc._id.replace(/^drafts\./, '');
   if (base === 'siteSettings') return step.siteSettings;
-  if (doc._type === 'warehouse') return step.warehouse[doc.code];
+  if (doc._type === 'warehouse') {
+    const t = step.warehouse[doc.code];
+    return typeof t === 'function' ? t(doc) : t;
+  }
   return undefined;
 }
 
@@ -167,8 +171,8 @@ function targetFor(doc, step) {
  * Các thay đổi cần ghi: [{ id, rev, set, before }]. Ô đã đúng thì bỏ qua, nên chạy lại
  * sau khi ghi sẽ ra danh sách rỗng.
  */
-export function plan(docs, stepName) {
-  const step = STEPS[stepName];
+export function plan(docs, stepName, steps = STEPS) {
+  const step = steps[stepName];
   if (!step) throw new Error(`Bước không hợp lệ: ${stepName} (A hoặc B)`);
   const changes = [];
   for (const doc of docs) {
@@ -225,9 +229,19 @@ export const QUERY = '*[_type == "warehouse" || _id in ["siteSettings", "drafts.
  * Chạy một bước. `client`: Sanity client (hoặc giả lập trong test). Ghi thật thì lưu bản sao
  * các document sẽ đổi vào `backupDir` trước, rồi ghi tất cả trong một transaction.
  */
-export async function run({ client, step, dataset, write, backupDir = BACKUP_DIR, now, log }) {
+export async function run({
+  client,
+  step,
+  steps = STEPS,
+  round = 'r18',
+  dataset,
+  write,
+  backupDir = BACKUP_DIR,
+  now,
+  log,
+}) {
   const docs = await client.fetch(QUERY);
-  const changes = plan(docs, step);
+  const changes = plan(docs, step, steps);
   log(`Bước ${step}, dataset ${dataset}, ${docs.length} document đọc được.`);
   log(formatDiff(changes));
   if (!write || !changes.length) {
@@ -237,7 +251,7 @@ export async function run({ client, step, dataset, write, backupDir = BACKUP_DIR
   const ids = new Set(changes.map((c) => c.id));
   mkdirSync(backupDir, { recursive: true });
   const stamp = (now ?? new Date()).toISOString().replace(/[:.]/g, '-');
-  const backup = join(backupDir, `r18-warehouses-${step}-${dataset}-${stamp}.json`);
+  const backup = join(backupDir, `${round}-warehouses-${step}-${dataset}-${stamp}.json`);
   writeFileSync(
     backup,
     `${JSON.stringify(
