@@ -2180,6 +2180,6 @@ Cách đưa lên: phát hành bản mới trước, rồi đổi ô `gbpUrl` tro
 
 Xong khi:
 
-- [ ] Test: link Maps hợp lệ, link loại khác, ô trống; link dạng số trong bài đổi đúng, link khác giữ nguyên.
-- [ ] Playwright: trang Liên hệ, chân trang hai ngôn ngữ, bài blog; không lỗi axe.
+- [x] Test: link Maps hợp lệ, link loại khác, ô trống; link dạng số trong bài đổi đúng, link khác giữ nguyên.
+- [x] Playwright: trang Liên hệ, chân trang hai ngôn ngữ, bài blog; không lỗi axe.
 - [ ] Sau phát hành: bấm thử trên web thật, mở đúng hồ sơ WingX.
