@@ -4,6 +4,9 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+- Trang Liên hệ: nút "Mở Google Maps" và khung bản đồ mở đúng hồ sơ WingX trên Google. Địa chỉ văn phòng ở chân trang mọi trang bấm được, mở cùng hồ sơ đó (SPEC R24).
+- Bài blog: link LinkedIn và Facebook cuối bài dùng cùng địa chỉ với chân trang, không còn link dạng số bắt khách đăng nhập LinkedIn (SPEC R24).
+
 ## v1.18.0 (25/12/2026)
 
 - Sáu trang kho có phần giới thiệu riêng dưới ảnh, tiếng Việt và tiếng Anh: vị trí, đường xe đi, bên trong kho, hợp với hàng gì, nên xem kho nào khác, bài blog liên quan (SPEC R23).

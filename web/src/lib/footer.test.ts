@@ -126,6 +126,17 @@ describe('footerDetails', () => {
     expect(all).not.toMatch(/GPKDVT|Số 1 Đường A|Trụ sở/);
   });
 
+  it('có hồ sơ Google Maps thì địa chỉ văn phòng là link (SPEC R24 mục 2)', () => {
+    const office = (gbpUrl: string) =>
+      footerDetails({ ...real, gbpUrl }, 'vi').find((d) => d.key === 'office');
+    expect(office('https://www.google.com/maps?cid=1')).toEqual({
+      key: 'office',
+      text: 'Văn phòng: 22C Đồng Xoài, Phường Tân Bình',
+      href: 'https://www.google.com/maps?cid=1',
+    });
+    expect(office('https://share.google/abc')).not.toHaveProperty('href');
+  });
+
   it('ô trống thì bỏ; email luôn có', () => {
     expect(footerDetails({ ...base, email: '' }, 'en')).toEqual([
       { key: 'email', text: 'info@wingx-logistics.vn', href: 'mailto:info@wingx-logistics.vn' },

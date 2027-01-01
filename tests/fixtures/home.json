@@ -628,7 +628,7 @@
     "transportLicence": "792665629/GPKDVT",
     "linkedinUrl": "https://www.linkedin.com/company/wingx-logistics/",
     "facebookUrl": "https://www.facebook.com/wingxlogistics/",
-    "gbpUrl": null
+    "gbpUrl": "https://www.google.com/maps?cid=1234567890123456789"
   },
   "transportServices": [
     {
@@ -837,6 +837,22 @@
               "_type": "link",
               "href": "/quote/"
             }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b3s",
+          "style": "normal",
+          "children": [
+            { "_type": "span", "text": "Follow the sample company on " },
+            { "_type": "span", "text": "Facebook", "marks": ["sf"] },
+            { "_type": "span", "text": " and " },
+            { "_type": "span", "text": "LinkedIn", "marks": ["sl"] },
+            { "_type": "span", "text": "." }
+          ],
+          "markDefs": [
+            { "_key": "sf", "_type": "link", "href": "https://www.facebook.com/1434920496380435" },
+            { "_key": "sl", "_type": "link", "href": "https://www.linkedin.com/company/144260370/" }
           ]
         },
         {

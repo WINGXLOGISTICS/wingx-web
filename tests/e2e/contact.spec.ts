@@ -105,6 +105,9 @@ for (const p of PAGES) {
   });
 }
 
+// Hồ sơ Google trong tests/fixtures/home.json (SPEC R24 mục 2).
+const PROFILE = 'https://www.google.com/maps?cid=1234567890123456789';
+
 test('bản đồ: không tải Google Maps trước khi bấm', async ({ page }) => {
   const google: string[] = [];
   page.on('request', (r) => {
@@ -119,8 +122,10 @@ test('bản đồ: không tải Google Maps trước khi bấm', async ({ page }
 
   await page.getByRole('button', { name: 'Mở Google Maps' }).click();
   const frame = page.locator('iframe[title="Google Maps: văn phòng WingX Logistics"]');
-  await expect(frame).toHaveAttribute('src', /^https:\/\/www\.google\.com\/maps\?q=22C/);
-  await expect(page.getByRole('link', { name: 'Chỉ đường trên Google Maps' })).toBeFocused();
+  await expect(frame).toHaveAttribute('src', `${PROFILE}&output=embed`);
+  const directions = page.getByRole('link', { name: 'Chỉ đường trên Google Maps' });
+  await expect(directions).toBeFocused();
+  await expect(directions).toHaveAttribute('href', PROFILE);
   // Khung loading=lazy: request tới Google có thể đến sau một nhịp.
   await frame.scrollIntoViewIfNeeded();
   await expect.poll(() => google.length).toBeGreaterThan(0);
@@ -186,11 +191,8 @@ test('không có JavaScript: form gửi thẳng tới /api/contact.php', async (
   await page.goto('/lien-he/');
   await expect(page.locator('main form')).toHaveAttribute('action', '/api/contact.php');
   await expect(page.locator('main form')).toHaveAttribute('method', 'post');
-  // Nút bản đồ là link mở Google Maps ở tab mới.
-  await expect(page.getByRole('link', { name: 'Mở Google Maps' })).toHaveAttribute(
-    'href',
-    /^https:\/\/www\.google\.com\/maps\/search\//,
-  );
+  // Nút bản đồ là link mở hồ sơ WingX trên Google Maps ở tab mới.
+  await expect(page.getByRole('link', { name: 'Mở Google Maps' })).toHaveAttribute('href', PROFILE);
   for (const path of [
     '/lien-he/da-gui/',
     '/lien-he/loi/',

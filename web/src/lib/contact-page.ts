@@ -29,13 +29,18 @@ export function contactInfo(s: SiteSettings | null): ContactInfo {
 /**
  * Bản đồ tới văn phòng: link mở Google Maps (tab mới, cũng là đường dự phòng khi tắt JavaScript)
  * và khung nhúng chỉ tải khi khách bấm (SPEC R18 mục 3). Không cần khóa API.
+ * `profile` là mapsProfile(settings): có thì mở hồ sơ WingX, không thì tìm theo địa chỉ (SPEC R24).
  */
-export function mapLinks(address: string | null): { open: string; embed: string } | null {
+export function mapLinks(
+  address: string | null,
+  profile: string | null = null,
+): { open: string; embed: string } | null {
   const q = address?.trim();
   if (!q) return null;
   const enc = encodeURIComponent(q);
+  const cid = profile && new URL(profile).searchParams.get('cid');
   return {
-    open: `https://www.google.com/maps/search/?api=1&query=${enc}`,
-    embed: `https://www.google.com/maps?q=${enc}&output=embed`,
+    open: profile ?? `https://www.google.com/maps/search/?api=1&query=${enc}`,
+    embed: `https://www.google.com/maps?${cid ? `cid=${encodeURIComponent(cid)}` : `q=${enc}`}&output=embed`,
   };
 }

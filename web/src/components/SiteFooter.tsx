@@ -128,7 +128,13 @@ export function SiteFooter({
             <ul aria-labelledby="footer-contact">
               {details.map((d) => (
                 <li key={d.key} className={d.href ? undefined : styles.muted}>
-                  {d.href ? <a href={d.href}>{d.text}</a> : d.text}
+                  {d.href ? (
+                    <a href={d.href} rel="noopener">
+                      {d.text}
+                    </a>
+                  ) : (
+                    d.text
+                  )}
                 </li>
               ))}
             </ul>

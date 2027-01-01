@@ -1,6 +1,7 @@
 import type { SiteSettings } from './sanity';
 import type { Locale } from './i18n/locales';
 import type { ContactChannel } from './analytics';
+import { mapsProfile } from './company-links';
 import { site } from './site';
 
 const LABELS = {
@@ -105,15 +106,19 @@ export interface FooterDetail {
 /**
  * Cụm chữ nhỏ ở chân trang: văn phòng, mã số thuế, điện thoại, email (SPEC R18 mục 5).
  * Không có trụ sở chính và giấy phép vận tải (ô trong Sanity giữ nguyên). Ô trống thì bỏ.
+ * Địa chỉ văn phòng là link tới hồ sơ Google Maps khi đã có (SPEC R24 mục 2).
  */
 export function footerDetails(s: SiteSettings | null, l: Locale = 'en'): FooterDetail[] {
   const t = PARENT[l];
   const office = oneLine(s?.address);
+  const maps = mapsProfile(s);
   const tax = s?.taxCode?.trim();
   const phone = s?.hotline?.trim();
   const email = s?.email?.trim() || site.email;
   const out: (FooterDetail | null)[] = [
-    office ? { key: 'office', text: `${t.office}: ${office}` } : null,
+    office
+      ? { key: 'office', text: `${t.office}: ${office}`, ...(maps ? { href: maps } : {}) }
+      : null,
     tax ? { key: 'tax', text: `${t.tax}: ${tax}` } : null,
     phone
       ? { key: 'phone', text: `Hotline: ${phone}`, href: `tel:${phone.replace(/\s+/g, '')}` }

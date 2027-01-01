@@ -49,6 +49,16 @@ test('đủ các khối nội dung', async ({ page }) => {
     'href',
     '/en/quote/',
   );
+  // Link dạng số trong bài đổi sang link ở Thông tin chung (SPEC R24 mục 3).
+  const follow = article.locator('p', { hasText: 'Follow the sample company' });
+  await expect(follow.getByRole('link', { name: 'Facebook' })).toHaveAttribute(
+    'href',
+    'https://www.facebook.com/wingxlogistics/',
+  );
+  await expect(follow.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/company/wingx-logistics/',
+  );
   await expect(article.locator('ul:not(section ul) > li')).toHaveCount(2);
   await expect(article.locator('ol:not(section ol) > li')).toHaveCount(2);
   // Hình: số thứ tự tự động, chú thích và nguồn.

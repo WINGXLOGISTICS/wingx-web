@@ -2158,3 +2158,28 @@ Xong khi:
 - [x] Playwright: vị trí khối, link, thông số, mô tả trang, không tràn ngang ở 390 px, không lỗi axe.
 - [x] Đã ghi Sanity và phát hành (v1.18.0): 6 trang kho hai ngôn ngữ có nội dung mới.
 - [ ] Đội kho đọc lại phần "Bên trong kho" và bảng thông số. Tải trọng sàn 3 tấn/m² ở cả 6 kho: Nhi xác nhận 25/12/2026.
+
+## R24: Link công ty trỏ đúng chỗ (Nhi giao 01/01/2027)
+
+Google đã duyệt lại hồ sơ doanh nghiệp của WingX. Nhi muốn mọi link liên quan công ty trên web dẫn đúng trang của công ty. Rà 140 trang ngày 01/01/2027 thấy ba chỗ lệch:
+
+- Nút "Mở Google Maps" ở trang Liên hệ mở kết quả tìm theo địa chỉ, không mở hồ sơ WingX.
+- Địa chỉ văn phòng ở chân trang không bấm được.
+- 78 trang blog dùng link LinkedIn và Facebook dạng số. Link LinkedIn dạng số bắt khách đăng nhập mới xem được; link dạng tên thì không.
+
+1. **Một nguồn:** link LinkedIn, Facebook, hồ sơ Google chỉ nằm trong Sanity, "Thông tin chung" (`linkedinUrl`, `facebookUrl`, `gbpUrl`).
+2. **Hồ sơ Google:** ô `gbpUrl` có link Google Maps (`google.com/maps…`, `maps.google.com`, `maps.app.goo.gl`) thì:
+   - nút "Mở Google Maps" và "Chỉ đường trên Google Maps" ở trang Liên hệ mở hồ sơ đó;
+   - khung bản đồ hiện đúng hồ sơ, khi link có mã `cid`;
+   - địa chỉ văn phòng ở chân trang, mọi trang, hai ngôn ngữ, là link tới hồ sơ.
+   Ô trống hoặc link loại khác (ví dụ `share.google`, mở trang tìm kiếm chứ không mở bản đồ) thì giữ như cũ: tìm theo địa chỉ, địa chỉ chân trang là chữ thường.
+3. **Bài blog:** link dạng số của trang LinkedIn và Facebook WingX đổi sang link trong "Thông tin chung" lúc dựng trang (`lib/company-links.ts`). Không sửa bài trong Sanity, nên ngày cập nhật của bài giữ nguyên và bài đăng sau cũng tự đúng.
+4. **Không đổi:** link bản đồ của 6 kho (kho của đối tác, không phải văn phòng WingX), link Zalo, hotline, email, schema (`sameAs` lấy từ cùng ba ô trên).
+
+Cách đưa lên: phát hành bản mới trước, rồi đổi ô `gbpUrl` trong Studio sang link dạng `https://www.google.com/maps?cid=…` (RUNBOOK). Web tự dựng lại.
+
+Xong khi:
+
+- [ ] Test: link Maps hợp lệ, link loại khác, ô trống; link dạng số trong bài đổi đúng, link khác giữ nguyên.
+- [ ] Playwright: trang Liên hệ, chân trang hai ngôn ngữ, bài blog; không lỗi axe.
+- [ ] Sau phát hành: bấm thử trên web thật, mở đúng hồ sơ WingX.

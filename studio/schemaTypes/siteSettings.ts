@@ -61,7 +61,7 @@ export const siteSettings = defineType({
       name: 'gbpUrl',
       title: 'Google Business Profile link',
       description:
-        'Link hồ sơ Google của WingX. Giúp Google và công cụ AI nhận đúng WingX (SPEC R11).',
+        'Link Google Maps của hồ sơ WingX, dạng https://www.google.com/maps?cid=… Dùng cho nút bản đồ ở trang Liên hệ và địa chỉ ở chân trang (SPEC R24). Link share.google không mở được bản đồ.',
       type: 'url',
       validation: (r) => r.uri({ scheme: ['https'] }),
     }),
