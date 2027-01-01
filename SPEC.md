@@ -2184,7 +2184,7 @@ Xong khi:
 - [x] Playwright: trang Liên hệ, chân trang hai ngôn ngữ, bài blog; không lỗi axe.
 - [ ] Sau phát hành: bấm thử trên web thật, mở đúng hồ sơ WingX.
 
-## R25: Dòng đầu trang nói rõ dịch vụ, tự báo trang mới cho Bing (Nhi duyệt 9 dòng tiếng Việt 01/01/2027)
+## R25: Dòng đầu trang nói rõ dịch vụ, tự báo trang mới cho Bing (Nhi duyệt 01/01/2027)
 
 Người tìm trên Google gõ "cho thuê kho Bình Chánh", "cho thuê kho bãi TP.HCM". Tiêu đề trang đã có các chữ này (R20), nhưng dòng lớn đầu trang (H1) chỉ ghi "Kho Bình Chánh" hoặc một câu khẩu hiệu. Bing lưu rất ít trang của WingX. R25 sửa hai chỗ đó.
 
@@ -2202,7 +2202,7 @@ Người tìm trên Google gõ "cho thuê kho Bình Chánh", "cho thuê kho bãi
    | `/van-tai/` | Vận tải hàng hóa từ TP.HCM: nguyên container, hàng lẻ, nguyên xe, ghép xe |
    | `/` | Giữ khẩu hiệu (R18 mục 12). Thêm một dòng dưới câu "Một kho, một tồn kho, giao cho mọi kênh bán": Cho thuê kho bãi, vận tải và thủ tục hải quan tại TP.HCM và Đồng Nai |
 
-2. **Dòng lớn đầu trang, tiếng Anh** (đề xuất, chờ Nhi duyệt cùng SPEC này):
+2. **Dòng lớn đầu trang, tiếng Anh** (đúng nguyên văn, Nhi duyệt 01/01/2027):
 
    | Trang | Dòng mới |
    |---|---|
@@ -2239,7 +2239,7 @@ Ngoài R25: link từ blog tiếng Anh tới trang kho; trang dịch vụ hải 
 
 Xong khi:
 
-- [ ] Nhi duyệt 9 dòng tiếng Anh ở mục 2 và câu mở đầu của Long Đức ở mục 3.
+- [x] Nhi duyệt 9 dòng tiếng Anh ở mục 2 và câu mở đầu của Long Đức ở mục 3 (01/01/2027).
 - [ ] Test: có `pageHeading` thì dùng, trống thì giữ tên kho; chọn đúng trang đổi để gửi; lần đầu và staging không gửi; gửi lỗi không làm hỏng deploy.
 - [ ] Playwright: dòng lớn ở 9 trang hai ngôn ngữ, mỗi trang một H1, CFS viết đủ ở lần đầu, không tràn ngang ở 390 px, không lỗi axe.
 - [ ] Sau phát hành: 18 trang có dòng mới trên web thật; mở được file khóa; Bing Webmaster Tools, mục IndexNow, có trang vừa gửi.
