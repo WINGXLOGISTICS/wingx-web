@@ -6,6 +6,7 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 - Dòng lớn đầu trang Kho bãi, Vận tải và 6 trang kho nói rõ dịch vụ và khu vực, tiếng Việt và tiếng Anh, ví dụ "Cho thuê kho An Sương, Quận 12 cũ". Trang chủ giữ khẩu hiệu, thêm một dòng về dịch vụ. Trang Long Đức thêm câu giải thích kho ngoại quan và CFS (SPEC R25).
 - Studio, document Kho: hai ô mới "Dòng lớn đầu trang" và "Câu mở đầu dưới dòng lớn", để trống thì web dùng tên kho (SPEC R25).
+- Sau mỗi lần đưa lên web thật, web tự gửi cho Bing địa chỉ các trang vừa đổi chữ hoặc link (IndexNow, SPEC R25).
 
 ## v1.19.0 (01/01/2027)
 

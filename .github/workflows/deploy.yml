@@ -57,6 +57,13 @@ jobs:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
           # SPEC R16: khóa đọc lượt xem cho "Đọc nhiều", chỉ dùng lúc build (không NEXT_PUBLIC_).
           UMAMI_API_KEY: ${{ secrets.UMAMI_API_KEY }}
+      # SPEC R25: đọc mã nội dung của bản đang chạy trước khi thay, để biết trang nào đổi.
+      - name: Đọc bản đang chạy (IndexNow)
+        if: env.TARGET == 'production'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs before "$RUNNER_TEMP/page-hashes.json"
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
       - name: Upload over SSH
         run: scripts/deploy.sh "$TARGET"
         env:
@@ -75,3 +82,9 @@ jobs:
           body=$(curl -s "${auth[@]}" "${{ vars.SITE_URL }}/version.txt")
           echo "HTTP $code, version $body"
           test "$code" = 200 && test "$body" = "$(git rev-parse HEAD)"
+      - name: Báo trang đổi cho Bing (IndexNow)
+        if: env.TARGET == 'production'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs submit release "$RUNNER_TEMP/page-hashes.json"
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}

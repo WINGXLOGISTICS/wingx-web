@@ -223,7 +223,8 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
       </div>
 
       {related.length > 0 && (
-        <section className={styles.related} aria-labelledby="related-posts">
+        // data-auto-list: bài khác đổi không tính là bài này đổi (scripts/indexnow.mjs, SPEC R25).
+        <section className={styles.related} aria-labelledby="related-posts" data-auto-list>
           <div className="wrap">
             <h2 id="related-posts" className={styles.relatedTitle}>
               {blog.related}
