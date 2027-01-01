@@ -2227,7 +2227,7 @@ Người tìm trên Google gõ "cho thuê kho Bình Chánh", "cho thuê kho bãi
 5. **Tự báo trang đổi cho Bing (IndexNow):**
    - IndexNow là cách web tự gửi địa chỉ trang vừa đổi. Bing và vài công cụ tìm kiếm khác dùng, Google không dùng.
    - Một file chứa khóa nằm ở gốc web. Khóa này công khai theo đúng cách IndexNow hoạt động (indexnow.org/documentation, đọc 01/01/2027), không phải bí mật.
-   - Sau mỗi lần đưa lên web thật và smoke test đạt, workflow `deploy` gửi các trang có trong sitemap mà chữ hoặc link trong phần nội dung chính vừa đổi so với bản trước. Không đổi thì không gửi.
+   - Sau mỗi lần đưa lên web thật và smoke test đạt, workflow `deploy` gửi các trang có trong sitemap mà chữ hoặc link trong phần nội dung chính vừa đổi so với bản trước. Không đổi thì không gửi. Thanh điều hướng, bài trước và sau, bài liên quan không tính, để đăng một bài mới không thành gửi lại cả blog.
    - Lần đầu chưa có bản trước để so thì không gửi gì: IndexNow hướng dẫn chỉ gửi trang đổi sau khi đã cài. Các trang cũ gửi bằng tay trong Bing Webmaster Tools.
    - Staging không gửi. Gửi lỗi thì chỉ cảnh báo, không làm hỏng lần đưa web lên.
 

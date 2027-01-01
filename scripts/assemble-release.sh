@@ -16,6 +16,10 @@ cp -R web/out/. "$out/"
 cp -R studio/dist/. "$out/studio/"
 # .htaccess và robots.txt theo môi trường và trạng thái ra mắt (SITE_INDEXABLE, SPEC R7).
 node scripts/release-files.mjs "$target" "$out"
+# IndexNow (SPEC R25): file khóa và mã nội dung từng trang. Chỉ web thật đã mở cho tìm kiếm; lỗi thì chỉ cảnh báo.
+if [ "$target" = production ] && [ "${SITE_INDEXABLE:-}" = true ]; then
+  node scripts/indexnow.mjs files "$out" || echo "Bản này sẽ không báo trang đổi cho Bing."
+fi
 # PHP nhận form: chỉ file cần chạy, kèm danh sách lựa chọn dùng chung và migration.
 mkdir -p "$out/api/src" "$out/api/migrations"
 cp api/lead.php api/send-quote.php api/apply.php api/contact.php api/migrate.php api/purge.php api/bootstrap.php api/.htaccess api/.user.ini "$out/api/"

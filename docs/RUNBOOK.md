@@ -413,6 +413,13 @@ Lệnh không kiểm tra được: số liệu có nguồn trong bài, giọng v
 3. Bing Webmaster Tools (bing.com/webmasters), đăng nhập bằng tài khoản Google info@, chọn "Import from Google Search Console", chọn wingx-logistics.vn. Bing tự nhận sitemap.
 4. Ghi vào đây: sau 2 tuần, số trang "Indexed" ở cả hai nơi.
 
+### Tự báo trang đổi cho Bing (IndexNow, SPEC R25)
+
+- Workflow `deploy` tự làm sau mỗi lần đưa lên web thật. Mở lần chạy, bước "Báo trang đổi cho Bing (IndexNow)" để xem trang nào đã gửi. Bing nhận rồi vẫn tự quyết định lưu trang nào.
+- Bước này có cảnh báo màu vàng thì web vẫn lên bình thường. Chép danh sách trong bước đó, dán vào Bing Webmaster Tools, mục URL Submission (tối đa 100 trang mỗi ngày).
+- "Chưa có bản trước để so" là bình thường ở lần đầu, hoặc ngay sau khi quay về bản cũ hơn R25.
+- File khóa (`/<khóa>.txt`) và `/page-hashes.json` sinh ra lúc đóng gói, không sửa tay. Khóa nằm trong `scripts/indexnow.mjs`, không phải bí mật.
+
 Lưu ý DNS Mắt Bão: bản ghi TXT cùng Host `@` là một bản ghi nhiều giá trị. Thêm TXT mới ở `@` bằng "Tạo bản ghi" sẽ ghi đè SPF. Muốn thêm thì bấm sửa bản ghi `@` TXT có sẵn → "Thêm giá trị". Sau khi sửa, kiểm tra `dig +short TXT wingx-logistics.vn @ns1.matbao.vn` vẫn còn dòng `v=spf1 …`.
 
 ### Google Business Profile (làm 1 lần)
