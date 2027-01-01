@@ -125,6 +125,13 @@ for (const l of LOCALES) {
         'href',
         'mailto:info@wingx-logistics.vn',
       );
+      // SPEC R24 mục 2: địa chỉ mở hồ sơ WingX trên Google Maps; đủ cao để bấm trên điện thoại.
+      const office = list.getByRole('link', { name: l.contact[2] });
+      await expect(office).toHaveAttribute(
+        'href',
+        'https://www.google.com/maps?cid=1234567890123456789',
+      );
+      expect((await office.boundingBox())!.height).toBeGreaterThanOrEqual(36);
     });
 
     test('hàng dưới: công ty mẹ, logo WingX Holdings', async ({ page }) => {

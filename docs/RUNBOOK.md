@@ -406,6 +406,8 @@ Lưu ý DNS Mắt Bão: bản ghi TXT cùng Host `@` là một bản ghi nhiều
 5. Mô tả: 2 đến 3 câu có số (số kho, khu vực, dịch vụ). Không nêu tên chủ kho, không hứa thời gian phản hồi.
 6. Xác minh theo cách Google yêu cầu (thường là quay video văn phòng hoặc nhận mã). Không tạo hồ sơ cho kho đối tác. Không mua review.
 
+Link hồ sơ trên web (SPEC R24): Studio → "Thông tin chung" → ô "Google Business Profile link", dạng `https://www.google.com/maps?cid=<mã số>`, rồi Publish. Nút bản đồ ở trang Liên hệ và địa chỉ ở chân trang dùng link này. Trước khi Publish, mở link trong cửa sổ ẩn danh: phải ra đúng hồ sơ WingX ở 22C Đồng Xoài. Link `share.google` mở trang tìm kiếm, không mở bản đồ, nên web bỏ qua.
+
 ## Gắn UTM cho link đăng ngoài web (SPEC R12 Đợt 1)
 
 Khi khách bấm link có UTM rồi gửi form báo giá, sheet Leads ghi mã đó ở cột "Nguồn (UTM)". Dashboard → "Nguồn lead" đếm lead theo nguồn.

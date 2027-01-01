@@ -44,6 +44,18 @@ describe('mapLinks', () => {
     expect(m?.embed).toMatch(/^https:\/\/www\.google\.com\/maps\?q=22C%20.+&output=embed$/);
   });
 
+  it('có hồ sơ Google Maps thì mở hồ sơ; khung nhúng theo mã cid (SPEC R24 mục 2)', () => {
+    const profile = 'https://www.google.com/maps?cid=1234567890123456789';
+    expect(mapLinks('22C Đồng Xoài', profile)).toEqual({
+      open: profile,
+      embed: 'https://www.google.com/maps?cid=1234567890123456789&output=embed',
+    });
+    // Link không có cid: vẫn mở hồ sơ, khung nhúng theo địa chỉ.
+    const short = mapLinks('22C Đồng Xoài', 'https://maps.app.goo.gl/abc');
+    expect(short?.open).toBe('https://maps.app.goo.gl/abc');
+    expect(short?.embed).toMatch(/^https:\/\/www\.google\.com\/maps\?q=22C%20.+&output=embed$/);
+  });
+
   it('không có địa chỉ thì không có bản đồ', () => {
     expect(mapLinks(null)).toBeNull();
     expect(mapLinks('  ')).toBeNull();

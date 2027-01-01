@@ -8,6 +8,7 @@ import { ContactMap } from '@/components/contact/ContactMap';
 import { ShareIcon } from '@/components/blog/ShareIcons';
 import { BreadcrumbLd } from '@/components/shared/JsonLd';
 import styles from '@/components/contact/contact.module.css';
+import { mapsProfile } from '@/lib/company-links';
 import { contactInfo, mapLinks } from '@/lib/contact-page';
 import type { Locale } from '@/lib/i18n/locales';
 import { localizedPath, pagePath } from '@/lib/i18n/routes';
@@ -37,7 +38,7 @@ export async function ContactPage({ locale }: { locale: Locale }) {
   const t = contactText[locale];
   const { settings, privacy } = await getSiteData(locale);
   const info = contactInfo(settings);
-  const map = mapLinks(info.office);
+  const map = mapLinks(info.office, mapsProfile(settings));
   const home = homeText[locale];
   return (
     <>

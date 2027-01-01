@@ -22,6 +22,7 @@ import {
   seriesOf,
   topicPath,
 } from '@/lib/blog';
+import { withCompanyLinks } from '@/lib/company-links';
 import { socialLinks } from '@/lib/footer';
 import { formatDate } from '@/lib/i18n/format';
 import type { Locale } from '@/lib/i18n/locales';
@@ -65,6 +66,7 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
   const post = await getPost((await params).slug, locale);
   if (!post) notFound();
   const { posts, settings } = await getSiteData(locale);
+  const social = socialLinks(settings);
   const blog = blogText[locale];
   const blogHome = localizedPath('blog', locale);
   const topic = topicBySlug(post.topic);
@@ -166,7 +168,7 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
         </div>
         <article className={styles.article} id={BODY_ID}>
           <PostBody
-            body={post.body}
+            body={withCompanyLinks(post.body, social)}
             headingIds={new Map(toc.map((t) => [t.key, t.id]))}
             locale={locale}
           />
@@ -216,7 +218,7 @@ export async function PostPage({ params, locale }: PostProps & { locale: Locale 
               {blog.cta.button}
             </a>
           </div>
-          <FollowBox links={socialLinks(settings)} locale={locale} />
+          <FollowBox links={social} locale={locale} />
         </aside>
       </div>
 
