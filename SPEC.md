@@ -2183,3 +2183,63 @@ Xong khi:
 - [x] Test: link Maps hợp lệ, link loại khác, ô trống; link dạng số trong bài đổi đúng, link khác giữ nguyên.
 - [x] Playwright: trang Liên hệ, chân trang hai ngôn ngữ, bài blog; không lỗi axe.
 - [ ] Sau phát hành: bấm thử trên web thật, mở đúng hồ sơ WingX.
+
+## R25: Dòng đầu trang nói rõ dịch vụ, tự báo trang mới cho Bing (Nhi duyệt 01/01/2027)
+
+Người tìm trên Google gõ "cho thuê kho Bình Chánh", "cho thuê kho bãi TP.HCM". Tiêu đề trang đã có các chữ này (R20), nhưng dòng lớn đầu trang (H1) chỉ ghi "Kho Bình Chánh" hoặc một câu khẩu hiệu. Bing lưu rất ít trang của WingX. R25 sửa hai chỗ đó.
+
+1. **Dòng lớn đầu trang, tiếng Việt** (đúng nguyên văn, Nhi duyệt 01/01/2027):
+
+   | Trang | Dòng mới |
+   |---|---|
+   | `/kho-bai/` | Cho thuê kho bãi tại TP.HCM và Đồng Nai, diện tích vừa đúng nhu cầu |
+   | `/kho-bai/binh-chanh/` | Cho thuê kho hóa chất Bình Chánh |
+   | `/kho-bai/long-duc/` | Cho thuê kho Long Đức: kho ngoại quan và CFS tại Đồng Nai |
+   | `/kho-bai/song-than-1/` | Cho thuê kho Sóng Thần 1, Dĩ An |
+   | `/kho-bai/song-than-3/` | Cho thuê kho Sóng Thần 3, Thủ Dầu Một |
+   | `/kho-bai/hiep-phuoc/` | Cho thuê kho Hiệp Phước, Nhà Bè |
+   | `/kho-bai/an-suong/` | Cho thuê kho An Sương, Quận 12 cũ |
+   | `/van-tai/` | Vận tải hàng hóa từ TP.HCM: nguyên container, hàng lẻ, nguyên xe, ghép xe |
+   | `/` | Giữ khẩu hiệu (R18 mục 12). Thêm một dòng dưới câu "Một kho, một tồn kho, giao cho mọi kênh bán": Cho thuê kho bãi, vận tải và thủ tục hải quan tại TP.HCM và Đồng Nai |
+
+2. **Dòng lớn đầu trang, tiếng Anh** (đúng nguyên văn, Nhi duyệt 01/01/2027):
+
+   | Trang | Dòng mới |
+   |---|---|
+   | `/en/warehouse/` | Warehouses for rent in Ho Chi Minh City and Dong Nai, sized to what you store |
+   | `/en/warehouse/binh-chanh/` | Chemical warehouse for rent in Binh Chanh |
+   | `/en/warehouse/long-duc/` | Long Duc warehouse for rent: bonded and CFS storage in Dong Nai |
+   | `/en/warehouse/song-than-1/` | Song Than 1 warehouse for rent, Di An |
+   | `/en/warehouse/song-than-3/` | Song Than 3 warehouse for rent, Thu Dau Mot |
+   | `/en/warehouse/hiep-phuoc/` | Hiep Phuoc warehouse for rent, Nha Be |
+   | `/en/warehouse/an-suong/` | An Suong warehouse for rent, former District 12 |
+   | `/en/transport/` | Freight transport from Ho Chi Minh City: full or shared containers, full or shared trucks |
+   | `/en/` | Giữ khẩu hiệu. Thêm một dòng: Warehouses for rent, transport and customs clearance in Ho Chi Minh City and Dong Nai |
+
+3. **Câu mở đầu nói rõ dịch vụ và khu vực:**
+   - `/kho-bai/` và `/van-tai/` đã có câu này ngay dưới dòng lớn: giữ nguyên.
+   - Trang chủ: chính là dòng thêm ở mục 1.
+   - Sáu trang kho: dòng dưới H1 đã có giá và khu vực, giữ nguyên. Riêng Long Đức thêm một câu trước dòng đó, để viết đủ CFS ở lần đầu (R14 mục 8): "Kho ngoại quan giữ hàng chưa nộp thuế nhập khẩu, kho CFS (Container Freight Station, kho gom và tách hàng lẻ) nhận lô nhỏ đi chung container." Bản Anh: "Bonded storage holds goods before import duty is paid. The CFS (container freight station) handles small lots that share a container."
+4. **Chữ nằm ở đâu:**
+   - Sáu trang kho: hai ô mới không bắt buộc trong Sanity, document `warehouse`, hai ngôn ngữ: `pageHeading` (dòng lớn) và `pageIntro` (câu mở đầu). Ô trống thì giữ "Kho An Sương" như hiện nay. Tên kho ngắn (`name`) không đổi: menu, breadcrumb, thẻ kho, thanh báo giá và ảnh vẫn dùng tên đó.
+   - Trang chủ, `/kho-bai/`, `/van-tai/`: trong `web/src/content/`.
+   - Tiêu đề và mô tả trên Google giữ như R20 và R23.
+5. **Tự báo trang đổi cho Bing (IndexNow):**
+   - IndexNow là cách web tự gửi địa chỉ trang vừa đổi. Bing và vài công cụ tìm kiếm khác dùng, Google không dùng.
+   - Một file chứa khóa nằm ở gốc web. Khóa này công khai theo đúng cách IndexNow hoạt động (indexnow.org/documentation, đọc 01/01/2027), không phải bí mật.
+   - Sau mỗi lần đưa lên web thật và smoke test đạt, workflow `deploy` gửi các trang có trong sitemap mà chữ hoặc link trong phần nội dung chính vừa đổi so với bản trước. Không đổi thì không gửi.
+   - Lần đầu chưa có bản trước để so thì không gửi gì: IndexNow hướng dẫn chỉ gửi trang đổi sau khi đã cài. Các trang cũ gửi bằng tay trong Bing Webmaster Tools.
+   - Staging không gửi. Gửi lỗi thì chỉ cảnh báo, không làm hỏng lần đưa web lên.
+
+Cách đưa lên: phát hành code trước, rồi ghi `pageHeading` và `pageIntro` vào Sanity bằng script có chạy thử và sao lưu, như R23.
+
+Đã làm ngoài code (01/01/2027, Nhi giao): 15 bài blog tiếng Việt về kho và hàng Tết có link tới trang kho phù hợp, sửa qua `post:publish`. Ngày cập nhật của bài giữ nguyên.
+
+Ngoài R25: link từ blog tiếng Anh tới trang kho; trang dịch vụ hải quan; đổi tiêu đề trang.
+
+Xong khi:
+
+- [x] Nhi duyệt 9 dòng tiếng Anh ở mục 2 và câu mở đầu của Long Đức ở mục 3 (01/01/2027).
+- [ ] Test: có `pageHeading` thì dùng, trống thì giữ tên kho; chọn đúng trang đổi để gửi; lần đầu và staging không gửi; gửi lỗi không làm hỏng deploy.
+- [ ] Playwright: dòng lớn ở 9 trang hai ngôn ngữ, mỗi trang một H1, CFS viết đủ ở lần đầu, không tràn ngang ở 390 px, không lỗi axe.
+- [ ] Sau phát hành: 18 trang có dòng mới trên web thật; mở được file khóa; Bing Webmaster Tools, mục IndexNow, có trang vừa gửi.
