@@ -166,6 +166,11 @@
         "racking": true,
         "receivingHours": "8:00–12:00, 13:00–17:00",
         "asOf": "2026-12-25"
+      },
+      "pageHeading": {
+        "_type": "localeString",
+        "en": "An Suong warehouse for rent, former District 12",
+        "vi": "Cho thuê kho An Sương, Quận 12 cũ"
       }
     },
     {
@@ -256,7 +261,12 @@
         "vi": "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km"
       },
       "distancesAsOf": "2026-12-20",
-      "minLeaseMonths": 3
+      "minLeaseMonths": 3,
+      "pageHeading": {
+        "_type": "localeString",
+        "en": "Chemical warehouse for rent in Binh Chanh",
+        "vi": "Cho thuê kho hóa chất Bình Chánh"
+      }
     },
     {
       "code": "HP",
@@ -341,7 +351,12 @@
         "en": "Google Maps, shortest driving route, rounded to 5 km",
         "vi": "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km"
       },
-      "distancesAsOf": "2026-12-20"
+      "distancesAsOf": "2026-12-20",
+      "pageHeading": {
+        "_type": "localeString",
+        "en": "Hiep Phuoc warehouse for rent, Nha Be",
+        "vi": "Cho thuê kho Hiệp Phước, Nhà Bè"
+      }
     },
     {
       "code": "ST1",
@@ -422,7 +437,12 @@
         "en": "Google Maps, shortest driving route, rounded to 5 km",
         "vi": "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km"
       },
-      "distancesAsOf": "2026-12-20"
+      "distancesAsOf": "2026-12-20",
+      "pageHeading": {
+        "_type": "localeString",
+        "en": "Song Than 1 warehouse for rent, Di An",
+        "vi": "Cho thuê kho Sóng Thần 1, Dĩ An"
+      }
     },
     {
       "code": "ST3",
@@ -583,7 +603,17 @@
         "en": "Google Maps, shortest driving route, rounded to 5 km",
         "vi": "Google Maps, tuyến lái xe ngắn nhất, làm tròn 5 km"
       },
-      "distancesAsOf": "2026-12-20"
+      "distancesAsOf": "2026-12-20",
+      "pageHeading": {
+        "_type": "localeString",
+        "en": "Long Duc warehouse for rent: bonded and CFS storage in Dong Nai",
+        "vi": "Cho thuê kho Long Đức: kho ngoại quan và CFS tại Đồng Nai"
+      },
+      "pageIntro": {
+        "_type": "localeText",
+        "en": "Bonded storage holds goods before import duty is paid. The CFS (container freight station) handles small lots that share a container.",
+        "vi": "Kho ngoại quan giữ hàng chưa nộp thuế nhập khẩu, kho CFS (Container Freight Station, kho gom và tách hàng lẻ) nhận lô nhỏ đi chung container."
+      }
     }
   ],
   "priceTable": {
@@ -844,15 +874,40 @@
           "_key": "b3s",
           "style": "normal",
           "children": [
-            { "_type": "span", "text": "Follow the sample company on " },
-            { "_type": "span", "text": "Facebook", "marks": ["sf"] },
-            { "_type": "span", "text": " and " },
-            { "_type": "span", "text": "LinkedIn", "marks": ["sl"] },
-            { "_type": "span", "text": "." }
+            {
+              "_type": "span",
+              "text": "Follow the sample company on "
+            },
+            {
+              "_type": "span",
+              "text": "Facebook",
+              "marks": ["sf"]
+            },
+            {
+              "_type": "span",
+              "text": " and "
+            },
+            {
+              "_type": "span",
+              "text": "LinkedIn",
+              "marks": ["sl"]
+            },
+            {
+              "_type": "span",
+              "text": "."
+            }
           ],
           "markDefs": [
-            { "_key": "sf", "_type": "link", "href": "https://www.facebook.com/1434920496380435" },
-            { "_key": "sl", "_type": "link", "href": "https://www.linkedin.com/company/144260370/" }
+            {
+              "_key": "sf",
+              "_type": "link",
+              "href": "https://www.facebook.com/1434920496380435"
+            },
+            {
+              "_key": "sl",
+              "_type": "link",
+              "href": "https://www.linkedin.com/company/144260370/"
+            }
           ]
         },
         {

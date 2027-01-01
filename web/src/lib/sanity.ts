@@ -77,6 +77,10 @@ export interface Warehouse extends MapWarehouse {
   story: WarehouseStory | null;
   /** SPEC R23: mô tả trên Google viết riêng, thay câu dựng tự động. */
   seoDescription: string | null;
+  /** SPEC R25: dòng lớn đầu trang kho. Trống thì trang dùng tên kho. */
+  pageHeading: string | null;
+  /** SPEC R25: câu mở đầu ngay dưới dòng lớn. */
+  pageIntro: string | null;
   /** SPEC R23: thông số kho (lib/warehouse-story.ts, warehouseSpecs). */
   specs: WarehouseSpecs | null;
   /** Lần sửa cuối trong Sanity, cho lastmod ở sitemap (SPEC R20 mục 4). */
@@ -156,7 +160,7 @@ const query = `{
     "availableAreaAsOf": select(defined(availableArea) => availableAreaAsOf, null),
     distances,
     serviceTags, hubDistances[]{ target, km }, distancesSource, distancesAsOf, minLeaseMonths, areaNote, "updatedAt": _updatedAt,
-    storyTitle, storyIntro, storySections[]{ heading, body }, seoDescription,
+    storyTitle, storyIntro, storySections[]{ heading, body }, seoDescription, pageHeading, pageIntro,
     "readMore": readMore[defined(@->publishedAt)]->{
       "slug": slug.current, title, language,
       "translation": select(defined(translation->publishedAt) => translation->{ "slug": slug.current, title }, null)

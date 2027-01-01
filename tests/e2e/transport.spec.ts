@@ -10,7 +10,9 @@ test.beforeEach(async ({ page }) => {
 
 test('đủ khối, số liệu từ Sanity, không có chữ giữ chỗ', async ({ page }) => {
   expect(await page.locator('body').innerText()).not.toMatch(/\[[A-Z ]+\]|\{\{/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Priced before you book.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    'Freight transport from Ho Chi Minh City',
+  );
   await expect(page.getByText('largest truck (sample data)')).toBeVisible();
   for (const h of [
     'Pick a service to see the details',

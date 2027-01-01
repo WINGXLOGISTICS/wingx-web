@@ -103,6 +103,12 @@
   max-width: 520px;
 }
 
+/* Dòng nói rõ dịch vụ (SPEC R25): đi liền câu phía trên. */
+.heroOffer {
+  margin: calc(-1 * var(--wx-space-12)) 0 0;
+  line-height: 1.5;
+}
+
 .h1 {
   margin: 0;
   font-size: 56px;

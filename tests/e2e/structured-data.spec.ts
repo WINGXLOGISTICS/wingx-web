@@ -50,7 +50,7 @@ test('trang kho: breadcrumb tới tên kho', async ({ page }) => {
   const names = crumbNames(crumbs!);
   expect(names.slice(0, 2)).toEqual(['Home', 'Warehouses']);
   expect(names).toHaveLength(3);
-  await expect(page.locator('h1')).toContainText(names[2]!);
+  await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText(names[2]!);
 });
 
 test('bài blog: Home → Blog → chủ đề → bài', async ({ page }) => {

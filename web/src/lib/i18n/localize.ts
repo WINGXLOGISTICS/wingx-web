@@ -58,8 +58,11 @@ type R18Fields =
 /** Ô mới của R23 (nội dung riêng, thông số): không bắt buộc. */
 type R23Fields = 'story' | 'seoDescription' | 'specs';
 
+/** Ô mới của R25 (dòng lớn và câu mở đầu): không bắt buộc. */
+type R25Fields = 'pageHeading' | 'pageIntro';
+
 export type RawWarehouse = Raw<
-  Omit<Warehouse, 'photos' | 'services' | R18Fields | R23Fields>,
+  Omit<Warehouse, 'photos' | 'services' | R18Fields | R23Fields | R25Fields>,
   | 'name'
   | 'locality'
   | 'region'
@@ -87,6 +90,8 @@ export type RawWarehouse = Raw<
   storySections?: { heading?: Localized<string>; body?: Localized<string> }[] | null;
   readMore?: (RawReadMore | null)[] | null;
   seoDescription?: Localized<string>;
+  pageHeading?: Localized<string>;
+  pageIntro?: Localized<string>;
   specs?: WarehouseSpecs | null;
 };
 export type RawTransportService = Raw<
@@ -183,6 +188,8 @@ export function localizeSiteData(
           }
         : null,
       seoDescription: t(w.seoDescription, f('seoDescription')),
+      pageHeading: t(w.pageHeading, f('pageHeading')),
+      pageIntro: t(w.pageIntro, f('pageIntro')),
       specs: w.specs ?? null,
     };
   });

@@ -171,19 +171,19 @@ test.describe('trang từng kho', () => {
     await expect(page.locator('dl')).toContainText('1,000 m²');
   });
 
-  test('tên "<địa danh> Warehouse" / "Kho <địa danh>" ở h1, breadcrumb, kho khác, schema', async ({
+  test('tên "<địa danh> Warehouse" / "Kho <địa danh>" ở h1 (kho chưa có dòng lớn riêng), breadcrumb, kho khác, schema', async ({
     page,
   }) => {
-    await page.goto('/en/warehouse/an-suong/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('An Suong Warehouse');
+    await page.goto('/en/warehouse/song-than-3/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Song Than 3 Warehouse');
     await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText(
-      'An Suong Warehouse',
+      'Song Than 3 Warehouse',
     );
     await expect(page.getByRole('link', { name: /Long Duc Warehouse/ })).toBeVisible();
     const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
-    expect(ld.join('\n')).toContain('"name":"An Suong Warehouse"');
-    await page.goto('/kho-bai/an-suong/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kho An Suong');
+    expect(ld.join('\n')).toContain('"name":"Song Than 3 Warehouse"');
+    await page.goto('/kho-bai/song-than-3/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kho Sóng Thần 3');
   });
 
   test('ô chọn kho trong form báo giá dùng tên đầy đủ', async ({ page }) => {

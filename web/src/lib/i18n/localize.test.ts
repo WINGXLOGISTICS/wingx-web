@@ -313,4 +313,22 @@ describe('nội dung riêng của kho', () => {
     const w = localizeSiteData(raw({}), 'vi').data.warehouses[0]!;
     expect(w).toMatchObject({ story: null, seoDescription: null, specs: null });
   });
+
+  // SPEC R25: dòng lớn và câu mở đầu không bắt buộc; trống thì trang giữ tên kho.
+  it('dòng lớn và câu mở đầu theo ngôn ngữ, trống thì null', () => {
+    const own = raw({
+      pageHeading: { en: 'For rent', vi: 'Cho thuê' },
+      pageIntro: { en: 'Intro', vi: 'Mở đầu' },
+    });
+    expect(localizeSiteData(own, 'vi').data.warehouses[0]).toMatchObject({
+      pageHeading: 'Cho thuê',
+      pageIntro: 'Mở đầu',
+    });
+    expect(localizeSiteData(own, 'en').data.warehouses[0]!.pageHeading).toBe('For rent');
+    for (const empty of [{}, { pageHeading: { en: ' ', vi: '' }, pageIntro: null }])
+      expect(localizeSiteData(raw(empty), 'vi').data.warehouses[0]).toMatchObject({
+        pageHeading: null,
+        pageIntro: null,
+      });
+  });
 });

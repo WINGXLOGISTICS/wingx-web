@@ -102,8 +102,10 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
         isText,
       )
     : [];
-  const storyGloss = locale === 'vi' ? glossaryNote(storyText) : null;
-  const seen = [storyGloss, ...storyText].filter(isText);
+  // Câu mở đầu (SPEC R25) đứng đầu trang: từ đã viết đủ ở đó thì bên dưới chỉ viết tắt.
+  const intro = [w.pageIntro].filter(isText);
+  const storyGloss = locale === 'vi' ? glossaryNote([...intro, ...storyText]) : null;
+  const seen = [...intro, storyGloss, ...storyText].filter(isText);
   const tileGloss =
     locale === 'vi' ? glossaryNote([...seen, ...[w.cargo, w.loading].filter(isText)]) : null;
   const gloss =
@@ -162,7 +164,8 @@ export async function WarehouseDetailPage({ params, locale }: Props & { locale: 
             ))}
           </nav>
           <p className={`tag ${styles.accent}`}>{eyebrow(w)}</p>
-          <h1 className={styles.h1}>{name}</h1>
+          <h1 className={styles.h1}>{w.pageHeading ?? name}</h1>
+          {w.pageIntro && <p className={styles.intro}>{w.pageIntro}</p>}
           <WarehouseLeadLine className="muted" input={leadInput(w, priceTable)} locale={locale} />
         </div>
 

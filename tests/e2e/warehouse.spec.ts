@@ -14,7 +14,7 @@ test('đủ khối, số liệu lấy từ dữ liệu kho, không có chữ gi�
   const text = await page.locator('body').innerText();
   expect(text).not.toMatch(/\[[A-Z ]+\]|\{\{/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Space for your goods, sized to what you store.',
+    'Warehouses for rent in Ho Chi Minh City and Dong Nai, sized to what you store',
   );
   await expect(
     page.getByText('6 warehouses for rent in Ho Chi Minh City and Dong Nai, sized to your needs.'),
