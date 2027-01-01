@@ -4,6 +4,8 @@ Ghi các thay đổi người dùng hoặc team nội dung nhìn thấy. Định
 
 ## Unreleased
 
+## v1.19.0 (01/01/2027)
+
 - Trang Liên hệ: nút "Mở Google Maps" và khung bản đồ mở đúng hồ sơ WingX trên Google. Địa chỉ văn phòng ở chân trang mọi trang bấm được, mở cùng hồ sơ đó (SPEC R24).
 - Bài blog: link LinkedIn và Facebook cuối bài dùng cùng địa chỉ với chân trang, không còn link dạng số bắt khách đăng nhập LinkedIn (SPEC R24).
 
