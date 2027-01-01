@@ -58,7 +58,8 @@ export const detail = {
 export const landing = {
   hero: {
     eyebrow: 'Warehouse network',
-    title: 'Space for your goods, sized to what you store.',
+    // SPEC R25: dòng lớn nói rõ dịch vụ và khu vực, đúng nguyên văn.
+    title: 'Warehouses for rent in Ho Chi Minh City and Dong Nai, sized to what you store',
     // Số kho và diện tích trống lấy từ Sanity (quy tắc số liệu). Không có diện tích thì bỏ vế đó.
     // Không ghi ngày kiểm tra trong câu này (Nhi, 19/12/2026); số quá 60 ngày vẫn tự ẩn.
     lead: (count: number, priceFrom?: number | null, area?: number) =>
@@ -151,7 +152,7 @@ const vi: WarehouseText = {
   landing: {
     hero: {
       eyebrow: 'Mạng lưới kho',
-      title: 'Kho cho hàng của bạn, diện tích vừa đúng nhu cầu.',
+      title: 'Cho thuê kho bãi tại TP.HCM và Đồng Nai, diện tích vừa đúng nhu cầu',
       lead: (count: number, priceFrom?: number | null, area?: number) =>
         (area
           ? `WingX cho thuê ${count} kho tại TP.HCM và Đồng Nai, mỗi kho còn trống khoảng ${formatNumber(area, 'vi')} m², hoặc chia theo nhu cầu.`

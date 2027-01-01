@@ -74,6 +74,8 @@ export const hero = {
   // SPEC R18 mục 12: tiêu đề và dòng dưới đúng nguyên văn.
   title: 'Omni-channel Delivery – Tailored for you, run on one platform',
   lead: 'One warehouse. One inventory. Every sales channel.',
+  // SPEC R25: nói rõ dịch vụ và khu vực, đúng nguyên văn.
+  offer: 'Warehouses for rent, transport and customs clearance in Ho Chi Minh City and Dong Nai',
   cta: 'Get a quote',
 };
 
@@ -329,6 +331,7 @@ const vi: HomeText = {
     eyebrow: 'Logistics trọn gói cho doanh nghiệp vừa và nhỏ',
     title: 'Giao hàng đa kênh – Thiết kế riêng cho bạn, quản lý trên một nền tảng',
     lead: 'Một kho, một tồn kho, giao cho mọi kênh bán',
+    offer: 'Cho thuê kho bãi, vận tải và thủ tục hải quan tại TP.HCM và Đồng Nai',
     cta: 'Nhận báo giá',
   },
   whyOne: {

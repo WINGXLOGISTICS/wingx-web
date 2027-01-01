@@ -255,6 +255,21 @@ export const warehouse = defineType({
       of: [defineArrayMember({ type: 'reference', to: [{ type: 'post' }] })],
       validation: (r) => r.max(3).unique(),
     }),
+    // SPEC R25: dòng lớn và câu mở đầu, không bắt buộc.
+    localeField({
+      name: 'pageHeading',
+      title: 'Dòng lớn đầu trang',
+      description:
+        'Nói rõ dịch vụ và khu vực, ví dụ "An Suong warehouse for rent, former District 12" / "Cho thuê kho An Sương, Quận 12 cũ". Trống thì web dùng tên kho.',
+      kind: 'string',
+    }),
+    localeField({
+      name: 'pageIntro',
+      title: 'Câu mở đầu dưới dòng lớn',
+      description:
+        'Thường để trống. Dòng lớn có từ viết tắt thì viết đủ từ đó ở đây, ví dụ "CFS (Container Freight Station, kho gom và tách hàng lẻ)".',
+      kind: 'text',
+    }),
     localeField({
       name: 'seoDescription',
       title: 'Mô tả trên Google',

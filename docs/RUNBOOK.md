@@ -136,6 +136,24 @@ Làm một lần. Ghi trước hay sau khi phát hành đều được: web cũ 
 
 Từ đó về sau sửa chữ và thông số trong Studio (document Kho, các ô "Giới thiệu", "Mô tả trên Google", "Thông số kho"). Không chạy lại script, vì nó ghi đè chữ đã sửa.
 
+### Dòng lớn đầu trang 6 kho (SPEC R25)
+
+Làm một lần, sau khi phát hành bản có hai ô mới "Dòng lớn đầu trang" và "Câu mở đầu dưới dòng lớn". Dùng phiên đăng nhập Sanity CLI của người chạy lệnh (`npx sanity login`), không cần token.
+
+1. Chạy thử, đọc phần thay đổi in ra:
+
+   ```bash
+   cd studio && npx sanity exec ../scripts/r25-headings.mjs --with-user-token
+   ```
+
+2. Ghi thật. Script lưu bản sao vào `backups/` trước khi ghi:
+
+   ```bash
+   cd studio && npx sanity exec ../scripts/r25-headings.mjs --with-user-token -- --write
+   ```
+
+Từ đó về sau sửa hai ô này trong Studio, không chạy lại script.
+
 ### Dịch vụ vận tải
 
 File `studio/seed/transport-services.ndjson` sinh từ mockup `TrLanding1.dc.html` bằng `npm run seed:transport` (6 dịch vụ, `_id` cố định `transport-fcl`...). Nhập giống kho:

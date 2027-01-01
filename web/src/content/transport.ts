@@ -23,7 +23,9 @@ export const transport = {
   },
   hero: {
     eyebrow: 'Transport',
-    title: 'Full or shared containers, full or shared trucks. Priced before you book.',
+    // SPEC R25: dòng lớn nói rõ dịch vụ và khu vực, đúng nguyên văn.
+    title:
+      'Freight transport from Ho Chi Minh City: full or shared containers, full or shared trucks',
     // Câu ngắn, danh sách dịch vụ, câu mời báo giá (SPEC R18 mục 26, Nhi góp ý 20/12/2026).
     lead: 'One transport team for North–South routes and across southern Vietnam:',
     points: [
@@ -121,7 +123,7 @@ const vi: TransportText = {
   },
   hero: {
     eyebrow: 'Vận tải',
-    title: 'Nguyên container hay hàng lẻ, nguyên xe hay ghép xe. Biết giá trước khi đặt.',
+    title: 'Vận tải hàng hóa từ TP.HCM: nguyên container, hàng lẻ, nguyên xe, ghép xe',
     // Khoảng trắng không ngắt quanh dấu gạch: "Bắc – Nam" không bị tách dòng.
     lead: 'Một đội vận tải lo cả tuyến Bắc\u00a0–\u00a0Nam lẫn khu vực phía Nam:',
     // Ngoại lệ danh sách ngắn (SPEC R14 mục 8): viết tắt – nghĩa tiếng Việt, lấy từ bảng thuật ngữ.

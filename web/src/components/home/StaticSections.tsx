@@ -23,6 +23,7 @@ export async function Hero({ locale }: { locale: Locale }) {
           <p className="eb eb-live">{hero.eyebrow}</p>
           <h1 className={styles.h1}>{hero.title}</h1>
           <p className="lead">{hero.lead}</p>
+          <p className={styles.heroOffer}>{hero.offer}</p>
           <div>
             <a className="btn" href={localizedPath('quote', locale)}>
               {hero.cta}
