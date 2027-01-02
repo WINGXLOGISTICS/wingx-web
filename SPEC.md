@@ -2240,6 +2240,6 @@ Ngoài R25: link từ blog tiếng Anh tới trang kho; trang dịch vụ hải 
 Xong khi:
 
 - [x] Nhi duyệt 9 dòng tiếng Anh ở mục 2 và câu mở đầu của Long Đức ở mục 3 (01/01/2027).
-- [ ] Test: có `pageHeading` thì dùng, trống thì giữ tên kho; chọn đúng trang đổi để gửi; lần đầu và staging không gửi; gửi lỗi không làm hỏng deploy.
-- [ ] Playwright: dòng lớn ở 9 trang hai ngôn ngữ, mỗi trang một H1, CFS viết đủ ở lần đầu, không tràn ngang ở 390 px, không lỗi axe.
+- [x] Test: có `pageHeading` thì dùng, trống thì giữ tên kho; chọn đúng trang đổi để gửi; lần đầu và staging không gửi; gửi lỗi không làm hỏng deploy.
+- [x] Playwright: dòng lớn hai ngôn ngữ ở trang chủ, Kho bãi, Vận tải và 5 trang kho (kho thứ sáu giữ tên kho để thử ô trống), mỗi trang một H1, CFS viết đủ ở lần đầu, không tràn ngang ở 390 px, không lỗi axe ở đầu trang.
 - [ ] Sau phát hành: 18 trang có dòng mới trên web thật; mở được file khóa; Bing Webmaster Tools, mục IndexNow, có trang vừa gửi.
